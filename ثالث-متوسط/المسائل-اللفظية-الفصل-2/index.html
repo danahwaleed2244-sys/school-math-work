@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المسائل اللفظية — الفصل الثاني: العلاقات والدوال الخطية</title>
+<meta name="claude:search" content="صفحة تفاعلية بالعربية لحل المسائل اللفظية في الفصل الثاني (العلاقات والدوال الخطية) للصف الثاني المتوسط. تحتوي على مسائل مع حقل إجابة وتحقق فوري وتلميحات خطوة خطوة والحل كاملًا، وشريط تقدم، مع قلم وسبورة وحاسبة قابلة للسحب.">
+<style>
+:root{
+  --bg:#f5f7fb; --card:#ffffff; --ink:#1d2433; --muted:#5d6678; --line:#dfe4ee;
+  --brand:#0f766e; --brand-soft:#e2f5f2; --ok:#1b7f4d; --ok-soft:#e5f5ec; --bad:#b3261e; --bad-soft:#fdecea; --warn:#8a5a00; --warn-soft:#fff4dc;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.9;font-size:17px}
+header{background:linear-gradient(160deg,#0f766e,#14b8a6);color:#fff;padding:22px 16px 18px}
+header .wrap{max-width:780px;margin:auto}
+header h1{margin:0 0 4px;font-size:22px;line-height:1.5}
+header p{margin:0;opacity:.92;font-size:15px}
+.progress{margin-top:12px;background:rgba(255,255,255,.22);border-radius:999px;height:12px;overflow:hidden}
+.progress>div{height:100%;width:0;background:#ffd166;transition:width .4s}
+.pcount{margin-top:6px;font-size:14px}
+main{max-width:780px;margin:auto;padding:14px 12px 60px}
+h2.sec{margin:26px 4px 10px;font-size:18px;color:#fff;background:var(--brand);border-radius:999px;padding:4px 16px;display:inline-block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px 22px 6px 22px;padding:14px 14px 12px;margin:0 0 14px;box-shadow:0 1px 3px rgba(20,30,60,.05)}
+.head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.num-badge{background:var(--brand);color:#fff;border-radius:50%;min-width:30px;text-align:center;padding:0 10px;font-weight:700;font-size:15px}
+.src{background:var(--brand-soft);color:var(--brand);border-radius:8px;padding:0 8px;font-size:13px}
+.done-mark{margin-right:auto;color:var(--ok);font-weight:700;display:none}
+.card.done .done-mark{display:inline}
+.stmt{font-size:18px;margin:4px 0 8px}
+.stmt b.k{color:var(--brand)}
+.part{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}
+.part:first-of-type{border-top:0;margin-top:2px;padding-top:2px}
+.plabel{font-weight:700;color:var(--ink)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+input.ans{font:inherit;font-size:18px;padding:6px 10px;border:1.5px solid #b7c2d8;border-radius:10px;width:170px;max-width:100%;direction:rtl;background:#fff}
+input.ans:focus{outline:2px solid #9ec0f2;border-color:var(--brand)}
+.unit{color:var(--muted)}
+button{font:inherit;font-size:15px;border:0;border-radius:10px;padding:6px 14px;cursor:pointer}
+.b-check{background:var(--brand);color:#fff}
+.b-hint{background:var(--warn-soft);color:var(--warn)}
+.b-full{background:#eef0f5;color:#333}
+.b-yes{background:var(--ok-soft);color:var(--ok)}
+.b-no{background:var(--bad-soft);color:var(--bad)}
+.msg{margin:6px 0;padding:6px 10px;border-radius:10px;display:none;font-size:16px}
+.msg.ok{display:block;background:var(--ok-soft);color:var(--ok)}
+.msg.no{display:block;background:var(--bad-soft);color:var(--bad)}
+.steps{margin:8px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:#fafbff;border:1px solid var(--line);border-radius:10px;padding:6px 38px 6px 10px;margin:6px 0;position:relative}
+.steps li::before{content:counter(s,arabic-indic);position:absolute;right:8px;top:6px;background:var(--brand);color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;line-height:22px;font-size:13px}
+.final{background:var(--ok-soft);color:var(--ok);border-radius:10px;padding:6px 10px;margin-top:6px;font-weight:700}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.choice{background:#fff;border:1.5px solid #b7c2d8;text-align:right;padding:8px 12px;border-radius:10px;font-size:17px}
+.choice.sel{border-color:var(--brand);background:var(--brand-soft)}
+.choice.right{border-color:var(--ok);background:var(--ok-soft)}
+.choice.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.reveal{background:#f7f9fd;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0;display:none}
+.reveal.show{display:block}
+/* math */
+.eq{direction:rtl;unicode-bidi:isolate;display:inline-block;font-size:19px;padding:0 4px;white-space:nowrap}
+.eqline{text-align:center;margin:4px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.25}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
+.fr>span:last-child{padding:0 4px}
+table.t{border-collapse:collapse;margin:8px auto;font-size:16px}
+table.t th,table.t td{border:1px solid #b7c2d8;padding:4px 10px;text-align:center}
+table.t th{background:var(--brand-soft)}
+svg{max-width:100%;height:auto}
+.fig{text-align:center;margin:6px 0}
+.note{font-size:14px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px}
+.reset{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);font-size:13px;padding:2px 10px;margin-top:8px}
+
+.nd{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.dec{font-style:normal}
+.b-show{background:var(--brand);color:#fff;font-weight:700;padding:8px 18px}
+.steps:not(:empty)::before{content:"خطوات الحل";display:block;font-weight:700;color:var(--brand);margin-bottom:2px}
+main{padding-bottom:110px}
+/* tools */
+#ink{position:fixed;left:0;top:0;z-index:40;pointer-events:none;touch-action:none}
+.dock{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:70;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:96vw}
+.dock button{background:#243046;color:#fff;border-radius:999px;padding:9px 16px;font-weight:700;box-shadow:0 6px 16px -6px rgba(20,30,60,.5);min-height:44px}
+.dock button[aria-pressed=true]{background:var(--brand)}
+.penbar{position:fixed;bottom:64px;left:50%;transform:translateX(-50%);z-index:70;display:none;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;box-shadow:0 6px 16px -8px rgba(20,30,60,.4);max-width:96vw;flex-wrap:wrap;justify-content:center}
+.penbar.show{display:flex}
+.sw{width:30px;height:30px;border-radius:50%;border:3px solid transparent;padding:0;min-height:0}
+.sw[aria-pressed=true]{border-color:#243046;box-shadow:0 0 0 2px #fff inset}
+.pb{background:#eef0f5;color:#243046;padding:5px 12px;min-height:34px}
+.pb[aria-pressed=true]{background:#243046;color:#fff}
+.tool{position:fixed;z-index:60;background:#fff;border:2px solid var(--line);border-radius:16px;box-shadow:0 18px 40px -16px rgba(20,30,60,.5);display:none;flex-direction:column;overflow:hidden}
+.tool.show{display:flex}
+.tool header{background:var(--brand-soft);color:var(--ink);padding:4px 6px 4px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:move;touch-action:none;user-select:none;font-size:15px}
+.tool header .x{background:transparent;font-size:22px;padding:0 10px;min-height:36px}
+.tool header small{color:var(--muted);font-size:12px}
+#board{width:min(440px,92vw);height:min(520px,66vh);min-width:240px;min-height:220px}
+#board .bbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 8px;border-bottom:1px solid var(--line)}
+#board .bw{flex:1;position:relative;background:#fff;background-image:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(15,118,110,.08) 31px 32px)}
+#bcv{position:absolute;inset:0;touch-action:none;cursor:crosshair}
+#board .rz{position:absolute;bottom:0;left:0;width:26px;height:26px;cursor:nesw-resize;touch-action:none;background:linear-gradient(45deg,transparent 50%,#9aa6bd 50% 56%,transparent 56% 70%,#9aa6bd 70% 76%,transparent 76%)}
+#calc{width:290px;max-width:92vw}
+#calc .body{padding:8px 10px 10px}
+.cscreen{background:#f3f6fb;border-radius:12px;padding:6px 12px;direction:ltr;text-align:left;min-height:74px;display:flex;flex-direction:column;justify-content:flex-end;unicode-bidi:bidi-override}
+.cscreen .cx{color:var(--muted);min-height:22px;font-size:16px;word-break:break-all;line-height:1.4}
+.cscreen .rs{font-size:30px;font-weight:700;word-break:break-all;line-height:1.3}
+.ckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px;direction:ltr}
+.ckeys button{background:#fff;border:1.5px solid var(--line);font-size:20px;font-weight:700;min-height:46px;padding:0}
+.ckeys .op{background:var(--brand-soft);border-color:var(--brand-soft)}
+.ckeys .eqk{background:var(--brand);border-color:var(--brand);color:#fff}
+.ckeys .clr{background:#fdeee2;border-color:#fdeee2;color:#8a4b12}
+@media(max-width:520px){.dock{gap:4px;flex-wrap:nowrap}.dock button{padding:8px 12px;font-size:14px;min-height:40px;white-space:nowrap}.penbar{gap:5px;padding:5px 8px;flex-wrap:nowrap;bottom:58px}.sw{width:26px;height:26px}.pb{padding:3px 8px;font-size:13px;min-height:30px;white-space:nowrap}}
+@media print{#ink,.dock,.penbar,.tool{display:none!important}}
+
+/* decor: chapter theme = --brand (change per chapter) */
+header{position:relative;overflow:hidden}
+header .wrap{position:relative;z-index:1}
+.sym{position:absolute;color:#fff;opacity:.10;font-weight:700;line-height:1;pointer-events:none;user-select:none;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+.card{position:relative;overflow:hidden}
+.card::after{content:attr(data-sym);position:absolute;left:10px;bottom:-8px;font-size:64px;font-weight:700;line-height:1;color:var(--brand);opacity:.06;pointer-events:none;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+h2.sec::before{content:attr(data-sym);display:inline-block;margin-left:8px;background:var(--brand-soft);color:var(--brand);border-radius:8px;min-width:30px;text-align:center;font-weight:700;padding:0 6px;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+.num-badge{box-shadow:0 2px 6px -2px rgba(15,118,110,.5)}
+</style>
+</head>
+<body>
+<header><span class="sym" aria-hidden="true" style="top:8%;left:12%;font-size:64px">π</span><span class="sym" aria-hidden="true" style="top:30%;left:62%;font-size:54px">÷</span><span class="sym" aria-hidden="true" style="top:52%;left:8%;font-size:70px">=</span><span class="sym" aria-hidden="true" style="top:12%;left:40%;font-size:52px">٪</span><span class="sym" aria-hidden="true" style="top:70%;left:76%;font-size:66px">√</span><span class="sym" aria-hidden="true" style="top:78%;left:24%;font-size:58px">×</span><span class="sym" aria-hidden="true" style="top:40%;left:88%;font-size:60px">∑</span><span class="sym" aria-hidden="true" style="top:86%;left:50%;font-size:56px">+</span><span class="sym" aria-hidden="true" style="top:20%;left:92%;font-size:50px">−</span><div class="wrap">
+  <h1>المسائل اللفظية — الفصل الثاني: العلاقات والدوال الخطية</h1>
+  <p>حلّي كل مسألة بنفسك أولًا، ثم تحققي من إجابتك. إذا احتجتِ فاستعيني بالتلميحات خطوة خطوة.</p>
+  <div class="progress"><div id="bar"></div></div>
+  <div class="pcount" id="pcount"></div>
+  <button class="reset" id="reset">مسح تقدمي</button>
+</div></header>
+<main id="app"></main>
+<footer>الحلول مبنية على طريقة الكتاب وخطواته.</footer>
+
+<canvas id="ink" aria-hidden="true"></canvas>
+<div class="penbar" id="penbar" role="toolbar" aria-label="أدوات القلم">
+  <button class="sw" data-c="#1d2433" style="background:#1d2433" aria-label="أسود" aria-pressed="true"></button>
+  <button class="sw" data-c="#b3261e" style="background:#b3261e" aria-label="أحمر" aria-pressed="false"></button>
+  <button class="sw" data-c="#1f5fbf" style="background:#1f5fbf" aria-label="أزرق" aria-pressed="false"></button>
+  <button class="sw" data-c="#1b7f4d" style="background:#1b7f4d" aria-label="أخضر" aria-pressed="false"></button>
+  <button class="pb" id="pErase" aria-pressed="false">ممحاة</button>
+  <button class="pb" id="pUndo">تراجع</button>
+  <button class="pb" id="pClear">مسح الكتابة</button>
+</div>
+<section class="tool" id="board" aria-label="السبورة">
+  <header><span>السبورة <small>· اسحبي من هنا</small></span><button class="x" data-close aria-label="إغلاق">×</button></header>
+  <div class="bbar">
+    <button class="sw" data-c="#1d2433" style="background:#1d2433" aria-label="أسود" aria-pressed="true"></button>
+    <button class="sw" data-c="#b3261e" style="background:#b3261e" aria-label="أحمر" aria-pressed="false"></button>
+    <button class="sw" data-c="#1f5fbf" style="background:#1f5fbf" aria-label="أزرق" aria-pressed="false"></button>
+    <button class="sw" data-c="#1b7f4d" style="background:#1b7f4d" aria-label="أخضر" aria-pressed="false"></button>
+    <button class="pb" data-e aria-pressed="false">ممحاة</button><button class="pb" data-u>تراجع</button><button class="pb" data-cl>مسح</button>
+  </div>
+  <div class="bw"><canvas id="bcv"></canvas><div class="rz" aria-label="تغيير الحجم"></div></div>
+</section>
+<section class="tool" id="calc" aria-label="الحاسبة">
+  <header><span>الحاسبة <small>· اسحبي من هنا</small></span><button class="x" data-close aria-label="إغلاق">×</button></header>
+  <div class="body">
+    <div class="cscreen" aria-live="polite"><div class="cx" id="cEx"></div><div class="rs" id="cRs">٠</div></div>
+    <div class="ckeys" id="ckeys">
+      <button class="clr" data-k="C">C</button><button class="clr" data-k="B">⌫</button><button class="op" data-k="(">( )</button><button class="op" data-k="/">÷</button>
+      <button data-k="7">٧</button><button data-k="8">٨</button><button data-k="9">٩</button><button class="op" data-k="*">×</button>
+      <button data-k="4">٤</button><button data-k="5">٥</button><button data-k="6">٦</button><button class="op" data-k="-">−</button>
+      <button data-k="1">١</button><button data-k="2">٢</button><button data-k="3">٣</button><button class="op" data-k="+">+</button>
+      <button data-k="0">٠</button><button data-k="."><span class="dec">٫</span></button><button data-k="00">٠٠</button><button class="eqk" data-k="=">=</button>
+    </div>
+  </div>
+</section>
+<nav class="dock" aria-label="الأدوات">
+  <button id="tPen" aria-pressed="false">القلم</button>
+  <button id="tBoard" aria-pressed="false">السبورة</button>
+  <button id="tCalc" aria-pressed="false">الحاسبة</button>
+</nav>
+
+<script>
+/* ---------- helpers ---------- */
+var AR = '٠١٢٣٤٥٦٧٨٩';
+// converts digits to Arabic-Indic, decimal point to ٫ and % to ٪ — only in text, never inside tags
+function ar(s){
+  return s.split(/(<[^>]*>)/).map(function(p){
+    if(p.charAt(0)==='<') return p;
+    p = p.replace(/%/g,'٪');
+    p = p.replace(/([0-9٠-٩]+)\.([0-9٠-٩]+)/g,'<span class="nd">$1‎<span class="dec">٫</span>‎$2</span>');
+    return p.replace(/[0-9]/g,function(d){return AR[+d]});
+  }).join('');
+}
+function fr(a,b){return '<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>'}
+function E(s){return '<span class="eq" dir="rtl">'+s+'</span>'}
+function EL(s){return '<div class="eqline">'+E(s)+'</div>'}
+function abs(s){return '|'+s+'|'}
+var M='−'; // true minus sign
+
+/* ---------- data (من الكتاب: الفصل ٢) ---------- */
+var SECTIONS = [
+{ title:'تأكد — مسائل لفظية', items:[
+
+ { src:'ص٧٤ — تأكد ٧ (خضار)', stmt:'<b class="k">خضار:</b> تمثل الدالة و = ٦٠ − ٢ ن كتلة الجزر المتبقي بالكيلوجرام في محل خضار بعد بيعه (ن) كيسًا.',
+   parts:[
+    {kind:'num', prompt:'أوجدي صفر الدالة: بعد بيع كم كيسًا ينفد الجزر؟', ans:[30], unit:'كيسًا',
+     steps:['اجعلي و = ٠: ٦٠ − ٢ ن = ٠','٢ ن = ٦٠ ومنها ن = ٣٠'],
+     final:'صفر الدالة هو ٣٠، أي أن الجزر ينفد بعد بيع ٣٠ كيسًا.'}
+   ]}
+]},
+
+{ title:'تدرب — مسائل لفظية', items:[
+
+ { src:'ص٥٣ — تدرب وحل المسائل ١٢', stmt:'<b class="k">غداء مشترك:</b> أقام النادي المدرسي غداءً مشتركًا، إذ يحضر كل عضو طبق طعام أو حلوى. وكلما ازداد عدد المشاركين، زادت كمية الطعام. حدّدي المتغير المستقل والمتغير التابع.',
+   parts:[
+    {kind:'choice', prompt:'', options:['المستقل: عدد المشاركين، والتابع: كمية الطعام','المستقل: كمية الطعام، والتابع: عدد المشاركين'], correct:0,
+     steps:['عدد المشاركين لا يتأثر بكمية الطعام، بل كمية الطعام تتأثر بعدد المشاركين.'],
+     final:'المتغير المستقل: عدد المشاركين، والمتغير التابع: كمية الطعام.'}
+   ]},
+
+ { src:'ص٥٣ — تدرب وحل المسائل ١٣', stmt:'<b class="k">قيادة:</b> إذا قاد محمد سيارته بصورة أسرع، فإنه يستغرق وقتًا أطول للوقوف التام. حدّدي المتغير المستقل والمتغير التابع.',
+   parts:[
+    {kind:'choice', prompt:'', options:['المستقل: السرعة، والتابع: زمن الوقوف','المستقل: زمن الوقوف، والتابع: السرعة'], correct:0,
+     steps:['السرعة هي التي يختارها محمد، وزمن الوقوف يتغير تبعًا لها.'],
+     final:'المتغير المستقل: السرعة، والمتغير التابع: زمن الوقوف.'}
+   ]},
+
+ { src:'ص٥٥ — تدرب وحل المسائل ٣٢ (علم الأحياء)', stmt:'<b class="k">كتلة الماء في الجسم:</b> يحتوي جسم الشخص البالغ على كتلة ماء تساوي ثلثي كتلة جسمه تقريبًا، ويمكن تمثيل ذلك بالمعادلة م = '+fr('2','3')+' ج، حيث م كتلة الماء، و ج كتلة الجسم، وكلاهما بالكيلوجرام.',
+   parts:[
+    {kind:'choice', prompt:'حدّدي المتغير المستقل والمتغير التابع في هذه العلاقة.', options:['المستقل: كتلة الجسم، والتابع: كتلة الماء','المستقل: كتلة الماء، والتابع: كتلة الجسم'], correct:0,
+     steps:['كتلة الماء تعتمد على كتلة الجسم، فهي التابعة.'],
+     final:'المتغير المستقل: كتلة الجسم، والمتغير التابع: كتلة الماء.'},
+    {kind:'num', prompt:'ما كتلة الماء في جسم شخص كتلته ٦٠ كجم؟', ans:[40], unit:'كجم',
+     steps:['م = '+fr('2','3')+' × ٦٠','م = ٤٠ كجم'],
+     final:'كتلة الماء ٤٠ كجم.'}
+   ]},
+
+ { src:'ص٧٤ — تدرب وحل المسائل ١٩ (قالب ثلجي)', stmt:'<b class="k">قالب ثلجي:</b> كانت درجة حرارة قالب ثلجي −١٠ درجات عند إخراجه من حافظة الثلج. وتمثل المعادلة ت = ١٫٢٥ هـ − ١٠ درجة حرارة الثلج بعد هـ ساعة من إخراجه. فما الوقت الذي يبدأ فيه القالب بالذوبان إذا أُخرج الساعة ٨:٠٠ صباحًا؟',
+   parts:[
+    {kind:'num', prompt:'بعد كم ساعة يبدأ القالب بالذوبان؟ (يبدأ الذوبان عندما تصبح درجة حرارته صفرًا)', ans:[8], unit:'ساعة',
+     steps:['اجعلي ت = ٠: ١٫٢٥ هـ − ١٠ = ٠','١٫٢٥ هـ = ١٠ ومنها هـ = ٨','بإضافة ٨ ساعات إلى الساعة ٨:٠٠ صباحًا نحصل على الساعة ٤:٠٠ عصرًا'],
+     final:'يبدأ القالب بالذوبان بعد ٨ ساعات، أي عند الساعة ٤:٠٠ عصرًا.'}
+   ]},
+
+ { src:'ص٧٥ — تدرب وحل المسائل ٢٤ (منتجات الشعر)', stmt:'<b class="k">منتجات الشعر:</b> تستعمل بعض المستحضرات الطبية المواد الكيميائية لجعل الشعر أكثر لمعانًا، وتُمثَّل النسبة المئوية المتبقية من المادة بالمعادلة: ص = −١٢٫٥ س + ١٠٠، حيث س الزمن بالدقائق.',
+   parts:[
+    {kind:'num', prompt:'بعد كم دقيقة تصبح النسبة المئوية المتبقية صفرًا؟', ans:[8], unit:'دقيقة',
+     steps:['اجعلي ص = ٠: −١٢٫٥ س + ١٠٠ = ٠','١٢٫٥ س = ١٠٠ ومنها س = ٨'],
+     final:'تصبح النسبة المئوية المتبقية صفرًا بعد ٨ دقائق.'}
+   ]},
+
+ { src:'ص٨٢ — تدرب وحل المسائل ٢٠ (معدل نمو الشعر)', stmt:'<b class="k">معدل نمو الشعر:</b> طول شعر فاطمة ٢٥ سنتيمترًا، وفي غضون ثلاثة أشهر نما شعرها ثلاثة سنتيمترات أخرى. افترضي أن شعرها ينمو بالمعدل نفسه.',
+   parts:[
+    {kind:'num', prompt:'ما طول شعرها بعد ٦ أشهر؟', ans:[31], unit:'سم',
+     steps:['معدل النمو = ٣ سم ÷ ٣ أشهر = ١ سم في الشهر','بعد ٦ أشهر: ٢٥ + ٦ × ١ = ٣١ سم'],
+     final:'يصبح طول شعرها ٣١ سم بعد ٦ أشهر.'}
+   ]},
+ { src:'ص٨٧ — تدرب وحل المسائل ١٨ (حدائق ترفيهية)', stmt:'<b class="k">حدائق ترفيهية:</b> لعب حمد وأصدقاؤه في مدينة الألعاب لعبتين خلال الساعة الأولى، وبعد ساعتين كانوا قد لعبوا ٤ ألعاب، وبعد ثلاث ساعات ٦ ألعاب.',
+   parts:[
+    {kind:'choice', prompt:'أي دالة تعبر عن عدد الألعاب (د) بعد (ن) ساعة؟', options:['د(ن) = 2ن','د(ن) = 2ن + 2','د(ن) = ن + 1','د(ن) = 4ن'], correct:0,
+     steps:['عدد الألعاب يزيد بمقدار ٢ في كل ساعة، والحد الأول ٢','الدالة: د(ن) = 2ن ، تحقق: د(1) = 2 ، د(2) = 4 ، د(3) = 6 ✓'],
+     final:'الدالة هي د(ن) = 2ن.'},
+    {kind:'num', prompt:'كم لعبة يلعبون بعد ٥ ساعات؟', ans:[10], unit:'لعبة',
+     steps:['د(5) = 2 × 5 = 10'], final:'يلعبون ١٠ ألعاب بعد ٥ ساعات.'}
+   ]},
+
+ { src:'ص٨٧ — تدرب وحل المسائل ٢٠ (إعلانات الصحيفة)', stmt:'<b class="k">إعلانات:</b> تتقاضى إحدى الصحف أجور الإعلان حسب عدد كلماته. فإذا كان إعلان من ١٠ كلمات يكلف ٢٥ ريالًا، ومن ٢٠ كلمة يكلف ٥٠ ريالًا، ومن ١٥ كلمة يكلف ٣٧٫٥ ريالًا.',
+   parts:[
+    {kind:'choice', prompt:'أي دالة تعبر عن تكلفة الإعلان ص حسب عدد الكلمات س؟', options:['ص = 2٫5 س','ص = 2 س','ص = 2٫5 + س','ص = 25 س'], correct:0,
+     steps:['تكلفة الكلمة الواحدة: 25 ÷ 10 = 2٫5 ريال','الدالة: ص = 2٫5 س ، تحقق: 2٫5 × 20 = 50 ✓'],
+     final:'الدالة هي ص = 2٫5 س.'},
+    {kind:'num', prompt:'كم يكلف إعلان من ٣٠ كلمة؟', ans:[75], unit:'ريال',
+     steps:['ص = 2٫5 × 30 = 75'], final:'يكلف الإعلان ٧٥ ريالًا.'}
+   ]}
+]},
+
+{ title:'تدريب على الاختبار — مسائل لفظية', items:[
+
+ { src:'ص٧٥ — تدريب على اختبار ٢٩', stmt:'<b class="k">زورق:</b> يبيّن الجدول أدناه تكلفة استئجار زورق للتجوال على النهر بالريال، حسب عدد الساعات (هـ).<table class="t"><tr><th>الساعات (هـ)</th><th>1</th><th>2</th><th>3</th></tr><tr><th>التكلفة بالريال (ج)</th><th>25</th><th>50</th><th>75</th></tr></table> أي المعادلات الآتية تمثل بيانات الجدول؟',
+   parts:[
+    {kind:'choice', prompt:'', options:['ج = 25 هـ','ج = 75 − 25 هـ','ج = هـ + 25','ج = 25 هـ + 75'], correct:0,
+     steps:['كل ساعة تضيف 25 ريالًا، فالتكلفة = 25 × عدد الساعات.','تحقق: 25 × 2 = 50 ✓ ، 25 × 3 = 75 ✓'],
+     final:'الإجابة: ج = 25 هـ.'}
+   ]},
+
+ { src:'ص٨٢ — تدريب على الاختبار ٢٥ (حاسوب روان)', stmt:'<b class="k">حاسوب:</b> اشترت روان حاسوبًا بقيمة ٤٠٠٠ ريال، فإذا علمت أن سعره ينخفض بصورة ثابتة، وكانت قيمته بعد سنتين ٢٥٠٠ ريال، فما مقدار الانخفاض السنوي في سعره؟',
+   parts:[
+    {kind:'choice', prompt:'', options:['1500 ريال','750 ريالًا','2500 ريال','1250 ريالًا'], correct:1,
+     steps:['الانخفاض الكلي خلال سنتين = ٤٠٠٠ − ٢٥٠٠ = ١٥٠٠ ريال','الانخفاض السنوي = ١٥٠٠ ÷ ٢ = ٧٥٠ ريالًا'],
+     final:'مقدار الانخفاض السنوي ٧٥٠ ريالًا.'}
+   ]}
+]},
+
+{ title:'اختبار الفصل — مسائل لفظية', items:[
+
+ { src:'ص٨٩ — اختبار الفصل ٢ (٤) — درجة الحرارة', stmt:'<b class="k">درجة الحرارة:</b> يبيّن الشكل معادلة تحويل درجات الحرارة السيليزية (س) إلى درجات الحرارة على مقياس كلفن (ك)، وهي: ك = س + ٢٧٣.',
+   parts:[
+    {kind:'choice', prompt:'حدّدي المتغير المستقل والمتغير التابع.', options:['المستقل: س، والتابع: ك','المستقل: ك، والتابع: س'], correct:0,
+     steps:['درجة الحرارة السيليزية هي التي نختارها، وكلفن يتبعها.'],
+     final:'المتغير المستقل: س، والمتغير التابع: ك.'},
+    {kind:'num', prompt:'ما المقطع الصادي (قيمة ك عندما س = ٠)؟', ans:[273], unit:'',
+     steps:['عندما س = ٠: ك = ٠ + ٢٧٣ = ٢٧٣'], final:'المقطع الصادي هو ٢٧٣.'}
+   ]}
+]},
+
+{ title:'مهارات التفكير العليا — مسائل لفظية', items:[
+
+ { src:'ص٨٢ — مسائل مهارات التفكير العليا (تحدّ ٢٢) — طريق جبلي', stmt:'<b class="k">طريق جبلي:</b> إذا كنت ترتفع ٥ أقدام لكل ١٣ قدمًا تتحركه إلى الأمام عند قيادة سيارتك في طريق جبلي، فما ميل الطريق؟',
+   parts:[
+    {kind:'choice', prompt:'', options:[fr('5','13'),fr('13','5'),fr('5','8'),fr('8','5')], correct:0,
+     steps:['الميل = التغير الرأسي ÷ التغير الأفقي','= 5 ÷ 13 = '+fr('5','13')],
+     final:'ميل الطريق هو '+fr('5','13')+'.'}
+   ]},
+]}
+];
+
+/* ---------- parsing / checking ---------- */
+function parseNums(txt){
+  var t = txt.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)})
+             .replace(/[٫,]/g,'.').replace(/[−–—]/g,'-').replace(/،/g,' ');
+  var out=[];
+  var cleaned=t.replace(/\s+/g,' ');
+  var re2=/(-?\d+(?:\.\d+)?)(-?)/g;
+  var m2;
+  while((m2=re2.exec(cleaned))){
+    var v=parseFloat(m2[1]);
+    if(m2[2]==='-' && v>0) v=-v;       // الإشارة على اليمين مثل ٣−
+    out.push(v);
+  }
+  return out;
+}
+function close(a,b){return Math.abs(a-b)<1e-6}
+function checkPart(part,input){
+  var nums=parseNums(input);
+  if(part.kind==='num'){
+    if(nums.length!==1) return false;
+    return part.ans.some(function(a){return close(a,nums[0])});
+  }
+  if(part.kind==='set'){
+    if(nums.length!==part.ans.length) return false;
+    var a=nums.slice().sort(function(x,y){return x-y}), b=part.ans.slice().sort(function(x,y){return x-y});
+    return a.every(function(v,i){return close(v,b[i])});
+  }
+  return false;
+}
+
+/* ---------- state ---------- */
+var KEY='math_ch2_verbal_v5', state={};
+try{ state=JSON.parse(localStorage.getItem(KEY)||'{}') }catch(e){ state={} }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)) }catch(e){} }
+
+/* ---------- render ---------- */
+var app=document.getElementById('app'), total=0, qn=0;
+SECTIONS.forEach(function(sec){
+  var h=document.createElement('h2'); h.className='sec'; h.setAttribute('data-sym',['=','÷','×','√','+'][app.querySelectorAll('h2.sec').length%5]); h.textContent=ar(sec.title); app.appendChild(h);
+  sec.items.forEach(function(it){
+    qn++; var q=qn;
+    var card=document.createElement('div'); card.className='card'; card.id='q'+q; card.setAttribute('data-sym',['=','÷','×','π','+','√','−','٪'][q%8]);
+    var html='<div class="head"><span class="num-badge">'+ar(''+q)+'</span><span class="src">'+ar(it.src)+'</span><span class="done-mark">✓ أنجزتِها</span></div><div class="stmt">'+ar(it.stmt)+'</div>';
+    it.parts.forEach(function(p,pi){
+      total++; p.id='q'+q+'p'+pi;
+      var lab = p.label?'<span class="plabel">'+ar(p.label)+' </span>':'';
+      var body='<div class="part" data-id="'+p.id+'">'+lab+(p.prompt?'<span>'+ar(p.prompt)+'</span>':'');
+      if(p.kind==='eq'||p.kind==='text'){
+        body+='<div class="row"><button class="b-full" data-act="rev">أظهري الإجابة</button></div>';
+        body+='<div class="reveal">'+ar(p.show)+(p.note?'<div class="note">'+ar(p.note)+'</div>':'')+'<div class="row"><span>هل كانت إجابتك مطابقة؟</span><button class="b-yes" data-act="yes">نعم</button><button class="b-no" data-act="no">أحتاج مراجعة</button></div></div>';
+      }else if(p.kind==='choice'){
+        body+='<div class="choices">'+p.options.map(function(o,i){return '<button class="choice" data-act="pick" data-i="'+i+'">'+ar(o)+'</button>'}).join('')+'</div>';
+        body+='<div class="msg"></div>';
+        body+='<div class="row"><button class="b-show" data-act="full">اعرضي خطوات الحل</button><button class="b-hint" data-act="hint">تلميح (خطوة واحدة)</button></div><ol class="steps"></ol><div class="final" style="display:none"></div>';
+      }else{
+        body+='<div class="row"><input class="ans" inputmode="decimal" dir="rtl" autocomplete="off" aria-label="إجابتك"><span class="unit">'+ar(p.unit||'')+'</span><button class="b-check" data-act="check">تحقق</button></div><div class="msg"></div>';
+        body+='<div class="row"><button class="b-show" data-act="full">اعرضي خطوات الحل</button><button class="b-hint" data-act="hint">تلميح (خطوة واحدة)</button></div><ol class="steps"></ol><div class="final" style="display:none"></div>';
+      }
+      body+='</div>';
+      html+=body;
+    });
+    card.innerHTML=html; app.appendChild(card);
+  });
+});
+
+function partById(id){
+  for(var s=0;s<SECTIONS.length;s++)for(var i=0;i<SECTIONS[s].items.length;i++)for(var p=0;p<SECTIONS[s].items[i].parts.length;p++){
+    if(SECTIONS[s].items[i].parts[p].id===id) return SECTIONS[s].items[i].parts[p];
+  } return null;
+}
+function refresh(){
+  var n=0, cards=document.querySelectorAll('.card');
+  cards.forEach(function(c){
+    var ps=c.querySelectorAll('.part'), all=true;
+    ps.forEach(function(p){ if(!state[p.getAttribute('data-id')]) all=false });
+    c.classList.toggle('done',all); if(all) n++;
+  });
+  document.getElementById('pcount').textContent=ar('أنجزتِ '+n+' من '+cards.length+' مسألة');
+  document.getElementById('bar').style.width=(cards.length? (100*n/cards.length):0)+'%';
+}
+function markDone(id){ state[id]=true; save(); refresh(); }
+function showMsg(partEl,ok,text){
+  var m=partEl.querySelector('.msg'); if(!m) return; m.className='msg '+(ok?'ok':'no'); m.textContent=ar(text);
+}
+function revealStep(partEl,p,all){
+  var ol=partEl.querySelector('.steps'); var shown=ol.children.length;
+  var upto = all? p.steps.length : Math.min(shown+1,p.steps.length);
+  for(var i=shown;i<upto;i++){ var li=document.createElement('li'); li.innerHTML=ar(p.steps[i]); ol.appendChild(li); }
+  if(all || ol.children.length===p.steps.length){
+    var f=partEl.querySelector('.final'); if(f){ f.style.display='block'; f.innerHTML=ar(p.final||''); }
+  }
+}
+app.addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b) return;
+  var act=b.getAttribute('data-act'); var partEl=b.closest('.part'); if(!partEl) return;
+  var p=partById(partEl.getAttribute('data-id'));
+  if(act==='rev'){ partEl.querySelector('.reveal').classList.add('show'); b.style.display='none'; }
+  else if(act==='yes'){ markDone(p.id); b.parentNode.innerHTML='<span class="final">أحسنتِ ✓</span>'; }
+  else if(act==='no'){ b.parentNode.innerHTML='<span class="note">لا بأس، راجعي المعادلة وقارنيها بخطوات المسألة ثم تابعي.</span>'; }
+  else if(act==='hint'){ revealStep(partEl,p,false); }
+  else if(act==='full'){ revealStep(partEl,p,true); }
+  else if(act==='check'){
+    var inp=partEl.querySelector('input.ans'); var ok=checkPart(p,inp.value);
+    if(!inp.value.trim()){ showMsg(partEl,false,'اكتبي إجابتك أولًا.'); return; }
+    if(ok){ showMsg(partEl,true,'إجابة صحيحة، أحسنتِ! هذه خطوات الحل لتقارنيها بحلّك:'); markDone(p.id); revealStep(partEl,p,true); }
+    else showMsg(partEl,false,'ليست صحيحة بعد. راجعي خطواتك أو استعيني بتلميح.');
+  }
+  else if(act==='pick'){
+    var i=+b.getAttribute('data-i'); var ch=partEl.querySelectorAll('.choice');
+    ch.forEach(function(c){c.classList.remove('sel','right','wrong')});
+    if(i===p.correct){ b.classList.add('right'); showMsg(partEl,true,'إجابة صحيحة، أحسنتِ! هذه خطوات الحل لتقارنيها بحلّك:'); markDone(p.id); revealStep(partEl,p,true); }
+    else { b.classList.add('wrong'); showMsg(partEl,false,'ليست صحيحة. جرّبي خيارًا آخر أو استعيني بتلميح.'); }
+  }
+});
+document.getElementById('reset').addEventListener('click',function(){
+  var rb=this;
+  if(rb.getAttribute('data-sure')){ state={}; save(); location.reload(); return; }
+  rb.setAttribute('data-sure','1'); rb.textContent='اضغطي مرة ثانية للتأكيد';
+  setTimeout(function(){ rb.removeAttribute('data-sure'); rb.textContent='مسح تقدمي'; },4000);
+});
+refresh();
+</script>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+/* ---- ink engine: strokes stored in logical coords, drawn smooth, incremental while writing ---- */
+function Ink(cv,off){
+  var ctx=cv.getContext('2d'), strokes=[], cur=null, dpr=1, lm=null;
+  function size(w,h){ dpr=Math.min(window.devicePixelRatio||1,2); cv.width=Math.max(1,Math.round(w*dpr)); cv.height=Math.max(1,Math.round(h*dpr)); cv.style.width=w+'px'; cv.style.height=h+'px'; redraw(); }
+  function setup(s){ ctx.setTransform(dpr,0,0,dpr,0,0); ctx.globalCompositeOperation=s.e?'destination-out':'source-over'; ctx.strokeStyle=s.c; ctx.fillStyle=s.c; ctx.lineWidth=s.w; ctx.lineCap='round'; ctx.lineJoin='round'; }
+  function draw(s){
+    var o=off(), p=s.p; if(!p.length) return; ctx.save(); setup(s);
+    if(p.length===1){ ctx.beginPath(); ctx.arc(p[0][0]-o[0],p[0][1]-o[1],s.w/2,0,6.2832); ctx.fill(); }
+    else{
+      ctx.beginPath(); ctx.moveTo(p[0][0]-o[0],p[0][1]-o[1]);
+      for(var i=1;i<p.length-1;i++){ ctx.quadraticCurveTo(p[i][0]-o[0],p[i][1]-o[1],(p[i][0]+p[i+1][0])/2-o[0],(p[i][1]+p[i+1][1])/2-o[1]); }
+      var l=p[p.length-1]; ctx.lineTo(l[0]-o[0],l[1]-o[1]); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function redraw(){ ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); for(var i=0;i<strokes.length;i++) draw(strokes[i]); if(cur) draw(cur); }
+  var pend=false; function soon(){ if(pend) return; pend=true; requestAnimationFrame(function(){ pend=false; redraw(); }); }
+  function begin(x,y,c,w,e){ var o=off(); cur={c:c,w:w,e:e,p:[[x+o[0],y+o[1]]]}; lm=null; ctx.save(); setup(cur); ctx.beginPath(); ctx.arc(x,y,w/2,0,6.2832); ctx.fill(); ctx.restore(); }
+  function add(x,y){
+    if(!cur) return; var o=off(), p=cur.p, q=[x+o[0],y+o[1]], last=p[p.length-1];
+    if(Math.abs(q[0]-last[0])+Math.abs(q[1]-last[1])<1.2) return;
+    p.push(q); var n=p.length;
+    var a=p[n-2], mid=[(a[0]+q[0])/2,(a[1]+q[1])/2];
+    ctx.save(); setup(cur); ctx.beginPath();
+    var st=lm||p[0]; ctx.moveTo(st[0]-o[0],st[1]-o[1]); ctx.quadraticCurveTo(a[0]-o[0],a[1]-o[1],mid[0]-o[0],mid[1]-o[1]); ctx.stroke(); ctx.restore();
+    lm=mid;
+  }
+  function end(){ if(!cur) return; if(cur.p.length>1){ var o=off(),l=cur.p[cur.p.length-1],st=lm||cur.p[0]; ctx.save(); setup(cur); ctx.beginPath(); ctx.moveTo(st[0]-o[0],st[1]-o[1]); ctx.lineTo(l[0]-o[0],l[1]-o[1]); ctx.stroke(); ctx.restore(); } strokes.push(cur); cur=null; lm=null; }
+  return {size:size,redraw:redraw,soon:soon,begin:begin,add:add,end:end,undo:function(){strokes.pop();redraw()},clear:function(){strokes=[];cur=null;redraw()},count:function(){return strokes.length}};
+}
+function bindDraw(cv,ink,get){
+  var down=false;
+  cv.addEventListener('pointerdown',function(e){ if(e.pointerType==='touch') return; if(e.pointerType==='mouse'&&e.button!==0) return; down=true; try{cv.setPointerCapture(e.pointerId)}catch(_){} var r=cv.getBoundingClientRect(),g=get(); ink.begin(e.clientX-r.left,e.clientY-r.top,g.c,g.w,g.e); e.preventDefault(); });
+  cv.addEventListener('pointermove',function(e){ if(!down) return; var r=cv.getBoundingClientRect(), ev=(e.getCoalescedEvents&&e.getCoalescedEvents())||[]; if(!ev.length) ev=[e]; for(var i=0;i<ev.length;i++) ink.add(ev[i].clientX-r.left,ev[i].clientY-r.top); e.preventDefault(); });
+  function up(){ if(!down) return; down=false; ink.end(); }
+  cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up); cv.addEventListener('lostpointercapture',up);
+}
+function colorsBar(root,state,eraseBtn){
+  root.querySelectorAll('.sw').forEach(function(b){ b.addEventListener('click',function(){ state.c=b.getAttribute('data-c'); state.e=false; root.querySelectorAll('.sw').forEach(function(x){x.setAttribute('aria-pressed',x===b)}); eraseBtn.setAttribute('aria-pressed','false'); }); });
+  eraseBtn.addEventListener('click',function(){ state.e=!state.e; eraseBtn.setAttribute('aria-pressed',state.e); if(state.e) root.querySelectorAll('.sw').forEach(function(x){x.setAttribute('aria-pressed','false')}); else { var f=root.querySelector('.sw[data-c="'+state.c+'"]'); if(f) f.setAttribute('aria-pressed','true'); } });
+}
+
+/* ---- pen on the page itself ---- */
+var cv=$('ink'), pageInk=Ink(cv,function(){return [window.pageXOffset,window.pageYOffset]});
+var penState={c:'#1d2433',e:false}, penOn=false;
+function fit(){ pageInk.size(window.innerWidth,window.innerHeight); }
+fit(); addEventListener('resize',fit); addEventListener('scroll',function(){pageInk.soon()},{passive:true});
+
+(function(){
+  var down=false,id=null,tgt=null;
+  function skip(t){ return t.closest&&t.closest('button,input,select,textarea,a,.tool,.dock,.penbar'); }
+  window.addEventListener('pointerdown',function(e){
+    var ok=e.pointerType==='pen'||(e.pointerType==='mouse'&&e.button===0&&penOn);
+    if(!ok||skip(e.target)) return;
+    down=true; id=e.pointerId; tgt=e.target; try{tgt.setPointerCapture(id)}catch(_){}
+    pageInk.begin(e.clientX,e.clientY,penState.c,penState.e?30:3.4,penState.e); e.preventDefault();
+  },true);
+  window.addEventListener('pointermove',function(e){
+    if(!down||e.pointerId!==id) return;
+    var ev=(e.getCoalescedEvents&&e.getCoalescedEvents())||[]; if(!ev.length) ev=[e];
+    for(var i=0;i<ev.length;i++) pageInk.add(ev[i].clientX,ev[i].clientY); e.preventDefault();
+  },true);
+  function up(e){ if(!down||(e&&e.pointerId!==id)) return; down=false; pageInk.end(); }
+  window.addEventListener('pointerup',up,true); window.addEventListener('pointercancel',up,true);
+  /* Apple Pencil must not scroll the page: finger scrolls, stylus writes */
+  window.addEventListener('touchstart',function(e){ var t=e.touches[e.touches.length-1]; if(t&&t.touchType==='stylus'&&!skip(e.target)) e.preventDefault(); },{passive:false,capture:true});
+  window.addEventListener('touchmove',function(e){ var t=e.touches[0]; if(down&&t&&t.touchType==='stylus') e.preventDefault(); },{passive:false,capture:true});
+  document.addEventListener('selectstart',function(e){ if(down) e.preventDefault(); });
+})();
+colorsBar($('penbar'),penState,$('pErase'));
+$('pUndo').addEventListener('click',function(){pageInk.undo()});
+$('pClear').addEventListener('click',function(){pageInk.clear()});
+function setPen(v){ penOn=v; $('penbar').classList.toggle('show',v); $('tPen').setAttribute('aria-pressed',v); $('tPen').textContent=v?'أدوات القلم':'القلم'; }
+$('tPen').addEventListener('click',function(){setPen(!penOn)});
+setPen(true);
+
+/* ---- drag helper ---- */
+function place(el,x,y){ var w=el.offsetWidth,h=el.offsetHeight; x=Math.min(Math.max(4,x),Math.max(4,innerWidth-w-4)); y=Math.min(Math.max(4,y),Math.max(4,innerHeight-h-4)); el.style.left=x+'px'; el.style.top=y+'px'; return [x,y]; }
+function dragger(el,key){
+  var hd=el.querySelector('header'), d=false, sx,sy,ox,oy;
+  hd.addEventListener('pointerdown',function(e){ if(e.target.closest('button')) return; d=true; hd.setPointerCapture(e.pointerId); sx=e.clientX; sy=e.clientY; ox=el.offsetLeft; oy=el.offsetTop; });
+  hd.addEventListener('pointermove',function(e){ if(d) place(el,ox+e.clientX-sx,oy+e.clientY-sy); });
+  function end(){ if(!d) return; d=false; try{localStorage.setItem(key,JSON.stringify([el.offsetLeft,el.offsetTop]))}catch(_){} }
+  hd.addEventListener('pointerup',end); hd.addEventListener('pointercancel',end);
+}
+function saved(key){ try{return JSON.parse(localStorage.getItem(key)||'null')}catch(_){return null} }
+function toggleTool(el,btn,defPos){ var on=!el.classList.contains('show'); el.classList.toggle('show',on); btn.setAttribute('aria-pressed',on); if(on){ var p=saved(btn.id+'_pos')||defPos(); place(el,p[0],p[1]); } }
+
+/* ---- side whiteboard ---- */
+var B=$('board'), bcv=$('bcv'), bstate={c:'#1d2433',e:false}, boardInk=Ink(bcv,function(){return [0,0]});
+bindDraw(bcv,boardInk,function(){return {c:bstate.c,w:bstate.e?28:3.4,e:bstate.e}});
+colorsBar(B.querySelector('.bbar'),bstate,B.querySelector('[data-e]'));
+B.querySelector('[data-u]').addEventListener('click',function(){boardInk.undo()});
+B.querySelector('[data-cl]').addEventListener('click',function(){boardInk.clear()});
+var bw=B.querySelector('.bw');
+if(window.ResizeObserver) new ResizeObserver(function(){ var w=bw.clientWidth,h=bw.clientHeight; if(w&&h) boardInk.size(w,h); }).observe(bw);
+dragger(B,'tBoard_pos');
+$('tBoard').addEventListener('click',function(){ toggleTool(B,$('tBoard'),function(){return [12,70]}); });
+(function(){ var rz=B.querySelector('.rz'),d=false,sx,sy,w0,h0,x0;
+  rz.addEventListener('pointerdown',function(e){ d=true; rz.setPointerCapture(e.pointerId); sx=e.clientX; sy=e.clientY; w0=B.offsetWidth; h0=B.offsetHeight; x0=B.offsetLeft; e.preventDefault(); });
+  rz.addEventListener('pointermove',function(e){ if(!d) return; var nw=Math.max(240,w0-(e.clientX-sx)), nh=Math.max(220,h0+(e.clientY-sy)); B.style.width=nw+'px'; B.style.height=nh+'px'; B.style.left=(x0+(w0-nw))+'px'; });
+  rz.addEventListener('pointerup',function(){d=false}); rz.addEventListener('pointercancel',function(){d=false}); })();
+B.querySelector('[data-close]').addEventListener('click',function(){ B.classList.remove('show'); $('tBoard').setAttribute('aria-pressed','false'); });
+
+/* ---- calculator (Arabic decimal separator ٫) ---- */
+var C=$('calc'); dragger(C,'tCalc_pos');
+$('tCalc').addEventListener('click',function(){ toggleTool(C,$('tCalc'),function(){return [Math.max(8,innerWidth-310),Math.max(8,innerHeight-C.offsetHeight-130)]}); });
+C.querySelector('[data-close]').addEventListener('click',function(){ C.classList.remove('show'); $('tCalc').setAttribute('aria-pressed','false'); });
+var cx='', justEq=false, SY={'*':'×','/':'÷','-':'−'};
+function arD(t){ return t.replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]}).replace(/\./g,'<span class="dec">٫</span>'); }
+function showX(t){ return arD(t.split('').map(function(c){return SY[c]||c}).join('')); }
+function evalExpr(str){ var i=0; function pk(){return str[i]}
+  function num(){ if(pk()==='('){i++;var v=add();if(pk()===')')i++;return v} if(pk()==='-'){i++;return -num()} var j=i; while(i<str.length&&/[0-9.]/.test(str[i]))i++; if(j===i) throw 0; return parseFloat(str.slice(j,i)); }
+  function mul(){ var v=num(); while(pk()==='*'||pk()==='/'){ var o=str[i++],w=num(); v=o==='*'?v*w:v/w } return v }
+  function add(){ var v=mul(); while(pk()==='+'||pk()==='-'){ var o=str[i++],w=mul(); v=o==='+'?v+w:v-w } return v }
+  var r=add(); if(i<str.length) throw 0; return r; }
+function fmt(v){ if(!isFinite(v)) return '؟'; return arD(String(Math.round(v*1e8)/1e8).replace('-','−')); }
+function upd(){ $('cEx').innerHTML=showX(cx); try{ $('cRs').innerHTML=cx?fmt(evalExpr(cx)):'٠'; }catch(e){} }
+function press(k){
+  if(k==='C'){ cx=''; justEq=false; $('cEx').innerHTML=''; $('cRs').textContent='٠'; return }
+  if(k==='B'){ cx=cx.slice(0,-1); justEq=false; upd(); return }
+  if(k==='='){ try{ var v=evalExpr(cx); $('cEx').innerHTML=showX(cx)+' ='; $('cRs').innerHTML=fmt(v); cx=isFinite(v)?String(Math.round(v*1e8)/1e8):''; justEq=true; }catch(e){ $('cRs').textContent='؟' } return }
+  if(k==='('){ var o=(cx.match(/\(/g)||[]).length, c=(cx.match(/\)/g)||[]).length; k=(o>c&&/[0-9)]$/.test(cx))?')':'('; }
+  if(justEq&&/[0-9.]/.test(k[0])) cx=''; justEq=false;
+  if(/[+\-*\/]/.test(k)&&/[+\-*\/]$/.test(cx)&&k!=='-') cx=cx.slice(0,-1);
+  cx+=k; upd();
+}
+$('ckeys').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) press(b.getAttribute('data-k')); });
+addEventListener('resize',function(){ [B,C].forEach(function(t){ if(t.classList.contains('show')) place(t,t.offsetLeft,t.offsetTop); }); });
+})();
+</script>
+</body>
+</html>
