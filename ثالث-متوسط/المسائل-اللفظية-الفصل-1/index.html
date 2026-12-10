@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المسائل اللفظية — الفصل الأول: المعادلات الخطية</title>
+<meta name="claude:search" content="صفحة تفاعلية بالعربية لحل المسائل اللفظية في المعادلات الخطية للصف الثالث المتوسط. تحتوي على ٢٥ مسألة مع حقل إجابة وتحقق فوري وتلميحات خطوة خطوة والحل كاملًا، وشريط تقدم، مع قلم وسبورة وحاسبة قابلة للسحب. التصميم بسيط بألوان زرقاء وبطاقات لكل مسألة.">
+<style>
+:root{
+  --bg:#f5f7fb; --card:#ffffff; --ink:#1d2433; --muted:#5d6678; --line:#dfe4ee;
+  --brand:#1f5fbf; --brand-soft:#e8f0fc; --ok:#1b7f4d; --ok-soft:#e5f5ec; --bad:#b3261e; --bad-soft:#fdecea; --warn:#8a5a00; --warn-soft:#fff4dc;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,#1f5fbf,#2f7fd6);color:#fff;padding:22px 16px 18px}
+header .wrap{max-width:780px;margin:auto}
+header h1{margin:0 0 4px;font-size:22px;line-height:1.5}
+header p{margin:0;opacity:.92;font-size:15px}
+.progress{margin-top:12px;background:rgba(255,255,255,.22);border-radius:999px;height:12px;overflow:hidden}
+.progress>div{height:100%;width:0;background:#ffd166;transition:width .4s}
+.pcount{margin-top:6px;font-size:14px}
+main{max-width:780px;margin:auto;padding:14px 12px 60px}
+h2.sec{margin:26px 4px 10px;font-size:19px;color:var(--brand);border-right:5px solid var(--brand);padding-right:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;margin:0 0 14px;box-shadow:0 1px 3px rgba(20,30,60,.05)}
+.head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.num-badge{background:var(--brand);color:#fff;border-radius:8px;padding:0 10px;font-weight:700;font-size:15px}
+.src{background:var(--brand-soft);color:var(--brand);border-radius:8px;padding:0 8px;font-size:13px}
+.done-mark{margin-right:auto;color:var(--ok);font-weight:700;display:none}
+.card.done .done-mark{display:inline}
+.stmt{font-size:18px;margin:4px 0 8px}
+.stmt b.k{color:var(--brand)}
+.part{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}
+.part:first-of-type{border-top:0;margin-top:2px;padding-top:2px}
+.plabel{font-weight:700;color:var(--ink)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+input.ans{font:inherit;font-size:18px;padding:6px 10px;border:1.5px solid #b7c2d8;border-radius:10px;width:170px;max-width:100%;direction:rtl;background:#fff}
+input.ans:focus{outline:2px solid #9ec0f2;border-color:var(--brand)}
+.unit{color:var(--muted)}
+button{font:inherit;font-size:15px;border:0;border-radius:10px;padding:6px 14px;cursor:pointer}
+.b-check{background:var(--brand);color:#fff}
+.b-hint{background:var(--warn-soft);color:var(--warn)}
+.b-full{background:#eef0f5;color:#333}
+.b-yes{background:var(--ok-soft);color:var(--ok)}
+.b-no{background:var(--bad-soft);color:var(--bad)}
+.msg{margin:6px 0;padding:6px 10px;border-radius:10px;display:none;font-size:16px}
+.msg.ok{display:block;background:var(--ok-soft);color:var(--ok)}
+.msg.no{display:block;background:var(--bad-soft);color:var(--bad)}
+.steps{margin:8px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:#fafbff;border:1px solid var(--line);border-radius:10px;padding:6px 38px 6px 10px;margin:6px 0;position:relative}
+.steps li::before{content:counter(s,arabic-indic);position:absolute;right:8px;top:6px;background:var(--brand);color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;line-height:22px;font-size:13px}
+.final{background:var(--ok-soft);color:var(--ok);border-radius:10px;padding:6px 10px;margin-top:6px;font-weight:700}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.choice{background:#fff;border:1.5px solid #b7c2d8;text-align:right;padding:8px 12px;border-radius:10px;font-size:17px}
+.choice.sel{border-color:var(--brand);background:var(--brand-soft)}
+.choice.right{border-color:var(--ok);background:var(--ok-soft)}
+.choice.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.reveal{background:#f7f9fd;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0;display:none}
+.reveal.show{display:block}
+/* math */
+.eq{direction:rtl;unicode-bidi:isolate;display:inline-block;font-size:19px;padding:0 4px;white-space:nowrap}
+.eqline{text-align:center;margin:4px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.25}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
+.fr>span:last-child{padding:0 4px}
+table.t{border-collapse:collapse;margin:8px auto;font-size:16px}
+table.t th,table.t td{border:1px solid #b7c2d8;padding:4px 10px;text-align:center}
+table.t th{background:var(--brand-soft)}
+svg{max-width:100%;height:auto}
+.fig{text-align:center;margin:6px 0}
+.note{font-size:14px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px}
+.reset{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);font-size:13px;padding:2px 10px;margin-top:8px}
+
+.nd{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.dec{font-style:normal}
+.b-show{background:var(--brand);color:#fff;font-weight:700;padding:8px 18px}
+.steps:not(:empty)::before{content:"خطوات الحل";display:block;font-weight:700;color:var(--brand);margin-bottom:2px}
+main{padding-bottom:110px}
+/* tools */
+#ink{position:fixed;left:0;top:0;z-index:40;pointer-events:none;touch-action:none}
+.dock{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:70;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:96vw}
+.dock button{background:#243046;color:#fff;border-radius:999px;padding:9px 16px;font-weight:700;box-shadow:0 6px 16px -6px rgba(20,30,60,.5);min-height:44px}
+.dock button[aria-pressed=true]{background:var(--brand)}
+.penbar{position:fixed;bottom:64px;left:50%;transform:translateX(-50%);z-index:70;display:none;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;box-shadow:0 6px 16px -8px rgba(20,30,60,.4);max-width:96vw;flex-wrap:wrap;justify-content:center}
+.penbar.show{display:flex}
+.sw{width:30px;height:30px;border-radius:50%;border:3px solid transparent;padding:0;min-height:0}
+.sw[aria-pressed=true]{border-color:#243046;box-shadow:0 0 0 2px #fff inset}
+.pb{background:#eef0f5;color:#243046;padding:5px 12px;min-height:34px}
+.pb[aria-pressed=true]{background:#243046;color:#fff}
+.tool{position:fixed;z-index:60;background:#fff;border:2px solid var(--line);border-radius:16px;box-shadow:0 18px 40px -16px rgba(20,30,60,.5);display:none;flex-direction:column;overflow:hidden}
+.tool.show{display:flex}
+.tool header{background:var(--brand-soft);color:var(--ink);padding:4px 6px 4px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:move;touch-action:none;user-select:none;font-size:15px}
+.tool header .x{background:transparent;font-size:22px;padding:0 10px;min-height:36px}
+.tool header small{color:var(--muted);font-size:12px}
+#board{width:min(440px,92vw);height:min(520px,66vh);min-width:240px;min-height:220px}
+#board .bbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 8px;border-bottom:1px solid var(--line)}
+#board .bw{flex:1;position:relative;background:#fff;background-image:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(31,95,191,.08) 31px 32px)}
+#bcv{position:absolute;inset:0;touch-action:none;cursor:crosshair}
+#board .rz{position:absolute;bottom:0;left:0;width:26px;height:26px;cursor:nesw-resize;touch-action:none;background:linear-gradient(45deg,transparent 50%,#9aa6bd 50% 56%,transparent 56% 70%,#9aa6bd 70% 76%,transparent 76%)}
+#calc{width:290px;max-width:92vw}
+#calc .body{padding:8px 10px 10px}
+.cscreen{background:#f3f6fb;border-radius:12px;padding:6px 12px;direction:ltr;text-align:left;min-height:74px;display:flex;flex-direction:column;justify-content:flex-end;unicode-bidi:bidi-override}
+.cscreen .cx{color:var(--muted);min-height:22px;font-size:16px;word-break:break-all;line-height:1.4}
+.cscreen .rs{font-size:30px;font-weight:700;word-break:break-all;line-height:1.3}
+.ckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px;direction:ltr}
+.ckeys button{background:#fff;border:1.5px solid var(--line);font-size:20px;font-weight:700;min-height:46px;padding:0}
+.ckeys .op{background:var(--brand-soft);border-color:var(--brand-soft)}
+.ckeys .eqk{background:var(--brand);border-color:var(--brand);color:#fff}
+.ckeys .clr{background:#fdeee2;border-color:#fdeee2;color:#8a4b12}
+@media(max-width:520px){.dock{gap:4px;flex-wrap:nowrap}.dock button{padding:8px 12px;font-size:14px;min-height:40px;white-space:nowrap}.penbar{gap:5px;padding:5px 8px;flex-wrap:nowrap;bottom:58px}.sw{width:26px;height:26px}.pb{padding:3px 8px;font-size:13px;min-height:30px;white-space:nowrap}}
+@media print{#ink,.dock,.penbar,.tool{display:none!important}}
+
+/* decor: chapter theme = --brand (change per chapter) */
+header{position:relative;overflow:hidden}
+header .wrap{position:relative;z-index:1}
+.sym{position:absolute;color:#fff;opacity:.10;font-weight:700;line-height:1;pointer-events:none;user-select:none;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+.card{position:relative;overflow:hidden}
+.card::after{content:attr(data-sym);position:absolute;left:10px;bottom:-8px;font-size:64px;font-weight:700;line-height:1;color:var(--brand);opacity:.06;pointer-events:none;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+h2.sec::before{content:attr(data-sym);display:inline-block;margin-left:8px;background:var(--brand-soft);color:var(--brand);border-radius:8px;min-width:30px;text-align:center;font-weight:700;padding:0 6px;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+.num-badge{box-shadow:0 2px 6px -2px rgba(31,95,191,.5)}
+</style>
+</head>
+<body>
+<header><span class="sym" aria-hidden="true" style="top:8%;left:12%;font-size:64px">π</span><span class="sym" aria-hidden="true" style="top:30%;left:62%;font-size:54px">÷</span><span class="sym" aria-hidden="true" style="top:52%;left:8%;font-size:70px">=</span><span class="sym" aria-hidden="true" style="top:12%;left:40%;font-size:52px">٪</span><span class="sym" aria-hidden="true" style="top:70%;left:76%;font-size:66px">√</span><span class="sym" aria-hidden="true" style="top:78%;left:24%;font-size:58px">×</span><span class="sym" aria-hidden="true" style="top:40%;left:88%;font-size:60px">∑</span><span class="sym" aria-hidden="true" style="top:86%;left:50%;font-size:56px">+</span><span class="sym" aria-hidden="true" style="top:20%;left:92%;font-size:50px">−</span><div class="wrap">
+  <h1>المسائل اللفظية — الفصل الأول: المعادلات الخطية</h1>
+  <p>حلّي كل مسألة بنفسك أولًا، ثم تحققي من إجابتك. إذا احتجتِ فاستعيني بالتلميحات خطوة خطوة.</p>
+  <div class="progress"><div id="bar"></div></div>
+  <div class="pcount" id="pcount"></div>
+  <button class="reset" id="reset">مسح تقدمي</button>
+</div></header>
+<main id="app"></main>
+<footer>الحلول مبنية على طريقة الكتاب وخطواته.</footer>
+
+
+<canvas id="ink" aria-hidden="true"></canvas>
+<div class="penbar" id="penbar" role="toolbar" aria-label="أدوات القلم">
+  <button class="sw" data-c="#1d2433" style="background:#1d2433" aria-label="أسود" aria-pressed="true"></button>
+  <button class="sw" data-c="#b3261e" style="background:#b3261e" aria-label="أحمر" aria-pressed="false"></button>
+  <button class="sw" data-c="#1f5fbf" style="background:#1f5fbf" aria-label="أزرق" aria-pressed="false"></button>
+  <button class="sw" data-c="#1b7f4d" style="background:#1b7f4d" aria-label="أخضر" aria-pressed="false"></button>
+  <button class="pb" id="pErase" aria-pressed="false">ممحاة</button>
+  <button class="pb" id="pUndo">تراجع</button>
+  <button class="pb" id="pClear">مسح الكتابة</button>
+</div>
+<section class="tool" id="board" aria-label="السبورة">
+  <header><span>السبورة <small>· اسحبي من هنا</small></span><button class="x" data-close aria-label="إغلاق">×</button></header>
+  <div class="bbar">
+    <button class="sw" data-c="#1d2433" style="background:#1d2433" aria-label="أسود" aria-pressed="true"></button>
+    <button class="sw" data-c="#b3261e" style="background:#b3261e" aria-label="أحمر" aria-pressed="false"></button>
+    <button class="sw" data-c="#1f5fbf" style="background:#1f5fbf" aria-label="أزرق" aria-pressed="false"></button>
+    <button class="sw" data-c="#1b7f4d" style="background:#1b7f4d" aria-label="أخضر" aria-pressed="false"></button>
+    <button class="pb" data-e aria-pressed="false">ممحاة</button><button class="pb" data-u>تراجع</button><button class="pb" data-cl>مسح</button>
+  </div>
+  <div class="bw"><canvas id="bcv"></canvas><div class="rz" aria-label="تغيير الحجم"></div></div>
+</section>
+<section class="tool" id="calc" aria-label="الحاسبة">
+  <header><span>الحاسبة <small>· اسحبي من هنا</small></span><button class="x" data-close aria-label="إغلاق">×</button></header>
+  <div class="body">
+    <div class="cscreen" aria-live="polite"><div class="cx" id="cEx"></div><div class="rs" id="cRs">٠</div></div>
+    <div class="ckeys" id="ckeys">
+      <button class="clr" data-k="C">C</button><button class="clr" data-k="B">⌫</button><button class="op" data-k="(">( )</button><button class="op" data-k="/">÷</button>
+      <button data-k="7">٧</button><button data-k="8">٨</button><button data-k="9">٩</button><button class="op" data-k="*">×</button>
+      <button data-k="4">٤</button><button data-k="5">٥</button><button data-k="6">٦</button><button class="op" data-k="-">−</button>
+      <button data-k="1">١</button><button data-k="2">٢</button><button data-k="3">٣</button><button class="op" data-k="+">+</button>
+      <button data-k="0">٠</button><button data-k="."><span class="dec">٫</span></button><button data-k="00">٠٠</button><button class="eqk" data-k="=">=</button>
+    </div>
+  </div>
+</section>
+<nav class="dock" aria-label="الأدوات">
+  <button id="tPen" aria-pressed="false">القلم</button>
+  <button id="tBoard" aria-pressed="false">السبورة</button>
+  <button id="tCalc" aria-pressed="false">الحاسبة</button>
+</nav>
+
+<script>
+/* ---------- helpers ---------- */
+var AR = '٠١٢٣٤٥٦٧٨٩';
+// converts digits to Arabic-Indic, decimal point to . and % to ٪ — only in text, never inside tags
+function ar(s){
+  return s.split(/(<[^>]*>)/).map(function(p){
+    if(p.charAt(0)==='<') return p;
+    p = p.replace(/%/g,'٪');
+    p = p.replace(/([0-9٠-٩]+)\.([0-9٠-٩]+)/g,'<span class="nd">$1\u200e<span class="dec">٫</span>\u200e$2</span>');
+    return p.replace(/[0-9]/g,function(d){return AR[+d]});
+  }).join('');
+}
+function fr(a,b){return '<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>'}
+function E(s){return '<span class="eq" dir="rtl">'+s+'</span>'}
+function EL(s){return '<div class="eqline">'+E(s)+'</div>'}
+function abs(s){return '|'+s+'|'}
+var M='−'; // true minus sign
+
+/* ---------- data (من الكتاب: الفصل ١) ---------- */
+var SECTIONS = [
+{ title:'الدرس ١-١ و ١-٢ : المعادلات وحلّ المعادلات ذات الخطوة الواحدة', items:[
+
+
+ { src:'ص٢٣ — تدرب وحل المسائل ٢٣', stmt:'<b class="k">فطائر:</b> قسمت فطيرة دائرية إلى ٦ قطع متساوية. إذا كانت كتلة القطعة الواحدة ١٨ جرامًا، فاكتب معادلة لإيجاد كتلة الفطيرة كاملة، وحلها.',
+   parts:[
+    {kind:'eq', prompt:'اكتبي المعادلة على ورقتك، ثم قارني.', show:EL(fr('ك','6')+' = 18'), note:'ك هي كتلة الفطيرة كاملة، وكتلة القطعة = ك ÷ ٦.'},
+    {kind:'num', prompt:'ما كتلة الفطيرة كاملة؟', ans:[108], unit:'جرامًا',
+     steps:['اضربي طرفي المعادلة في ٦ (عكس القسمة):'+EL('٦ × '+fr('ك','6')+' = ٦ × 18'),'ك = ١٠٨','تحقق: ١٠٨ ÷ ٦ = ١٨ ✓'],
+     final:'كتلة الفطيرة كاملة ١٠٨ جرامات.'}
+   ]},
+
+ { src:'ص٢٣ — تدرب وحل المسائل ٢٤', stmt:'<b class="k">سيارات:</b> معدل الوقت الذي يحتاج إليه صنع سيارة واحدة في الولايات المتحدة الأمريكية ٢٤.٩ ساعة، ويزيد هذا الوقت بـ ٨.١ ساعات على وقت صنع سيارة مشابهة في اليابان. اكتب معادلة لإيجاد معدل الوقت لصنع سيارة واحدة في اليابان، وحلها.',
+   parts:[
+    {kind:'eq', prompt:'اكتبي المعادلة على ورقتك، ثم قارني.', show:EL('ز + 8.1 = 24.9'), note:'ز هو وقت صنع السيارة في اليابان، ووقت أمريكا يزيد عليه ٨.١.'},
+    {kind:'num', prompt:'ما معدل الوقت لصنع سيارة في اليابان؟', ans:[16.8], unit:'ساعة',
+     steps:['اطرحي ٨.١ من الطرفين:'+EL('ز + 8.1 '+M+' 8.1 = 24.9 '+M+' 8.1'),'ز = ١٦.٨','تحقق: ١٦.٨ + ٨.١ = ٢٤.٩ ✓'],
+     final:'معدل الوقت في اليابان ١٦.٨ ساعة.'}
+   ]},
+
+ { src:'ص١٥ — تدرب وحل المسائل ٢٨', stmt:'<b class="k">هندسة:</b> ثماني منتظم محيطه ١٢٨ سم، أوجد طول ضلعه.',
+   parts:[
+    {kind:'num', prompt:'ما طول الضلع؟', ans:[16], unit:'سم',
+     steps:['المضلع المنتظم الثماني له ٨ أضلاع متساوية. إذا كان طول الضلع ل فإن:'+EL('٨ ل = 128'),'اقسمي الطرفين على ٨:'+EL('ل = '+fr('128','8')+' = 16'),'تحقق: ٨ × ١٦ = ١٢٨ ✓'],
+     final:'طول الضلع ١٦ سم.'}
+   ]},
+
+ { src:'ص١٧ — تدريب على اختبار ٥٦', stmt:'<b class="k">اختيار من متعدد:</b> يتوقع أن يحضر الحفل المدرسي ٦٥٪ من الطلاب. فإذا كان عدد الطلاب ٣٠٠ طالب، فكم طالبًا يُتوقع حضورهم؟',
+   parts:[
+    {kind:'choice', prompt:'', options:['أ) ٥٠ طالبًا','ب) ٦٥ طالبًا','جـ) ١٠٥ طلاب','د) ١٩٥ طالبًا'], correct:3,
+     steps:['حوّلي النسبة إلى عدد عشري: ٦٥٪ = ٠.٦٥','عدد الحاضرين = ٠.٦٥ × ٣٠٠','٠.٦٥ × ٣٠٠ = ١٩٥'],
+     final:'الإجابة د) ١٩٥ طالبًا.'}
+   ]},
+ { src:'ص٢٥ — تدريب على اختبار ٤٦', stmt:'<b class="k">اختيار من متعدد:</b> أيّ المسائل اللفظية الآتية تمثلها المعادلة '+E('هـ '+M+' ١٥ = ٣٣')+' ؟',
+   parts:[
+    {kind:'choice', prompt:'', options:['أ) أضاف جاسم ( هـ ) كوبًا من الماء إلى إناء به ٣٣ كوبًا من الماء. فكم كوبًا أضاف؟','ب) أضاف جاسم ١٥ كوبًا من الماء إلى إناء ليحصل على ٣٣ كوبًا. فكم كوبًا من الماء ( هـ ) كان في الإناء أصلًا؟','جـ) أفرغ جاسم ١٥ كوبًا من الماء من إناء وبقي فيه ٣٣ كوبًا. فكم كوبًا ( هـ ) كان في الإناء أصلًا؟','د) أفرغ جاسم ١٥ كوبًا من الماء من إناء كان فيه ٣٣ كوبًا من الماء. فكم كوبًا من الماء ( هـ ) بقي في الإناء؟'], correct:2,
+     steps:['المعادلة '+E('هـ '+M+' ١٥ = ٣٣')+' تعني: كان في الإناء هـ كوبًا، أُخذ منها ١٥ كوبًا فبقي ٣٣ كوبًا.','في الخيار ب) الإضافة تعطي المعادلة '+E('هـ + ١٥ = ٣٣')+'، فهو لا يمثلها.','في الخيار د) المجهول هو ما بقي، فتكون المعادلة '+E('هـ = ٣٣ '+M+' ١٥')+'، فهو لا يمثلها.'],
+     final:'الإجابة جـ).'}
+   ]},
+
+
+ { src:'ص٢٤ — تدرب وحل المسائل ٣٥', stmt:'<b class="k">تسوق:</b> يقارن عثمان بين نوعين من الشوكولاتة يُباعان في أحد المتاجر. ويرغب في الحصول على أفضل سعر للقطعة الواحدة.<table class="t"><tr><th>النوع</th><th>عدد القطع</th><th>السعر</th></tr><tr><td>(أ)</td><td>12 قطعة</td><td>18 ريالًا</td></tr><tr><td>(ب)</td><td>15 قطعة</td><td>21.75 ريالًا</td></tr></table>',
+   parts:[
+    {kind:'num', label:'أ)', prompt:'اكتب معادلة لإيجاد سعر القطعة الواحدة من النوع (أ). ما سعر القطعة؟', ans:[1.5], unit:'ريال',
+     steps:['إذا كان سعر القطعة ث فإن:'+EL('١٢ ث = 18'),'ث = '+fr('18','12')+' = ١.٥'], final:'سعر القطعة من النوع (أ) هو ١.٥ ريال.'},
+    {kind:'num', label:'ب)', prompt:'اكتب معادلة لإيجاد سعر القطعة الواحدة من النوع (ب). ما سعر القطعة؟', ans:[1.45], unit:'ريال',
+     steps:['إذا كان سعر القطعة ث فإن:'+EL('١٥ ث = 21.75'),'ث = '+fr('21.75','15')+' = ١.٤٥'], final:'سعر القطعة من النوع (ب) هو ١.٤٥ ريال.'},
+    {kind:'choice', label:'جـ)', prompt:'ما النوع الذي سعر القطعة منه أرخص؟ فسّري إجابتك.', options:['النوع (أ)','النوع (ب)'], correct:1,
+     steps:['قارني: ١.٤٥ < ١.٥'], final:'النوع (ب) أرخص لأن سعر القطعة منه ١.٤٥ ريال وهو أقل من ١.٥ ريال.'}
+   ]},
+
+ { src:'ص١٥ — تأكد ١٠', stmt:'<b class="k">تدوير:</b> لتدوير الدهان غير المستعمل، يتم خلط ٥ جالونات من الدهان ثم وضعها في عبوة واحدة. اكتب معادلة وحلها لإيجاد عدد العبوات التي تسع ٣٠٠٠٠ جالون من الدهان.',
+   parts:[
+    {kind:'eq', prompt:'اكتبي المعادلة على ورقتك، ثم قارني.', show:EL('٥ ع = 30000'), note:'ع هو عدد العبوات، وكل عبوة تسع ٥ جالونات.'},
+    {kind:'num', prompt:'كم عبوة تلزم؟', ans:[6000], unit:'عبوة',
+     steps:['اقسمي الطرفين على ٥:'+EL('ع = '+fr('30000','5')),'ع = ٦٠٠٠','تحقق: ٥ × ٦٠٠٠ = ٣٠٠٠٠ ✓'], final:'تلزم ٦٠٠٠ عبوة.'}
+   ]},
+
+ { src:'ص١٥ — تدرب وحل المسائل ٢٧', stmt:'<b class="k">مدرسة:</b> تتسع قاعة الاجتماعات في مدرسة لـ ٤٥ شخصًا على الأكثر. فإذا أراد مدير المدرسة ورائد النشاط والمرشد الطلابي الاجتماع ببعض الطلبة، شريطة أن يُحضر كل طالب ولي أمره. فما أكثر عدد من الطلبة يمكن أن يحضر الاجتماع؟',
+   parts:[
+    {kind:'eq', prompt:'اكتبي المعادلة على ورقتك، ثم قارني.', show:EL('٢ ط + ٣ = 45'), note:'ط هو عدد الطلبة؛ مع كل طالب ولي أمره (٢ ط)، ويحضر ٣ من الإدارة (المدير والرائد والمرشد).'},
+    {kind:'num', prompt:'ما أكثر عدد من الطلبة يمكن أن يحضر؟', ans:[21], unit:'طالبًا',
+     steps:['اطرحي ٣ من الطرفين:'+EL('٢ ط = 42'),'اقسمي على ٢: ط = ٢١','تحقق: ٢ × ٢١ + ٣ = ٤٥ ✓'], final:'أكثر عدد من الطلبة ٢١ طالبًا.'}
+   ]},
+
+ { src:'ص١٦ — تدرب وحل المسائل ٢٩', stmt:'<b class="k">لياقة:</b> يتمرن رياضي كتلته ٩١ كجم ٤ ساعات يوميًّا، ويحتاج إلى ٢٨٣٦ سعرًا حراريًّا للحصول على الطاقة الأساسية اللازمة له. كما يحتاج خلال التدريب إلى ٣٠٩١ سعرًا حراريًّا إضافيًّا. اكتب معادلة لإيجاد السعرات الحرارية الكلية ك اللازمة لهذا الرياضي، ثم حلها.',
+   parts:[
+    {kind:'eq', prompt:'اكتبي المعادلة على ورقتك، ثم قارني.', show:EL('ك = 2836 + 3091'), note:'السعرات الكلية = الأساسية + الإضافية.'},
+    {kind:'num', prompt:'كم سعرًا حراريًّا يحتاج الرياضي؟', ans:[5927], unit:'سعرًا حراريًّا',
+     steps:['اجمعي السعرين:'+EL('ك = 2836 + 3091'),'ك = ٥٩٢٧'], final:'يحتاج الرياضي إلى ٥٩٢٧ سعرًا حراريًّا.'}
+   ]},
+
+ { src:'ص١٦ — تدرب وحل المسائل ٤٨', stmt:'<b class="k">هندسة:</b> مستطيل يزيد طوله على عرضه ٢ سم. ومثلث متطابق الضلعين طول قاعدته ١٢ سم، ويزيد طول كل من ضلعيه الآخرين ١ سم على عرض المستطيل. (ارسمي كلًّا من المستطيل والمثلث واكتبي أبعادهما على ورقتك.)',
+   parts:[
+    {kind:'eq', label:'ب)', prompt:'اكتب عبارتين لإيجاد محيط كلٍّ من المستطيل والمثلث. اكتبيهما على ورقتك ثم قارني.', show:EL('محيط المستطيل = ٢ ( ع + ( ع + 2 ) ) = ٤ ع + ٤')+EL('محيط المثلث = ١٢ + ٢ ( ع + 1 ) = ٢ ع + ١٤'), note:'ع هو عرض المستطيل، فطوله ع + ٢، وكل ضلع متطابق في المثلث ع + ١.'},
+    {kind:'num', label:'جـ)', prompt:'أوجدي عرض المستطيل إذا كان له محيط المثلث نفسه.', ans:[5], unit:'سم',
+     steps:['ساوي المحيطين:'+EL('٤ ع + 4 = ٢ ع + 14'),'اطرحي ٢ ع من الطرفين: ٢ ع + ٤ = ١٤','اطرحي ٤ من الطرفين: ٢ ع = ١٠','ع = ٥','تحقق: محيط المستطيل = ٢ ( ٥ + ٧ ) = ٢٤ ، ومحيط المثلث = ١٢ + ٦ + ٦ = ٢٤ ✓'], final:'عرض المستطيل ٥ سم.'}
+   ]},
+
+ { src:'ص١٦ — تدرب وحل المسائل ٤٩', stmt:'<b class="k">إنشاءات:</b> يحتاج بناء كل طابق في إحدى البنايات إلى ١٠ أطنان من الحديد.',
+   parts:[
+    {kind:'eq', label:'أ)', prompt:'عرّفي متغيرًا، واكتبي معادلة لإيجاد كمية الحديد الضرورية لبناء ١٥ طابقًا. ثم قارني.', show:EL('ح = 10 × 15'), note:'ح هي كمية الحديد بالأطنان.'},
+    {kind:'num', label:'ب)', prompt:'كم طنًّا من الحديد يحتاج إليه البناء؟', ans:[150], unit:'طنًّا',
+     steps:['ح = ١٠ × ١٥','ح = ١٥٠'], final:'يحتاج البناء إلى ١٥٠ طنًّا من الحديد.'}
+   ]},
+
+ { src:'ص٢٣ — تأكد ١٠', stmt:'<b class="k">تسوق:</b> قرّر هاني أن يشتري ساعة ثمنها ٢٤٠ ريالًا من مؤسسة تتبرع بـ '+E(fr('1','8'))+' قيمة مبيعاتها لدار رعاية الأيتام. فكم ريالًا من ثمن الساعة يحوّل لدار رعاية الأيتام؟',
+   parts:[
+    {kind:'eq', prompt:'اكتبي المعادلة على ورقتك، ثم قارني.', show:EL('ت = '+fr('1','8')+' × 240'), note:'ت هو المبلغ المحوّل لدار رعاية الأيتام.'},
+    {kind:'num', prompt:'كم ريالًا يُحوّل؟', ans:[30], unit:'ريالًا',
+     steps:['اضربي الكسر في ثمن الساعة:'+EL('ت = '+fr('1','8')+' × 240 = '+fr('240','8')),'ت = ٣٠','تحقق: ٣٠ × ٨ = ٢٤٠ ✓'], final:'يُحوَّل ٣٠ ريالًا.'}
+   ]},
+
+ { src:'ص٢٤ — تدرب وحل المسائل ٣٦', stmt:'<b class="k">طيران:</b> اشترت إحدى شركات الطيران طائرة إيرباص (A380)، وأعلنت أن هذه الطائرة تقل نحو ٥٥٥ مسافرًا؛ أي بزيادة مقدارها ١٣٩ مسافرًا على عدد المسافرين الذين يمكن أن تقلهم طائرة البوينج (747). فما عدد المسافرين الذين يمكن أن تقلهم طائرة البوينج (٧٤٧)؟ اكتب معادلة ثم حلها.',
+   parts:[
+    {kind:'eq', prompt:'اكتبي المعادلة على ورقتك، ثم قارني.', show:EL('ب + 139 = 555'), note:'ب هو عدد مسافري البوينج، والإيرباص تزيد عليه ١٣٩.'},
+    {kind:'num', prompt:'كم مسافرًا تقل طائرة البوينج؟', ans:[416], unit:'مسافرًا',
+     steps:['اطرحي ١٣٩ من الطرفين:'+EL('ب = 555 '+M+' 139'),'ب = ٤١٦','تحقق: ٤١٦ + ١٣٩ = ٥٥٥ ✓'], final:'تقل طائرة البوينج ٤١٦ مسافرًا.'}
+   ]},
+
+ { src:'ص٢٤ — تدرب وحل المسائل ٣٧', stmt:'<b class="k">وقود:</b> صُنّفت نحو ٥ ملايين سيارة وشاحنة في عام ٢٠٠٤م بأنها ثنائية الوقود؛ أي أنها يمكن أن تستعمل البنزين أو الإيثانول. وقد ارتفع هذا العدد إلى ٧.٥ ملايين في عام ٢٠٠٦م. فكم زاد عدد السيارات والشاحنات الثنائية الوقود في عام ٢٠٠٦م على ما كان عليه عام ٢٠٠٤م؟ اكتب معادلة ثم حلها.',
+   parts:[
+    {kind:'eq', prompt:'اكتبي المعادلة على ورقتك، ثم قارني.', show:EL('٥ + ز = 7.5'), note:'ز هي الزيادة بالملايين.'},
+    {kind:'num', prompt:'كم مليونًا زاد العدد؟', ans:[2.5], unit:'مليون',
+     steps:['اطرحي ٥ من الطرفين:'+EL('ز = 7.5 '+M+' 5'),'ز = ٢.٥','تحقق: ٥ + ٢.٥ = ٧.٥ ✓'], final:'زاد العدد بمقدار ٢.٥ مليون سيارة وشاحنة.'}
+   ]},
+
+ { src:'ص٢٤ — تدرب وحل المسائل ٣٨', stmt:'<b class="k">مهن تعليمية:</b> كان عدد معلمي المرحلة الثانوية في المملكة العربية السعودية عام ١٤٢٣هـ نحو ١٧٥٠٠٠ معلم.',
+   parts:[
+    {kind:'eq', label:'أ)', prompt:'إذا كان عدد معلمي الحاسوب مضروبًا في ٢٥ يساوي عدد جميع المعلمين، فاكتب معادلة لإيجاد عدد معلمي الحاسوب. اكتبيها على ورقتك ثم قارني.', show:EL('٢٥ ح = 175000'), note:'ح هو عدد معلمي الحاسوب.'},
+    {kind:'num', label:'', prompt:'حلّي المعادلة: كم معلم حاسوب؟', ans:[7000], unit:'معلم',
+     steps:['اقسمي الطرفين على ٢٥:'+EL('ح = '+fr('175000','25')),'ح = ٧٠٠٠','تحقق: ٢٥ × ٧٠٠٠ = ١٧٥٠٠٠ ✓'], final:'عدد معلمي الحاسوب ٧٠٠٠ معلم.'},
+    {kind:'num', label:'ب)', prompt:'إذا علمت أن عدد معلمي العلوم يزيد بـ ١٠٠٠٠ على عدد معلمي الحاسوب، فما عدد معلمي العلوم في المرحلة الثانوية؟', ans:[17000], unit:'معلم',
+     steps:['عدد معلمي العلوم = عدد معلمي الحاسوب + ١٠٠٠٠','٧٠٠٠ + ١٠٠٠٠ = ١٧٠٠٠'], final:'عدد معلمي العلوم ١٧٠٠٠ معلم.'}
+   ]},
+
+]},
+
+{ title:'الدرس ١-٣ : حلّ المعادلات المتعددة الخطوات', items:[
+
+
+
+ { src:'ص٢٩ — تأكد ٤', stmt:'<b class="k">نقود:</b> مع نايف مبلغ من المال يقل ١٧٥ ريالًا عن مثلي المبلغ الذي يملكه سعد. فإذا كان مع نايف ٧٥٥ ريالًا، فاكتب معادلة تمثل هذا الموقف. ثم أوجد المبلغ الذي يملكه سعد.',
+   parts:[
+    {kind:'eq', prompt:'اكتبي المعادلة على ورقتك، ثم قارني.', show:EL('٢ س '+M+' 175 = 755'), note:'س هو ما يملكه سعد؛ مثلا المبلغ = ٢ س، وينقص منه ١٧٥.'},
+    {kind:'num', prompt:'كم ريالًا يملك سعد؟', ans:[465], unit:'ريالًا',
+     steps:['أضيفي ١٧٥ إلى الطرفين:'+EL('٢ س = 930'),'اقسمي الطرفين على ٢:'+EL('س = 465'),'تحقق: ٢ × ٤٦٥ = ٩٣٠، ثم ٩٣٠ − ١٧٥ = ٧٥٥ ✓'],
+     final:'يملك سعد ٤٦٥ ريالًا.'}
+   ]},
+ { src:'ص٣١ — مسائل مهارات التفكير العليا ٣٢', stmt:'<b class="k">تحدٍّ:</b> يمكن استعمال الصيغة '+E('ق = '+fr('١٨٠° × ( ن '+M+' ٢ )','ن'))+' لإيجاد قياس الزاوية الداخلية في مضلع منتظم، حيث ن تمثل عدد أضلاع المضلع، وق قياس كل زاوية من زواياه الداخلية. إذا علمت أن ق = ١٥٦°، فما عدد أضلاع المضلع؟',
+   parts:[
+    {kind:'num', prompt:'ما عدد أضلاع المضلع (قيمة ن)؟', ans:[15], unit:'ضلعًا',
+     steps:['عوّضي ق = ١٥٦ في الصيغة:'+EL('١٥٦ = '+fr('١٨٠ × ( ن '+M+' ٢ )','ن')),'اضربي الطرفين في ن:'+EL('١٥٦ ن = ١٨٠ ( ن '+M+' ٢ )'),'وزّعي ١٨٠ على ما بين القوسين:'+EL('١٥٦ ن = ١٨٠ ن '+M+' ٣٦٠'),'اطرحي ١٨٠ ن من الطرفين:'+EL(M+'٢٤ ن = '+M+'٣٦٠'),'اقسمي الطرفين على '+M+'٢٤:'+EL('ن = ١٥'),'تحقق:'+EL('١٨٠ × ١٣ ÷ ١٥ = ١٥٦ ✓')],
+     final:'عدد أضلاع المضلع ١٥ ضلعًا.'}
+   ]},
+
+
+
+
+ { src:'ص٢٩ — تأكد ٦', stmt:'اكتب معادلة للمسألة الآتية ثم حلها: أوجد ثلاثة أعداد صحيحة متتالية مجموعها '+M+'٣٦.',
+   parts:[
+    {kind:'eq', prompt:'اكتبي المعادلة على ورقتك، ثم قارني.', show:EL('ن + (ن + 1) + (ن + 2) = '+M+'36'), note:'الأعداد الصحيحة المتتالية تزيد كل منها على التي قبلها بمقدار ١.'},
+    {kind:'set', prompt:'ما الأعداد الثلاثة؟ (افصلي بينها بفاصلة)', ans:[-13,-12,-11],
+     steps:['بسّطي: ٣ ن + ٣ = '+M+'٣٦','اطرحي ٣ من الطرفين: ٣ ن = '+M+'٣٩','اقسمي على ٣: ن = '+M+'١٣','الأعداد: '+M+'١٣ ، '+M+'١٢ ، '+M+'١١','تحقق: '+M+'١٣ + '+M+'١٢ + '+M+'١١ = '+M+'٣٦ ✓'],
+     final:'الأعداد هي: '+M+'١٣ ، '+M+'١٢ ، '+M+'١١.'}
+   ]},
+
+ { src:'ص٢٩ — تأكد ٥', stmt:'اكتب معادلة للمسألة الآتية ثم حلها: أوجد ثلاثة أعداد صحيحة فردية متتالية مجموعها ٧٥.',
+   parts:[
+    {kind:'eq', prompt:'اكتبي المعادلة على ورقتك، ثم قارني.', show:EL('ن + (ن + 2) + (ن + 4) = 75'), note:'الأعداد الفردية المتتالية يزيد كل منها على الذي قبله بمقدار ٢.'},
+    {kind:'set', prompt:'ما الأعداد الثلاثة؟ (افصلي بينها بفاصلة)', ans:[23,25,27],
+     steps:['بسّطي: ٣ ن + ٦ = ٧٥','اطرحي ٦ من الطرفين: ٣ ن = ٦٩','اقسمي على ٣: ن = ٢٣','الأعداد: ٢٣ ، ٢٥ ، ٢٧','تحقق: ٢٣ + ٢٥ + ٢٧ = ٧٥ ✓'],
+     final:'الأعداد هي: ٢٣ ، ٢٥ ، ٢٧.'}
+   ]},
+
+ { src:'ص٣٢ — اختبار منتصف الفصل ١٥', stmt:'ستة أضعاف عدد مضافًا إليه ١٢ يساوي ٣٠. اكتب معادلة لهذه المسألة ثم حلها.',
+   parts:[
+    {kind:'eq', prompt:'اكتبي المعادلة على ورقتك، ثم قارني.', show:EL('٦ ن + 12 = 30'), note:'ن هو العدد.'},
+    {kind:'num', prompt:'ما العدد؟', ans:[3], unit:'',
+     steps:['اطرحي ١٢ من الطرفين:'+EL('٦ ن = 18'),'اقسمي الطرفين على ٦: ن = ٣','تحقق: ٦ × ٣ + ١٢ = ٣٠ ✓'], final:'العدد هو ٣.'}
+   ]},
+
+ { src:'ص٣٢ — اختبار منتصف الفصل ٤', stmt:'<b class="k">كرات:</b> في صندوق ٥٠ كرة (حمراء، خضراء، زرقاء)، إذا كان عدد الكرات الحمراء أكبر بـ٦ من عدد الكرات الزرقاء، وعدد الكرات الخضراء أقل بـ٤ من عدد الكرات الزرقاء، فاكتب معادلة لإيجاد عدد الكرات الزرقاء، وحلها.',
+   parts:[
+    {kind:'eq', prompt:'اكتبي المعادلة على ورقتك، ثم قارني.', show:EL('(ك + 6) + ك + (ك '+M+' 4) = 50'), note:'ك هو عدد الكرات الزرقاء، فالحمراء ك + ٦ والخضراء ك − ٤.'},
+    {kind:'num', prompt:'كم كرة زرقاء في الصندوق؟', ans:[16], unit:'كرة',
+     steps:['بسّطي الطرف الأيسر: ٣ ك + ٢ = ٥٠','اطرحي ٢ من الطرفين: ٣ ك = ٤٨','اقسمي على ٣: ك = ١٦','تحقق: الحمراء ٢٢، الخضراء ١٢، الزرقاء ١٦ والمجموع ٥٠ ✓'],
+     final:'عدد الكرات الزرقاء ١٦ كرة.'}
+   ]},
+
+
+ { src:'ص٣٠ — تدرب وحل المسائل ١٤', stmt:'اكتب معادلة للمسألة الآتية ثم حلها: أوجد ثلاثة أعداد صحيحة زوجية متتالية مجموعها '+M+'٨٤.',
+   parts:[
+    {kind:'eq', prompt:'اكتبي المعادلة على ورقتك، ثم قارني.', show:EL('ن + ( ن + 2 ) + ( ن + 4 ) = '+M+'84'), note:'الأعداد الزوجية المتتالية يزيد كل منها على السابق بمقدار ٢.'},
+    {kind:'set', prompt:'ما الأعداد الثلاثة؟ (افصلي بينها بفاصلة)', ans:[-30,-28,-26],
+     steps:['بسّطي: ٣ ن + ٦ = '+M+'٨٤','اطرحي ٦ من الطرفين: ٣ ن = '+M+'٩٠','اقسمي على ٣: ن = '+M+'٣٠','الأعداد: '+M+'٣٠ ، '+M+'٢٨ ، '+M+'٢٦','تحقق: '+M+'٣٠ + '+M+'٢٨ + '+M+'٢٦ = '+M+'٨٤ ✓'], final:'الأعداد هي: '+M+'٣٠ ، '+M+'٢٨ ، '+M+'٢٦.'}
+   ]},
+
+ { src:'ص٣٠ — تدرب وحل المسائل ١٥', stmt:'اكتب معادلة للمسألة الآتية ثم حلها: أوجد ثلاثة أعداد صحيحة فردية متتالية مجموعها ١٤١.',
+   parts:[
+    {kind:'eq', prompt:'اكتبي المعادلة على ورقتك، ثم قارني.', show:EL('ن + ( ن + 2 ) + ( ن + 4 ) = 141'), note:'الأعداد الفردية المتتالية يزيد كل منها على الذي قبله بمقدار ٢.'},
+    {kind:'set', prompt:'ما الأعداد الثلاثة؟ (افصلي بينها بفاصلة)', ans:[45,47,49],
+     steps:['بسّطي: ٣ ن + ٦ = ١٤١','اطرحي ٦ من الطرفين: ٣ ن = ١٣٥','اقسمي على ٣: ن = ٤٥','الأعداد: ٤٥ ، ٤٧ ، ٤٩','تحقق: ٤٥ + ٤٧ + ٤٩ = ١٤١ ✓'], final:'الأعداد هي: ٤٥ ، ٤٧ ، ٤٩.'}
+   ]},
+
+ { src:'ص٣٠ — تدرب وحل المسائل ١٦', stmt:'اكتب معادلة للمسألة الآتية ثم حلها: أوجد أربعة أعداد صحيحة متتالية مجموعها ١٤٢.',
+   parts:[
+    {kind:'eq', prompt:'اكتبي المعادلة على ورقتك، ثم قارني.', show:EL('ن + ( ن + 1 ) + ( ن + 2 ) + ( ن + 3 ) = 142'), note:'الأعداد الصحيحة المتتالية يزيد كل منها على السابق بمقدار ١.'},
+    {kind:'set', prompt:'ما الأعداد الأربعة؟ (افصلي بينها بفاصلة)', ans:[34,35,36,37],
+     steps:['بسّطي: ٤ ن + ٦ = ١٤٢','اطرحي ٦ من الطرفين: ٤ ن = ١٣٦','اقسمي على ٤: ن = ٣٤','الأعداد: ٣٤ ، ٣٥ ، ٣٦ ، ٣٧','تحقق: ٣٤ + ٣٥ + ٣٦ + ٣٧ = ١٤٢ ✓'], final:'الأعداد هي: ٣٤ ، ٣٥ ، ٣٦ ، ٣٧.'}
+   ]},
+
+ { src:'ص٣٠ — تدرب وحل المسائل ٢٣', stmt:'<b class="k">أسرة:</b> تشكّل أعمار ثلاثة إخوة أعدادًا صحيحة متتالية مجموعها ٩٦. اكتب معادلة تمثل المسألة، ثم حلها.',
+   parts:[
+    {kind:'eq', prompt:'اكتبي المعادلة على ورقتك، ثم قارني.', show:EL('ن + ( ن + 1 ) + ( ن + 2 ) = 96'), note:'ن هو عمر الأصغر.'},
+    {kind:'set', prompt:'ما أعمار الإخوة الثلاثة؟ (افصلي بينها بفاصلة)', ans:[31,32,33],
+     steps:['بسّطي: ٣ ن + ٣ = ٩٦','اطرحي ٣ من الطرفين: ٣ ن = ٩٣','اقسمي على ٣: ن = ٣١','الأعمار: ٣١ ، ٣٢ ، ٣٣','تحقق: ٣١ + ٣٢ + ٣٣ = ٩٦ ✓'], final:'أعمارهم: ٣١ ، ٣٢ ، ٣٣ سنة.'}
+   ]},
+
+ { src:'ص٣٢ — اختبار منتصف الفصل ١', stmt:'اكتب معادلة تمثّل المسألة: حاصل جمع ثلاثة أمثال س مع ٤ يساوي خمسة أمثال س.',
+   parts:[
+    {kind:'eq', prompt:'اكتبي المعادلة على ورقتك، ثم قارني.', show:EL('٣ س + 4 = ٥ س'), note:'ثلاثة أمثال س = ٣ س، وخمسة أمثال س = ٥ س.'}
+   ]},
+
+ { src:'ص٣٢ — اختبار منتصف الفصل ٢', stmt:'اكتب معادلة تمثّل المسألة: رُبع ص ناقص ٦ يساوي ٢ مضروبًا في حاصل جمع ص مع العدد ٩.',
+   parts:[
+    {kind:'eq', prompt:'اكتبي المعادلة على ورقتك، ثم قارني.', show:EL(fr('ص','4')+' '+M+' 6 = ٢ ( ص + 9 )'), note:'رُبع ص = ص ÷ ٤، وحاصل جمع ص مع ٩ هو ( ص + ٩ ).'}
+   ]},
+
+ { src:'ص٣٢ — اختبار منتصف الفصل ٣', stmt:'اكتب معادلة تمثّل المسألة: حاصل ضرب ع مع العدد ٥ يساوي القوة الثالثة للعدد ع.',
+   parts:[
+    {kind:'eq', prompt:'اكتبي المعادلة على ورقتك، ثم قارني.', show:EL('٥ ع = ع<sup>٣</sup>'), note:'القوة الثالثة للعدد ع هي ع × ع × ع.'}
+   ]},
+
+ { src:'ص٣٢ — اختبار منتصف الفصل ١٤', stmt:'اكتب معادلة للمسألة الآتية ثم حلها: ثلاثة أرباع عدد مطروحًا منه ٩ يساوي '+M+'٩.',
+   parts:[
+    {kind:'eq', prompt:'اكتبي المعادلة على ورقتك، ثم قارني.', show:EL(fr('3','4')+' ن '+M+' 9 = '+M+'9'), note:'ن هو العدد.'},
+    {kind:'num', prompt:'ما العدد؟', ans:[0], unit:'',
+     steps:['أضيفي ٩ إلى الطرفين:'+EL(fr('3','4')+' ن = 0'),'اضربي الطرفين في '+E(fr('4','3'))+': ن = ٠','تحقق: '+E(fr('3','4'))+' × ٠ '+M+' ٩ = '+M+'٩ ✓'], final:'العدد هو ٠.'}
+   ]},
+
+ { src:'ص٣٢ — اختبار منتصف الفصل ١٦', stmt:'اكتب معادلة للمسألة الآتية ثم حلها: أوجد أربعة أعداد صحيحة متتالية مجموعها ١٠٦.',
+   parts:[
+    {kind:'eq', prompt:'اكتبي المعادلة على ورقتك، ثم قارني.', show:EL('ن + ( ن + 1 ) + ( ن + 2 ) + ( ن + 3 ) = 106'), note:'الأعداد الصحيحة المتتالية يزيد كل منها على السابق بمقدار ١.'},
+    {kind:'set', prompt:'ما الأعداد الأربعة؟ (افصلي بينها بفاصلة)', ans:[25,26,27,28],
+     steps:['بسّطي: ٤ ن + ٦ = ١٠٦','اطرحي ٦ من الطرفين: ٤ ن = ١٠٠','اقسمي على ٤: ن = ٢٥','الأعداد: ٢٥ ، ٢٦ ، ٢٧ ، ٢٨','تحقق: ٢٥ + ٢٦ + ٢٧ + ٢٨ = ١٠٦ ✓'], final:'الأعداد هي: ٢٥ ، ٢٦ ، ٢٧ ، ٢٨.'}
+   ]},
+
+]},
+
+{ title:'الدرس ١-٤ : حلّ المعادلات التي تحتوي متغيرًا في طرفيها', items:[
+
+
+ { src:'ص٤٥ — اختبار الفصل ١', stmt:'حاصل جمع العدد ٦ إلى أربعة أمثال د، يساوي د مطروحًا منه ٩. اكتب معادلة تمثل المسألة ثم حلها.',
+   parts:[
+    {kind:'eq', prompt:'اكتبي المعادلة على ورقتك، ثم قارني.', show:EL('٦ + ٤ د = د '+M+' 9'), note:'د هو العدد: ٦ + ٤د من جهة، و د − ٩ من الجهة الأخرى.'},
+    {kind:'num', prompt:'ما قيمة د؟', ans:[-5], unit:'',
+     steps:['اطرحي د من الطرفين: ٦ + ٣ د = '+M+'٩','اطرحي ٦ من الطرفين: ٣ د = '+M+'١٥','اقسمي على ٣: د = '+M+'٥','تحقق: ٦ + ٤ × ('+M+'٥) = '+M+'١٤ ، و '+M+'٥ − ٩ = '+M+'١٤ ✓'],
+     final:'د = '+M+'٥.'}
+   ]},
+
+ { src:'ص٣٠ — تدرب وحل المسائل ٢٩', stmt:'<b class="k">مركز رياضي:</b> إذا كان الاشتراك الشهري في مركز رياضي هو ٢٧٥ ريالًا شاملًا دخول المركز وموقفًا مجانيًّا للسيارة، بالإضافة إلى ٥ ريالات في اليوم لقاء استعمال المسبح. أما غير المشتركين فيدفعون ٦ ريالات يوميًّا لموقف السيارة، و١٥ ريالًا لدخول المركز، و٩ ريالات لاستعمال المسبح.',
+   parts:[
+    {kind:'eq', label:'أ)', prompt:'اكتب معادلة لإيجاد عدد الزيارات التي تتساوى عندها التكلفة الكلية لكل من: المشترك وغير المشترك إذا استعمل كلاهما المسبح عند كل زيارة. اكتبيها على ورقتك ثم قارني.', show:EL('٢٧٥ + ٥ ز = ٣٠ ز'), note:'تكلفة غير المشترك في الزيارة الواحدة: ٦ + ١٥ + ٩ = ٣٠ ريالًا.'},
+    {kind:'num', label:'', prompt:'حلّي هذه المعادلة: ما عدد الزيارات التي تتساوى عندها التكلفتان؟', ans:[11], unit:'زيارة',
+     steps:['اطرحي ٥ ز من الطرفين: ٢٧٥ = ٢٥ ز','اقسمي على ٢٥: ز = ١١','تحقق: ٢٧٥ + ٥ × ١١ = ٣٣٠ ، و ٣٠ × ١١ = ٣٣٠ ✓'], final:'تتساوى التكلفتان عند ١١ زيارة.'},
+   ]},
+
+
+ { src:'ص٣٦ — تدرب وحل المسائل ٢٣', stmt:'<b class="k">عصائر:</b> ينفق محل للعصائر ٢٠٠ ريال يوميًّا نفقات ثابتة، بالإضافة إلى ٢.٥ ريال تكلفة كوب العصير. فإذا بيع الكوب الواحد بمبلغ ٥ ريالات، فكم كوبًا يجب أن يبيع المحل يوميًّا ليبدأ بتحقيق الربح؟',
+   parts:[
+    {kind:'eq', prompt:'اكتبي المعادلة على ورقتك (الإيراد = التكلفة)، ثم قارني.', show:EL('٥ ك = ٢٠٠ + ٢.٥ ك'), note:'ك هو عدد الأكواب المباعة يوميًّا.'},
+    {kind:'num', prompt:'عند كم كوبًا يتساوى الإيراد مع التكلفة؟', ans:[80], unit:'كوبًا',
+     steps:['اطرحي ٢.٥ ك من الطرفين: ٢.٥ ك = ٢٠٠','اقسمي على ٢.٥: ك = ٨٠','تحقق: ٥ × ٨٠ = ٤٠٠ ، و ٢٠٠ + ٢.٥ × ٨٠ = ٤٠٠ ✓'],
+     final:'عند بيع ٨٠ كوبًا يتساوى الإيراد مع التكلفة، فيبدأ المحل بتحقيق الربح بعد بيع ٨٠ كوبًا (أي مع الكوب التالي).'}
+   ]},
+
+ { src:'ص٣٧ — تدريب على اختبار ٢٩', stmt:'<b class="k">اختيار من متعدد:</b> بدأت طائرة شراعية الهبوط من ارتفاع ٢٥ مترًا عن سطح الأرض بمعدل ثابت مقداره ٢ متر في الثانية. فأيّ المعادلات الآتية تبين ارتفاع الطائرة ع بعد ن ثانية؟',
+   parts:[
+    {kind:'choice', prompt:'', options:['أ) ع = ٢٥ ن + ٢ ن','ب) ع = '+M+'٢٥ ن + ٢','جـ) ع = ٢ ن + ٢٥','د) ع = '+M+'٢ ن + ٢٥'], correct:3,
+     steps:['الارتفاع الابتدائي ثابت = ٢٥ متر.','الطائرة تهبط، فينقص الارتفاع ٢ متر كل ثانية، أي المعدل '+M+'٢.','ع = '+M+'٢ ن + ٢٥ ، تحقق: عند ن = ٠ يكون ع = ٢٥ ✓'],
+     final:'الإجابة د) ع = '+M+'٢ ن + ٢٥.'}
+   ]},
+
+
+ { src:'ص٣٦ — تدرب وحل المسائل ١٤', stmt:'<b class="k">هندسة:</b> أوجد قيمة س التي تجعل لكل من المستطيلين المجاورين المساحة نفسها. (المستطيل الأول بُعداه ١٢ و س، والثاني بُعداه ١٦ و س '+M+' ٢.)',
+   parts:[
+    {kind:'eq', prompt:'اكتبي المعادلة على ورقتك (المساحتان متساويتان)، ثم قارني.', show:EL('١٢ س = ١٦ ( س '+M+' 2 )'), note:'مساحة المستطيل = الطول × العرض.'},
+    {kind:'num', prompt:'ما قيمة س؟', ans:[8], unit:'',
+     steps:['وزّعي ١٦: ١٢ س = ١٦ س '+M+' ٣٢','اطرحي ١٦ س من الطرفين: '+M+'٤ س = '+M+'٣٢','اقسمي على '+M+'٤: س = ٨','تحقق: ١٢ × ٨ = ٩٦ ، و ١٦ × ( ٨ '+M+' ٢ ) = ٩٦ ✓'], final:'س = ٨.'}
+   ]},
+
+ { src:'ص٣٦ — تدرب وحل المسائل ١٥', stmt:'<b class="k">نظرية الأعداد:</b> عددان زوجيان متتاليان، يقل أربعة أمثال أصغرهما عن مثلي أكبرهما بمقدار ١٢. فما العددان؟',
+   parts:[
+    {kind:'eq', prompt:'اكتبي المعادلة على ورقتك، ثم قارني.', show:EL('٢ ( ن + 2 ) '+M+' ٤ ن = 12'), note:'ن هو العدد الأصغر، والأكبر ن + ٢.'},
+    {kind:'set', prompt:'ما العددان؟ (افصلي بينهما بفاصلة)', ans:[-4,-2],
+     steps:['وزّعي ٢: ٢ ن + ٤ '+M+' ٤ ن = ١٢','بسّطي: '+M+'٢ ن + ٤ = ١٢','اطرحي ٤ من الطرفين: '+M+'٢ ن = ٨','اقسمي على '+M+'٢: ن = '+M+'٤','العددان: '+M+'٤ ، '+M+'٢','تحقق: ٤ × ('+M+'٤) = '+M+'١٦ ، ومثلا الأكبر = '+M+'٤ ، والفرق: '+M+'٤ '+M+' ('+M+'١٦) = ١٢ ✓'], final:'العددان هما: '+M+'٤ ، '+M+'٢.'}
+   ]},
+
+ { src:'ص٣٦ — تدرب وحل المسائل ١٦', stmt:'<b class="k">نظرية الأعداد:</b> ثلاثة أعداد صحيحة فردية متتالية يزيد مثلا أصغرها على ثلاثة أمثال أكبرها بمقدار ١٥. فما هذه الأعداد؟',
+   parts:[
+    {kind:'eq', prompt:'اكتبي المعادلة على ورقتك، ثم قارني.', show:EL('٢ ن '+M+' ٣ ( ن + 4 ) = 15'), note:'ن هو العدد الأصغر، والأكبر ن + ٤.'},
+    {kind:'set', prompt:'ما الأعداد الثلاثة؟ (افصلي بينها بفاصلة)', ans:[-27,-25,-23],
+     steps:['وزّعي ٣: ٢ ن '+M+' ٣ ن '+M+' ١٢ = ١٥','بسّطي: '+M+'ن '+M+' ١٢ = ١٥','أضيفي ١٢ إلى الطرفين: '+M+'ن = ٢٧','ن = '+M+'٢٧','الأعداد: '+M+'٢٧ ، '+M+'٢٥ ، '+M+'٢٣','تحقق: ٢ × ('+M+'٢٧) = '+M+'٥٤ ، و ٣ × ('+M+'٢٣) = '+M+'٦٩ ، والفرق: '+M+'٥٤ '+M+' ('+M+'٦٩) = ١٥ ✓'], final:'الأعداد هي: '+M+'٢٧ ، '+M+'٢٥ ، '+M+'٢٣.'}
+   ]},
+
+ { src:'ص٤٥ — اختبار الفصل ٢', stmt:'اكتب معادلة تمثّل المسألة: حاصل ضرب العدد ٣ بالفرق بين مثلي م والعدد ٥، يساوي ثمانية أمثال القوة الثانية للعدد م.',
+   parts:[
+    {kind:'eq', prompt:'اكتبي المعادلة على ورقتك، ثم قارني.', show:EL('٣ ( ٢ م '+M+' 5 ) = ٨ م<sup>٢</sup>'), note:'مثلا م = ٢ م، والفرق بينه وبين ٥ هو ( ٢ م − ٥ ).'}
+   ]},
+
+ { src:'ص٤٥ — اختبار الفصل ١٤', stmt:'<b class="k">أسماك:</b> متوسط طول سمكة الهامور يساوي ٦٥ سم، وهذا يساوي متوسط طول سمكة الشعري مضروبًا في ٢.٦.',
+   parts:[
+    {kind:'eq', label:'أ)', prompt:'اكتب معادلة يمكن استعمالها لإيجاد متوسط طول سمكة الشعري. اكتبيها على ورقتك ثم قارني.', show:EL('٢.٦ ش = 65'), note:'ش هو متوسط طول سمكة الشعري.'},
+    {kind:'num', label:'ب)', prompt:'ما متوسط طول سمكة الشعري؟', ans:[25], unit:'سم',
+     steps:['اقسمي الطرفين على ٢.٦:'+EL('ش = '+fr('65','2.6')),'ش = ٢٥','تحقق: ٢.٦ × ٢٥ = ٦٥ ✓'], final:'متوسط طول سمكة الشعري ٢٥ سم.'}
+   ]},
+
+ { src:'ص٤٥ — اختبار الفصل ١٦', stmt:'<b class="k">قهوة:</b> يُقال إنه لكي تشرب فنجانًا ممتازًا من القهوة يجب غليها عند درجة حرارة ٢٠٠° ف زائد أو ناقص ٥°. اكتب معادلة تمثل درجتي الحرارة العظمى والصغرى لغلي فنجان ممتاز من القهوة، ثم حلّ المعادلة.',
+   parts:[
+    {kind:'eq', prompt:'اكتبي المعادلة على ورقتك، ثم قارني.', show:EL(abs('د '+M+' 200')+' = 5'), note:'د هي درجة الحرارة، والفرق عن ٢٠٠ يساوي ٥.'},
+    {kind:'set', prompt:'ما درجتا الحرارة الصغرى والعظمى؟ (افصلي بينهما بفاصلة)', ans:[195,205],
+     steps:['د − ٢٠٠ = ٥ ومنها د = ٢٠٥','د − ٢٠٠ = '+M+'٥ ومنها د = ١٩٥'], final:'تتراوح درجة الحرارة بين ١٩٥° ف و ٢٠٥° ف.'}
+   ]},
+
+]},
+
+{ title:'الدرس ١-٥ : حلّ المعادلات التي تتضمن القيمة المطلقة', items:[
+
+
+ { src:'ص٤٣ — تدرب وحل المسائل ٣٦', stmt:'<b class="k">قراءة:</b> اتفق طلاب الثالث المتوسط في مدرسة على قراءة فصل من كتاب ينتهي عند الصفحة ٢٠٣، مع زيادة أو نقص عشر صفحات.',
+   parts:[
+    {kind:'eq', label:'أ)', prompt:'اكتب معادلة القيمة المطلقة التي تمثل أرقام الصفحات التي يمكن أن يتوقف عندها الطلاب عن القراءة. اكتبيها على ورقتك ثم قارني.', show:EL(abs('ص '+M+' 203')+' = 10'), note:'ص هو رقم الصفحة التي يتوقف عندها الطلاب.'},
+    {kind:'set', label:'ب)', prompt:'اكتب مدى الصفحات التي يمكن أن يتوقف عندها الطلاب عن القراءة. ما أصغر وأكبر رقم صفحة؟ (افصلي بينهما بفاصلة)', ans:[193,213],
+     steps:['ص − ٢٠٣ = ١٠ ومنها ص = ٢١٣','ص − ٢٠٣ = '+M+'١٠ ومنها ص = ١٩٣'],
+     final:'يتوقف الطلاب بين الصفحة ١٩٣ والصفحة ٢١٣.'}
+   ]},
+
+ { src:'ص٤٢ — تدرب وحل المسائل ٣١', stmt:'<b class="k">سيارات:</b> تتأثر دقة مقياس سرعة السيارة بعدة عوامل؛ منها قطر الإطارات. فإذا كان الفارق عن القراءة الدقيقة عند السرعة ٥٠ كلم/س هو ± ٣ كلم/س.',
+   parts:[
+    {kind:'set', label:'أ)', prompt:'فما مدى السرعة الحقيقية عندما تكون السرعة ٥٠ كلم/س؟ ما أقل وأكبر سرعة حقيقية؟ (افصلي بينهما بفاصلة)', ans:[47,53],
+     steps:['الفارق عن ٥٠ يساوي ٣:'+EL(abs('س '+M+' 50')+' = 3'),'س = ٥٣ أو س = ٤٧'],
+     final:'السرعة الحقيقية بين ٤٧ كلم/س و ٥٣ كلم/س.'},
+    {kind:'choice', label:'ب)', prompt:'إذا علمت أنه عندما تكون السرعة ٤٥ كلم/س يصبح فارق السرعة ± ١ كلم/س فقط، فماذا تستنتج؟', options:['دقة المقياس أكبر عند السرعات الأقل','دقة المقياس أكبر عند السرعات الأعلى','دقة المقياس ثابتة عند كل السرعات'], correct:0,
+     steps:['الفارق عند ٤٥ كلم/س هو ١ فقط، وعند ٥٠ كلم/س هو ٣.'], final:'الفارق أصغر عند السرعة الأقل، فالمقياس أدق عند السرعات الأقل.'}
+   ]},
+
+ { src:'ص٤١ — تأكد ٧', stmt:'<b class="k">استثمار:</b> تعتقد شركة أنها تربح في استثمارها ما نسبته ١٢٪ زائد أو ناقص ٣٪. احسب أكبر وأقل نسبة ربح تعتقد الشركة أنها ستحصل عليها.',
+   parts:[
+    {kind:'eq', prompt:'اكتبي معادلة القيمة المطلقة على ورقتك، ثم قارني.', show:EL(abs('ن '+M+' 12')+' = 3'), note:'ن هي نسبة الربح، والفرق عن ١٢٪ يساوي ٣٪.'},
+    {kind:'set', prompt:'ما أقل وأكبر نسبة ربح (بالنسبة المئوية)؟ (افصلي بينهما بفاصلة)', ans:[9,15],
+     steps:['ن − ١٢ = ٣ ومنها ن = ١٥','ن − ١٢ = '+M+'٣ ومنها ن = ٩'], final:'نسبة الربح بين ٩٪ و ١٥٪.'}
+   ]},
+
+ { src:'ص٤١ — تدرب وحل المسائل ٢٢', stmt:'<b class="k">دراسة مسحية:</b> وُجّه إلى عدد من الشباب السؤال: «ما إمكانية أن تصبح ثريًّا يومًا ما؟». وأظهر التمثيل بالقطاعات الدائرية في الكتاب أن ١٥٪ منهم أجابوا بأن الإمكانية كبيرة جدًّا. فإذا كانت نسبة الخطأ في هذا المسح ± ٤٪، فما مدى النسبة المئوية للشباب الذين أجابوا بأن إمكانية أن يصبحوا أثرياء كبيرة جدًّا؟',
+   parts:[
+    {kind:'eq', prompt:'اكتبي معادلة القيمة المطلقة على ورقتك، ثم قارني.', show:EL(abs('ن '+M+' 15')+' = 4'), note:'ن هي النسبة الحقيقية، والفرق عن ١٥٪ يساوي ٤٪.'},
+    {kind:'set', prompt:'ما أقل وأكبر نسبة مئوية؟ (افصلي بينهما بفاصلة)', ans:[11,19],
+     steps:['ن − ١٥ = ٤ ومنها ن = ١٩','ن − ١٥ = '+M+'٤ ومنها ن = ١١'], final:'النسبة بين ١١٪ و ١٩٪.'}
+   ]},
+
+ { src:'ص٤٢ — تدرب وحل المسائل ٢٣', stmt:'<b class="k">حوار:</b> يعطى المتكلم في برنامج حواري متلفز فرصة الحديث لمدة دقيقتين مع فارق ± ٥ ثوانٍ.',
+   parts:[
+    {kind:'eq', label:'أ)', prompt:'اكتبي معادلة القيمة المطلقة لمدة الحديث بالثواني (ز)، ثم قارني.', show:EL(abs('ز '+M+' 120')+' = 5'), note:'الدقيقتان = ١٢٠ ثانية.'},
+    {kind:'set', label:'ب)', prompt:'أوجدي أقصر وأطول مدة ممكنة للحديث بالثواني. (افصلي بينهما بفاصلة)', ans:[115,125],
+     steps:['ز − ١٢٠ = ٥ ومنها ز = ١٢٥','ز − ١٢٠ = '+M+'٥ ومنها ز = ١١٥','أي من دقيقة و٥٥ ثانية إلى دقيقتين و٥ ثوانٍ.'], final:'المدة بين ١١٥ ثانية و ١٢٥ ثانية.'}
+   ]},
+
+ { src:'ص٤٢ — تدرب وحل المسائل ٣٠', stmt:'<b class="k">مضمار:</b> مضمار سباق التتابع ٤ × ٤٠٠ هو سباق يتناوب فيه ٤ عدّائين الجري مسافة ٤٠٠ متر أو دورة واحدة لكلٍّ منهم حول المضمار.',
+   parts:[
+    {kind:'eq', label:'أ)', prompt:'إذا أنهى العدّاء الأول دورته في ٥٢ ثانية زائد أو ناقص ٢ ثانية، فاكتبي معادلة لإيجاد أسرع وأبطأ زمن له، ثم قارني.', show:EL(abs('ز '+M+' 52')+' = 2'), note:'ز هو زمن العدّاء الأول بالثواني.'},
+    {kind:'set', label:'', prompt:'ما أسرع وأبطأ زمن للعدّاء الأول؟ (افصلي بينهما بفاصلة)', ans:[50,54],
+     steps:['ز − ٥٢ = ٢ ومنها ز = ٥٤','ز − ٥٢ = '+M+'٢ ومنها ز = ٥٠'], final:'الزمن بين ٥٠ ثانية و ٥٤ ثانية.'},
+    {kind:'eq', label:'ب)', prompt:'إذا أنهى العدّاء الثاني دورته في ٥٣ ثانية زائد أو ناقص ثانية واحدة، فاكتبي معادلة لإيجاد أسرع وأبطأ زمن له، ثم قارني.', show:EL(abs('ز '+M+' 53')+' = 1'), note:'ز هو زمن العدّاء الثاني بالثواني.'},
+    {kind:'set', label:'', prompt:'ما أسرع وأبطأ زمن للعدّاء الثاني؟ (افصلي بينهما بفاصلة)', ans:[52,54],
+     steps:['ز − ٥٣ = ١ ومنها ز = ٥٤','ز − ٥٣ = '+M+'١ ومنها ز = ٥٢'], final:'الزمن بين ٥٢ ثانية و ٥٤ ثانية.'}
+   ]},
+
+ { src:'ص٤٣ — تدرب وحل المسائل ٣٥', stmt:'<b class="k">صوتيات:</b> يوجد في أحد المدرجات حوالي ٢٠٠٠٠ شخص بفارق لا يجاوز ألف شخص أكثر أو أقل، يمكنهم سماع الأصوات الطبيعية بوضوح.',
+   parts:[
+    {kind:'eq', label:'أ)', prompt:'اكتبي معادلة تتضمن القيمة المطلقة تمثل الحد الأقصى لعدد الأشخاص الذين يمكنهم أن يسمعوا الأصوات بوضوح (ن = عدد الأشخاص). ثم قارني.', show:EL(abs('ن '+M+' 20000')+' = 1000'), note:'الفارق عن ٢٠٠٠٠ يساوي ١٠٠٠.'},
+    {kind:'set', label:'ب)', prompt:'ما مدى عدد الأشخاص؟ أوجدي الأقل والأكثر. (افصلي بينهما بفاصلة)', ans:[19000,21000],
+     steps:['ن − ٢٠٠٠٠ = ١٠٠٠ ومنها ن = ٢١٠٠٠','ن − ٢٠٠٠٠ = '+M+'١٠٠٠ ومنها ن = ١٩٠٠٠'], final:'العدد بين ١٩٠٠٠ و ٢١٠٠٠ شخص.'}
+   ]},
+
+]}
+];
+
+/* ---------- parsing / checking ---------- */
+function parseNums(txt){
+  var t = txt.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)})
+             .replace(/[٫,]/g,'.').replace(/[−–—]/g,'-').replace(/،/g,' ');
+  var out=[], re=/(-?)\s*(\d+(?:\.\d+)?)\s*(-?)/g, m;
+  var cleaned=t.replace(/\s+/g,' ');
+  var re2=/(-?\d+(?:\.\d+)?)(-?)/g;
+  var m2;
+  while((m2=re2.exec(cleaned))){
+    var v=parseFloat(m2[1]);
+    if(m2[2]==='-' && v>0) v=-v;       // الإشارة على اليمين مثل ٣−
+    out.push(v);
+  }
+  return out;
+}
+function close(a,b){return Math.abs(a-b)<1e-6}
+function checkPart(part,input){
+  var nums=parseNums(input);
+  if(part.kind==='num'){
+    if(nums.length!==1) return false;
+    return part.ans.some(function(a){return close(a,nums[0])});
+  }
+  if(part.kind==='set'){
+    if(nums.length!==part.ans.length) return false;
+    var a=nums.slice().sort(function(x,y){return x-y}), b=part.ans.slice().sort(function(x,y){return x-y});
+    return a.every(function(v,i){return close(v,b[i])});
+  }
+  return false;
+}
+
+/* ---------- state ---------- */
+var KEY='math_ch1_verbal_v1', state={};
+try{ state=JSON.parse(localStorage.getItem(KEY)||'{}') }catch(e){ state={} }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)) }catch(e){} }
+
+/* ---------- render ---------- */
+var app=document.getElementById('app'), total=0, qn=0;
+SECTIONS.forEach(function(sec){
+  var h=document.createElement('h2'); h.className='sec'; h.setAttribute('data-sym',['=','÷','×','√','+'][app.querySelectorAll('h2.sec').length%5]); h.textContent=ar(sec.title); app.appendChild(h);
+  sec.items.forEach(function(it){
+    qn++; var q=qn;
+    var card=document.createElement('div'); card.className='card'; card.id='q'+q; card.setAttribute('data-sym',['=','÷','×','π','+','√','−','٪'][q%8]);
+    var html='<div class="head"><span class="num-badge">'+ar(''+q)+'</span><span class="src">'+ar(it.src)+'</span><span class="done-mark">✓ أنجزتِها</span></div><div class="stmt">'+ar(it.stmt)+'</div>';
+    it.parts.forEach(function(p,pi){
+      total++; p.id='q'+q+'p'+pi;
+      var lab = p.label?'<span class="plabel">'+ar(p.label)+' </span>':'';
+      var body='<div class="part" data-id="'+p.id+'">'+lab+(p.prompt?'<span>'+ar(p.prompt)+'</span>':'');
+      if(p.kind==='eq'||p.kind==='text'){
+        body+='<div class="row"><button class="b-full" data-act="rev">أظهري الإجابة</button></div>';
+        body+='<div class="reveal">'+ar(p.show)+(p.note?'<div class="note">'+ar(p.note)+'</div>':'')+'<div class="row"><span>هل كانت إجابتك مطابقة؟</span><button class="b-yes" data-act="yes">نعم</button><button class="b-no" data-act="no">أحتاج مراجعة</button></div></div>';
+      }else if(p.kind==='choice'){
+        body+='<div class="choices">'+p.options.map(function(o,i){return '<button class="choice" data-act="pick" data-i="'+i+'">'+ar(o)+'</button>'}).join('')+'</div>';
+        body+='<div class="msg"></div>';
+        body+='<div class="row"><button class="b-show" data-act="full">اعرضي خطوات الحل</button><button class="b-hint" data-act="hint">تلميح (خطوة واحدة)</button></div><ol class="steps"></ol><div class="final" style="display:none"></div>';
+      }else{
+        body+='<div class="row"><input class="ans" inputmode="decimal" dir="rtl" autocomplete="off" aria-label="إجابتك"><span class="unit">'+ar(p.unit||'')+'</span><button class="b-check" data-act="check">تحقق</button></div><div class="msg"></div>';
+        body+='<div class="row"><button class="b-show" data-act="full">اعرضي خطوات الحل</button><button class="b-hint" data-act="hint">تلميح (خطوة واحدة)</button></div><ol class="steps"></ol><div class="final" style="display:none"></div>';
+      }
+      body+='</div>';
+      html+=body;
+    });
+    card.innerHTML=html; app.appendChild(card);
+  });
+});
+
+function partById(id){
+  for(var s=0;s<SECTIONS.length;s++)for(var i=0;i<SECTIONS[s].items.length;i++)for(var p=0;p<SECTIONS[s].items[i].parts.length;p++){
+    if(SECTIONS[s].items[i].parts[p].id===id) return SECTIONS[s].items[i].parts[p];
+  } return null;
+}
+function itemOfPart(el){return el.closest('.card')}
+function refresh(){
+  var n=0, cards=document.querySelectorAll('.card');
+  cards.forEach(function(c){
+    var ps=c.querySelectorAll('.part'), all=true;
+    ps.forEach(function(p){ if(!state[p.getAttribute('data-id')]) all=false });
+    c.classList.toggle('done',all); if(all) n++;
+  });
+  document.getElementById('pcount').textContent=ar('أنجزتِ '+n+' من '+cards.length+' مسألة');
+  document.getElementById('bar').style.width=(cards.length? (100*n/cards.length):0)+'%';
+}
+function markDone(id){ state[id]=true; save(); refresh(); }
+function showMsg(partEl,ok,text){
+  var m=partEl.querySelector('.msg'); if(!m) return; m.className='msg '+(ok?'ok':'no'); m.textContent=ar(text);
+}
+function revealStep(partEl,p,all){
+  var ol=partEl.querySelector('.steps'); var shown=ol.children.length;
+  var upto = all? p.steps.length : Math.min(shown+1,p.steps.length);
+  for(var i=shown;i<upto;i++){ var li=document.createElement('li'); li.innerHTML=ar(p.steps[i]); ol.appendChild(li); }
+  if(all || ol.children.length===p.steps.length){
+    var f=partEl.querySelector('.final'); if(f){ f.style.display='block'; f.innerHTML=ar(p.final||''); }
+  }
+}
+app.addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b) return;
+  var act=b.getAttribute('data-act'); var partEl=b.closest('.part'); if(!partEl) return;
+  var p=partById(partEl.getAttribute('data-id'));
+  if(act==='rev'){ partEl.querySelector('.reveal').classList.add('show'); b.style.display='none'; }
+  else if(act==='yes'){ markDone(p.id); b.parentNode.innerHTML='<span class="final">أحسنتِ ✓</span>'; }
+  else if(act==='no'){ b.parentNode.innerHTML='<span class="note">لا بأس، راجعي المعادلة وقارنيها بخطوات المسألة ثم تابعي.</span>'; }
+  else if(act==='hint'){ revealStep(partEl,p,false); }
+  else if(act==='full'){ revealStep(partEl,p,true); }
+  else if(act==='check'){
+    var inp=partEl.querySelector('input.ans'); var ok=checkPart(p,inp.value);
+    if(!inp.value.trim()){ showMsg(partEl,false,'اكتبي إجابتك أولًا.'); return; }
+    if(ok){ showMsg(partEl,true,'إجابة صحيحة، أحسنتِ! هذه خطوات الحل لتقارنيها بحلّك:'); markDone(p.id); revealStep(partEl,p,true); }
+    else showMsg(partEl,false,'ليست صحيحة بعد. راجعي خطواتك أو استعيني بتلميح.');
+  }
+  else if(act==='pick'){
+    var i=+b.getAttribute('data-i'); var ch=partEl.querySelectorAll('.choice');
+    ch.forEach(function(c){c.classList.remove('sel','right','wrong')});
+    if(i===p.correct){ b.classList.add('right'); showMsg(partEl,true,'إجابة صحيحة، أحسنتِ! هذه خطوات الحل لتقارنيها بحلّك:'); markDone(p.id); revealStep(partEl,p,true); }
+    else { b.classList.add('wrong'); showMsg(partEl,false,'ليست صحيحة. جرّبي خيارًا آخر أو استعيني بتلميح.'); }
+  }
+});
+document.getElementById('reset').addEventListener('click',function(){
+  var rb=this;
+  if(rb.getAttribute('data-sure')){ state={}; save(); location.reload(); return; }
+  rb.setAttribute('data-sure','1'); rb.textContent='اضغطي مرة ثانية للتأكيد';
+  setTimeout(function(){ rb.removeAttribute('data-sure'); rb.textContent='مسح تقدمي'; },4000);
+});
+refresh();
+</script>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+/* ---- ink engine: strokes stored in logical coords, drawn smooth, incremental while writing ---- */
+function Ink(cv,off){
+  var ctx=cv.getContext('2d'), strokes=[], cur=null, dpr=1, lm=null;
+  function size(w,h){ dpr=Math.min(window.devicePixelRatio||1,2); cv.width=Math.max(1,Math.round(w*dpr)); cv.height=Math.max(1,Math.round(h*dpr)); cv.style.width=w+'px'; cv.style.height=h+'px'; redraw(); }
+  function setup(s){ ctx.setTransform(dpr,0,0,dpr,0,0); ctx.globalCompositeOperation=s.e?'destination-out':'source-over'; ctx.strokeStyle=s.c; ctx.fillStyle=s.c; ctx.lineWidth=s.w; ctx.lineCap='round'; ctx.lineJoin='round'; }
+  function draw(s){
+    var o=off(), p=s.p; if(!p.length) return; ctx.save(); setup(s);
+    if(p.length===1){ ctx.beginPath(); ctx.arc(p[0][0]-o[0],p[0][1]-o[1],s.w/2,0,6.2832); ctx.fill(); }
+    else{
+      ctx.beginPath(); ctx.moveTo(p[0][0]-o[0],p[0][1]-o[1]);
+      for(var i=1;i<p.length-1;i++){ ctx.quadraticCurveTo(p[i][0]-o[0],p[i][1]-o[1],(p[i][0]+p[i+1][0])/2-o[0],(p[i][1]+p[i+1][1])/2-o[1]); }
+      var l=p[p.length-1]; ctx.lineTo(l[0]-o[0],l[1]-o[1]); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function redraw(){ ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); for(var i=0;i<strokes.length;i++) draw(strokes[i]); if(cur) draw(cur); }
+  var pend=false; function soon(){ if(pend) return; pend=true; requestAnimationFrame(function(){ pend=false; redraw(); }); }
+  function begin(x,y,c,w,e){ var o=off(); cur={c:c,w:w,e:e,p:[[x+o[0],y+o[1]]]}; lm=null; ctx.save(); setup(cur); ctx.beginPath(); ctx.arc(x,y,w/2,0,6.2832); ctx.fill(); ctx.restore(); }
+  function add(x,y){
+    if(!cur) return; var o=off(), p=cur.p, q=[x+o[0],y+o[1]], last=p[p.length-1];
+    if(Math.abs(q[0]-last[0])+Math.abs(q[1]-last[1])<1.2) return;
+    p.push(q); var n=p.length;
+    var a=p[n-2], mid=[(a[0]+q[0])/2,(a[1]+q[1])/2];
+    ctx.save(); setup(cur); ctx.beginPath();
+    var st=lm||p[0]; ctx.moveTo(st[0]-o[0],st[1]-o[1]); ctx.quadraticCurveTo(a[0]-o[0],a[1]-o[1],mid[0]-o[0],mid[1]-o[1]); ctx.stroke(); ctx.restore();
+    lm=mid;
+  }
+  function end(){ if(!cur) return; if(cur.p.length>1){ var o=off(),l=cur.p[cur.p.length-1],st=lm||cur.p[0]; ctx.save(); setup(cur); ctx.beginPath(); ctx.moveTo(st[0]-o[0],st[1]-o[1]); ctx.lineTo(l[0]-o[0],l[1]-o[1]); ctx.stroke(); ctx.restore(); } strokes.push(cur); cur=null; lm=null; }
+  return {size:size,redraw:redraw,soon:soon,begin:begin,add:add,end:end,undo:function(){strokes.pop();redraw()},clear:function(){strokes=[];cur=null;redraw()},count:function(){return strokes.length}};
+}
+function bindDraw(cv,ink,get){
+  var down=false;
+  cv.addEventListener('pointerdown',function(e){ if(e.pointerType==='touch') return; if(e.pointerType==='mouse'&&e.button!==0) return; down=true; try{cv.setPointerCapture(e.pointerId)}catch(_){} var r=cv.getBoundingClientRect(),g=get(); ink.begin(e.clientX-r.left,e.clientY-r.top,g.c,g.w,g.e); e.preventDefault(); });
+  cv.addEventListener('pointermove',function(e){ if(!down) return; var r=cv.getBoundingClientRect(), ev=(e.getCoalescedEvents&&e.getCoalescedEvents())||[]; if(!ev.length) ev=[e]; for(var i=0;i<ev.length;i++) ink.add(ev[i].clientX-r.left,ev[i].clientY-r.top); e.preventDefault(); });
+  function up(){ if(!down) return; down=false; ink.end(); }
+  cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up); cv.addEventListener('lostpointercapture',up);
+}
+function colorsBar(root,state,eraseBtn){
+  root.querySelectorAll('.sw').forEach(function(b){ b.addEventListener('click',function(){ state.c=b.getAttribute('data-c'); state.e=false; root.querySelectorAll('.sw').forEach(function(x){x.setAttribute('aria-pressed',x===b)}); eraseBtn.setAttribute('aria-pressed','false'); }); });
+  eraseBtn.addEventListener('click',function(){ state.e=!state.e; eraseBtn.setAttribute('aria-pressed',state.e); if(state.e) root.querySelectorAll('.sw').forEach(function(x){x.setAttribute('aria-pressed','false')}); else { var f=root.querySelector('.sw[data-c="'+state.c+'"]'); if(f) f.setAttribute('aria-pressed','true'); } });
+}
+
+/* ---- pen on the page itself ---- */
+var cv=$('ink'), pageInk=Ink(cv,function(){return [window.pageXOffset,window.pageYOffset]});
+var penState={c:'#1d2433',e:false}, penOn=false;
+function fit(){ pageInk.size(window.innerWidth,window.innerHeight); }
+fit(); addEventListener('resize',fit); addEventListener('scroll',function(){pageInk.soon()},{passive:true});
+
+(function(){
+  var down=false,id=null,tgt=null;
+  function skip(t){ return t.closest&&t.closest('button,input,select,textarea,a,.tool,.dock,.penbar'); }
+  function pt(e){ return [e.clientX,e.clientY]; }
+  window.addEventListener('pointerdown',function(e){
+    var ok=e.pointerType==='pen'||(e.pointerType==='mouse'&&e.button===0&&penOn);
+    if(!ok||skip(e.target)) return;
+    down=true; id=e.pointerId; tgt=e.target; try{tgt.setPointerCapture(id)}catch(_){}
+    pageInk.begin(e.clientX,e.clientY,penState.c,penState.e?30:3.4,penState.e); e.preventDefault();
+  },true);
+  window.addEventListener('pointermove',function(e){
+    if(!down||e.pointerId!==id) return;
+    var ev=(e.getCoalescedEvents&&e.getCoalescedEvents())||[]; if(!ev.length) ev=[e];
+    for(var i=0;i<ev.length;i++) pageInk.add(ev[i].clientX,ev[i].clientY); e.preventDefault();
+  },true);
+  function up(e){ if(!down||(e&&e.pointerId!==id)) return; down=false; pageInk.end(); }
+  window.addEventListener('pointerup',up,true); window.addEventListener('pointercancel',up,true);
+  /* Apple Pencil must not scroll the page: finger scrolls, stylus writes */
+  window.addEventListener('touchstart',function(e){ var t=e.touches[e.touches.length-1]; if(t&&t.touchType==='stylus'&&!skip(e.target)) e.preventDefault(); },{passive:false,capture:true});
+  window.addEventListener('touchmove',function(e){ var t=e.touches[0]; if(down&&t&&t.touchType==='stylus') e.preventDefault(); },{passive:false,capture:true});
+  document.addEventListener('selectstart',function(e){ if(down) e.preventDefault(); });
+})();
+colorsBar($('penbar'),penState,$('pErase'));
+$('pUndo').addEventListener('click',function(){pageInk.undo()});
+$('pClear').addEventListener('click',function(){pageInk.clear()});
+function setPen(v){ penOn=v; $('penbar').classList.toggle('show',v); $('tPen').setAttribute('aria-pressed',v); $('tPen').textContent=v?'أدوات القلم':'القلم'; }
+$('tPen').addEventListener('click',function(){setPen(!penOn)});
+setPen(true);
+
+/* ---- drag helper ---- */
+function place(el,x,y){ var w=el.offsetWidth,h=el.offsetHeight; x=Math.min(Math.max(4,x),Math.max(4,innerWidth-w-4)); y=Math.min(Math.max(4,y),Math.max(4,innerHeight-h-4)); el.style.left=x+'px'; el.style.top=y+'px'; return [x,y]; }
+function dragger(el,key){
+  var hd=el.querySelector('header'), d=false, sx,sy,ox,oy;
+  hd.addEventListener('pointerdown',function(e){ if(e.target.closest('button')) return; d=true; hd.setPointerCapture(e.pointerId); sx=e.clientX; sy=e.clientY; ox=el.offsetLeft; oy=el.offsetTop; });
+  hd.addEventListener('pointermove',function(e){ if(d) place(el,ox+e.clientX-sx,oy+e.clientY-sy); });
+  function end(){ if(!d) return; d=false; try{localStorage.setItem(key,JSON.stringify([el.offsetLeft,el.offsetTop]))}catch(_){} }
+  hd.addEventListener('pointerup',end); hd.addEventListener('pointercancel',end);
+}
+function saved(key){ try{return JSON.parse(localStorage.getItem(key)||'null')}catch(_){return null} }
+function toggleTool(el,btn,defPos){ var on=!el.classList.contains('show'); el.classList.toggle('show',on); btn.setAttribute('aria-pressed',on); if(on){ var p=saved(btn.id+'_pos')||defPos(); place(el,p[0],p[1]); } }
+
+/* ---- side whiteboard ---- */
+var B=$('board'), bcv=$('bcv'), bstate={c:'#1d2433',e:false}, boardInk=Ink(bcv,function(){return [0,0]});
+bindDraw(bcv,boardInk,function(){return {c:bstate.c,w:bstate.e?28:3.4,e:bstate.e}});
+colorsBar(B.querySelector('.bbar'),bstate,B.querySelector('[data-e]'));
+B.querySelector('[data-u]').addEventListener('click',function(){boardInk.undo()});
+B.querySelector('[data-cl]').addEventListener('click',function(){boardInk.clear()});
+var bw=B.querySelector('.bw');
+if(window.ResizeObserver) new ResizeObserver(function(){ var w=bw.clientWidth,h=bw.clientHeight; if(w&&h) boardInk.size(w,h); }).observe(bw);
+dragger(B,'tBoard_pos');
+$('tBoard').addEventListener('click',function(){ toggleTool(B,$('tBoard'),function(){return [12,70]}); });
+(function(){ var rz=B.querySelector('.rz'),d=false,sx,sy,w0,h0,x0;
+  rz.addEventListener('pointerdown',function(e){ d=true; rz.setPointerCapture(e.pointerId); sx=e.clientX; sy=e.clientY; w0=B.offsetWidth; h0=B.offsetHeight; x0=B.offsetLeft; e.preventDefault(); });
+  rz.addEventListener('pointermove',function(e){ if(!d) return; var nw=Math.max(240,w0-(e.clientX-sx)), nh=Math.max(220,h0+(e.clientY-sy)); B.style.width=nw+'px'; B.style.height=nh+'px'; B.style.left=(x0+(w0-nw))+'px'; });
+  rz.addEventListener('pointerup',function(){d=false}); rz.addEventListener('pointercancel',function(){d=false}); })();
+B.querySelector('[data-close]').addEventListener('click',function(){ B.classList.remove('show'); $('tBoard').setAttribute('aria-pressed','false'); });
+
+/* ---- calculator (Arabic decimal separator ٫) ---- */
+var C=$('calc'); dragger(C,'tCalc_pos');
+$('tCalc').addEventListener('click',function(){ toggleTool(C,$('tCalc'),function(){return [Math.max(8,innerWidth-310),Math.max(8,innerHeight-C.offsetHeight-130)]}); });
+C.querySelector('[data-close]').addEventListener('click',function(){ C.classList.remove('show'); $('tCalc').setAttribute('aria-pressed','false'); });
+var cx='', justEq=false, SY={'*':'×','/':'÷','-':'−'};
+function arD(t){ return t.replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]}).replace(/\./g,'<span class="dec">٫</span>'); }
+function showX(t){ return arD(t.split('').map(function(c){return SY[c]||c}).join('')); }
+function evalExpr(str){ var i=0; function pk(){return str[i]}
+  function num(){ if(pk()==='('){i++;var v=add();if(pk()===')')i++;return v} if(pk()==='-'){i++;return -num()} var j=i; while(i<str.length&&/[0-9.]/.test(str[i]))i++; if(j===i) throw 0; return parseFloat(str.slice(j,i)); }
+  function mul(){ var v=num(); while(pk()==='*'||pk()==='/'){ var o=str[i++],w=num(); v=o==='*'?v*w:v/w } return v }
+  function add(){ var v=mul(); while(pk()==='+'||pk()==='-'){ var o=str[i++],w=mul(); v=o==='+'?v+w:v-w } return v }
+  var r=add(); if(i<str.length) throw 0; return r; }
+function fmt(v){ if(!isFinite(v)) return '؟'; return arD(String(Math.round(v*1e8)/1e8).replace('-','−')); }
+function upd(){ $('cEx').innerHTML=showX(cx); try{ $('cRs').innerHTML=cx?fmt(evalExpr(cx)):'٠'; }catch(e){} }
+function press(k){
+  if(k==='C'){ cx=''; justEq=false; $('cEx').innerHTML=''; $('cRs').textContent='٠'; return }
+  if(k==='B'){ cx=cx.slice(0,-1); justEq=false; upd(); return }
+  if(k==='='){ try{ var v=evalExpr(cx); $('cEx').innerHTML=showX(cx)+' ='; $('cRs').innerHTML=fmt(v); cx=isFinite(v)?String(Math.round(v*1e8)/1e8):''; justEq=true; }catch(e){ $('cRs').textContent='؟' } return }
+  if(k==='('){ var o=(cx.match(/\(/g)||[]).length, c=(cx.match(/\)/g)||[]).length; k=(o>c&&/[0-9)]$/.test(cx))?')':'('; }
+  if(justEq&&/[0-9.]/.test(k[0])) cx=''; justEq=false;
+  if(/[+\-*\/]/.test(k)&&/[+\-*\/]$/.test(cx)&&k!=='-') cx=cx.slice(0,-1);
+  cx+=k; upd();
+}
+$('ckeys').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) press(b.getAttribute('data-k')); });
+addEventListener('resize',function(){ [B,C].forEach(function(t){ if(t.classList.contains('show')) place(t,t.offsetLeft,t.offsetTop); }); });
+})();
+</script>
+</body>
+</html>
