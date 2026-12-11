@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المسائل اللفظية — الفصل الثالث: الدوال الخطية</title>
+<meta name="claude:search" content="صفحة تفاعلية بالعربية لحل المسائل اللفظية من واقع الحياة في الفصل الثالث (الدوال الخطية) للصف الثاني المتوسط. تحتوي على حقل إجابة وتحقق فوري وتلميحات خطوة خطوة والحل كاملًا، وشريط تقدم، مع قلم وسبورة وحاسبة قابلة للسحب.">
+<style>
+:root{
+  --bg:#f6f5fc; --card:#ffffff; --ink:#1e1b3a; --muted:#5f5a7a; --line:#dcd8ee;
+  --brand:#4338ca; --brand-soft:#eceafd; --ok:#1b7f4d; --ok-soft:#e5f5ec; --bad:#b3261e; --bad-soft:#fdecea; --warn:#8a5a00; --warn-soft:#fff4dc;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,#312e81,#4338ca 55%,#7c3aed);color:#fff;padding:24px 16px 20px;position:relative;overflow:hidden}
+header .wrap{max-width:780px;margin:auto;position:relative;z-index:1}
+header h1{margin:0 0 4px;font-size:22px;line-height:1.5}
+header p{margin:0;opacity:.92;font-size:15px}
+.progress{margin-top:12px;background:rgba(255,255,255,.22);border-radius:6px;height:12px;overflow:hidden}
+.progress>div{height:100%;width:0;background:#fcd34d;transition:width .4s}
+.pcount{margin-top:6px;font-size:14px}
+main{max-width:780px;margin:auto;padding:14px 12px 110px}
+h2.sec{margin:28px 0 12px;font-size:18px;color:var(--brand);background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--brand);border-radius:10px;padding:6px 14px;display:block;width:fit-content;max-width:100%}
+.card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--brand);border-radius:14px;padding:14px 16px 12px;margin:0 0 14px;box-shadow:0 2px 6px rgba(40,30,100,.06)}
+.head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.num-badge{background:var(--brand);color:#fff;border-radius:8px;min-width:30px;text-align:center;padding:0 10px;font-weight:700;font-size:15px}
+.src{background:var(--brand-soft);color:var(--brand);border-radius:8px;padding:0 8px;font-size:13px}
+.done-mark{margin-right:auto;color:var(--ok);font-weight:700;display:none}
+.card.done .done-mark{display:inline}
+.stmt{font-size:18px;margin:4px 0 8px}
+.stmt b.k{color:var(--brand)}
+.part{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}
+.part:first-of-type{border-top:0;margin-top:2px;padding-top:2px}
+.plabel{font-weight:700}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+input.ans{font:inherit;font-size:18px;padding:6px 10px;border:1.5px solid #b9b3da;border-radius:10px;width:170px;max-width:100%;direction:rtl;background:#fff}
+input.ans:focus{outline:2px solid #b8b2f0;border-color:var(--brand)}
+.unit{color:var(--muted)}
+button{font:inherit;font-size:15px;border:0;border-radius:10px;padding:6px 14px;cursor:pointer}
+.b-check{background:var(--brand);color:#fff}
+.b-hint{background:var(--warn-soft);color:var(--warn)}
+.b-full{background:#eef0f5;color:#333}
+.b-yes{background:var(--ok-soft);color:var(--ok)}
+.b-no{background:var(--bad-soft);color:var(--bad)}
+.b-show{background:var(--brand);color:#fff;font-weight:700;padding:8px 18px}
+.msg{margin:6px 0;padding:6px 10px;border-radius:10px;display:none;font-size:16px}
+.msg.ok{display:block;background:var(--ok-soft);color:var(--ok)}
+.msg.no{display:block;background:var(--bad-soft);color:var(--bad)}
+.steps{margin:8px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps:not(:empty)::before{content:"خطوات الحل";display:block;font-weight:700;color:var(--brand);margin-bottom:2px}
+.steps li{counter-increment:s;background:#fbfaff;border:1px solid var(--line);border-radius:10px;padding:6px 38px 6px 10px;margin:6px 0;position:relative}
+.steps li::before{content:counter(s,arabic-indic);position:absolute;right:8px;top:6px;background:var(--brand);color:#fff;border-radius:6px;width:22px;height:22px;text-align:center;line-height:22px;font-size:13px}
+.final{background:var(--ok-soft);color:var(--ok);border-radius:10px;padding:6px 10px;margin-top:6px;font-weight:700}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.choice{background:#fff;border:1.5px solid #b9b3da;text-align:right;padding:8px 12px;border-radius:10px;font-size:17px}
+.choice.right{border-color:var(--ok);background:var(--ok-soft)}
+.choice.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.reveal{background:#f9f8fe;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0;display:none}
+.reveal.show{display:block}
+.eq{direction:rtl;unicode-bidi:isolate;display:inline-block;font-size:19px;padding:0 4px;white-space:nowrap}
+.eqline{text-align:center;margin:4px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.25}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
+.fr>span:last-child{padding:0 4px}
+table.t{border-collapse:collapse;margin:8px auto;font-size:16px}
+table.t th,table.t td{border:1px solid #b9b3da;padding:4px 10px;text-align:center}
+table.t th{background:var(--brand-soft)}
+.note{font-size:14px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px}
+.reset{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);font-size:13px;padding:2px 10px;margin-top:8px}
+.nd{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.dec{font-style:normal}
+/* tools */
+#ink{position:fixed;left:0;top:0;z-index:40;pointer-events:none;touch-action:none}
+.dock{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:70;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:96vw}
+.dock button{background:#2a2550;color:#fff;border-radius:999px;padding:9px 16px;font-weight:700;box-shadow:0 6px 16px -6px rgba(30,20,80,.5);min-height:44px}
+.dock button[aria-pressed=true]{background:var(--brand)}
+.penbar{position:fixed;bottom:64px;left:50%;transform:translateX(-50%);z-index:70;display:none;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;box-shadow:0 6px 16px -8px rgba(30,20,80,.4);max-width:96vw;flex-wrap:wrap;justify-content:center}
+.penbar.show{display:flex}
+.sw{width:30px;height:30px;border-radius:50%;border:3px solid transparent;padding:0;min-height:0}
+.sw[aria-pressed=true]{border-color:#2a2550;box-shadow:0 0 0 2px #fff inset}
+.pb{background:#eeedf6;color:#2a2550;padding:5px 12px;min-height:34px}
+.pb[aria-pressed=true]{background:#2a2550;color:#fff}
+.tool{position:fixed;z-index:60;background:#fff;border:2px solid var(--line);border-radius:16px;box-shadow:0 18px 40px -16px rgba(30,20,80,.5);display:none;flex-direction:column;overflow:hidden}
+.tool.show{display:flex}
+.tool header{background:var(--brand-soft);color:var(--ink);padding:4px 6px 4px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:move;touch-action:none;user-select:none;font-size:15px;position:static;overflow:visible}
+.tool header .x{background:transparent;font-size:22px;padding:0 10px;min-height:36px;color:var(--ink)}
+.tool header small{color:var(--muted);font-size:12px}
+#board{width:min(440px,92vw);height:min(520px,66vh);min-width:240px;min-height:220px}
+#board .bbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 8px;border-bottom:1px solid var(--line)}
+#board .bw{flex:1;position:relative;background:#fff;background-image:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(67,56,202,.08) 31px 32px)}
+#bcv{position:absolute;inset:0;touch-action:none;cursor:crosshair}
+#board .rz{position:absolute;bottom:0;left:0;width:26px;height:26px;cursor:nesw-resize;touch-action:none;background:linear-gradient(45deg,transparent 50%,#9d98c4 50% 56%,transparent 56% 70%,#9d98c4 70% 76%,transparent 76%)}
+#calc{width:290px;max-width:92vw}
+#calc .body{padding:8px 10px 10px}
+.cscreen{background:#f3f2fb;border-radius:12px;padding:6px 12px;direction:ltr;text-align:left;min-height:74px;display:flex;flex-direction:column;justify-content:flex-end;unicode-bidi:bidi-override}
+.cscreen .cx{color:var(--muted);min-height:22px;font-size:16px;word-break:break-all;line-height:1.4}
+.cscreen .rs{font-size:30px;font-weight:700;word-break:break-all;line-height:1.3}
+.ckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px;direction:ltr}
+.ckeys button{background:#fff;border:1.5px solid var(--line);font-size:20px;font-weight:700;min-height:46px;padding:0}
+.ckeys .op{background:var(--brand-soft);border-color:var(--brand-soft)}
+.ckeys .eqk{background:var(--brand);border-color:var(--brand);color:#fff}
+.ckeys .clr{background:#fdeee2;border-color:#fdeee2;color:#8a4b12}
+@media(max-width:520px){.dock{gap:4px;flex-wrap:nowrap}.dock button{padding:8px 12px;font-size:14px;min-height:40px;white-space:nowrap}.penbar{gap:5px;padding:5px 8px;flex-wrap:nowrap;bottom:58px}.sw{width:26px;height:26px}.pb{padding:3px 8px;font-size:13px;min-height:30px;white-space:nowrap}}
+@media print{#ink,.dock,.penbar,.tool{display:none!important}}
+/* decor: chapter theme (indigo) */
+header .sym{position:absolute;color:#fff;opacity:.12;font-weight:700;line-height:1;pointer-events:none;user-select:none;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+.card::after{content:attr(data-sym);position:absolute;left:12px;bottom:-10px;font-size:70px;font-weight:700;line-height:1;color:var(--brand);opacity:.07;pointer-events:none;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+h2.sec::before{content:attr(data-sym);display:inline-block;margin-left:8px;background:var(--brand);color:#fff;border-radius:6px;min-width:30px;text-align:center;font-weight:700;padding:0 6px;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+</style>
+</head>
+<body>
+<header><span class="sym" aria-hidden="true" style="top:10%;left:8%;font-size:64px">∥</span><span class="sym" aria-hidden="true" style="top:28%;left:60%;font-size:54px">⊥</span><span class="sym" aria-hidden="true" style="top:55%;left:10%;font-size:66px">y</span><span class="sym" aria-hidden="true" style="top:14%;left:42%;font-size:52px">∆</span><span class="sym" aria-hidden="true" style="top:68%;left:78%;font-size:62px">∞</span><span class="sym" aria-hidden="true" style="top:76%;left:26%;font-size:56px">x</span><span class="sym" aria-hidden="true" style="top:38%;left:90%;font-size:58px">≈</span><div class="wrap">
+  <h1>المسائل اللفظية — الفصل الثالث: الدوال الخطية</h1>
+  <p>مسائل من واقع الحياة. حلّي كل مسألة بنفسك أولًا، ثم تحققي من إجابتك. إذا احتجتِ فاستعيني بالتلميحات خطوة خطوة.</p>
+  <div class="progress"><div id="bar"></div></div>
+  <div class="pcount" id="pcount"></div>
+  <button class="reset" id="reset">مسح تقدمي</button>
+</div></header>
+<main id="app"></main>
+<footer>مسائل من واقع الحياة، والحلول مبنية على خطوات الحل في الدرس.</footer>
+
+<canvas id="ink" aria-hidden="true"></canvas>
+<div class="penbar" id="penbar" role="toolbar" aria-label="أدوات القلم">
+  <button class="sw" data-c="#1e1b3a" style="background:#1e1b3a" aria-label="أسود" aria-pressed="true"></button>
+  <button class="sw" data-c="#b3261e" style="background:#b3261e" aria-label="أحمر" aria-pressed="false"></button>
+  <button class="sw" data-c="#1f5fbf" style="background:#1f5fbf" aria-label="أزرق" aria-pressed="false"></button>
+  <button class="sw" data-c="#1b7f4d" style="background:#1b7f4d" aria-label="أخضر" aria-pressed="false"></button>
+  <button class="pb" id="pErase" aria-pressed="false">ممحاة</button>
+  <button class="pb" id="pUndo">تراجع</button>
+  <button class="pb" id="pClear">مسح الكتابة</button>
+</div>
+<section class="tool" id="board" aria-label="السبورة">
+  <header><span>السبورة <small>· اسحبي من هنا</small></span><button class="x" data-close aria-label="إغلاق">×</button></header>
+  <div class="bbar">
+    <button class="sw" data-c="#1e1b3a" style="background:#1e1b3a" aria-label="أسود" aria-pressed="true"></button>
+    <button class="sw" data-c="#b3261e" style="background:#b3261e" aria-label="أحمر" aria-pressed="false"></button>
+    <button class="sw" data-c="#1f5fbf" style="background:#1f5fbf" aria-label="أزرق" aria-pressed="false"></button>
+    <button class="sw" data-c="#1b7f4d" style="background:#1b7f4d" aria-label="أخضر" aria-pressed="false"></button>
+    <button class="pb" data-e aria-pressed="false">ممحاة</button><button class="pb" data-u>تراجع</button><button class="pb" data-cl>مسح</button>
+  </div>
+  <div class="bw"><canvas id="bcv"></canvas><div class="rz" aria-label="تغيير الحجم"></div></div>
+</section>
+<section class="tool" id="calc" aria-label="الحاسبة">
+  <header><span>الحاسبة <small>· اسحبي من هنا</small></span><button class="x" data-close aria-label="إغلاق">×</button></header>
+  <div class="body">
+    <div class="cscreen" aria-live="polite"><div class="cx" id="cEx"></div><div class="rs" id="cRs">٠</div></div>
+    <div class="ckeys" id="ckeys">
+      <button class="clr" data-k="C">C</button><button class="clr" data-k="B">⌫</button><button class="op" data-k="(">( )</button><button class="op" data-k="/">÷</button>
+      <button data-k="7">٧</button><button data-k="8">٨</button><button data-k="9">٩</button><button class="op" data-k="*">×</button>
+      <button data-k="4">٤</button><button data-k="5">٥</button><button data-k="6">٦</button><button class="op" data-k="-">−</button>
+      <button data-k="1">١</button><button data-k="2">٢</button><button data-k="3">٣</button><button class="op" data-k="+">+</button>
+      <button data-k="0">٠</button><button data-k="."><span class="dec">٫</span></button><button data-k="00">٠٠</button><button class="eqk" data-k="=">=</button>
+    </div>
+  </div>
+</section>
+<nav class="dock" aria-label="الأدوات">
+  <button id="tPen" aria-pressed="false">القلم</button>
+  <button id="tBoard" aria-pressed="false">السبورة</button>
+  <button id="tCalc" aria-pressed="false">الحاسبة</button>
+</nav>
+
+<script>
+/* ---------- helpers ---------- */
+var AR = '٠١٢٣٤٥٦٧٨٩';
+function ar(s){
+  return s.split(/(<[^>]*>)/).map(function(p){
+    if(p.charAt(0)==='<') return p;
+    p = p.replace(/%/g,'٪');
+    p = p.replace(/([0-9٠-٩]+)\.([0-9٠-٩]+)/g,'<span class="nd">$1‎<span class="dec">٫</span>‎$2</span>');
+    return p.replace(/[0-9]/g,function(d){return AR[+d]});
+  }).join('');
+}
+function fr(a,b){return '<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>'}
+function E(s){return '<span class="eq" dir="rtl">'+s+'</span>'}
+function EL(s){return '<div class="eqline">'+E(s)+'</div>'}
+
+/* ---------- data: مسائل من واقع الحياة (الفصل الثالث) ---------- */
+var SECTIONS = [
+{ title:'تأكد — مسائل لفظية', items:[
+
+ { src:'من واقع الحياة', stmt:'<b class="k">خزان الماء:</b> يحتوي خزان في مزرعة على 200 لتر من الماء، ويُسحب منه 8 لترات كل دقيقة. تمثل الدالة ح = 200 − 8د كمية الماء المتبقية في الخزان بعد د دقيقة.',
+   parts:[
+    {kind:'num', prompt:'ما المقطع الصادي للدالة، وما معناه في هذا السياق؟ اكتبي القيمة فقط.', ans:[200], unit:'لتر',
+     steps:['المقطع الصادي هو قيمة ح عندما د = 0','ح = 200 − 8 × 0 = 200 لتر'],
+     final:'المقطع الصادي هو 200، وهو كمية الماء في الخزان في بداية السحب.'},
+    {kind:'num', prompt:'ما معدل التغير (الميل) بالنسبة إلى الزمن؟ اكتبي القيمة مع الإشارة.', ans:[-8], unit:'لتر/دقيقة',
+     steps:['معامل د في الدالة هو 8−','الميل = 8− أي أن الكمية تنقص 8 لترات في كل دقيقة'],
+     final:'معدل التغير هو 8−، أي نقصان 8 لترات في الدقيقة.'}
+   ]},
+
+ { src:'من واقع الحياة', stmt:'<b class="k">اشتراك النادي:</b> تدفع سلمى 30 ريالًا اشتراكًا شهريًا ثابتًا في نادٍ رياضي، إضافةً إلى 5 ريالات عن كل حصة تدريب. تمثل المعادلة ج = 5 ح + 30 التكلفة الشهرية بالريال، حيث ح عدد الحصص.',
+   parts:[
+    {kind:'num', prompt:'ما تكلفتها الشهرية إذا حضرت 12 حصة؟', ans:[90], unit:'ريال',
+     steps:['ج = 5 × 12 + 30','ج = 60 + 30 = 90'],
+     final:'تكون تكلفتها الشهرية 90 ريالًا.'}
+   ]}
+]},
+
+{ title:'تدرب — مسائل لفظية', items:[
+
+ { src:'من واقع الحياة', stmt:'<b class="k">مبيعات المكتبة:</b> يزداد ربح المكتبة كلما زاد عدد الكتب المباعة في اليوم الواحد.',
+   parts:[
+    {kind:'choice', prompt:'حدّدي المتغير المستقل والمتغير التابع.', options:['المستقل: عدد الكتب المباعة، والتابع: الربح','المستقل: الربح، والتابع: عدد الكتب المباعة'], correct:0,
+     steps:['الربح يعتمد على عدد الكتب المباعة، لذلك هو المتغير التابع.'],
+     final:'المتغير المستقل: عدد الكتب المباعة، والمتغير التابع: الربح.'}
+   ]},
+
+ { src:'من واقع الحياة', stmt:'<b class="k">متابعو منصة قراءة:</b> كان عدد متابعي منصة قراءة 1200 متابع في عام 2020، وأصبح 1800 متابع في عام 2023. افترضي أن عدد المتابعين يتزايد بمعدل ثابت، وأن ن هو عدد المتابعين بعد ت سنة من عام 2020.',
+   parts:[
+    {kind:'num', prompt:'باستعمال نموذج خطي، ما عدد المتابعين المتوقع في عام 2026؟', ans:[2400], unit:'متابع',
+     steps:['معدل التغير = (1800 − 1200) ÷ (2023 − 2020) = 600 ÷ 3 = 200','المعادلة: ن = 200 ت + 1200','في عام 2026: ت = 2026 − 2020 = 6، إذن ن = 200 × 6 + 1200 = 2400'],
+     final:'يُتوقع أن يصل عدد المتابعين إلى 2400 متابع في عام 2026.'}
+   ]},
+
+ { src:'من واقع الحياة', stmt:'<b class="k">طريقان متعامدان:</b> يتقاطع طريق في مدينة مع طريق آخر بزاوية قائمة، وميل الطريق الأول هو '+fr('3','4')+'.',
+   parts:[
+    {kind:'choice', prompt:'ما ميل الطريق الثاني؟', options:[fr('4−','3'),fr('3','4'),fr('4','3'),fr('3−','4')], correct:0,
+     steps:['ميل المستقيم المتعامد = −1 ÷ ميل المستقيم الأول','= −1 ÷ '+fr('3','4')+' = '+fr('4−','3')],
+     final:'ميل الطريق الثاني هو '+fr('4−','3')+'.'}
+   ]}
+]},
+
+{ title:'تدريب على الاختبار — مسائل لفظية', items:[
+
+ { src:'من واقع الحياة', stmt:'<b class="k">شراء أقلام:</b> ثمن القلم الواحد 3 ريالات، وتشتري ن قلمًا. أي المعادلات تمثل الإجمالي ج بالريال؟',
+   parts:[
+    {kind:'choice', prompt:'', options:['ج = 3 ن','ج = ن + 3','ج = 3 + ن','ج = 3 ن + 3'], correct:0,
+     steps:['الإجمالي = عدد الأقلام × ثمن القلم','ج = 3 × ن'],
+     final:'المعادلة هي ج = 3 ن.'}
+   ]},
+
+ { src:'من واقع الحياة', stmt:'<b class="k">انخفاض السعر:</b> سعر جهاز إلكتروني 1500 ريال، وينخفض سعره 50 ريالًا كل شهر.',
+   parts:[
+    {kind:'num', prompt:'ما سعر الجهاز بعد 8 أشهر؟', ans:[1100], unit:'ريال',
+     steps:['السعر = 1500 − 50 × 8','= 1500 − 400 = 1100'],
+     final:'يصبح سعر الجهاز 1100 ريال بعد 8 أشهر.'}
+   ]}
+]},
+
+{ title:'مهارات التفكير العليا — مسائل لفظية', items:[
+
+ { src:'من واقع الحياة', stmt:'<b class="k">خزانان:</b> يحتوي الخزان A على 500 لتر ويُفرَّغ بمعدل 20 لترًا في الدقيقة، ويحتوي الخزان B على 300 لتر ويُفرَّغ بمعدل 10 لترات في الدقيقة.',
+   parts:[
+    {kind:'num', prompt:'بعد كم دقيقة يصبح حجم الماء في الخزانين متساويًا؟', ans:[20], unit:'دقيقة',
+     steps:['الخزان A: 500 − 20د، والخزان B: 300 − 10د','500 − 20د = 300 − 10د','200 = 10د ومنها د = 20'],
+     final:'يتساوى حجم الماء في الخزانين بعد 20 دقيقة.'}
+   ]},
+
+ { src:'من واقع الحياة', stmt:'<b class="k">المصعد:</b> يصعد مصعد من الطابق 4 عند الثانية 0، ويصل إلى الطابق 10 عند الثانية 2. قالت مريم: معدل صعود المصعد 3 طوابق في الثانية.',
+   parts:[
+    {kind:'choice', prompt:'أي العبارتين صحيحة؟', options:['صحيح، لأن معدل التغير = (10 − 4) ÷ (2 − 0) = 3','خطأ، لأن معدل التغير = 4 ÷ 2 = 2'], correct:0,
+     steps:['معدل التغير = التغير في الطابق ÷ التغير في الزمن','(10 − 4) ÷ (2 − 0) = 6 ÷ 2 = 3'],
+     final:'مريم محقة، فمعدل صعود المصعد 3 طوابق في الثانية.'}
+   ]}
+]},
+
+{ title:'اختبار منتصف الفصل — مسائل لفظية', items:[
+
+ { src:'من واقع الحياة', stmt:'<b class="k">فاتورة الهاتف:</b> يدفع أحمد 45 ريالًا اشتراكًا شهريًا ثابتًا، إضافةً إلى 0.5 ريال عن كل دقيقة مكالمة إضافية. تمثل المعادلة ج = 0.5 د + 45 قيمة الفاتورة بالريال، حيث د عدد الدقائق.',
+   parts:[
+    {kind:'num', prompt:'ما قيمة فاتورة أحمد إذا تحدث 200 دقيقة إضافية؟', ans:[145], unit:'ريال',
+     steps:['ج = 0.5 × 200 + 45','ج = 100 + 45 = 145'],
+     final:'قيمة الفاتورة 145 ريالًا.'}
+   ]},
+
+ { src:'من واقع الحياة', stmt:'<b class="k">رحلة بالسيارة:</b> تسير سيارة بسرعة ثابتة، فتقطع 120 كم في ساعتين. تمثل ف المسافة بالكيلومتر بعد ز ساعة.',
+   parts:[
+    {kind:'choice', prompt:'أي المعادلات تمثل العلاقة بين المسافة والزمن باستعمال النقطة (2، 120) والميل؟', options:['ف − 120 = 60 (ز − 2)','ف − 2 = 60 (ز − 120)','ف = 120 (ز − 2)','ف − 60 = 2 (ز − 120)'], correct:0,
+     steps:['الميل = 120 ÷ 2 = 60 كم في الساعة','صيغة النقطة والميل: ف − ف1 = م (ز − ز1)','ف − 120 = 60 (ز − 2)'],
+     final:'المعادلة هي ف − 120 = 60 (ز − 2).'}
+   ]}
+]},
+
+{ title:'اختبار الفصل — مسائل لفظية', items:[
+
+ { src:'من واقع الحياة', stmt:'<b class="k">مشروع التشجير:</b> بدأ مشروع تشجير بزراعة 50 شجرة، وتُزرع 12 شجرة إضافية كل شهر. تمثل الدالة ش = 12 ه + 50 عدد الأشجار بعد ه شهرًا.',
+   parts:[
+    {kind:'num', prompt:'كم شجرة يحتوي المشروع بعد 9 أشهر؟', ans:[158], unit:'شجرة',
+     steps:['ش = 12 × 9 + 50','ش = 108 + 50 = 158'],
+     final:'يحتوي المشروع على 158 شجرة بعد 9 أشهر.'}
+   ]},
+
+ { src:'من واقع الحياة', stmt:'<b class="k">اشتراك الإنترنت:</b> تحسب الشركة A التكلفة بالمعادلة ج = 5 ع + 30، وتحسب الشركة B التكلفة بالمعادلة ج = 10 ع + 10، حيث ع عدد الساعات وج التكلفة بالريال.',
+   parts:[
+    {kind:'num', prompt:'بعد كم ساعة تتساوى التكلفتان؟', ans:[4], unit:'ساعات',
+     steps:['5 ع + 30 = 10 ع + 10','30 − 10 = 10 ع − 5 ع','20 = 5 ع ومنها ع = 4'],
+     final:'تتساوى التكلفتان بعد 4 ساعات.'}
+   ]},
+
+ { src:'من واقع الحياة', stmt:'<b class="k">خريطة البلدية:</b> يمر الطريق الأول بالنقطتين (0، 1) و(2، 5). ويوازيه الطريق الثاني ويمر بالنقطة (0، 3).',
+   parts:[
+    {kind:'choice', prompt:'أي معادلة تمثل الطريق الثاني؟', options:['ص = 2س + 3','ص = 3س + 2','ص = 2س − 3','ص = س + 3'], correct:0,
+     steps:['ميل الطريق الأول = (5 − 1) ÷ (2 − 0) = 2','المستقيمان المتوازيان لهما الميل نفسه، إذن م = 2','المقطع الصادي للطريق الثاني هو 3، فالمعادلة ص = 2س + 3'],
+     final:'معادلة الطريق الثاني هي ص = 2س + 3.'}
+   ]}
+]}
+];
+
+/* ---------- parsing / checking ---------- */
+function parseNums(txt){
+  var t = txt.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)})
+             .replace(/[٫,]/g,'.').replace(/[−–—]/g,'-').replace(/،/g,' ');
+  var out=[];
+  var cleaned=t.replace(/\s+/g,' ');
+  var re2=/(-?\d+(?:\.\d+)?)(-?)/g;
+  var m2;
+  while((m2=re2.exec(cleaned))){
+    var v=parseFloat(m2[1]);
+    if(m2[2]==='-' && v>0) v=-v;
+    out.push(v);
+  }
+  return out;
+}
+function close(a,b){return Math.abs(a-b)<1e-6}
+function checkPart(part,input){
+  var nums=parseNums(input);
+  if(part.kind==='num'){
+    if(nums.length!==1) return false;
+    return part.ans.some(function(a){return close(a,nums[0])});
+  }
+  return false;
+}
+
+/* ---------- state ---------- */
+var KEY='math_ch3_verbal_v1', state={};
+try{ state=JSON.parse(localStorage.getItem(KEY)||'{}') }catch(e){ state={} }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)) }catch(e){} }
+
+/* ---------- render ---------- */
+var app=document.getElementById('app'), total=0, qn=0;
+var SYMS=['∥','⊥','∆','≈','∞'];
+SECTIONS.forEach(function(sec,si){
+  var h=document.createElement('h2'); h.className='sec'; h.setAttribute('data-sym',SYMS[si%SYMS.length]); h.textContent=ar(sec.title); app.appendChild(h);
+  sec.items.forEach(function(it){
+    qn++; var q=qn;
+    var card=document.createElement('div'); card.className='card'; card.id='q'+q; card.setAttribute('data-sym',SYMS[q%SYMS.length]);
+    var html='<div class="head"><span class="num-badge">'+ar(''+q)+'</span><span class="src">'+ar(it.src)+'</span><span class="done-mark">✓ أنجزتِها</span></div><div class="stmt">'+ar(it.stmt)+'</div>';
+    it.parts.forEach(function(p,pi){
+      total++; p.id='q'+q+'p'+pi;
+      var lab = p.label?'<span class="plabel">'+ar(p.label)+' </span>':'';
+      var body='<div class="part" data-id="'+p.id+'">'+lab+(p.prompt?'<span>'+ar(p.prompt)+'</span>':'');
+      if(p.kind==='choice'){
+        body+='<div class="choices">'+p.options.map(function(o,i){return '<button class="choice" data-act="pick" data-i="'+i+'">'+ar(o)+'</button>'}).join('')+'</div>';
+        body+='<div class="msg"></div>';
+        body+='<div class="row"><button class="b-show" data-act="full">اعرضي خطوات الحل</button><button class="b-hint" data-act="hint">تلميح (خطوة واحدة)</button></div><ol class="steps"></ol><div class="final" style="display:none"></div>';
+      }else{
+        body+='<div class="row"><input class="ans" inputmode="decimal" dir="rtl" autocomplete="off" aria-label="إجابتك"><span class="unit">'+ar(p.unit||'')+'</span><button class="b-check" data-act="check">تحقق</button></div><div class="msg"></div>';
+        body+='<div class="row"><button class="b-show" data-act="full">اعرضي خطوات الحل</button><button class="b-hint" data-act="hint">تلميح (خطوة واحدة)</button></div><ol class="steps"></ol><div class="final" style="display:none"></div>';
+      }
+      body+='</div>';
+      html+=body;
+    });
+    card.innerHTML=html; app.appendChild(card);
+  });
+});
+
+function partById(id){
+  for(var s=0;s<SECTIONS.length;s++)for(var i=0;i<SECTIONS[s].items.length;i++)for(var p=0;p<SECTIONS[s].items[i].parts.length;p++){
+    if(SECTIONS[s].items[i].parts[p].id===id) return SECTIONS[s].items[i].parts[p];
+  } return null;
+}
+function refresh(){
+  var n=0, cards=document.querySelectorAll('.card');
+  cards.forEach(function(c){
+    var ps=c.querySelectorAll('.part'), all=true;
+    ps.forEach(function(p){ if(!state[p.getAttribute('data-id')]) all=false });
+    c.classList.toggle('done',all); if(all) n++;
+  });
+  document.getElementById('pcount').textContent=ar('أنجزتِ '+n+' من '+cards.length+' مسألة');
+  document.getElementById('bar').style.width=(cards.length? (100*n/cards.length):0)+'%';
+}
+function markDone(id){ state[id]=true; save(); refresh(); }
+function showMsg(partEl,ok,text){
+  var m=partEl.querySelector('.msg'); if(!m) return; m.className='msg '+(ok?'ok':'no'); m.textContent=ar(text);
+}
+function revealStep(partEl,p,all){
+  var ol=partEl.querySelector('.steps'); var shown=ol.children.length;
+  var upto = all? p.steps.length : Math.min(shown+1,p.steps.length);
+  for(var i=shown;i<upto;i++){ var li=document.createElement('li'); li.innerHTML=ar(p.steps[i]); ol.appendChild(li); }
+  if(all || ol.children.length===p.steps.length){
+    var f=partEl.querySelector('.final'); if(f){ f.style.display='block'; f.innerHTML=ar(p.final||''); }
+  }
+}
+app.addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b) return;
+  var act=b.getAttribute('data-act'); var partEl=b.closest('.part'); if(!partEl) return;
+  var p=partById(partEl.getAttribute('data-id'));
+  if(act==='hint'){ revealStep(partEl,p,false); }
+  else if(act==='full'){ revealStep(partEl,p,true); }
+  else if(act==='check'){
+    var inp=partEl.querySelector('input.ans'); var ok=checkPart(p,inp.value);
+    if(!inp.value.trim()){ showMsg(partEl,false,'اكتبي إجابتك أولًا.'); return; }
+    if(ok){ showMsg(partEl,true,'إجابة صحيحة، أحسنتِ! هذه خطوات الحل لتقارنيها بحلّك:'); markDone(p.id); revealStep(partEl,p,true); }
+    else showMsg(partEl,false,'ليست صحيحة بعد. راجعي خطواتك أو استعيني بتلميح.');
+  }
+  else if(act==='pick'){
+    var i=+b.getAttribute('data-i'); var ch=partEl.querySelectorAll('.choice');
+    ch.forEach(function(c){c.classList.remove('right','wrong')});
+    if(i===p.correct){ b.classList.add('right'); showMsg(partEl,true,'إجابة صحيحة، أحسنتِ! هذه خطوات الحل لتقارنيها بحلّك:'); markDone(p.id); revealStep(partEl,p,true); }
+    else { b.classList.add('wrong'); showMsg(partEl,false,'ليست صحيحة. جرّبي خيارًا آخر أو استعيني بتلميح.'); }
+  }
+});
+document.getElementById('reset').addEventListener('click',function(){
+  var rb=this;
+  if(rb.getAttribute('data-sure')){ state={}; save(); location.reload(); return; }
+  rb.setAttribute('data-sure','1'); rb.textContent='اضغطي مرة ثانية للتأكيد';
+  setTimeout(function(){ rb.removeAttribute('data-sure'); rb.textContent='مسح تقدمي'; },4000);
+});
+refresh();
+</script>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+function Ink(cv,off){
+  var ctx=cv.getContext('2d'), strokes=[], cur=null, dpr=1, lm=null;
+  function size(w,h){ dpr=Math.min(window.devicePixelRatio||1,2); cv.width=Math.max(1,Math.round(w*dpr)); cv.height=Math.max(1,Math.round(h*dpr)); cv.style.width=w+'px'; cv.style.height=h+'px'; redraw(); }
+  function setup(s){ ctx.setTransform(dpr,0,0,dpr,0,0); ctx.globalCompositeOperation=s.e?'destination-out':'source-over'; ctx.strokeStyle=s.c; ctx.fillStyle=s.c; ctx.lineWidth=s.w; ctx.lineCap='round'; ctx.lineJoin='round'; }
+  function draw(s){
+    var o=off(), p=s.p; if(!p.length) return; ctx.save(); setup(s);
+    if(p.length===1){ ctx.beginPath(); ctx.arc(p[0][0]-o[0],p[0][1]-o[1],s.w/2,0,6.2832); ctx.fill(); }
+    else{
+      ctx.beginPath(); ctx.moveTo(p[0][0]-o[0],p[0][1]-o[1]);
+      for(var i=1;i<p.length-1;i++){ ctx.quadraticCurveTo(p[i][0]-o[0],p[i][1]-o[1],(p[i][0]+p[i+1][0])/2-o[0],(p[i][1]+p[i+1][1])/2-o[1]); }
+      var l=p[p.length-1]; ctx.lineTo(l[0]-o[0],l[1]-o[1]); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function redraw(){ ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); for(var i=0;i<strokes.length;i++) draw(strokes[i]); if(cur) draw(cur); }
+  var pend=false; function soon(){ if(pend) return; pend=true; requestAnimationFrame(function(){ pend=false; redraw(); }); }
+  function begin(x,y,c,w,e){ var o=off(); cur={c:c,w:w,e:e,p:[[x+o[0],y+o[1]]]}; lm=null; ctx.save(); setup(cur); ctx.beginPath(); ctx.arc(x,y,w/2,0,6.2832); ctx.fill(); ctx.restore(); }
+  function add(x,y){
+    if(!cur) return; var o=off(), p=cur.p, q=[x+o[0],y+o[1]], last=p[p.length-1];
+    if(Math.abs(q[0]-last[0])+Math.abs(q[1]-last[1])<1.2) return;
+    p.push(q); var n=p.length;
+    var a=p[n-2], mid=[(a[0]+q[0])/2,(a[1]+q[1])/2];
+    ctx.save(); setup(cur); ctx.beginPath();
+    var st=lm||p[0]; ctx.moveTo(st[0]-o[0],st[1]-o[1]); ctx.quadraticCurveTo(a[0]-o[0],a[1]-o[1],mid[0]-o[0],mid[1]-o[1]); ctx.stroke(); ctx.restore();
+    lm=mid;
+  }
+  function end(){ if(!cur) return; if(cur.p.length>1){ var o=off(),l=cur.p[cur.p.length-1],st=lm||cur.p[0]; ctx.save(); setup(cur); ctx.beginPath(); ctx.moveTo(st[0]-o[0],st[1]-o[1]); ctx.lineTo(l[0]-o[0],l[1]-o[1]); ctx.stroke(); ctx.restore(); } strokes.push(cur); cur=null; lm=null; }
+  return {size:size,redraw:redraw,soon:soon,begin:begin,add:add,end:end,undo:function(){strokes.pop();redraw()},clear:function(){strokes=[];cur=null;redraw()},count:function(){return strokes.length}};
+}
+function bindDraw(cv,ink,get){
+  var down=false;
+  cv.addEventListener('pointerdown',function(e){ if(e.pointerType==='touch') return; if(e.pointerType==='mouse'&&e.button!==0) return; down=true; try{cv.setPointerCapture(e.pointerId)}catch(_){} var r=cv.getBoundingClientRect(),g=get(); ink.begin(e.clientX-r.left,e.clientY-r.top,g.c,g.w,g.e); e.preventDefault(); });
+  cv.addEventListener('pointermove',function(e){ if(!down) return; var r=cv.getBoundingClientRect(), ev=(e.getCoalescedEvents&&e.getCoalescedEvents())||[]; if(!ev.length) ev=[e]; for(var i=0;i<ev.length;i++) ink.add(ev[i].clientX-r.left,ev[i].clientY-r.top); e.preventDefault(); });
+  function up(){ if(!down) return; down=false; ink.end(); }
+  cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up); cv.addEventListener('lostpointercapture',up);
+}
+function colorsBar(root,state,eraseBtn){
+  root.querySelectorAll('.sw').forEach(function(b){ b.addEventListener('click',function(){ state.c=b.getAttribute('data-c'); state.e=false; root.querySelectorAll('.sw').forEach(function(x){x.setAttribute('aria-pressed',x===b)}); eraseBtn.setAttribute('aria-pressed','false'); }); });
+  eraseBtn.addEventListener('click',function(){ state.e=!state.e; eraseBtn.setAttribute('aria-pressed',state.e); if(state.e) root.querySelectorAll('.sw').forEach(function(x){x.setAttribute('aria-pressed','false')}); else { var f=root.querySelector('.sw[data-c="'+state.c+'"]'); if(f) f.setAttribute('aria-pressed','true'); } });
+}
+
+var cv=$('ink'), pageInk=Ink(cv,function(){return [window.pageXOffset,window.pageYOffset]});
+var penState={c:'#1e1b3a',e:false}, penOn=false;
+function fit(){ pageInk.size(window.innerWidth,window.innerHeight); }
+fit(); addEventListener('resize',fit); addEventListener('scroll',function(){pageInk.soon()},{passive:true});
+
+(function(){
+  var down=false,id=null,tgt=null;
+  function skip(t){ return t.closest&&t.closest('button,input,select,textarea,a,.tool,.dock,.penbar'); }
+  window.addEventListener('pointerdown',function(e){
+    var ok=e.pointerType==='pen'||(e.pointerType==='mouse'&&e.button===0&&penOn);
+    if(!ok||skip(e.target)) return;
+    down=true; id=e.pointerId; tgt=e.target; try{tgt.setPointerCapture(id)}catch(_){}
+    pageInk.begin(e.clientX,e.clientY,penState.c,penState.e?30:3.4,penState.e); e.preventDefault();
+  },true);
+  window.addEventListener('pointermove',function(e){
+    if(!down||e.pointerId!==id) return;
+    var ev=(e.getCoalescedEvents&&e.getCoalescedEvents())||[]; if(!ev.length) ev=[e];
+    for(var i=0;i<ev.length;i++) pageInk.add(ev[i].clientX,ev[i].clientY); e.preventDefault();
+  },true);
+  function up(e){ if(!down||(e&&e.pointerId!==id)) return; down=false; pageInk.end(); }
+  window.addEventListener('pointerup',up,true); window.addEventListener('pointercancel',up,true);
+  window.addEventListener('touchstart',function(e){ var t=e.touches[e.touches.length-1]; if(t&&t.touchType==='stylus'&&!skip(e.target)) e.preventDefault(); },{passive:false,capture:true});
+  window.addEventListener('touchmove',function(e){ var t=e.touches[0]; if(down&&t&&t.touchType==='stylus') e.preventDefault(); },{passive:false,capture:true});
+  document.addEventListener('selectstart',function(e){ if(down) e.preventDefault(); });
+})();
+colorsBar($('penbar'),penState,$('pErase'));
+$('pUndo').addEventListener('click',function(){pageInk.undo()});
+$('pClear').addEventListener('click',function(){pageInk.clear()});
+function setPen(v){ penOn=v; $('penbar').classList.toggle('show',v); $('tPen').setAttribute('aria-pressed',v); $('tPen').textContent=v?'أدوات القلم':'القلم'; }
+$('tPen').addEventListener('click',function(){setPen(!penOn)});
+setPen(true);
+
+function place(el,x,y){ var w=el.offsetWidth,h=el.offsetHeight; x=Math.min(Math.max(4,x),Math.max(4,innerWidth-w-4)); y=Math.min(Math.max(4,y),Math.max(4,innerHeight-h-4)); el.style.left=x+'px'; el.style.top=y+'px'; return [x,y]; }
+function dragger(el,key){
+  var hd=el.querySelector('header'), d=false, sx,sy,ox,oy;
+  hd.addEventListener('pointerdown',function(e){ if(e.target.closest('button')) return; d=true; hd.setPointerCapture(e.pointerId); sx=e.clientX; sy=e.clientY; ox=el.offsetLeft; oy=el.offsetTop; });
+  hd.addEventListener('pointermove',function(e){ if(d) place(el,ox+e.clientX-sx,oy+e.clientY-sy); });
+  function end(){ if(!d) return; d=false; try{localStorage.setItem(key,JSON.stringify([el.offsetLeft,el.offsetTop]))}catch(_){} }
+  hd.addEventListener('pointerup',end); hd.addEventListener('pointercancel',end);
+}
+function saved(key){ try{return JSON.parse(localStorage.getItem(key)||'null')}catch(_){return null} }
+function toggleTool(el,btn,defPos){ var on=!el.classList.contains('show'); el.classList.toggle('show',on); btn.setAttribute('aria-pressed',on); if(on){ var p=saved(btn.id+'_pos')||defPos(); place(el,p[0],p[1]); } }
+
+var B=$('board'), bcv=$('bcv'), bstate={c:'#1e1b3a',e:false}, boardInk=Ink(bcv,function(){return [0,0]});
+bindDraw(bcv,boardInk,function(){return {c:bstate.c,w:bstate.e?28:3.4,e:bstate.e}});
+colorsBar(B.querySelector('.bbar'),bstate,B.querySelector('[data-e]'));
+B.querySelector('[data-u]').addEventListener('click',function(){boardInk.undo()});
+B.querySelector('[data-cl]').addEventListener('click',function(){boardInk.clear()});
+var bw=B.querySelector('.bw');
+if(window.ResizeObserver) new ResizeObserver(function(){ var w=bw.clientWidth,h=bw.clientHeight; if(w&&h) boardInk.size(w,h); }).observe(bw);
+dragger(B,'tBoard_pos');
+$('tBoard').addEventListener('click',function(){ toggleTool(B,$('tBoard'),function(){return [12,70]}); });
+(function(){ var rz=B.querySelector('.rz'),d=false,sx,sy,w0,h0,x0;
+  rz.addEventListener('pointerdown',function(e){ d=true; rz.setPointerCapture(e.pointerId); sx=e.clientX; sy=e.clientY; w0=B.offsetWidth; h0=B.offsetHeight; x0=B.offsetLeft; e.preventDefault(); });
+  rz.addEventListener('pointermove',function(e){ if(!d) return; var nw=Math.max(240,w0-(e.clientX-sx)), nh=Math.max(220,h0+(e.clientY-sy)); B.style.width=nw+'px'; B.style.height=nh+'px'; B.style.left=(x0+(w0-nw))+'px'; });
+  rz.addEventListener('pointerup',function(){d=false}); rz.addEventListener('pointercancel',function(){d=false}); })();
+B.querySelector('[data-close]').addEventListener('click',function(){ B.classList.remove('show'); $('tBoard').setAttribute('aria-pressed','false'); });
+
+var C=$('calc'); dragger(C,'tCalc_pos');
+$('tCalc').addEventListener('click',function(){ toggleTool(C,$('tCalc'),function(){return [Math.max(8,innerWidth-310),Math.max(8,innerHeight-C.offsetHeight-130)]}); });
+C.querySelector('[data-close]').addEventListener('click',function(){ C.classList.remove('show'); $('tCalc').setAttribute('aria-pressed','false'); });
+var cx='', justEq=false, SY={'*':'×','/':'÷','-':'−'};
+function arD(t){ return t.replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]}).replace(/\./g,'<span class="dec">٫</span>'); }
+function showX(t){ return arD(t.split('').map(function(c){return SY[c]||c}).join('')); }
+function evalExpr(str){ var i=0; function pk(){return str[i]}
+  function num(){ if(pk()==='('){i++;var v=add();if(pk()===')')i++;return v} if(pk()==='-'){i++;return -num()} var j=i; while(i<str.length&&/[0-9.]/.test(str[i]))i++; if(j===i) throw 0; return parseFloat(str.slice(j,i)); }
+  function mul(){ var v=num(); while(pk()==='*'||pk()==='/'){ var o=str[i++],w=num(); v=o==='*'?v*w:v/w } return v }
+  function add(){ var v=mul(); while(pk()==='+'||pk()==='-'){ var o=str[i++],w=mul(); v=o==='+'?v+w:v-w } return v }
+  var r=add(); if(i<str.length) throw 0; return r; }
+function fmt(v){ if(!isFinite(v)) return '؟'; return arD(String(Math.round(v*1e8)/1e8).replace('-','−')); }
+function upd(){ $('cEx').innerHTML=showX(cx); try{ $('cRs').innerHTML=cx?fmt(evalExpr(cx)):'٠'; }catch(e){} }
+function press(k){
+  if(k==='C'){ cx=''; justEq=false; $('cEx').innerHTML=''; $('cRs').textContent='٠'; return }
+  if(k==='B'){ cx=cx.slice(0,-1); justEq=false; upd(); return }
+  if(k==='='){ try{ var v=evalExpr(cx); $('cEx').innerHTML=showX(cx)+' ='; $('cRs').innerHTML=fmt(v); cx=isFinite(v)?String(Math.round(v*1e8)/1e8):''; justEq=true; }catch(e){ $('cRs').textContent='؟' } return }
+  if(k==='('){ var o=(cx.match(/\(/g)||[]).length, c=(cx.match(/\)/g)||[]).length; k=(o>c&&/[0-9)]$/.test(cx))?')':'('; }
+  if(justEq&&/[0-9.]/.test(k[0])) cx=''; justEq=false;
+  if(/[+\-*\/]/.test(k)&&/[+\-*\/]$/.test(cx)&&k!=='-') cx=cx.slice(0,-1);
+  cx+=k; upd();
+}
+$('ckeys').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) press(b.getAttribute('data-k')); });
+addEventListener('resize',function(){ [B,C].forEach(function(t){ if(t.classList.contains('show')) place(t,t.offsetLeft,t.offsetTop); }); });
+})();
+</script>
+</body>
+</html>
