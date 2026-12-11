@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" style="color-scheme:light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تطبيقات على النظام المكوّن من معادلتين خطيتين</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500..800&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+/* VOICE: a friendly, clear math notebook for middle-school girls
+   IDEA: the lesson split into two class periods, like two pages of the exercise book
+   PICTURE: choosing the best method lab; every book exercise checkable
+   COLOUR and TYPE: light paper, soft blue lines, coral transversal; Cairo headings, Tajawal text
+   LAYOUT: title and period tabs, then vocab, lab, book exercises, extra practice */
+:root{color-scheme:light;--bg:#FBF8F3;--paper:#FFFFFF;--soft:#EEF4FB;--ink:#1E2B45;--muted:#5A6780;
+--rule:rgba(47,125,184,.10);--line:#3A86C4;--trans:#E2574C;--ok:#1E7A5A;--okbg:#E4F5EC;--bad:#B5392E;--badbg:#FDECEA}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'Tajawal',Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Cairo',Tahoma,sans-serif;line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,46px);font-weight:800}
+h2{font-size:clamp(24px,3.2vw,32px);font-weight:800;margin-bottom:6px}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+.band{padding:clamp(20px,3.5vw,44px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.who{margin-top:8px;font-weight:700;color:var(--line)}
+.idea{color:var(--muted);max-width:66ch;margin-top:8px}
+.idea b{color:var(--ink)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;max-width:620px}
+.tabs a{display:block;text-align:center;text-decoration:none;color:var(--ink);background:var(--paper);border:2px solid #DCE7F3;border-radius:16px;padding:12px;font:800 18px 'Cairo',sans-serif}
+.tabs a small{display:block;font:500 14px 'Tajawal',sans-serif;color:var(--muted)}
+.tabs a[aria-current=page]{background:#DCEBF8;border-color:var(--line)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--trans);outline-offset:2px}
+.sheet{background:var(--paper);border-radius:20px;box-shadow:0 10px 26px -18px rgba(20,30,60,.35);background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px)}
+.lab{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);overflow:hidden}
+.stage{padding:12px;border-inline-end:2px dashed #DCE7F3}
+.stage svg{width:100%;height:auto;display:block}
+.panel{padding:20px;display:flex;flex-direction:column;gap:14px}
+.ctl label{display:flex;justify-content:space-between;font-weight:700}
+.ctl output{font-family:'Cairo',sans-serif;color:var(--trans);font-weight:800}
+input[type=range]{width:100%;height:44px;accent-color:var(--trans)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+button{font:700 16px 'Tajawal',Tahoma,sans-serif;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid #DCE7F3;background:var(--paper);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:#DCEBF8;border-color:var(--line)}
+button.main{background:var(--trans);border-color:var(--trans);color:#fff}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.chip{background:var(--soft);border-radius:10px;padding:6px 4px;text-align:center;font:700 15px 'Cairo',sans-serif;white-space:nowrap;border:2px solid transparent}
+.read{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.read li{display:flex;gap:10px;align-items:center;font-size:16px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.note{background:var(--soft);border-radius:14px;padding:10px 14px;font-weight:500}
+.note.ok{background:var(--okbg);color:var(--ok)}.note.bad{background:var(--badbg);color:var(--bad)}
+.tasks{margin:14px 0 0;padding-inline-start:22px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
+.flip{text-align:start;display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:16px;background:var(--paper);border:2px solid #DCE7F3;min-height:110px}
+.flip .t{font-family:'Cairo',sans-serif;font-size:18px}
+.flip .d{font-weight:400;color:var(--muted);display:none}
+.flip .r{background:var(--soft);border-radius:10px;padding:8px 10px;color:var(--ink)}
+.flip .r b{color:var(--trans)}
+.flip .h{font-weight:400;color:var(--trans);font-size:14px}
+.flip[aria-expanded=true]{border-color:var(--line)}
+.flip[aria-expanded=true] .d{display:block}.flip[aria-expanded=true] .h{display:none}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:14px}
+.card{padding:18px;display:flex;flex-direction:column;gap:12px}
+.card>svg{width:100%;height:auto;max-height:300px}
+.eq{font:800 clamp(22px,3.2vw,30px) 'Cairo',sans-serif;text-align:center}
+.q{font-size:18px;font-weight:500}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text]{font:700 18px 'Cairo',sans-serif;width:110px;min-height:44px;border-radius:12px;border:2px solid #DCE7F3;padding:6px 10px;background:var(--paper);color:var(--ink);text-align:center}
+.score{font:800 16px 'Cairo',sans-serif;background:#FFE7D6;color:#9A3F12;border-radius:999px;padding:4px 14px;display:inline-block;vertical-align:middle}
+.ex{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:14px}
+.exc{background:var(--paper);border:2px solid #E6EDF6;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.exc .tag{font:800 15px 'Cairo',sans-serif;color:var(--trans)}
+.exc svg{width:100%;height:auto;background:#FAFCFF;border-radius:12px}
+.exc.done-ok{border-color:#9ED9BD}
+.part{display:flex;flex-direction:column;gap:6px}
+.sol{background:#FFF7E8;border-radius:12px;padding:10px 12px;color:#5A4210}
+.fl{stroke:#3A86C4;stroke-width:2.6;fill:none}.ft{stroke:#E2574C;stroke-width:2.6;fill:none}
+.ftx{fill:#1E2B45;font:700 15px 'Cairo',Tahoma,sans-serif}
+.ln{stroke:var(--line);stroke-width:5;stroke-linecap:round}.tr{stroke:var(--trans);stroke-width:5;stroke-linecap:round}
+.lb{fill:var(--ink);font:800 26px 'Cairo',Tahoma,sans-serif}.sm{fill:var(--ink);font:700 22px 'Cairo',Tahoma,sans-serif}
+footer{color:var(--muted);font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:900px){.lab{grid-template-columns:1fr}.stage{border-inline-end:0;border-bottom:2px dashed #DCE7F3}}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.toc button{font-size:14px;min-height:38px;padding:6px 12px;border-radius:999px;background:var(--soft);border-color:var(--soft)}
+.kicker{font:800 15px 'Cairo',sans-serif;color:var(--trans);margin-bottom:2px}
+.box{background:var(--paper);border:2px solid #E6EDF6;border-radius:18px;padding:18px;margin-top:14px}
+.box.key{border-color:#BFD9EF;background:#F7FBFF}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:12px}
+.cols>div{display:flex;flex-direction:column;gap:8px}
+.cols svg,.box>svg{width:100%;height:auto;max-width:420px}
+.hl{background:#FFF2B3;padding:0 4px;border-radius:4px;font-weight:700}
+.steps{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.st{display:flex;gap:16px;flex-wrap:wrap;align-items:baseline;background:#FAFCFF;border-radius:12px;padding:8px 12px}
+.st .e{font:800 20px 'Cairo',sans-serif}.st .w{color:var(--line);font-size:15px}
+.exbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+[id^="f"]>svg,#actFig>svg{width:100%;height:auto;max-width:440px;display:block;margin-inline:auto;background:#FAFCFF;border-radius:12px}
+.dock{position:fixed;bottom:12px;inset-inline-start:12px;inset-inline-end:12px;display:flex;flex-wrap:wrap;gap:6px;z-index:20;pointer-events:none}.dock button{pointer-events:auto}
+.dock button{background:var(--ink);color:#fff;border-color:var(--ink);border-radius:999px;box-shadow:0 8px 20px -8px rgba(20,30,60,.5);padding:10px 18px}
+dialog{border:0;border-radius:22px;padding:0;max-width:min(94vw,460px);width:100%;box-shadow:0 30px 60px -20px rgba(20,30,60,.5);color:var(--ink);background:var(--paper)}
+dialog::backdrop{background:rgba(20,30,60,.35)}
+.dlg{padding:18px;display:flex;flex-direction:column;gap:12px}
+.dlg header{display:flex;justify-content:space-between;align-items:center}
+.x{min-width:44px;font-size:20px}
+.screen{background:#F3F7FC;border-radius:14px;padding:10px 14px;text-align:left;direction:ltr;min-height:86px;display:flex;flex-direction:column;justify-content:flex-end}
+.screen .cxl,.screen .rs{unicode-bidi:bidi-override;direction:ltr}
+.screen .cxl{font:600 17px 'Cairo',sans-serif;color:var(--muted);min-height:24px;word-break:break-all;margin:0;display:block}
+.screen .rs{font:800 34px 'Cairo',sans-serif;word-break:break-all}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:ltr}
+.keys button{font:800 22px 'Cairo',sans-serif;min-height:56px}
+.keys .op{background:#DCEBF8;border-color:#DCEBF8}.keys .eqk{background:var(--trans);border-color:var(--trans);color:#fff}
+.keys .clr{background:#FFE7D6;border-color:#FFE7D6;color:#9A3F12}
+#calc{position:fixed;margin:0;inset:auto;width:300px;max-width:92vw;z-index:30;border:2px solid #DCE7F3}
+#calc .dlg{padding:12px;gap:8px}
+#calc header{cursor:move;touch-action:none;user-select:none;background:var(--soft);border-radius:12px;padding:4px 4px 4px 10px}
+#calc header h3::after{content:'  · اسحبيها لأي مكان';font:500 13px 'Tajawal',sans-serif;color:var(--muted)}
+#calc .keys{gap:6px}#calc .keys button{min-height:46px;font-size:20px}
+
+/* المؤقت (صامت) */
+#tmr{position:fixed;margin:0;inset:auto;width:340px;max-width:92vw;z-index:30;border:2px solid #DCE7F3}
+#tmr .dlg{padding:12px;gap:8px;align-items:stretch}
+#tmr header{cursor:move;touch-action:none;user-select:none;background:var(--soft);border-radius:12px;padding:4px 4px 4px 10px}
+#tmr header h3::after{content:'  · اسحبيه لأي مكان';font:500 13px 'Tajawal',sans-serif;color:var(--muted)}
+#tmr:has(.tmw[data-s="end"]){border-color:#D9534F;background:#FFF3F2}
+.tmw{display:flex;flex-direction:column;align-items:center;gap:8px}
+.tmw .clock{position:relative;width:230px;height:230px;transition:transform .3s}
+.tmw svg{width:100%;height:100%;transform:rotate(-90deg)}
+.tmw .bg{fill:#F4F8FC;stroke:#E3ECF6;stroke-width:14}
+.tmw .rg{fill:none;stroke:#3A86C4;stroke-width:14;stroke-linecap:round;transition:stroke .6s,stroke-dashoffset .3s linear}
+.tmw .dg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800}
+.tmw .dg b{font-size:58px;line-height:1.1;font-variant-numeric:tabular-nums;direction:ltr;color:var(--ink)}
+.tmw .dg span{font-size:17px;color:var(--muted);margin-top:2px}
+.tmw[data-s="mid"] .rg{stroke:#E0A030}.tmw[data-s="mid"] .dg b{color:#B07A12}
+.tmw[data-s="low"] .rg,.tmw[data-s="end"] .rg{stroke:#D9534F}.tmw[data-s="low"] .dg b,.tmw[data-s="end"] .dg b,.tmw[data-s="low"] .dg span,.tmw[data-s="end"] .dg span{color:#C0392B}
+.tmw[data-s="low"] .clock{animation:tmPulse 1s ease-in-out infinite}
+.tmw[data-s="end"] .clock{animation:tmShake .5s ease-in-out infinite}
+@keyframes tmPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes tmShake{0%,100%{transform:rotate(0)}20%{transform:rotate(-5deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(4deg)}}
+.tmw .row{justify-content:center;gap:6px;flex-wrap:nowrap;width:100%}.tmw .row button{min-width:0;flex:1;font-size:16px;padding:8px 6px;white-space:nowrap}
+.tmw.sm{flex-direction:row;justify-content:center;gap:16px;background:var(--soft);border-radius:14px;padding:8px 14px;margin:6px 0}
+.tmw.sm .clock{width:130px;height:130px;flex:none}.tmw.sm .dg b{font-size:32px}.tmw.sm .dg span{font-size:13px}
+.tmw.sm .ctl{display:flex;flex-direction:column;gap:6px;flex:1;max-width:300px}
+@media (prefers-reduced-motion:reduce){.tmw[data-s="low"] .clock,.tmw[data-s="end"] .clock{animation:none}}
+#calc .screen{min-height:70px}#calc .rs{font-size:28px}
+#chal,#join{max-width:min(96vw,920px)}
+.pinBig{font:800 clamp(40px,7vw,64px) 'Cairo',sans-serif;letter-spacing:.08em;color:var(--trans);direction:ltr;text-align:center;line-height:1}
+.chHead{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:var(--soft);border-radius:16px;padding:12px 16px}
+.chHead small{color:var(--muted)}
+.chQ{font:800 clamp(20px,3vw,28px)/1.4 'Cairo',sans-serif}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(90px,30%) 1fr 64px;gap:10px;align-items:center}
+.bar .lbl{font:700 18px 'Cairo',sans-serif}
+.bar .trk{background:#EEF2F7;border-radius:10px;height:34px;overflow:hidden}
+.bar .fill{height:100%;background:#9CC6EA;border-radius:10px;transition:width .4s}
+.bar.ok .fill{background:#5FC79A}.bar.ok .lbl{color:var(--ok)}
+.bar .num{font:800 18px 'Cairo',sans-serif;text-align:center}
+.wh{font-size:14px;color:var(--muted);grid-column:1/-1;margin-top:-4px}
+.chips2{display:flex;flex-wrap:wrap;gap:6px}
+.chips2 span{background:var(--soft);border-radius:999px;padding:3px 10px;font-size:14px}
+.chips2 span.ans{background:#DDF3E7;color:var(--ok)}
+.qfig svg{width:100%;max-width:380px;height:auto;display:block;margin:0 auto;background:#FAFCFF;border-radius:12px}
+.bank{display:flex;flex-wrap:wrap;gap:6px}
+.bank button{font-size:14px;min-height:38px;text-align:start}
+.optIn{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center}
+.optIn input[type=text]{width:100%;text-align:start;font-size:16px}
+.ansBtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.ansBtns button{font:800 20px 'Cairo',sans-serif;min-height:64px}
+select{font:16px 'Tajawal',sans-serif;min-height:44px;border-radius:12px;border:2px solid #DCE7F3;padding:4px 10px;background:#fff;width:100%}
+.stu .tOnly,.stu #openChal,.stu #openWheel,.stu #chal,.stu #wheel{display:none!important}
+#inkBox{position:absolute;top:0;left:0;z-index:15;pointer-events:none;overflow:hidden}
+#ink{display:block}
+#penBar{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:25;background:var(--paper);border:2px solid #DCE7F3;border-radius:16px;padding:5px;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;max-width:96vw;width:max-content;box-shadow:0 10px 24px -12px rgba(20,30,60,.45)}
+#penBar button{min-height:40px;min-width:40px;padding:4px 7px;font-size:14px}
+#penBar .sw{width:26px;height:26px;border-radius:50%;display:inline-block;vertical-align:middle;border:2px solid #fff;box-shadow:0 0 0 1px #c9d6e6}
+#penBar [aria-pressed=true]{outline:3px solid var(--line);outline-offset:1px}
+#penGrip{cursor:move;touch-action:none;user-select:none;text-align:center;font:700 13px 'Tajawal',sans-serif;color:var(--muted);background:var(--soft);border-radius:10px;padding:9px 8px;min-height:40px}
+#penBar.moved{inset:auto;transform:none}
+#penBar .grp{display:flex;gap:4px}
+@media(max-width:600px){#penBar{top:auto;bottom:64px}}
+.cert{max-width:620px;margin:18px auto 0;background:#FFFDF6;border:10px double #C9A227;border-radius:20px;padding:26px 22px;text-align:center;position:relative;box-shadow:0 18px 40px -24px rgba(90,60,0,.5)}
+.cert h3{font:800 clamp(26px,5vw,36px) 'Cairo',sans-serif;color:#8A6A10;margin-bottom:6px}
+.cert .nm{font:800 clamp(28px,6vw,40px) 'Cairo',sans-serif;color:var(--trans);margin:6px 0}
+.cert .sc{display:inline-block;font:800 30px 'Cairo',sans-serif;background:#FFF1C2;border-radius:16px;padding:6px 22px;margin:10px 0;color:#6B4E00}
+.cert .stars{font-size:30px;letter-spacing:4px;color:#E0A400}
+.cert .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px;font-size:15px;color:var(--muted);border-top:1px dashed #E3CF8A;padding-top:10px}
+.exc.hw-ok{border-color:#9ED9BD;background:#F6FCF8}.exc.hw-no{border-color:#F3B2AA;background:#FFF8F7}
+#hwResTab th,#hwResTab td{border-bottom:1px solid #E6EDF6;padding:8px 6px;text-align:start;vertical-align:top}
+#hwResTab th{background:var(--soft);font-family:'Cairo',sans-serif}
+.qbar{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin:8px 0}
+.qbar span{background:var(--soft);border-radius:10px;padding:6px 8px;font-size:14px}
+.qbar span.hi{background:#FDECEA;color:var(--bad);font-weight:700}
+.wheelBox{position:relative;width:100%;max-width:340px;margin:0 auto}
+.wheelBox svg{width:100%;height:auto;display:block}
+#wheelG{transition:transform 4.2s cubic-bezier(.17,.67,.12,1);transform-origin:150px 150px}
+.pin{position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:26px solid var(--trans);filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.winner{font:800 26px 'Cairo',sans-serif;text-align:center;min-height:40px;color:var(--trans)}
+textarea{font:16px/1.6 'Tajawal',sans-serif;width:100%;min-height:110px;border:2px solid #DCE7F3;border-radius:12px;padding:8px 10px;resize:vertical}
+details summary{cursor:pointer;font-weight:700;min-height:32px}
+@media(prefers-reduced-motion:reduce){#wheelG{transition-duration:.01s}}
+@media(max-width:760px){.exbox{grid-template-columns:1fr}}
+.sys{display:inline-flex;flex-direction:column;gap:2px;border-inline-start:4px solid #BFD9EF;padding:2px 12px;font:800 20px/1.6 'Cairo',sans-serif;align-self:flex-start}
+.rd{color:var(--trans)}
+.st.hd{display:block;background:#F2F7FD}.st.hd .e{font:500 17px/1.7 'Tajawal',sans-serif}
+.st>span:not(.e):not(.w){flex:1 1 300px}
+.parts{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}.parts .part.c{flex-basis:100%}
+.parts input[type=text]{width:100px}
+.parts .seg button{text-align:start}
+.exc .mk{margin:0}
+table.bt{border-collapse:collapse;margin:8px 0;font-size:16px;background:#fff}table.bt th,table.bt td{border:1px solid #CFDDEE;padding:6px 12px;text-align:center}table.bt th{background:#DCEBF8;font-family:'Cairo',sans-serif}
+.tip{background:#FFF7E8;border-inline-start:5px solid #E8A33C;border-radius:12px;padding:10px 14px;margin-top:12px}.tip b{color:#9A5B00}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;font-size:.8em}.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.sl{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+#fE1>svg{max-width:360px}
+.lab .stage svg{max-width:520px;margin:0 auto}
+@media(max-width:520px){.sl{grid-template-columns:1fr}.sys{font-size:18px}}
+
+#kp{position:fixed;bottom:72px;left:50%;transform:translateX(-50%);z-index:28;background:var(--paper);border:2px solid #DCE7F3;border-radius:18px;padding:8px;box-shadow:0 16px 34px -14px rgba(20,30,60,.5);display:grid;grid-template-columns:repeat(4,64px);gap:6px;direction:ltr}
+#kp button{font:800 24px 'Cairo',sans-serif;min-height:52px;padding:0;border-radius:12px}
+#kp .op{background:#DCEBF8;border-color:#DCEBF8}#kp .ok{background:var(--trans);border-color:var(--trans);color:#fff;font-size:18px}
+input.kpOn{border-color:var(--trans)!important;box-shadow:0 0 0 3px #FAD9D5}
+
+.dz{font:800 22px 'Cairo',sans-serif;min-height:40px;min-width:40px;padding:0 8px;margin:0 2px;border:2px dashed #9DB8D6;background:#F3F8FE;border-radius:10px;color:var(--ink);vertical-align:middle}
+.dz.hint{border-color:var(--trans);background:#FFF1EF}.dz.over{background:#FAD9D5;transform:scale(1.12)}.dz.no{background:var(--badbg);border-color:var(--bad)}
+.dz:disabled{opacity:1;border-color:transparent;background:none;padding:0;min-width:0;margin:0}
+.put{font-weight:800}
+.chipD{font:800 22px 'Cairo',sans-serif;background:#FFF1EF;border:2px solid var(--trans);color:var(--trans);border-radius:14px;padding:6px 16px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.chipD.sel{background:var(--trans);color:#fff}
+.chipD.ghost{position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-60%) scale(1.08);box-shadow:0 12px 24px -10px rgba(20,30,60,.5);opacity:.95}
+
+.seg.opts button{font:800 20px 'Cairo',sans-serif;min-height:52px;padding:6px 16px}
+.seg.opts button.good,.seg.opts button.good:disabled{background:var(--okbg);border-color:#5FC79A;color:var(--ok);opacity:1}
+.seg.opts button.badc{background:var(--badbg);border-color:#F3B2AA;color:var(--bad);text-decoration:line-through}
+.exc.col .seg{flex-direction:column;align-items:stretch}.exc.col .seg button{font:800 19px 'Cairo',sans-serif;text-align:start}
+
+.parts.pair{gap:6px;align-items:center}.parts.pair .pb{font:800 30px 'Cairo',sans-serif;color:var(--ink)}.parts.pair .pp{font-weight:700;margin-inline-end:4px}
+.parts.pair input[type=text]{width:84px}.parts.pair input::placeholder{color:#B5C3D6;font-weight:700}
+body.kpOpen footer{padding-bottom:420px}
+
+#wb{position:fixed;top:8px;bottom:72px;left:8px;width:min(560px,46vw);z-index:24;background:#fff;border:2px solid #CFDDEE;border-radius:16px;box-shadow:0 16px 34px -14px rgba(20,30,60,.45);display:flex;flex-direction:column;overflow:hidden}
+#wb[hidden]{display:none!important}
+#wb.right{left:auto;right:8px}#wb.big{left:8px;right:8px;width:auto}
+.wbBar{display:flex;flex-wrap:wrap;gap:4px;padding:6px;background:var(--soft);border-bottom:2px solid #DCE7F3;align-items:center}
+.wbBar button{min-height:38px;min-width:38px;padding:2px 9px;font-size:14px}
+.wbBar .sw{width:32px;height:32px;min-width:32px;min-height:32px;border-radius:50%;padding:0;border:3px solid #fff;box-shadow:0 0 0 2px #CFDDEE}
+.wbBar .sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.wbBar .sep{width:1px;align-self:stretch;background:#DCE7F3;margin:0 2px}.wbBar .pgN{font-weight:800;min-width:44px;text-align:center}
+#wbCv{flex:1;width:100%;min-height:0;touch-action:none;display:block;cursor:crosshair}
+body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(min(560px,46vw) + 14px)}
+@media(max-width:700px){#wb{width:auto;right:8px}body.wbL,body.wbR{padding:0}}
+
+#wb.free{right:auto;bottom:auto}
+#wb.big{left:8px!important;right:8px!important;top:8px!important;bottom:72px!important;width:auto!important;height:auto!important}
+.wbGrip{cursor:move;touch-action:none;background:#fff!important;font-weight:800}
+.wbRs{position:absolute;right:2px;bottom:0;width:30px;height:30px;display:grid;place-items:center;color:#8A9BB3;font-size:18px;cursor:nwse-resize;touch-action:none;user-select:none;-webkit-user-select:none}
+#wb{position:fixed}
+#wb .wbBar button{touch-action:manipulation}
+.eqin{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0;font:800 22px 'Cairo',sans-serif}
+.eqin input[type=text]{width:84px}
+.cmw{overflow-x:auto;margin-top:12px;border-radius:16px}
+.cm{position:relative;aspect-ratio:960/600;min-width:720px;background:#fff;border:1px solid #DDE7F3;border-radius:16px;container-type:inline-size;overflow:hidden}
+.cm svg{position:absolute;inset:0;width:100%;height:100%}
+.cm .nd{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:Cairo,Tajawal,sans-serif;font-weight:700;font-size:2.2cqw;line-height:1.35;color:#14213D;border:.25cqw solid #3A86C4;border-radius:1.7cqw;background:#fff;opacity:0;transform:scale(.8);transition:opacity .5s ease,transform .5s ease}
+.cm .nd.on{opacity:1;transform:none;transition-delay:.35s}
+.cm .ed{opacity:0;stroke:#3A86C4;stroke-width:3;fill:none;stroke-dasharray:1;stroke-dashoffset:1;marker-end:url(#cmArr);transition:stroke-dashoffset .7s ease}
+.cm .ed.on{opacity:1;stroke-dashoffset:0}
+.cm .root{background:#1F5F8B;color:#fff;border-color:#1F5F8B;font-size:2.7cqw}
+.cm .idea{background:#E6F2FF}
+.cm .rule{background:#FDECEC;border-color:#E2574C;color:#B03A2E;border-width:.3cqw}
+.cm .exm{background:#FFF6D6;border-color:#E0B84C}
+.cm .el{background:none;border:0;color:#1F5F8B;font-size:1.9cqw;justify-content:flex-end}
+@media (prefers-reduced-motion:reduce){.cm .nd,.cm .ed{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:6px"><div class="wrap">
+<h1>تطبيقات على النظام المكوّن من معادلتين خطيتين</h1>
+<p class="who">المعلمة: لطفيه الطلحي · متوسطة السيل الصغير · الصف الثالث المتوسط</p>
+<p class="idea"><b>فيما سبق:</b> درستِ حل نظام من معادلتين بالتعويض أو بالحذف.<br><b>والآن:</b> أحدد أفضل الطرائق لحل نظام من معادلتين، وأحل مسائل تطبيقية على أنظمة المعادلات الخطية.</p>
+<nav class="tabs" aria-label="الحصص"><a href="#p1" id="tab1">الحصة الأولى<small>تحديد أفضل طريقة</small></a><a href="#p2" id="tab2">الحصة الثانية<small>تطبيقات من واقع الحياة</small></a></nav>
+<p style="margin-top:12px">مجموع نقاطكِ في الحصتين: <span class="score" id="score">٠ من ٠</span></p>
+<p class="idea" style="margin-top:4px;font-size:15px">تحصلين على نقطة عن كل سؤال تدريب في الدرس تجيبين عنه صحيحًا من أول محاولة (لماذا، تحقّق من فهمك، والنشاط السريع، وتدرّبي أكثر). والرقم الثاني هو عدد الأسئلة التي أنهيتِها. الواجب لا يدخل فيه، فله نتيجته وشهادته الخاصة.</p>
+</div></header>
+
+<main id="p1">
+<section class="band" style="padding-bottom:0"><div class="wrap"><div class="toc" data-toc="p1"></div></div></section>
+
+<section class="band"><div class="wrap">
+<p class="kicker">صفحة ١٨٥</p><h2>لماذا؟</h2>
+<div class="box">
+<p>قطع أحمد في طوافه حول الكعبة وسعيه بين الصفا والمروة أثناء أدائه العمرة مسافة ٣١٠٠ متر تقريبًا، وكانت مسافة طوافه كاملة مساوية لمسافة أحد أشواط السعي.</p>
+<p style="margin-top:6px">يُعبَّر عن المسافة التي قطعها أحمد في طوافه وسعيه بالمعادلة: س + ص = ٣١٠٠، ويُعبَّر عن العلاقة بين مسافة الطواف ومسافة السعي بالمعادلة: ص = <span class="fr"><span>١</span><span>٧</span></span>س، حيث س تمثل مسافة السعي، ص مسافة الطواف.</p>
+<div class="sys" style="margin-top:8px"><span>س + ص = ٣١٠٠</span><span>ص = <span class="fr"><span>١</span><span>٧</span></span>س</span></div>
+<p class="idea" style="margin-top:8px">يمكنكِ حل هذا النظام لإيجاد المسافة التي قطعها أحمد في كل من السعي والطواف. أجيبي عن كل سؤال ثم اضغطي «الخطوة التالية»:</p>
+<div id="whyQ" style="margin-top:6px"></div>
+</div>
+<div class="ex" id="act"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<p class="kicker">صفحة ١٨٥</p><h2>تحديد أفضل طريقة</h2>
+<p class="idea">تعلّمتِ سابقًا خمس طرائق لحل أنظمة المعادلات الخطية. اضغطي على كل بطاقة لتعرفي أفضل حالة لاستعمالها.</p>
+<div class="grid" id="v1"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<p class="kicker">صفحة ١٨٥</p><h2>مفهوم أساسي: حل نظام مكوّن من معادلتين خطيتين</h2>
+<div class="box key"><div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;min-width:420px">
+<tr><th style="border:1px solid var(--line);padding:6px 12px;background:var(--soft)">الطريقة</th><th style="border:1px solid var(--line);padding:6px 12px;background:var(--soft)">أفضل حالة لاستعمالها</th></tr>
+<tr><th style="border:1px solid var(--line);padding:6px 12px">التمثيل البياني</th><td style="border:1px solid var(--line);padding:6px 12px">لتقدير الحلول؛ فالتمثيل البياني لا يعطي في الغالب حلًّا دقيقًا.</td></tr>
+<tr><th style="border:1px solid var(--line);padding:6px 12px">التعويض</th><td style="border:1px solid var(--line);padding:6px 12px">إذا كان معامل أحد المتغيرين في إحدى المعادلتين ١ أو −١.</td></tr>
+<tr><th style="border:1px solid var(--line);padding:6px 12px">الحذف باستعمال الجمع</th><td style="border:1px solid var(--line);padding:6px 12px">إذا كان كل من معاملي أحد المتغيرين في المعادلتين معكوسًا جمعيًّا للآخر.</td></tr>
+<tr><th style="border:1px solid var(--line);padding:6px 12px">الحذف باستعمال الطرح</th><td style="border:1px solid var(--line);padding:6px 12px">إذا كان معاملا أحد المتغيرين في المعادلتين متساويين.</td></tr>
+<tr><th style="border:1px solid var(--line);padding:6px 12px">الحذف باستعمال الضرب</th><td style="border:1px solid var(--line);padding:6px 12px">إذا لم يكن أي من المعاملات (١) أو (−١)، وليس من السهل التخلص من أحد المتغيرين بجمع المعادلتين أو طرحهما.</td></tr>
+</table></div></div>
+<p class="idea" style="margin-top:10px">تُعدّ طريقتا التعويض والحذف من الطرائق الجبرية لحل أنظمة المعادلات، والطريقة الجبرية عادةً تُعدّ أفضل الطرق للحصول على إجابة دقيقة. أما التمثيل البياني باستعمال التقنيات أو بدونها فمناسب لتقدير الحل.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>نشاط سريع</h2>
+<p class="idea">اختاري أفضل طريقة لحل كل نظام، ثم اضغطي «تحقّقي».</p>
+<div class="ex" id="quick1"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<p class="kicker">صفحة ١٨٦</p><h2>مثال ١: اختيار أفضل طريقة</h2>
+<div class="box"><p class="q">حدّدي أفضل طريقة لحل النظام الآتي، ثم حلّيه:</p><div class="sys" style="margin-top:6px"><span>٤س − ٤ص = ٨</span><span>−٨س + ص = ١٩</span></div>
+<p class="tip"><b>إرشادات للدراسة · طريقة بديلة:</b> يمكن حل النظام في المثال (١) بالحذف باستعمال الضرب، وذلك بضرب المعادلة الأولى في (٢)، ثم جمع المعادلتين لحذف المتغير س.</p>
+<div class="steps" id="s1"></div></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<p class="kicker">صفحة ١٨٦</p><h2>تحقّق من فهمك</h2>
+<p class="idea">حدّدي أفضل طريقة لحل كل نظام فيما يأتي، ثم حلّيه.</p>
+<div class="ex" id="th1"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>مختبر الحل</h2>
+<div class="box" id="lab1"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<p class="kicker">صفحة ١٨٨</p><h2>واجباتي · الحصة الأولى: تأكّد وتدرّب</h2>
+<div id="hwSec1"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>تدرّبي أكثر</h2>
+<p class="idea">باقي تمارين الكتاب من تأكّد وتدرّب للتدرّب فقط (بدون تسليم)، ثم أسئلة جديدة كل مرة.</p>
+<div class="ex" id="more1"></div>
+<div class="sheet card" style="max-width:640px;margin-top:12px" id="gen1"></div>
+</div></section>
+</main>
+
+
+<section id="p2lock" class="band" hidden><div class="wrap"><div class="box key" style="text-align:center;padding:40px 18px"><p class="chQ">🔒 الحصة الثانية مقفلة</p><p class="idea" style="margin:8px auto 0" id="p2lockTxt">تفتح قريبًا. راجعي الحصة الأولى حتى ذلك الوقت.</p><p style="margin-top:14px"><a href="#p1" style="font-weight:700;color:var(--line)">ارجعي إلى الحصة الأولى</a></p></div></div></section>
+<main id="p2" hidden>
+<section class="band" style="padding-bottom:0"><div class="wrap"><div class="toc" data-toc="p2"></div></div></section>
+
+<section class="band"><div class="wrap">
+<p class="kicker">صفحة ١٨٥</p><h2>تذكّري: الطرائق الخمس</h2>
+<p class="idea">تذكّري أفضل حالة لاستعمال كل طريقة، ثم اضغطي على البطاقة.</p>
+<div class="grid" id="v2"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<p class="kicker">صفحة ١٨٧</p><h2>تطبيق أنظمة المعادلات الخطية</h2>
+<p class="idea">من الضروري تفسير كل حل في سياق الموقف الذي تعرضه المسألة، عند تطبيق أنظمة المعادلات الخطية في المسائل.</p>
+<div class="box key"><div class="steps">
+<div class="st"><span class="e rd">١</span><span>عرّفي المتغيرين (ماذا يمثل س؟ وماذا تمثل ص؟).</span></div>
+<div class="st"><span class="e rd">٢</span><span>اكتبي معادلتين تمثلان المسألة.</span></div>
+<div class="st"><span class="e rd">٣</span><span>اختاري أفضل طريقة لحل النظام، ثم حلّيه.</span></div>
+<div class="st"><span class="e rd">٤</span><span>فسّري الحل وتحقّقي منه في سياق المسألة: هل هو منطقي؟</span></div>
+</div></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<p class="kicker">صفحة ١٨٧</p><h2>مثال ٢ من واقع الحياة: تطبيق أنظمة المعادلات الخطية</h2>
+<div class="box"><p class="q"><b>بطاريق:</b> هناك ١٧ نوعًا من البطاريق في العالم، أكبرها البطريق الإمبراطور، وأصغرها بطريق جالاباجوس، ويبلغ مجموع طولي هذين النوعين ١٦٩ سنتمترًا، ويزيد طول بطريق الإمبراطور على مثلي طول بطريق جالاباجوس بمقدار ٢٢ سنتمترًا. أوجدي طول كل منهما.</p>
+<p class="idea" style="margin-top:8px">يُعبَّر عن الطول الكلي للنوعين بالمعادلة جـ + ق = ١٦٩، حيث جـ طول البطريق الإمبراطور، ق طول بطريق جالاباجوس. والآن اكتبي معادلة تمثل طول البطريق الإمبراطور.</p>
+<div style="overflow-x:auto"><table style="border-collapse:collapse;margin:8px 0;min-width:420px"><tr><th style="border:1px solid var(--line);padding:6px 12px;background:var(--soft)">التعبير اللفظي</th><td style="border:1px solid var(--line);padding:6px 12px;text-align:center">طول بطريق الإمبراطور</td><td style="border:1px solid var(--line);padding:6px 12px;text-align:center">=</td><td style="border:1px solid var(--line);padding:6px 12px;text-align:center">٢٢ سم</td><td style="border:1px solid var(--line);padding:6px 12px;text-align:center">زيادة على</td><td style="border:1px solid var(--line);padding:6px 12px;text-align:center">مثلي طول جالاباجوس</td></tr>
+<tr><th style="border:1px solid var(--line);padding:6px 12px;background:var(--soft)">المتغيرات</th><td colspan="5" style="border:1px solid var(--line);padding:6px 12px;text-align:center">ليكن جـ = طول البطريق الإمبراطور ، ق = طول بطريق جالاباجوس</td></tr>
+<tr><th style="border:1px solid var(--line);padding:6px 12px;background:var(--soft)">المعادلة</th><td style="border:1px solid var(--line);padding:6px 12px;text-align:center">جـ</td><td style="border:1px solid var(--line);padding:6px 12px;text-align:center">=</td><td style="border:1px solid var(--line);padding:6px 12px;text-align:center">٢٢</td><td style="border:1px solid var(--line);padding:6px 12px;text-align:center">+</td><td style="border:1px solid var(--line);padding:6px 12px;text-align:center">٢ق</td></tr></table></div>
+<div class="steps" id="s2"></div></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>نشاط سريع</h2>
+<p class="idea">اضغطي على إجابتكِ ثم «تحقّقي».</p>
+<div class="ex" id="quick2"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<p class="kicker">صفحة ١٨٧</p><h2>تحقّق من فهمك</h2>
+<div class="ex" id="th2"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<p class="kicker">صفحة ١٨٩</p><h2>تدريب على الاختبار</h2>
+<div class="ex" id="test2"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>مختبر الحل</h2>
+<div class="box" id="lab2"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<p class="kicker">صفحة ١٨٨</p><h2>واجباتي · الحصة الثانية: تأكّد وتدرّب</h2>
+<div id="hwSec2"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>تدرّبي أكثر</h2>
+<p class="idea">باقي تمارين الكتاب من تدرّب وحل المسائل ومسائل مهارات التفكير العليا للتدرّب فقط (بدون تسليم)، ثم أسئلة جديدة كل مرة.</p>
+<div class="ex" id="more2"></div>
+<div class="sheet card" style="max-width:640px;margin-top:12px" id="gen2"></div>
+</div></section>
+<section class="band"><div class="wrap">
+<h2>خريطة المفاهيم</h2>
+<p class="idea tOnly">اضغطي «ابني الخريطة» لتُبنى الخريطة أمام الطالبات فكرة بعد فكرة، أو «الخطوة التالية» لتعرضيها بنفسكِ، و«إعادة» لتبدئي من جديد.</p>
+<div class="row"><button type="button" class="main" id="cmBuild">ابني الخريطة</button><button type="button" id="cmNext">الخطوة التالية</button><button type="button" id="cmReset">إعادة</button></div>
+<div class="cmw"><div class="cm" id="cmBox"><svg id="cmSvg" viewBox="0 0 960 600" preserveAspectRatio="none" role="img" aria-label="خريطة مفاهيم اختيار أفضل طريقة لحل نظام معادلتين"></svg></div></div>
+</div></section>
+</main>
+
+<div id="wb" hidden aria-label="السبورة">
+<div class="wbBar">
+<button type="button" class="wbGrip" data-nopen aria-label="اسحبي لتحريك السبورة">⠿ تحريك</button>
+<button type="button" data-t="pen" aria-pressed="true">✏️ قلم</button><button type="button" data-t="hl" aria-pressed="false">🖍️ تظليل</button><button type="button" data-t="er" aria-pressed="false">ممحاة</button>
+<span class="sep"></span>
+<button type="button" class="sw" data-c="#1E2B45" aria-label="أسود" aria-pressed="true" style="background:#1E2B45"></button><button type="button" class="sw" data-c="#2F6FB3" aria-label="أزرق" aria-pressed="false" style="background:#2F6FB3"></button><button type="button" class="sw" data-c="#E2574C" aria-label="أحمر" aria-pressed="false" style="background:#E2574C"></button><button type="button" class="sw" data-c="#1F9D6B" aria-label="أخضر" aria-pressed="false" style="background:#1F9D6B"></button>
+<button type="button" data-w="3" aria-pressed="true" aria-label="خط رفيع">رفيع</button><button type="button" data-w="6" aria-pressed="false" aria-label="خط عريض">عريض</button>
+<span class="sep"></span>
+<button type="button" data-a="undo">تراجع</button><button type="button" data-a="clear">مسح الصفحة</button>
+<span class="sep"></span>
+<button type="button" data-bg="grid" aria-pressed="true">مربعات</button><button type="button" data-bg="lines" aria-pressed="false">سطور</button><button type="button" data-bg="plain" aria-pressed="false">بيضاء</button>
+<span class="sep"></span>
+<button type="button" data-a="prev" aria-label="الصفحة السابقة">→</button><span id="wbPg" class="pgN">١ / ١</span><button type="button" data-a="next" aria-label="الصفحة التالية">←</button><button type="button" data-a="new">+ صفحة</button>
+<span class="sep"></span>
+<button type="button" data-a="side" aria-label="نقل السبورة للجهة الأخرى">⇄</button><button type="button" data-a="big">تكبير</button><button type="button" data-a="close" aria-label="إغلاق السبورة">✕</button>
+</div>
+<canvas id="wbCv"></canvas>
+<div class="wbRs" aria-label="اسحبي لتغيير حجم السبورة">◢</div>
+</div>
+<div id="kp" hidden role="group" aria-label="لوحة الأرقام">
+<button type="button" data-kp="٧">٧</button><button type="button" data-kp="٨">٨</button><button type="button" data-kp="٩">٩</button><button type="button" class="op" data-kp="del" aria-label="حذف">⌫</button>
+<button type="button" data-kp="٤">٤</button><button type="button" data-kp="٥">٥</button><button type="button" data-kp="٦">٦</button><button type="button" class="op" data-kp="−">−</button>
+<button type="button" data-kp="١">١</button><button type="button" data-kp="٢">٢</button><button type="button" data-kp="٣">٣</button><button type="button" class="op" data-kp="٫" style="font-size:16px" aria-label="فاصلة عشرية">فاصلة</button>
+<button type="button" data-kp="٠">٠</button><button type="button" class="op" data-kp=":">:</button><button type="button" class="ok" data-kp="ok" style="grid-column:span 2">تم ✓</button>
+</div>
+<div id="inkBox" aria-hidden="true"><canvas id="ink"></canvas></div>
+
+<div id="penBar" hidden role="toolbar" aria-label="أدوات القلم">
+<div id="penGrip" title="اسحبي لتحريك الأدوات">⠿</div>
+<button type="button" id="penMode" aria-pressed="false" title="قلم الآيباد والماوس يكتبان دائمًا. «الإصبع يكتب»: إصبع واحد يكتب وإصبعان يحرّكان الصفحة">✋ الإصبع يتحكّم</button>
+<div class="grp"><button type="button" data-pc="#E2574C" aria-pressed="true" aria-label="أحمر"><span class="sw" style="background:#E2574C"></span></button><button type="button" data-pc="#1F6FB8" aria-pressed="false" aria-label="أزرق"><span class="sw" style="background:#1F6FB8"></span></button>
+<button type="button" data-pc="#1E8A5A" aria-pressed="false" aria-label="أخضر"><span class="sw" style="background:#1E8A5A"></span></button><button type="button" data-pc="#1E2B45" aria-pressed="false" aria-label="أسود"><span class="sw" style="background:#1E2B45"></span></button></div>
+<div class="grp"><button type="button" data-pw="3" aria-pressed="true">رفيع</button><button type="button" data-pw="7" aria-pressed="false">عريض</button></div>
+<div class="grp"><button type="button" data-pt="pen" aria-pressed="true">✏️ قلم</button><button type="button" data-pt="er" aria-pressed="false">ممحاة</button></div>
+<div class="grp"><button type="button" id="penUndo">تراجع</button><button type="button" data-pt="hl" aria-pressed="false">تظليل</button></div>
+<div class="grp"><button type="button" data-sc="-1" aria-label="للأعلى">▲</button><button type="button" data-sc="1" aria-label="للأسفل">▼</button></div>
+<div class="grp"><button type="button" id="penClear">مسح الكل</button><button type="button" id="penClose" aria-label="إغلاق القلم">✕</button></div>
+</div>
+<div class="dock"><button type="button" id="openChal">تحدي الصف</button><button type="button" id="openJoin">انضمي للتحدي</button><button type="button" id="openPen">القلم</button><button type="button" id="openCalc">الحاسبة</button><button type="button" id="openTimer" class="tOnly">المؤقت</button><button type="button" id="openWheel">عجلة الأسماء</button><button type="button" id="openWB" aria-pressed="false">السبورة</button></div>
+<dialog id="hwRes" style="max-width:min(96vw,980px)"><div class="dlg">
+<header><h3 id="hwResTitle">نتائج الواجب</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
+<p class="idea" id="hwResInfo" style="margin:0">جارٍ الاتصال…</p>
+<div id="hwResSum"></div>
+<div class="scroll"><table id="hwResTab" style="width:100%;border-collapse:collapse;font-size:15px"></table></div>
+<div class="row"><button type="button" id="hwResCopy">نسخ النتائج</button><button type="button" id="hwResClear">مسح القائمة من هذا الجهاز</button></div>
+</div></dialog>
+<dialog id="tmr"><div class="dlg">
+<header><h3>المؤقت</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
+<div id="tmFloat"></div>
+</div></dialog>
+<dialog id="calc"><div class="dlg">
+<header><h3>الحاسبة</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
+<div class="screen" aria-live="polite"><p class="cxl" id="cEx"></p><div class="rs" id="cRs">٠</div></div>
+<div class="keys" id="keys">
+<button type="button" class="clr" data-k="C">C</button><button type="button" class="clr" data-k="B">⌫</button><button type="button" class="op" data-k="(">( )</button><button type="button" class="op" data-k="/">÷</button>
+<button type="button" data-k="7">٧</button><button type="button" data-k="8">٨</button><button type="button" data-k="9">٩</button><button type="button" class="op" data-k="*">×</button>
+<button type="button" data-k="4">٤</button><button type="button" data-k="5">٥</button><button type="button" data-k="6">٦</button><button type="button" class="op" data-k="-">−</button>
+<button type="button" data-k="1">١</button><button type="button" data-k="2">٢</button><button type="button" data-k="3">٣</button><button type="button" class="op" data-k="+">+</button>
+<button type="button" data-k="0">٠</button><button type="button" data-k=".">٫</button><button type="button" data-k="180" style="font-size:17px">١٨٠</button><button type="button" class="eqk" data-k="=">=</button>
+</div></div></dialog>
+<dialog id="wheel"><div class="dlg">
+<header><h3>عجلة الأسماء</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
+<div class="seg" id="wCls" style="justify-content:center;margin-bottom:8px" aria-label="الفصل"></div><div class="wheelBox"><div class="pin"></div><svg viewBox="0 0 300 300" role="img" aria-label="عجلة أسماء الطالبات"><g id="wheelG"></g><circle cx="150" cy="150" r="18" fill="#fff" stroke="#1E2B45" stroke-width="3"/></svg></div>
+<p class="winner" id="winner" aria-live="polite"></p>
+<div class="row" style="justify-content:center"><button type="button" class="main" id="spin">لفّي العجلة</button><label class="row" style="gap:6px;font-size:15px"><input type="checkbox" id="rmPick"> احذفي الاسم بعد اختياره</label></div>
+<details id="namesBox"><summary>أسماء الطالبات</summary><p class="idea" style="margin:4px 0 6px">أسماء الفصل محفوظة في الصفحة. يمكنكِ التعديل هنا، والتعديل يبقى على هذا الجهاز فقط.</p><textarea id="names" placeholder="سارة&#10;نورة&#10;ريم"></textarea><div class="row" style="margin-top:8px"><button type="button" id="saveNames">حفظ الأسماء</button><button type="button" id="resetNames">استرجاع أسماء الفصل كاملة</button></div></details>
+</div></dialog>
+<dialog id="chal"><div class="dlg">
+<header><h3>تحدي الصف · شاشة المعلمة</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
+<div class="chHead"><div><small>رمز التحدي</small><div class="pinBig" id="chPin">----</div></div>
+<div><p>تفتح الطالبات رابط الدرس، ثم يضغطن «انضمي للتحدي» ويكتبن الرمز.</p><p style="direction:ltr;text-align:right;font-weight:700;word-break:break-all" id="chLink"></p><p><b id="chJoined">٠</b> طالبة في التحدي · <span id="chConn">جارٍ الاتصال…</span></p></div></div>
+<div id="chReady"><h3>تحدي الصف</h3><p class="idea" style="margin:2px 0 8px">بطاقة الدخول تبدئين بها الحصة الثانية: تحدٍّ بين الطالبات لاسترجاع طرائق حل الأنظمة. وبطاقة الخروج تختمين بها الحصة الثانية. بعد أن تُجيب الطالبات اضغطي «إنهاء وعرض الترتيب».</p>
+<div class="row"><button type="button" class="main" data-set="p1">بطاقة دخول الحصة الثانية (استرجاع الطرائق)</button><button type="button" class="main" data-set="p2">بطاقة خروج الحصة الثانية</button></div></div>
+<div id="chEnd" hidden><p class="chQ">ترتيب الإجابات الصحيحة 🎉</p><ol class="read" id="chPodium" style="font-size:22px"></ol><div class="row"><button type="button" id="chAgain">رجوع</button></div></div>
+<div id="chEdit">
+<details id="chOwn"><summary>أو اكتبي سؤالًا بنفسكِ</summary>
+<details><summary>أسئلة جاهزة من الدرس</summary><div class="bank" id="chBank"></div></details>
+<div class="seg" style="margin:8px 0"><button type="button" data-ty="tf" aria-pressed="true">صح أو خطأ</button><button type="button" data-ty="mc" aria-pressed="false">اختيار من متعدد</button></div>
+<textarea id="chText" placeholder="اكتبي نص السؤال" style="min-height:70px"></textarea>
+<div id="chOpts" class="bars" style="margin-top:8px"></div>
+<p class="idea">اضغطي على الدائرة بجانب الإجابة الصحيحة.</p>
+<div class="row"><button type="button" class="main" id="chSend">أرسلي السؤال للطالبات</button></div>
+</details>
+</div>
+<div id="chLive" hidden>
+<p class="idea" id="chProg"></p><div id="chFig" class="qfig"></div><p class="chQ" id="chQ"></p>
+<div id="tmChal"></div>
+<p class="note" id="chCount"></p>
+<div class="bars" id="chBars"></div>
+<h3 style="margin-top:6px">ترتيب وصول الإجابات</h3>
+<ol class="read" id="chOrder" style="list-style:none"></ol>
+<div class="chips2" id="chWho"></div>
+<div class="row"><button type="button" id="chShow">أظهري الإجابات</button><button type="button" id="chNames">أظهري الأسماء</button><button type="button" id="chBack">رجوع لاختيار البطاقة</button><button type="button" class="main" id="chReveal">أظهري الإجابة الصحيحة</button><button type="button" id="chNext">سؤال جديد</button><button type="button" class="main" id="chNextQ" hidden>السؤال التالي</button></div>
+</div>
+<details id="chBoardBox"><summary>لوحة النقاط</summary><p class="idea" style="margin:4px 0">الإجابة الصحيحة ١٠ نقاط، والأسرع: الأولى +٥، والثانية +٣، والثالثة +٢.</p><ol class="read" id="chBoard"></ol><button type="button" id="chResetPts" style="margin-top:6px">تصفير النقاط</button></details>
+<div class="row" style="justify-content:space-between"><button type="button" id="chNewPin">رمز جديد</button></div>
+<p class="note bad" id="chErr" hidden></p>
+</div></dialog>
+<dialog id="join"><div class="dlg">
+<header><h3>تحدي الصف</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
+<div id="jStep1"><label for="jPin"><b>رمز التحدي الظاهر على شاشة المعلمة</b></label><input type="text" id="jPin" inputmode="numeric" maxlength="4" style="width:100%;font-size:28px;letter-spacing:.2em" autocomplete="off">
+<label for="jName" style="margin-top:10px;display:block"><b>اسمكِ</b></label><select id="jName"></select><input type="text" id="jOther" maxlength="30" placeholder="اكتبي اسمكِ" hidden style="width:100%;text-align:start;margin-top:6px">
+<button type="button" class="main" id="jGo" style="margin-top:12px;width:100%">ادخلي التحدي</button></div>
+<div id="jStep2" hidden><p class="idea" id="jHello"></p><div id="jFig" class="qfig"></div><p class="chQ" id="jQ">انتظري سؤال المعلمة…</p><div class="ansBtns" id="jAns"></div><p class="note" id="jFb" hidden></p><button type="button" id="jLeave" style="margin-top:8px">تغيير الرمز أو الاسم</button></div>
+<p class="note bad" id="jErr" hidden></p>
+</div></dialog>
+<footer class="band"><div class="wrap">الدرس ٥-٥ · الفصل ٥: أنظمة المعادلات الخطية · رياضيات الصف الثالث المتوسط<br>إعداد المعلمة: لطفيه الطلحي · متوسطة السيل الصغير</div></footer>
+<script>
+{
+const AR=n=>String(n).replace(/-/g,'−').replace(/\./g,'٫').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const EN=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٫,،]/g,'.').replace(/[−–]/g,'-').replace(/\s|°/g,'');
+const R=Math.PI/180,$=id=>document.getElementById(id);
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rnd(0,a.length-1)];
+const CLASSES={'ثالث ١':["ألين", "اميره", "بيلسان", "تالا", "تولين", "جنى", "حلا", "دانه", "دعاء", "ديالا", "ديم", "رتيل", "رغد", "رهام", "رهف", "رونه", "ريمان", "سباء", "سجى", "سحر", "غرام", "فاطمه", "لانا", "لوليا", "ليان", "لين", "نجلاء", "هوازن", "وسن ع", "وسن ق"],'ثالث ٢':["الدانه", "الماس", "تولين", "جوري", "حلا", "دانا", "دانه", "رتيل", "رفاء", "رند", "ريتال", "ريناد", "ريوف", "سجى", "سديم", "عائشه", "غنى", "لين", "مها", "وسن", "وعد"]};
+const CLS=Object.keys(CLASSES),full=(n,c)=>`${n} · ${c}`,CLASS=CLS.flatMap(c=>CLASSES[c].map(n=>full(n,c)));
+const OTHER='__other';
+const nameOpts=()=>'<option value="">اختاري فصلكِ ثم اسمكِ</option>'+CLS.map(c=>`<optgroup label="${c}">${CLASSES[c].map(n=>`<option value="${full(n,c)}">${n}</option>`).join('')}</optgroup>`).join('')+'<option value="__other">اسم آخر (من خارج الفصل)…</option>';
+function bindName(sel,inp){$(sel).innerHTML=nameOpts();$(sel).addEventListener('change',()=>{$(inp).hidden=$(sel).value!==OTHER;if(!$(inp).hidden)$(inp).focus()})}
+const getName=(sel,inp)=>$(sel).value===OTHER?$(inp).value.replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g,'').trim().slice(0,30):$(sel).value;
+function setName(sel,inp,n){if(sel==='jName'&&window.jClsFill){const k=n&&CLS.find(x=>n.endsWith(' · '+x));window.jClsFill(k||'')}if(!n){$(sel).value='';$(inp).hidden=true;return}if(CLASS.includes(n)){$(sel).value=n;$(inp).hidden=true}else{$(sel).value=OTHER;$(inp).hidden=false;$(inp).value=n}}
+const COLORS=['#E07A2F','#2A9D8F','#8E6CCF','#D4A017'];
+const f=n=>n.toFixed(1);
+const pt=(p,a,r)=>[p.x+r*Math.cos(a*R),p.y-r*Math.sin(a*R)];
+let ok=0,tried=0;const sc=()=>$('score').textContent=`${AR(ok)} من ${AR(tried)}`;
+let FID=0;
+/* periods */
+const P2_OPEN=0; /* الحصة الثانية تفتح للطالبات يوم الأحد ٦ ديسمبر الساعة ٧:٣٠ صباحًا. لفتحها الآن: 0 */
+const p2Locked=()=>document.body.classList.contains('stu')&&Date.now()<P2_OPEN;
+function route(){const p=location.hash==='#p2'?'p2':'p1',lk=p==='p2'&&p2Locked();$('p1').hidden=p!=='p1';$('p2').hidden=p!=='p2'||lk;$('p2lock').hidden=!lk;
+ if(p2Locked())$('tab2').querySelector('small').textContent='🔒 تفتح يوم الأحد';
+ $('tab1').removeAttribute('aria-current');$('tab2').removeAttribute('aria-current');$(p==='p1'?'tab1':'tab2').setAttribute('aria-current','page')}
+addEventListener('hashchange',()=>{route();scrollTo({top:0})});route();
+document.querySelectorAll('[data-toc]').forEach(t=>{const hs=[...$(t.dataset.toc).querySelectorAll('h2')];
+ t.innerHTML=hs.map((h,i)=>`<button type="button" data-i="${i}">${h.textContent.split(':')[0]}</button>`).join('');
+ t.addEventListener('click',e=>{const b=e.target.closest('button');if(b)hs[+b.dataset.i].scrollIntoView({behavior:'smooth',block:'start'})})});
+
+/* ===== أدوات التعبير الجبري ===== */
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+function expr(list){let s='';for(const[c,v]of list){if(c===0)continue;const a=Math.abs(c),body=v?(a===1?v:AR(a)+v):AR(a);if(!s)s=(c<0?'−':'')+body;else s+=(c<0?' − ':' + ')+body}return s||'٠'}
+function frac(n,d){if(d<0){n=-n;d=-d}const g=gcd(Math.abs(n),d)||1;n/=g;d/=g;if(d===1)return AR(n);return(n<0?'−':'')+`<span class="fr"><span>${AR(Math.abs(n))}</span><span>${AR(d)}</span></span>`}
+const sysHTML=s=>`<div class="sys">${s.map(x=>`<span>${x}</span>`).join('')}</div>`;
+const strip=t=>String(t).replace(/<[^>]*>/g,'');
+
+/* ===== المفردات ===== */
+const V1=[['التمثيل البياني','لتقدير الحلول؛ فالتمثيل البياني لا يعطي في الغالب حلًّا دقيقًا.',''],
+ ['التعويض','إذا كان معامل أحد المتغيرين في إحدى المعادلتين ١ أو −١.','في النظام س + ٢ص = ٧ ، ٣س − ٤ص = ١ معامل س في المعادلة الأولى ١.'],
+ ['الحذف باستعمال الجمع','إذا كان كل من معاملي أحد المتغيرين في المعادلتين معكوسًا جمعيًّا للآخر.','في النظام ٣س + ٢ص = ١٢ ، −٣س + ٥ص = ٩ معاملا س: ٣ و −٣.'],
+ ['الحذف باستعمال الطرح','إذا كان معاملا أحد المتغيرين في المعادلتين متساويين.','في النظام ٥س + ٢ص = ١٦ ، ٣س + ٢ص = ١٢ معاملا ص: ٢ و ٢.'],
+ ['الحذف باستعمال الضرب','إذا لم يكن أي من المعاملات (١) أو (−١)، وليس من السهل التخلص من أحد المتغيرين بجمع المعادلتين أو طرحهما.','في النظام ٣س − ٤ص = −١٠ ، ٥س + ٨ص = −٢ لا يوجد معامل ١ أو −١، ولا معاملان متساويان أو متعاكسان.']];
+const V2=V1;
+const vHTML=V=>V.map(([t,d,r])=>`<button type="button" class="flip" aria-expanded="false"><span class="t">${t}</span><span class="h">اضغطي لإظهار المعنى</span><span class="d">${d}</span>${r?`<span class="d r"><b>مثال:</b> ${r}</span>`:''}</button>`).join('');
+$('v1').innerHTML=vHTML(V1);$('v2').innerHTML=vHTML(V2);
+for(const g of ['v1','v2'])$(g).addEventListener('click',e=>{const b=e.target.closest('.flip');if(b)b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')});
+
+
+/* ===== الأمثلة خطوة خطوة ===== */
+function steps(box,list,done){const B=$(box);B.innerHTML=list.map(([e,w])=>e==='#'?`<div class="st hd" hidden><span class="e">${w}</span></div>`:`<div class="st" hidden><span class="e">${e}</span><span class="w">${w}</span></div>`).join('')+`<div class="row"><button type="button" class="main" data-n>الخطوة التالية</button><button type="button" data-a>أظهري الحل كاملًا</button></div>`;
+ const S=[...B.querySelectorAll('.st')];
+ const fin=()=>{if(done&&!S.some(s=>s.hidden))done()};
+ B.querySelector('[data-n]').addEventListener('click',()=>{const n=S.find(s=>s.hidden);if(n)n.hidden=false;fin()});
+ B.querySelector('[data-a]').addEventListener('click',()=>{S.forEach(s=>s.hidden=false);fin()})}
+const r=t=>`<span class="rd">${t}</span>`;
+
+steps('s1',[['#','<b>افهمي:</b> لتحديد أفضل طريقة لحل نظام من معادلتين، انظري إلى معاملي كل حد في المعادلتين.'],
+ ['#','<b>خطّطي:</b> بما أن معاملي كل من المتغيرين س ، ص في المعادلتين ليسا متساويين أو متعاكسين، إذن لا يمكنكِ استعمال الجمع أو الطرح مباشرة. وبما أن معامل ص في المعادلة الثانية هو (١)، إذن يمكنكِ استعمال <b>التعويض</b>.'],
+ ['#','<b>حلّي:</b> حلّي المعادلة الثانية بالنسبة إلى ص أولًا.'],
+ [`−٨س + ${r('ص')} = ١٩`,'المعادلة الثانية'],[`${r('ص')} = ١٩ + ٨س`,'أضيفي ٨س إلى كلا الطرفين وبسّطي'],
+ ['#','والآن عوّضي عن المتغير ص في المعادلة الأولى بـ ١٩ + ٨س.'],
+ [`٤س − ٤${r('ص')} = ٨`,'المعادلة الأولى'],[`٤س − ٤(${r('١٩ + ٨س')}) = ٨`,'عوّضي'],['٤س − ٧٦ − ٣٢س = ٨','خاصية التوزيع'],['−٢٨س − ٧٦ = ٨','بسّطي'],['−٢٨س = ٨٤','أضيفي ٧٦ إلى كلا الطرفين'],['س = −٣','اقسمي كلا الطرفين على −٢٨'],
+ ['#','والآن عوّضي عن المتغير س في المعادلة الثانية بـ −٣.'],
+ [`−٨${r('س')} + ص = ١٩`,'المعادلة الثانية'],[`−٨(${r('−٣')}) + ص = ١٩`,'عوّضي عن س بـ −٣'],['٢٤ + ص = ١٩','بسّطي'],['ص = −٥','اطرحي ٢٤ من كلا الطرفين'],
+ ['#','فيكون حل هذا النظام هو <b>(−٣ ، −٥)</b>.'],
+ ['#','<b>تحقّقي:</b> عوّضي في المعادلة الأولى: ٤(−٣) − ٤(−٥) = −١٢ + ٢٠ = ٨ ✓. وإن استعملتِ الحاسبة البيانية TI-nspire فإن التمثيل البياني للمعادلتين سيتقاطع في النقطة (−٣ ، −٥).'],
+ ['#','<b>طريقة بديلة (الحذف بالضرب):</b> اضربي المعادلة الأولى في (٢) ثم اجمعي المعادلتين لحذف المتغير س.'],
+ ['٨س − ٨ص = ١٦','اضربي المعادلة الأولى في ٢'],['−٨س + ص = ١٩','المعادلة الثانية'],['−٧ص = ٣٥','اجمعي: حُذف المتغير س'],['ص = −٥','اقسمي كلا الطرفين على −٧'],
+ ['#','ثم عوّضي عن ص بـ −٥ في إحدى المعادلتين لتجدي س = −٣، فنحصل على الحل نفسه <b>(−٣ ، −٥)</b>.']]);
+steps('s2',[['#','<b>أولًا:</b> أعيدي كتابة المعادلة الثانية.'],
+ ['جـ = ٢ق + ٢٢','المعادلة الثانية'],['جـ − ٢ق = ٢٢','اطرحي ٢ق من كلا الطرفين'],
+ ['#','والآن يمكنكِ استعمال الحذف بالطرح لحل نظام المعادلتين، لأن معاملي جـ متساويان (١).'],
+ ['جـ + ق = ١٦٩','المعادلة الأولى'],['(−) جـ − ٢ق = ٢٢','اطرحي المعادلة الثانية'],['٣ق = ١٤٧','احذفي جـ'],['ق = ٤٩','اقسمي كلا الطرفين على ٣'],
+ ['#','والآن عوّضي عن ق بـ ٤٩ في إحدى المعادلتين.'],
+ ['جـ = ٢ق + ٢٢','المعادلة الثانية'],['جـ = ٢(٤٩) + ٢٢','عوّضي عن ق بـ ٤٩'],['جـ = ١٢٠','بسّطي'],
+ ['#','وبذلك يكون طول البطريق الإمبراطور <b>١٢٠ سم</b>، وطول بطريق جالاباجوس <b>٤٩ سم</b>.'],
+ ['#','<b>هل هذا الحل منطقي في سياق المسألة؟</b> تحقّقي من ذلك وفق المعطيات: مجموع طولي النوعين = ١٢٠ + ٤٩ = ١٦٩ سم ✓ ، و ٢٢ + ٢(٤٩) = ١٢٠ سم ✓.']]);
+
+const TYPES=['حل واحد','لا يوجد حل','عدد لا نهائي من الحلول'];
+const TY=a=>[{l:'عدد حلول النظام:',c:TYPES,a}];
+function partsHTML(id,P){if(P.length===2&&P[0].pair){const box=j=>`<span class="part" data-j="${j}"><input type="text" id="${id}-${j}" inputmode="decimal" autocomplete="off" aria-label="${P[j].l}" placeholder="${P[j].l}"></span>`;
+ return `<div class="parts pair"><span class="pp">الحل:</span><span class="pb">(</span>${box(0)}<span class="pb">،</span>${box(1)}<span class="pb">)</span></div>`}
+ return `<div class="parts">${P.map((q,j)=>q.c?`<div class="part c" data-j="${j}">${q.l?`<b>${q.l}</b>`:''}<div class="seg">${q.c.map((c,k)=>`<button type="button" data-k="${k}" aria-pressed="false">${c}</button>`).join('')}</div></div>`:`<div class="part row" data-j="${j}"><label for="${id}-${j}">${q.l||'س ='}</label><input type="text" id="${id}-${j}" inputmode="${q.time?'text':'decimal'}" autocomplete="off" ${q.time?'placeholder="١:٥٠"':''}></div>`).join('')}</div>`}
+const valOf=(card,j,q)=>{const part=card.querySelector(`[data-j="${j}"]`);if(q.c){const b=part.querySelector('[aria-pressed=true]');return b?b.dataset.k:''}return EN(part.querySelector('input').value)};
+function numOf(v,q){if(q.time&&v.includes(':')){const t=v.split(':').map(Number);return t.length===3?Math.round(t[0]*60+t[1]+t[2]/60):t[0]*60+t[1]}return Number(v)}
+const isRight=(q,v)=>v!==''&&(q.c?(q.ok?q.ok.includes(+v):+v===q.a):Math.abs(numOf(v,q)-q.a)<=(q.tol||1e-9));
+const tm=m=>AR(Math.floor(m/60))+':'+AR(String(m%60).padStart(2,'0'));
+const pairTxt=(a,b)=>`(${AR(a)} ، ${AR(b)})`;
+const eAns=e=>e.p[0]&&e.p[0].pair?pairTxt(e.p[0].a,e.p[1].a):e.p.map(ansTxt).join(' ، ');
+const ansTxt=q=>q.c?strip(q.c[q.a]):(q.l?q.l+' ':'')+(q.time?tm(q.a):AR(q.a));
+const vTxt=(q,v)=>q.c?strip(q.c[+v]||'—'):AR(v);
+const cardTop=e=>`${e.f||''}${e.q?`<p class="q">${e.q}</p>`:''}${e.sys?sysHTML(e.sys):''}`;
+document.addEventListener('click',ev=>{const ch=ev.target.closest('.parts .seg button');if(!ch||ch.disabled)return;for(const b of ch.parentElement.children)b.setAttribute('aria-pressed',b===ch)});
+const TRIES=2;
+function lockCard(card,on){card.querySelectorAll('.parts input,.parts button,[data-act="chk"]').forEach(x=>x.disabled=on)}
+function renderEx(box,list){
+ $(box).innerHTML=list.map((e,i)=>`<article class="exc ${e.cls||''}" data-i="${i}"><span class="tag">${e.n}${e.pg?` · صفحة ${e.pg}`:''}</span>${cardTop(e)}${e.p.length?partsHTML(box+'-'+i,e.p):''}
+ <div class="row">${e.p.length?`<button type="button" class="main" data-act="chk">تحقّقي</button><button type="button" class="tOnly" data-act="sol">الحل</button><button type="button" class="tOnly" data-act="rst">إعادة</button>`:'<button type="button" data-act="sol">الإجابة</button>'}</div>
+ <p class="note" hidden></p><p class="sol" hidden>${e.s}</p></article>`).join('');
+ $(box).addEventListener('click',ev=>{const card=ev.target.closest('.exc');if(!card)return;const e=list[+card.dataset.i];
+  const act=ev.target.closest('[data-act]');if(!act)return;const fb=card.querySelector('.note'),sol=card.querySelector('.sol');
+  if(act.dataset.act==='sol'){sol.hidden=!sol.hidden;return}
+  if(act.dataset.act==='rst'){delete card.dataset.fin;card.dataset.t=0;lockCard(card,false);card.querySelectorAll('.parts input').forEach(x=>x.value='');card.querySelectorAll('.parts [aria-pressed]').forEach(x=>x.setAttribute('aria-pressed','false'));fb.hidden=true;sol.hidden=true;card.classList.remove('done-ok');return}
+  if(card.dataset.fin)return;
+  const v=e.p.map((q,j)=>valOf(card,j,q)),empty=v.some(x=>x===''),all=e.p.every((q,j)=>isRight(q,v[j]));fb.hidden=false;
+  if(empty&&!all){fb.className='note';fb.textContent='أكملي الإجابة أولًا.';return}
+  const t=(+card.dataset.t||0)+1;card.dataset.t=t;
+  if(all||t>=TRIES){card.dataset.fin=1;lockCard(card,true);sol.hidden=false;if(!card.dataset.done){card.dataset.done=1;tried++;if(all&&t===1)ok++;sc()}
+   fb.className='note '+(all?'ok':'bad');fb.textContent=all?(t===1?'أحسنتِ! إجابة صحيحة.':'أحسنتِ! صحيحة في المحاولة الثانية.'):'ليست صحيحة. الإجابة الصحيحة: '+eAns(e)+'، وتحتها الحل.';card.classList.toggle('done-ok',all);return}
+  fb.className='note bad';fb.textContent='ليست صحيحة. راجعي حلّكِ، بقيت لكِ محاولة واحدة.'});
+}
+
+/* ===== التمارين (المعطيات من كتاب الطالب، الدرس ٥-٥) ===== */
+const XYL=(a,b,x,y)=>[{l:a,a:x,pair:1},{l:b,a:y,pair:1}];
+const XY=(x,y)=>XYL('س','ص',x,y);
+const METH=['التعويض','الحذف بالجمع','الحذف بالطرح','الحذف بالضرب'];
+const MC=(a,ok)=>({l:'أفضل طريقة:',c:METH,a,ok:ok||[a]});
+const XYN=(x,y,a,b)=>[{l:(a||'س')+' =',a:x},{l:(b||'ص')+' =',a:y}];
+const PR=(x,y)=>`(${x} ، ${y})`;
+const GRAPH_IMG='<p style="text-align:center"><img alt="التمثيل البياني لنظام من معادلتين يتقاطع مستقيماه في نقطة" width="260" height="260" style="max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)" src="data:image/jpeg;base64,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"></p>';
+steps('whyQ',[
+ ['#','❓ <b>١.</b> في المعادلة الثانية ص = <span class="fr"><span>١</span><span>٧</span></span>س، أي المتغيرين معزول؟'],['ص','ص موجودة وحدها في طرف، وفي الطرف الآخر <span class="fr"><span>١</span><span>٧</span></span>س'],
+ ['#','❓ <b>٢.</b> ما أنسب طريقة لحل هذا النظام؟'],['التعويض','لأن ص معزولة، فنعوّض عنها في المعادلة الأولى'],
+ ['#','❓ <b>٣.</b> ماذا نحصل بعد أن نعوّض عن ص في المعادلة الأولى؟'],[`س + <span class="fr"><span>١</span><span>٧</span></span>س = ٣١٠٠`,'نعوّض عن ص بـ <span class="fr"><span>١</span><span>٧</span></span>س'],
+ ['#','إذن تتحدد أفضل طريقة بالنظر إلى معاملات المعادلتين، وهذا ما سنتعلمه في هذا الدرس. جرّبي الآن.']]);
+renderEx('act',[{n:'لماذا؟ · الطواف والسعي',pg:'١٨٥',q:'عوّضي عن ص في المعادلة الأولى ثم حلّي: ما مسافة السعي (س) وما مسافة الطواف (ص) بالمتر؟',sys:['س + ص = ٣١٠٠',`ص = ${frac(1,7)}س`],p:[{l:'مسافة السعي س =',a:2712.5},{l:'مسافة الطواف ص =',a:387.5}],
+ s:`نعوّض: س + ${frac(1,7)}س = ٣١٠٠ ← ${frac(8,7)}س = ٣١٠٠ ← س = ٣١٠٠ × ٧ ÷ ٨ = ٢٧١٢٫٥. ثم ص = ٣١٠٠ − ٢٧١٢٫٥ = ٣٨٧٫٥. إذن قطع أحمد في السعي ٢٧١٢٫٥ مترًا وفي الطواف ٣٨٧٫٥ مترًا تقريبًا.`}]);
+renderEx('th1',[
+ {n:'١ أ',pg:'١٨٦',sys:['٥س + ٧ص = ٢','−٢س + ٧ص = ٩'],p:[MC(2),...XYN(-1,1)],s:'معاملا ص متساويان (٧)، فالأفضل الحذف بالطرح: (٥س + ٧ص) − (−٢س + ٧ص) = ٢ − ٩ ← ٧س = −٧ ← س = −١. ثم ٥(−١) + ٧ص = ٢ ← ٧ص = ٧ ← ص = ١. الحل: (−١ ، ١).'},
+ {n:'١ ب',pg:'١٨٦',sys:['٣س − ٤ص = −١٠','٥س + ٨ص = −٢'],p:[MC(3),...XYN(-2,1)],s:'لا يوجد معامل يساوي ١ أو −١، ولا معاملان متساويان أو متعاكسان، فالأفضل الحذف بالضرب. نضرب الأولى في ٢: ٦س − ٨ص = −٢٠ ونجمعها مع الثانية: ١١س = −٢٢ ← س = −٢. ثم ٣(−٢) − ٤ص = −١٠ ← −٤ص = −٤ ← ص = ١. الحل: (−٢ ، ١).'},
+ {n:'١ ج',pg:'١٨٦',sys:['س − ص = ٩','٧س + ص = ٧'],p:[MC(1,[1,0]),...XYN(2,-7)],s:'معاملا ص: −١ و ١ متعاكسان، فالأفضل الحذف بالجمع: ٨س = ١٦ ← س = ٢. ثم ٢ − ص = ٩ ← ص = −٧. الحل: (٢ ، −٧). (ويمكن استعمال التعويض أيضًا لأن معامل س في الأولى ١.)'},
+ {n:'١ د',pg:'١٨٦',sys:['٥س − ص = ١٧','٣س + ٢ص = ٥'],p:[MC(0),...XYN(3,-2)],s:'معامل ص في الأولى (−١)، فنستعمل التعويض: ص = ٥س − ١٧، ثم ٣س + ٢(٥س − ١٧) = ٥ ← ١٣س − ٣٤ = ٥ ← ١٣س = ٣٩ ← س = ٣. ثم ص = ٥(٣) − ١٧ = −٢. الحل: (٣ ، −٢).'}]);
+renderEx('th2',[
+ {n:'٢ · تطوّع',pg:'١٨٧',q:'تطوّع سعيد لعمل خيري مدة ٥٠ ساعة، ويخطط ليتطوع ٣ ساعات في كل أسبوع من الأسابيع القادمة، أما أسامة فهو متطوع جديد يخطط ليتطوع ٥ ساعات في كل أسبوع. اكتبي نظامًا من المعادلات وحلّيه لإيجاد بعد كم أسبوع يصبح عدد الساعات التي تطوع بها كل من سعيد وأسامة متساويًا. (ليكن س عدد الأسابيع، ص عدد الساعات.)',
+  p:[{l:'النظام:',c:['ص = ٥٠ + ٣س ، ص = ٥س','ص = ٣س ، ص = ٥٠ + ٥س','ص = ٥٠ + ٥س ، ص = ٣س','ص = ٥٠ − ٣س ، ص = ٥س'],a:0},{l:'بعد كم أسبوع؟ س =',a:25},{l:'عدد ساعات كل منهما ص =',a:125}],
+  s:'سعيد: ص = ٥٠ + ٣س ، وأسامة: ص = ٥س. بالتعويض: ٥س = ٥٠ + ٣س ← ٢س = ٥٠ ← س = ٢٥. ثم ص = ٥(٢٥) = ١٢٥. إذن بعد ٢٥ أسبوعًا يتساوى عدد الساعات عند كل منهما، وهو ١٢٥ ساعة.'}]);
+renderEx('test2',[
+ {n:'٢١',pg:'١٨٩',q:'إذا كان ٥س + ٣ص = ١٢ ، ٤س − ٥ص = ١٧ ، فما قيمة ص؟',p:[{c:['أ) −١','ب) ٣','جـ) ١','د) −٣'],a:0}],s:'نضرب الأولى في ٥ والثانية في ٣: ٢٥س + ١٥ص = ٦٠ ، ١٢س − ١٥ص = ٥١. نجمع فيُحذف ص: ٣٧س = ١١١ ← س = ٣. ثم ٥(٣) + ٣ص = ١٢ ← ٣ص = −٣ ← ص = −١. الإجابة الصحيحة أ.'},
+ {n:'٢٢',pg:'١٨٩',cls:'col',f:GRAPH_IMG,q:'أي أنظمة المعادلات الآتية يمثل الشكل المجاور حلًّا له؟',p:[{c:['أ) ص = −٣س + ١١ ، ٣ص = ٥س − ٩','ب) ص = −٣س + ١١ ، ٢ص = ٤س − ٥','جـ) ص = ٥س − ١٥ ، ٢ص = س + ٧','د) ص = ٥س − ١٥ ، ٣ص = ٢س + ١٨'],a:0}],s:'من الشكل يتقاطع المستقيمان في النقطة (٣ ، ٢). نعوّض في الخيار أ: −٣(٣) + ١١ = ٢ ✓ ، و ٣(٢) = ٦ = ٥(٣) − ٩ ✓. أما الخيارات الأخرى فلا تحقق النقطة (٣ ، ٢)، فمثلًا في ب: ٢(٢) = ٤ بينما ٤(٣) − ٥ = ٧. الإجابة الصحيحة أ.'}]);
+const BK1=[
+ {n:'تأكّد ١',pg:'١٨٨',sys:['٢س + ٣ص = −١١','−٨س − ٥ص = ٩'],p:[MC(3),...XYN(2,-5)],s:'لا يوجد معامل ١ أو −١ ولا معاملان متساويان أو متعاكسان، فالأفضل الحذف بالضرب. نضرب الأولى في ٤: ٨س + ١٢ص = −٤٤ ونجمعها مع الثانية: ٧ص = −٣٥ ← ص = −٥. ثم ٢س + ٣(−٥) = −١١ ← ٢س = ٤ ← س = ٢. الحل: (٢ ، −٥).'},
+ {n:'تأكّد ٢',pg:'١٨٨',sys:['٣س + ٤ص = ١١','٢س + ص = −١'],p:[MC(0),...XYN(-3,5)],s:'معامل ص في الثانية ١، فنستعمل التعويض: ص = −١ − ٢س، ثم ٣س + ٤(−١ − ٢س) = ١١ ← −٥س − ٤ = ١١ ← −٥س = ١٥ ← س = −٣. ثم ص = −١ − ٢(−٣) = ٥. الحل: (−٣ ، ٥).'},
+ {n:'تأكّد ٣',pg:'١٨٨',sys:['٣س − ٤ص = −٥','−٣س + ٢ص = ٣'],p:[MC(1),{l:'الحل:',c:[PR('−'+frac(1,3),'١'),PR(frac(1,3),'١'),PR('١','−'+frac(1,3)),PR('−١',frac(1,3))],a:0}],s:`معاملا س: ٣ و −٣ متعاكسان، فنجمع: −٢ص = −٢ ← ص = ١. ثم ٣س − ٤(١) = −٥ ← ٣س = −١ ← س = −${frac(1,3)}. الحل: ${PR('−'+frac(1,3),'١')}.`},
+ {n:'تأكّد ٤',pg:'١٨٨',sys:['٣س + ٧ص = ٤','٥س − ٧ص = −١٢'],p:[MC(1),...XYN(-1,1)],s:'معاملا ص: ٧ و −٧ متعاكسان، فنجمع: ٨س = −٨ ← س = −١. ثم ٣(−١) + ٧ص = ٤ ← ٧ص = ٧ ← ص = ١. الحل: (−١ ، ١).'},
+ {n:'تدرّب ٦',pg:'١٨٨',sys:['٣س − ٤ص = −٥','−٣س − ٦ص = −٥'],p:[MC(1),{l:'الحل:',c:[PR('−'+frac(1,3),'١'),PR(frac(1,3),'١'),PR('١','−'+frac(1,3)),PR('−١',frac(1,3))],a:0}],s:`معاملا س: ٣ و −٣ متعاكسان، فنجمع: −١٠ص = −١٠ ← ص = ١. ثم ٣س − ٤(١) = −٥ ← ٣س = −١ ← س = −${frac(1,3)}. الحل: ${PR('−'+frac(1,3),'١')}.`},
+ {n:'تدرّب ٧',pg:'١٨٨',sys:['٥س + ٨ص = ١','−٢س + ٨ص = −٦'],p:[MC(2),{l:'الحل:',c:[PR('١','−'+frac(1,2)),PR('١',frac(1,2)),PR('−١','−'+frac(1,2)),PR(frac(1,2),'١')],a:0}],s:`معاملا ص متساويان (٨)، فنطرح: ٧س = ٧ ← س = ١. ثم ٥(١) + ٨ص = ١ ← ٨ص = −٤ ← ص = −${frac(1,2)}. الحل: ${PR('١','−'+frac(1,2))}.`},
+ {n:'تدرّب ٨',pg:'١٨٨',sys:['ص + ٤س = ٣','ص = −٤س − ١'],p:[MC(0,[0,2]),...TY(1)],s:'نعوّض عن ص في المعادلة الأولى: (−٤س − ١) + ٤س = ٣ ← −١ = ٣ وهذه عبارة خاطئة، إذن لا يوجد حل للنظام (المستقيمان متوازيان).'}];
+const BK2=[
+ {n:'تأكّد ٥ · تسوّق',pg:'١٨٨',q:'اشترى عبدالله ٤ كراسات و٣ حقائب بمبلغ ١٨١ ريالًا، واشترى عبدالرحمن كراسة وحقيبتين بمبلغ ٩٤ ريالًا. (ليكن س سعر الكراسة، ص سعر الحقيبة.) اكتبي نظامًا من معادلتين يمثل هذا الموقف، وحدّدي أفضل طريقة لحله، ثم حلّيه.',
+  p:[{l:'النظام:',c:['٤س + ٣ص = ١٨١ ، س + ٢ص = ٩٤','٣س + ٤ص = ١٨١ ، ٢س + ص = ٩٤','٤س + ٣ص = ٩٤ ، س + ٢ص = ١٨١','٤س + ٣ص = ١٨١ ، ٢س + ص = ٩٤'],a:0},MC(0),{l:'سعر الكراسة س =',a:16},{l:'سعر الحقيبة ص =',a:39}],
+  s:'النظام: ٤س + ٣ص = ١٨١ ، س + ٢ص = ٩٤. معامل س في الثانية ١، فنستعمل التعويض: س = ٩٤ − ٢ص، ثم ٤(٩٤ − ٢ص) + ٣ص = ١٨١ ← ٣٧٦ − ٨ص + ٣ص = ١٨١ ← −٥ص = −١٩٥ ← ص = ٣٩. ثم س = ٩٤ − ٢(٣٩) = ١٦. إذن سعر الكراسة ١٦ ريالًا، وسعر الحقيبة ٣٩ ريالًا. تحقّق: ٤(١٦) + ٣(٣٩) = ٦٤ + ١١٧ = ١٨١ ✓.'},
+ {n:'تدرّب ٩ · سكان',pg:'١٨٨',q:'بلغ مجموع عدد سكان محافظتي خميس مشيط وبيشة (في أحد الأعوام) نحو ٧٢٠ ألفًا، فإذا علمت أن عدد سكان خميس مشيط يقل بمقدار ٨٠ ألفًا عن ثلاثة أمثال عدد سكان بيشة، فاكتبي نظامًا من معادلتين وحلّيه لإيجاد عدد سكان كل محافظة منهما. (ليكن س عدد سكان خميس مشيط، ص عدد سكان بيشة، بالألف.)',
+  p:[{l:'النظام:',c:['س + ص = ٧٢٠ ، س = ٣ص − ٨٠','س + ص = ٧٢٠ ، س = ٣ص + ٨٠','س + ص = ٧٢٠ ، ص = ٣س − ٨٠','س − ص = ٧٢٠ ، س = ٣ص − ٨٠'],a:0},{l:'سكان خميس مشيط س = (ألف)',a:520},{l:'سكان بيشة ص = (ألف)',a:200}],
+  s:'س + ص = ٧٢٠ ، س = ٣ص − ٨٠. نعوّض: (٣ص − ٨٠) + ص = ٧٢٠ ← ٤ص = ٨٠٠ ← ص = ٢٠٠. ثم س = ٣(٢٠٠) − ٨٠ = ٥٢٠. إذن عدد سكان خميس مشيط ٥٢٠ ألفًا، وعدد سكان بيشة ٢٠٠ ألف.'},
+ {n:'تدرّب ١٠ · آثار',pg:'١٨٨',q:'يبلغ مجموع مساحتي قصر ابن شعلان في القريات وقصر صاهود في الأحساء نحو ١٣٠٠٠ متر مربع، وتزيد مساحة قصر صاهود على مثلي مساحة قصر ابن شعلان بنحو ٤٠٠٠ متر مربع. أوجدي مساحة كل قصر منهما. (ليكن س مساحة قصر صاهود، ص مساحة قصر ابن شعلان.)',p:[{l:'مساحة قصر صاهود س =',a:10000},{l:'مساحة قصر ابن شعلان ص =',a:3000}],
+  s:'س + ص = ١٣٠٠٠ ، س = ٢ص + ٤٠٠٠. نعوّض: (٢ص + ٤٠٠٠) + ص = ١٣٠٠٠ ← ٣ص = ٩٠٠٠ ← ص = ٣٠٠٠. ثم س = ٢(٣٠٠٠) + ٤٠٠٠ = ١٠٠٠٠. إذن مساحة قصر صاهود ١٠٠٠٠ م²، ومساحة قصر ابن شعلان ٣٠٠٠ م².'},
+ {n:'تدرّب ١١ · نقطة التعادل',pg:'١٨٨',q:'تُعرَّف نقطة التعادل بأنها النقطة التي يتساوى فيها الدخل مع المصاريف. فإذا دفعت دار النشر ١٣٢٠٠ ريال لإعداد كتاب و٢٥ ريالًا تكاليف طباعة النسخة الواحدة، فما عدد النسخ التي يتعيّن بيعها لتخطي نقطة التعادل، علمًا أنها تبيع النسخة الواحدة بمبلغ ٤٠ ريالًا؟',
+  p:[{l:'نقطة التعادل عند بيع (نسخة) =',a:880},{l:'لتخطّي نقطة التعادل يجب بيع:',c:['أقل من ٨٨٠ نسخة','٨٨٠ نسخة بالضبط','أكثر من ٨٨٠ نسخة'],a:2}],
+  s:'المصاريف: ص = ٢٥س + ١٣٢٠٠ ، والدخل: ص = ٤٠س. عند التعادل: ٤٠س = ٢٥س + ١٣٢٠٠ ← ١٥س = ١٣٢٠٠ ← س = ٨٨٠. وبعد ٨٨٠ نسخة يصبح الدخل أكبر من المصاريف، فيتعيّن بيع أكثر من ٨٨٠ نسخة لتخطي نقطة التعادل.'},
+ {n:'تدرّب ١٢ · تدوير',pg:'١٨٨',f:`<div style="overflow-x:auto"><table style="border-collapse:collapse;margin:6px 0;min-width:300px"><tr><th rowspan="2" style="border:1px solid var(--line);padding:4px 12px;background:var(--soft)">المادة</th><th colspan="2" style="border:1px solid var(--line);padding:4px 12px;background:var(--soft)">الكتلة المعاد تدويرها (كجم)</th></tr><tr><th style="border:1px solid var(--line);padding:4px 12px;background:var(--soft)">محمد</th><th style="border:1px solid var(--line);padding:4px 12px;background:var(--soft)">صالح</th></tr><tr><th style="border:1px solid var(--line);padding:4px 12px">البلاستيك</th><td style="border:1px solid var(--line);padding:4px 12px;text-align:center">٩</td><td style="border:1px solid var(--line);padding:4px 12px;text-align:center">٩</td></tr><tr><th style="border:1px solid var(--line);padding:4px 12px">الورق</th><td style="border:1px solid var(--line);padding:4px 12px;text-align:center">٣٠</td><td style="border:1px solid var(--line);padding:4px 12px;text-align:center">١١٥</td></tr></table></div>`,q:'يقوم محمد وصالح بتجميع الورق والبلاستيك المستعمل وبيعه من أجل إعادة تدويره كما في الجدول المقابل، وحصل محمد على ٣٣ ريالًا، وصالح على ٥٠ ريالًا مقابل ذلك. ليكن س سعر الكيلوجرام الواحد من البلاستيك، ص سعر الكيلوجرام الواحد من الورق. اكتبي نظامًا من معادلتين خطيتين لهذا الموقف ثم حلّيه.',
+  p:[{l:'سعر كجم البلاستيك س =',a:3},{l:'سعر كجم الورق ص =',a:0.2}],
+  s:'محمد: ٩س + ٣٠ص = ٣٣ ، صالح: ٩س + ١١٥ص = ٥٠. معاملا س متساويان (٩)، فنطرح: ٨٥ص = ١٧ ← ص = ٠٫٢. ثم ٩س + ٣٠(٠٫٢) = ٣٣ ← ٩س = ٢٧ ← س = ٣. إذن سعر كيلوجرام البلاستيك ٣ ريالات، وسعر كيلوجرام الورق ٠٫٢ ريال.'},
+ {n:'تدرّب ١٣ · مكتبات',pg:'١٨٨',q:'تقدّم إحدى المكتبات عرضًا؛ فتبيع الكتاب ذا الغلاف المقوى والمجلد بـ ٤٠ ريالًا والكتاب غير المجلد بـ ٣٠ ريالًا، فإذا دفع عبدالحكيم ٢٩٠ ريالًا ثمنًا لـ ٨ كتب، فما عدد الكتب المجلدة التي اشتراها؟',p:[{l:'عدد الكتب المجلدة =',a:5}],
+  s:'ليكن س عدد الكتب المجلدة، ص عدد غير المجلدة: س + ص = ٨ ، ٤٠س + ٣٠ص = ٢٩٠. نعوّض ص = ٨ − س: ٤٠س + ٣٠(٨ − س) = ٢٩٠ ← ١٠س + ٢٤٠ = ٢٩٠ ← س = ٥. إذن اشترى ٥ كتب مجلدة (و ٣ كتب غير مجلدة).'},
+ {n:'تدرّب ١٤ · قيادة سيارات',pg:'١٨٨',q:'قاد فارس سيارته مسافة ٩٠ كيلومترًا، وكان معدل سرعة السيارة (ر) كلم في الساعة، وفي رحلة العودة نقصت حركة السيارة، فأصبحت سرعة السيارة (٠٫٧٥ر) كلم في الساعة، فإذا استغرقت الرحلة كاملة ساعة و٤٥ دقيقة، فأوجدي معدل سرعة السيارة في كل من رحلتي الذهاب والإياب.',
+  p:[{l:'سرعة الذهاب ر (كلم/ساعة) =',a:120},{l:'سرعة الإياب (كلم/ساعة) =',a:90}],
+  s:'ساعة و٤٥ دقيقة = ١٫٧٥ ساعة. ليكن ز زمن الذهاب: ر × ز = ٩٠. وزمن الإياب (١٫٧٥ − ز): ٠٫٧٥ر × (١٫٧٥ − ز) = ٩٠ ← ر(١٫٧٥ − ز) = ١٢٠ ← ١٫٧٥ر − ر ز = ١٢٠. نجمع مع ر ز = ٩٠: ١٫٧٥ر = ٢١٠ ← ر = ١٢٠. وسرعة الإياب = ٠٫٧٥ × ١٢٠ = ٩٠. تحقّق: ٩٠ ÷ ١٢٠ + ٩٠ ÷ ٩٠ = ٠٫٧٥ + ١ = ١٫٧٥ ساعة ✓.'},
+ {n:'تبرير ١٦',pg:'١٨٩',cls:'col',q:'في نظام من معادلتين، س تمثل الزمن المستغرق في قيادة دراجة هوائية، ص تمثل المسافة المقطوعة، وحل النظام هو (−١ ، ٧). لماذا لا يكون هذا الحل مقبولًا في سياق المسألة؟',p:[{c:['لأن الزمن لا يمكن أن يكون سالبًا','لأن المسافة لا يمكن أن تساوي ٧','لأن الزوج المرتب يجب أن يبدأ بالمسافة','لأن عدد الحلول يجب أن يكون اثنين'],a:0}],
+  s:'س = −١ تعني أن الزمن سالب، وهذا غير ممكن في الواقع. لذلك يجب تحليل الحل وتفسيره في سياق المسألة قبل قبوله.'},
+ {n:'تحدٍّ ١٧',pg:'١٨٩',q:'حلّي النظام الآتي، وجرّبي حله بثلاث طرائق مختلفة (الجمع، التعويض، التمثيل البياني):',sys:['٤س + ص = ١٣','٦س − ص = ٧'],p:XYN(2,5),
+  s:'بالجمع: معاملا ص: ١ و −١ فنجمع: ١٠س = ٢٠ ← س = ٢، ثم ٤(٢) + ص = ١٣ ← ص = ٥. بالتعويض: ص = ١٣ − ٤س، ثم ٦س − (١٣ − ٤س) = ٧ ← ١٠س = ٢٠ ← س = ٢ ← ص = ٥. بيانيًا: يتقاطع المستقيمان في النقطة (٢ ، ٥). الحل: (٢ ، ٥).'}];
+const HW1=[BK1[0],BK1[6]],MORE1=[BK1[1],BK1[2],BK1[3],BK1[4],BK1[5]];
+const HW2=[BK2[0],BK2[1]],MORE2=[BK2[2],BK2[3],BK2[4],BK2[5],BK2[6],BK2[7],BK2[8]];
+renderEx('more1',MORE1);renderEx('more2',MORE2);
+
+/* ===== نشاط سريع ===== */
+renderEx('quick1',[
+ {n:'اختاري الطريقة',q:'ما أفضل طريقة لحل النظام الآتي؟',sys:['س + ٢ص = ٧','٣س − ٤ص = ١'],p:[MC(0)],
+  s:'معامل س في المعادلة الأولى ١، فنستعمل التعويض: س = ٧ − ٢ص، ثم ٣(٧ − ٢ص) − ٤ص = ١ ← ٢١ − ١٠ص = ١ ← ص = ٢، ثم س = ٣. الحل: (٣ ، ٢).'},
+ {n:'اختاري الطريقة',q:'ما أفضل طريقة لحل النظام الآتي؟',sys:['٣س + ٢ص = ١٢','−٣س + ٥ص = ٩'],p:[MC(1)],
+  s:'معاملا س: ٣ و −٣ متعاكسان، فنجمع المعادلتين: ٧ص = ٢١ ← ص = ٣، ثم ٣س + ٢(٣) = ١٢ ← س = ٢. الحل: (٢ ، ٣).'},
+ {n:'اختاري الطريقة',q:'ما أفضل طريقة لحل النظام الآتي؟',sys:['٥س + ٢ص = ١٦','٣س + ٢ص = ١٢'],p:[MC(2)],
+  s:'معاملا ص متساويان (٢)، فنطرح المعادلتين: ٢س = ٤ ← س = ٢، ثم ٥(٢) + ٢ص = ١٦ ← ص = ٣. الحل: (٢ ، ٣).'}]);
+renderEx('quick2',[
+ {n:'اكتبي النظام',cls:'col',q:'عددان مجموعهما ٤٥، وأحدهما يزيد على الآخر بمقدار ٧. ليكن س العدد الأكبر، ص العدد الأصغر. أي نظام يمثل هذه المسألة؟',p:[{c:['س + ص = ٤٥ ، س − ص = ٧','س + ص = ٧ ، س − ص = ٤٥','س + ص = ٤٥ ، ص − س = ٧','س − ص = ٤٥ ، س + ص = ٧'],a:0}],
+  s:'مجموع العددين: س + ص = ٤٥. والفرق بينهما: س − ص = ٧. معاملا ص: ١ و −١ متعاكسان فنجمع: ٢س = ٥٢ ← س = ٢٦، ثم ص = ١٩.'},
+ {n:'ترجمي العبارة',cls:'col',q:'يزيد طول البطريق الإمبراطور (جـ) على مثلي طول بطريق جالاباجوس (ق) بمقدار ٢٢ سنتمترًا. أي معادلة تعبّر عن ذلك؟',p:[{c:['جـ = ٢ق + ٢٢','جـ + ٢ق = ٢٢','جـ = ٢(ق + ٢٢)','ق = ٢جـ + ٢٢'],a:0}],
+  s:'«يزيد على مثلي ق بمقدار ٢٢» تعني: جـ = ٢ق + ٢٢. أما ٢(ق + ٢٢) فتعني مثلي مجموع ق و ٢٢.'}]);
+
+
+/* ===== الواجب (للحصتين) ===== */
+function hwDate(t){try{return new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-arab',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit'}).format(t)}catch(e){return new Date(t).toLocaleString()}}
+const HWS={};
+function makeHW(P,HW,intro){
+ const S=$('hwSec'+P),key='x55-hw'+P,nm='hwName'+P,ot='hwOther'+P;HWS[P]={HW,key};
+ S.innerHTML=`<p class="tOnly" style="margin:6px 0 10px"><button type="button" class="main" data-res>نتائج الطالبات وأخطاؤهن</button></p>
+ <div class="box key" data-start><p><b>${HW.length===2?'سؤالان':AR(HW.length)+' أسئلة'}</b> ${intro} ثم اضغطي «سلّمي الواجب» في الأسفل لتظهر نتيجتكِ وشهادتكِ. يُسلَّم الواجب مرة واحدة فقط.</p>
+ <div class="row" style="margin-top:10px"><label for="${nm}"><b>اسمكِ:</b></label><select id="${nm}" style="max-width:260px"></select><input type="text" id="${ot}" maxlength="30" placeholder="اكتبي اسمكِ" hidden style="width:220px;text-align:start"></div></div>
+ <div class="ex" data-list>${HW.map((e,i)=>`<article class="exc" data-i="${i}"><span class="tag">${AR(i+1)}. ${e.n} · صفحة ${e.pg||'١٨٨'}</span>${cardTop(e)}${partsHTML('hw'+P+'-'+i,e.p)}<button type="button" class="main tOnly" data-chk style="margin-top:8px">تحقّقي</button><p class="mk" style="font-weight:800" hidden></p><p class="sol" hidden>${e.s}</p></article>`).join('')}</div>
+ <div class="box" data-foot style="text-align:center"><p class="idea" data-left style="margin:0 auto 10px"></p><button type="button" class="main" data-submit style="font-size:20px;padding:12px 28px">سلّمي الواجب</button><p class="note bad" data-err hidden style="margin-top:10px"></p></div>
+ <div data-result hidden></div>
+ <p style="text-align:center;margin-top:12px"><button type="button" data-reset class="tOnly" hidden>إعادة الواجب من البداية (يظهر للمعلمة فقط)</button></p>`;
+ const q=s=>S.querySelector(s),cards=[...q('[data-list]').children];
+ bindName(nm,ot);
+ const vals=()=>HW.map((e,i)=>e.p.map((p,j)=>valOf(cards[i],j,p)));
+ const left=()=>{const n=vals().filter(v=>v.some(x=>x==='')).length;q('[data-left]').textContent=n?`بقي ${n===1?'سؤال':n===2?'سؤالان':AR(n)+' أسئلة'} بدون إجابة كاملة`:'أجبتِ عن كل الأسئلة 👍'};
+ q('[data-list]').addEventListener('click',ev=>{const b=ev.target.closest('[data-chk]');if(!b)return;const i=cards.indexOf(b.closest('.exc'));const e=HW[i];
+  const v=e.p.map((p,j)=>valOf(cards[i],j,p));const mk=cards[i].querySelector('.mk');mk.hidden=false;
+  if(v.some(x=>x==='')){mk.style.color='var(--bad)';mk.textContent='أجيبي عن السؤال أولًا.';return}
+  const good=e.p.every((p,j)=>isRight(p,v[j]));mk.textContent=good?'✓ صحيحة':'✗ الإجابة الصحيحة: '+eAns(e);mk.style.color=good?'var(--ok)':'var(--bad)';
+  if(!good)cards[i].querySelector('.sol').hidden=false});
+ q('[data-list]').addEventListener('input',left);q('[data-list]').addEventListener('click',()=>setTimeout(left));left();
+ function show(r){
+  HW.forEach((e,i)=>{const c=cards[i],good=r.a[i];
+   e.p.forEach((p,j)=>{const part=c.querySelector(`[data-j="${j}"]`),v=(r.v[i]||[])[j]??'';if(p.c)part.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.k===v);b.disabled=true});else{const inp=part.querySelector('input');inp.value=AR(v);inp.disabled=true}});
+   c.classList.add(good?'hw-ok':'hw-no');const mk=c.querySelector('.mk');mk.hidden=false;mk.textContent=good?'✓ صحيحة':'✗ الإجابة: '+eAns(e);mk.style.color=good?'var(--ok)':'var(--bad)';c.querySelector('.sol').hidden=good});
+  setName(nm,ot,r.n);$(nm).disabled=true;$(ot).disabled=true;q('[data-foot]').hidden=true;
+  const s=r.a.filter(Boolean).length,T=HW.length,pc=s/T;
+  const msg=pc===1?'أداء كامل! أنتِ مبدعة 🌟':pc>=.83?'رائع! عمل متميّز':pc>=.58?'جيد جدًا، راجعي الأسئلة الخاطئة':'بداية جيدة، راجعي الأمثلة ثم الأسئلة الخاطئة';
+  const stars=Math.max(1,Math.round(pc*5)),R=q('[data-result]');R.hidden=false;
+  R.innerHTML=`<div class="note ${pc>=.58?'ok':'bad'}" style="text-align:center;font-size:19px;margin-top:14px">نتيجتكِ: ${AR(s)} من ${AR(T)}. الأسئلة الخاطئة ملوّنة بالأحمر وتحتها الحل.</div>
+  <div class="cert"><h3>شهادة شكر وتقدير</h3><p>تتقدّم معلمة الرياضيات بالشكر والتقدير للطالبة</p><p class="nm"></p>
+  <p>لإنجازها واجب درس <b>تطبيقات على النظام المكوّن من معادلتين خطيتين</b> (${P==='1'?'الحصة الأولى':'الحصة الثانية'})</p><div class="sc">${AR(s)} من ${AR(T)}</div><p class="stars" aria-label="${stars} من ٥ نجوم">${'★'.repeat(stars)}${'☆'.repeat(5-stars)}</p><p style="font-weight:700">${msg}</p>
+  ${s<T?`<p style="font-size:15px;color:var(--bad);margin-top:6px">أسئلة تحتاج مراجعة: ${HW.map((e,i)=>r.a[i]?null:e.n).filter(Boolean).join('، ')}</p>`:''}<div class="meta"><span>المعلمة: لطفيه الطلحي</span><span>متوسطة السيل الصغير · الصف الثالث المتوسط</span><span>${hwDate(r.t)}</span></div></div>
+  <p class="idea" style="text-align:center;margin:12px auto 0">📸 صوّري الشهادة وأرسليها لمعلمتكِ.</p><p class="note" data-sent style="text-align:center;margin-top:8px">جارٍ إرسال نتيجتكِ لمعلمتكِ…</p>`;
+  R.querySelector('.nm').textContent=r.n;q('[data-reset]').hidden=false;document.dispatchEvent(new CustomEvent('hw-done',{detail:{P,r}}))}
+ q('[data-reset]').addEventListener('click',()=>{try{localStorage.removeItem(key)}catch(e){}location.reload()});
+ q('[data-submit]').addEventListener('click',()=>{const n=getName(nm,ot),x=q('[data-err]');
+  if(!n){x.hidden=false;x.textContent=$(nm).value===OTHER?'اكتبي اسمكِ في أعلى الواجب.':'اختاري اسمكِ في أعلى الواجب.';q('[data-start]').scrollIntoView({behavior:'smooth'});return}
+  const v=vals(),miss=v.filter(a=>a.some(t=>t==='')).length;
+  if(miss){x.hidden=false;x.textContent=`بقي ${miss===1?'سؤال':miss===2?'سؤالان':AR(miss)+' أسئلة'} بدون إجابة كاملة. أجيبي عنها كلها ثم سلّمي.`;return}x.hidden=true;
+  const r={n,v,a:HW.map((e,i)=>e.p.every((p,j)=>isRight(p,v[i][j]))),t:Date.now()};
+  try{localStorage.setItem(key,JSON.stringify(r))}catch(e){}show(r);q('[data-result]').scrollIntoView({behavior:'smooth'})});
+ try{const r=JSON.parse(localStorage.getItem(key)||'null');if(r&&r.a&&r.a.length===HW.length)show(r)}catch(e){}
+}
+makeHW('1',HW1,'هما تأكّد ١ وتدرّب ٨. حدّدي أفضل طريقة لحل كل نظام ثم حلّيه واكتبي الإجابة،');
+makeHW('2',HW2,'هما تأكّد ٥ وتدرّب ٩ (مسألتان لفظيتان). اكتبي النظام ثم حلّيه واكتبي الإجابة،');
+
+/* ===== تدرّبي أكثر ===== */
+const MN=['التعويض','الحذف بالجمع','الحذف بالطرح','الحذف بالضرب'];
+const cls55=(a1,b1,a2,b2)=>a1+a2===0||b1+b2===0?1:a1===a2||b1===b2?2:[a1,b1,a2,b2].some(t=>Math.abs(t)===1)?0:3;
+function how55(a1,b1,c1,a2,b2,c2,x,y,c){const fin=`الحل: (${AR(x)} ، ${AR(y)}).`;
+ if(c===1){if(a1+a2===0)return `نجمع المعادلتين فيُحذف س: ${expr([[b1+b2,'ص']])} = ${AR(c1+c2)} ← ص = ${AR(y)}. ثم نعوّض فنجد س = ${AR(x)}. ${fin}`;
+  return `نجمع المعادلتين فيُحذف ص: ${expr([[a1+a2,'س']])} = ${AR(c1+c2)} ← س = ${AR(x)}. ثم نعوّض فنجد ص = ${AR(y)}. ${fin}`}
+ if(c===2){if(a1===a2)return `نطرح المعادلتين فيُحذف س: ${expr([[b1-b2,'ص']])} = ${AR(c1-c2)} ← ص = ${AR(y)}. ثم نعوّض فنجد س = ${AR(x)}. ${fin}`;
+  return `نطرح المعادلتين فيُحذف ص: ${expr([[a1-a2,'س']])} = ${AR(c1-c2)} ← س = ${AR(x)}. ثم نعوّض فنجد ص = ${AR(y)}. ${fin}`}
+ if(c===0)return `نحلّ المعادلة التي فيها معامل ١ أو −١ بالنسبة إلى ذلك المتغير، ثم نعوّض في المعادلة الأخرى فنجد س = ${AR(x)} ، ص = ${AR(y)}. ${fin}`;
+ const lcm=(p,q)=>Math.abs(p*q)/gcd(Math.abs(p),Math.abs(q)),opt=t=>{const p=t?b1:a1,q=t?b2:a2,L=lcm(p,q),m1=L/Math.abs(p),m2=(p*q>0?-1:1)*L/Math.abs(q);return{t,m1,m2,k:Math.abs(m1)+Math.abs(m2)}};
+ const o0=opt(0),o1=opt(1),o=o1.k<o0.k?o1:o0,u=o.t?'س':'ص',K=o.t?a1*o.m1+a2*o.m2:b1*o.m1+b2*o.m2,Cc=c1*o.m1+c2*o.m2;
+ return `نضرب الأولى في (${AR(o.m1)}) والثانية في (${AR(o.m2)}) ثم نجمع فيُحذف ${o.t?'ص':'س'}: ${expr([[K,u]])} = ${AR(Cc)} ← ${u} = ${AR(o.t?x:y)}. ثم نعوّض فنجد ${o.t?'ص':'س'} = ${AR(o.t?y:x)}. ${fin}`}
+function genAny(allowed){for(;;){const x=rnd(-5,5),y=rnd(-5,5),pk=()=>rnd(1,6)*(Math.random()<.35?-1:1),a1=pk(),b1=pk(),a2=pk(),b2=pk();
+ if(a1*b2-a2*b1===0)continue;const c=cls55(a1,b1,a2,b2);if(!allowed.includes(c))continue;const c1=a1*x+b1*y,c2=a2*x+b2*y;if(Math.abs(c1)>60||Math.abs(c2)>60)continue;
+ return{sys:[expr([[a1,'س'],[b1,'ص']])+' = '+AR(c1),expr([[a2,'س'],[b2,'ص']])+' = '+AR(c2)],x,y,w:`أفضل طريقة: ${MN[c]}. `+how55(a1,b1,c1,a2,b2,c2,x,y,c)}}}
+function gen1(){return genAny([0,1,2])}
+function gen2(){return genAny([0,3])}
+function makeGen(box,G){const B=$(box);
+ B.innerHTML=`<h3>حلّي النظام بأفضل طريقة</h3><div data-q></div><form class="row"><span class="parts pair"><span class="pp">الحل:</span><span class="pb">(</span><input type="text" id="${box}-x" inputmode="decimal" autocomplete="off" aria-label="س" placeholder="س"><span class="pb">،</span><input type="text" id="${box}-y" inputmode="decimal" autocomplete="off" aria-label="ص" placeholder="ص"><span class="pb">)</span></span><button class="main" type="submit">تحقّقي</button><button type="button" class="tOnly" data-s>الحل</button></form><p class="note" hidden></p><button type="button" data-n>سؤال جديد</button>`;
+ const F=B.querySelector('.note');let xq;
+ const lock=on=>B.querySelectorAll('form input,form [type=submit]').forEach(x=>x.disabled=on);
+ const nx=()=>{{const g=G();xq=Object.assign(g,{done:false,t:0})}B.querySelector('[data-q]').innerHTML=sysHTML(xq.sys);$(box+'-x').value='';$(box+'-y').value='';F.hidden=true;lock(false)};
+ const res=r=>{if(xq.done)return;F.hidden=false;xq.t++;
+  if(r||xq.t>=TRIES){xq.done=true;lock(true);tried++;if(r&&xq.t===1)ok++;sc();F.className='note '+(r?'ok':'bad');F.textContent=(r?'أحسنتِ! ':'ليست صحيحة. الإجابة الصحيحة: '+pairTxt(xq.x,xq.y)+'. ')+xq.w;return}
+  F.className='note bad';F.textContent='ليست صحيحة. راجعي حلّكِ، بقيت لكِ محاولة واحدة.'};
+ B.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const X=EN($(box+'-x').value),Y=EN($(box+'-y').value);if(X===''||Y===''){F.hidden=false;F.className='note';F.textContent='أكملي الإجابة أولًا.';return}res(Number(X)===xq.x&&Number(Y)===xq.y)});
+ B.querySelector('[data-s]').addEventListener('click',()=>{F.hidden=false;F.className='note';F.textContent=xq.w});
+ B.querySelector('[data-n]').addEventListener('click',nx);nx()}
+makeGen('gen1',gen1);makeGen('gen2',gen2);
+
+/* ===== مختبر الحذف: جرّبي بنفسكِ ===== */
+const rd6=n=>Math.round(n*1e6)/1e6;
+const TM=(c,v,first)=>(first?(c<0?'−':''):(c<0?' − ':' + '))+(Math.abs(c)===1?v:AR(Math.abs(c))+v);
+const PM=(c,val,first)=>(first?(c<0?'−':''):(c<0?' − ':' + '))+(Math.abs(c)===1?'':AR(Math.abs(c)))+'('+AR(val)+')';
+const EQ=(a,b,c,v)=>expr([[a,v[0]],[b,v[1]]])+' = '+AR(c);
+function elimList(S,op){const{a1,b1,c1,a2,b2,c2,v}=S,sg=op==='add'?1:-1,A=rd6(a1+sg*a2),B=rd6(b1+sg*b2),C=rd6(c1+sg*c2),eX=Math.abs(A)<1e-9;
+ const ev=eX?v[0]:v[1],rv=eX?v[1]:v[0],K=eX?B:A,rval=rd6(C/K),ocoef=eX?a1:b1,other=eX?v[0]:v[1],R=rd6(eX?c1-b1*rval:c1-a1*rval),oval=rd6(R/ocoef);
+ const x=eX?oval:rval,y=eX?rval:oval,nm=op==='add'?'الجمع':'الطرح';
+ const L=[['#',`<b>الخطوة ١:</b> ${op==='add'?'اجمعي':'اطرحي'} المعادلتين للتخلص من ${ev}.`],[EQ(a1,b1,c1,v),'المعادلة الأولى'],[EQ(a2,b2,c2,v),'المعادلة الثانية'],[EQ(A,B,C,v),`ناتج ${nm}: حُذف المتغير ${ev}`]];
+ if(K!==1)L.push([`${rv} = ${AR(rval)}`,'اقسمي كلا الطرفين على '+AR(K)]);else L.push([`${rv} = ${AR(rval)}`,'']);
+ L.push(['#',`<b>الخطوة ٢:</b> عوّضي عن ${rv} بـ ${AR(rval)} في المعادلة الأولى لإيجاد ${other}.`]);
+ L.push([eX?`${TM(a1,v[0],true)}${PM(b1,rval,false)} = ${AR(c1)}`:`${PM(a1,rval,true)}${TM(b1,v[1],false)} = ${AR(c1)}`,'عوّضي']);
+ L.push([`${TM(ocoef,other,true)} = ${AR(R)}`,'بسّطي']);
+ if(ocoef!==1)L.push([`${other} = ${AR(oval)}`,'اقسمي كلا الطرفين على '+AR(ocoef)]);
+ L.push(['#',`إذن الحل هو: <b>(${AR(x)} ، ${AR(y)})</b>.`]);return L}
+const N=n=>(n<0?'−':'')+AR(Math.abs(n));
+const HL=(a,b,c,v,t)=>{const x=TM(a,v[0],true),y=TM(b,v[1],false);return (t===0?`<mark class="hl">${x}</mark>`:x)+(t===1?`<mark class="hl">${y}</mark>`:y)+' = '+AR(c)};
+function walkAS(S){const{a1,b1,c1,a2,b2,c2,v}=S,eX=(a1+a2===0)||(a1===a2),add=eX?a1+a2===0:b1+b2===0,op=add?'add':'sub',t=eX?0:1,ev=v[t],p=eX?a1:b1,q=eX?a2:b2;
+ const det=a1*b2-a2*b1,x=rd6((c1*b2-c2*b1)/det),y=rd6((a1*c2-a2*c1)/det),L=elimList(S,op);
+ L.splice(1,2);
+ const last=L.pop();
+ L.push(['#','<b>تحقّقي:</b> عوّضي القيمتين في المعادلة الثانية.'],[`${PM(a2,x,true)}${PM(b2,y,false)} = ${AR(rd6(a2*x+b2*y))}`,`✓ تساوي ${AR(c2)}`],last);
+ return [['#','<b>ابدئي:</b> انظري إلى معاملات المتغيرين. أيّ متغير معاملاه متساويان أو متعاكسان؟'],[`${HL(a1,b1,c1,v,t)}<br>${HL(a2,b2,c2,v,t)}`,`معاملا ${ev}: ${N(p)} و ${N(q)}`],['#',`❓ <b>فكّري:</b> هل نجمع المعادلتين أم نطرحهما لنحذف ${ev}؟`],[add?'نجمع (+)':'نطرح (−)',add?`لأن المعاملين متعاكسان: ${N(p)} + (${N(q)}) = ٠`:`لأن المعاملين متساويان: ${N(p)} − (${N(q)}) = ٠`]].concat(L)}
+const mn=n=>n<0?'('+AR(n)+')':AR(n);
+function mulWalk(S){const{a1,b1,c1,a2,b2,c2,v}=S;
+  const lcm=(p,q)=>Math.abs(p*q)/gcd(Math.abs(p),Math.abs(q));
+  const opt=t=>{const p=t?b1:a1,q=t?b2:a2,L=lcm(p,q),m1=L/Math.abs(p),m2=(p*q>0?-1:1)*L/Math.abs(q);return{t,m1,m2,c:Math.abs(m1)+Math.abs(m2)}};
+  const o0=opt(0),o1=opt(1),o=o1.c<o0.c?o1:o0,t=o.t,m1=o.m1,m2=o.m2,u=1-t;
+  const A1=rd6(a1*m1),B1=rd6(b1*m1),C1=rd6(c1*m1),A2=rd6(a2*m2),B2=rd6(b2*m2),C2=rd6(c2*m2);
+  const K=t===0?rd6(B1+B2):rd6(A1+A2),C=rd6(C1+C2),val=rd6(C/K);
+  const oc=t===0?a1:b1,R=rd6(t===0?c1-b1*val:c1-a1*val),oval=rd6(R/oc),x=t===0?oval:val,y=t===0?val:oval;
+  const L=[['#',`<b>ابدئي:</b> لا يوجد معامل ١ أو −١، ولا معاملان متساويان أو متعاكسان، فأفضل طريقة هي <b>الحذف باستعمال الضرب</b> لنحذف ${v[t]}.`],
+   ['#',`<b>الخطوتان ١ و٢:</b> ${m1===1?'نُبقي المعادلة الأولى كما هي':'اضربي المعادلة الأولى في '+mn(m1)}، و${m2===1?'نُبقي الثانية كما هي':'اضربي المعادلة الثانية في '+mn(m2)}، ثم اجمعي.`],
+   [EQ(A1,B1,C1,v),m1===1?'المعادلة الأولى':'الأولى بعد الضرب في '+mn(m1)],[EQ(A2,B2,C2,v),m2===1?'المعادلة الثانية':'الثانية بعد الضرب في '+mn(m2)],
+   [`${TM(K,v[u],true)} = ${AR(C)}`,'اجمعي: حُذف المتغير '+v[t]]];
+  if(K!==1)L.push([`${v[u]} = ${AR(val)}`,'اقسمي كلا الطرفين على '+AR(K)]);
+  L.push(['#',`<b>الخطوة ٣:</b> عوّضي عن ${v[u]} بـ ${AR(val)} في المعادلة الأولى لإيجاد ${v[t]}.`]);
+  L.push([t===0?`${TM(a1,v[0],true)}${PM(b1,val,false)} = ${AR(c1)}`:`${PM(a1,val,true)}${TM(b1,v[1],false)} = ${AR(c1)}`,'عوّضي']);
+  L.push([`${TM(oc,v[t],true)} = ${AR(R)}`,'بسّطي']);
+  if(oc!==1)L.push([`${v[t]} = ${AR(oval)}`,'اقسمي كلا الطرفين على '+AR(oc)]);
+  L.push(['#',`إذن الحل هو: <b>(${AR(x)} ، ${AR(y)})</b>.`]);return L}
+function subWalk(S){const{a1,b1,c1,a2,b2,c2,v}=S,E=[[a1,b1,c1],[a2,b2,c2]];let ei=-1,ui=-1;
+  for(const e of [0,1]){for(const u of [0,1]){if(Math.abs(E[e][u])===1){ei=e;ui=u;break}}if(ei>=0)break}
+  const wi=1-ui,u=v[ui],w=v[wi],p=E[ei][ui],q=E[ei][wi],c=E[ei][2],c0=rd6(p*c),k=rd6(-p*q),o=E[1-ei],P=o[ui],Q=o[wi],C2=o[2],K=rd6(P*k+Q),R=rd6(C2-P*c0),wv=rd6(R/K),uv=rd6(c0+k*wv);
+  const lin=(c0,k,w)=>c0===0?expr([[k,w]]):AR(c0)+(k<0?' − ':' + ')+(Math.abs(k)===1?w:AR(Math.abs(k))+w);
+  const sg=(co,first)=>first?(co<0?'−':''):(co<0?' − ':' + ');
+  const term=(co,idx,first)=>idx===ui?sg(co,first)+(Math.abs(co)===1?'':AR(Math.abs(co)))+'('+lin(c0,k,w)+')':TM(co,v[idx],first);
+  const sub=term(o[0],0,true)+term(o[1],1,false)+' = '+AR(C2);
+  const nm=i=>i?'الثانية':'الأولى',pc=P*c0,sh=-pc;
+  const subst=(c0,k,val)=>{const t=(Math.abs(k)===1?'':AR(Math.abs(k)))+'('+AR(val)+')';return c0===0?(k<0?'−':'')+t:AR(c0)+(k<0?' − ':' + ')+t};
+  const L=[['#',`<b>ابدئي:</b> معامل ${u} في المعادلة ${nm(ei)} هو ${N(p)}، إذن أفضل طريقة هي <b>التعويض</b>.`],
+   ['#',`<b>الخطوة ١:</b> حلّي المعادلة ${nm(ei)} بالنسبة إلى ${u}.`],
+   [EQ(E[ei][0],E[ei][1],E[ei][2],v),'المعادلة '+nm(ei)],[`${u} = ${lin(c0,k,w)}`,'حلّي بالنسبة إلى '+u],
+   ['#',`<b>الخطوة ٢:</b> عوّضي عن ${u} في المعادلة ${nm(1-ei)}.`],
+   [EQ(o[0],o[1],o[2],v),'المعادلة '+nm(1-ei)],[sub,'عوّضي'],
+   [`${expr([[Q,w],[pc,''],[P*k,w]])} = ${AR(C2)}`,'خاصية التوزيع'],
+   [`${expr([[K,w],[pc,'']])} = ${AR(C2)}`,'بسّطي']];
+  if(pc!==0)L.push([`${TM(K,w,true)} = ${AR(R)}`,(sh>0?'أضيفي ':'اطرحي ')+AR(Math.abs(sh))+(sh>0?' إلى':' من')+' كلا الطرفين']);
+  L.push([`${w} = ${AR(wv)}`,K===1?'':'اقسمي كلا الطرفين على '+AR(K)]);
+  L.push(['#',`<b>الخطوة ٣:</b> عوّضي عن ${w} بـ ${AR(wv)} لإيجاد ${u}.`]);
+  L.push([`${u} = ${lin(c0,k,w)}`,'من الخطوة ١'],[`${u} = ${subst(c0,k,wv)}`,'عوّضي'],[`${u} = ${AR(uv)}`,'بسّطي']);
+  const x=ui===0?uv:wv,y=ui===0?wv:uv;
+  L.push(['#',`إذن الحل هو: <b>(${AR(x)} ، ${AR(y)})</b>.`]);return L}
+function walk(S){const{a1,b1,a2,b2}=S;
+  if(a1+a2===0||a1===a2||b1+b2===0||b1===b2)return walkAS(S);
+  if([a1,b1,a2,b2].some(t=>Math.abs(t)===1))return subWalk(S);
+  return mulWalk(S)}
+function newSys(){const v=['س','ص'],want=rnd(0,3);for(;;){const x=rnd(-5,6),y=rnd(-5,6),pk=()=>rnd(1,6)*(Math.random()<.4?-1:1),a1=pk(),b1=pk(),a2=pk(),b2=pk();
+   if(a1*b2-a2*b1===0)continue;const c=a1+a2===0||b1+b2===0?1:a1===a2||b1===b2?2:[a1,b1,a2,b2].some(t=>Math.abs(t)===1)?0:3;if(c!==want)continue;
+   const S={a1,b1,a2,b2,v};S.c1=a1*x+b1*y;S.c2=a2*x+b2*y;if(Math.abs(S.c1)>60||Math.abs(S.c2)>60)continue;S.name='نظام جديد';return S}}
+function makeLab(box,list,kind){const B=$(box),sid=box+'S';
+ B.innerHTML=`<h3>حلّ معي خطوة بخطوة</h3><p class="idea">اختاري نظامًا من الكتاب أو اضغطي «نظام جديد»، ثم اضغطي «الخطوة التالية». فكّري في كل خطوة قبل أن تكشفيها.</p>
+ <div class="row" style="margin-top:8px;max-width:620px"><label for="${box}-sel"><b>النظام:</b></label><select id="${box}-sel">${list.map((p,k)=>`<option value="${k}">${p.name}</option>`).join('')}<option value="r">نظام جديد (عشوائي)</option></select><button type="button" class="main" data-new>نظام جديد</button></div>
+ <div data-res style="margin:10px 0"></div><div id="${sid}"></div>`;
+ const sel=$(box+'-sel'),res=B.querySelector('[data-res]');let S;
+ function show(){res.innerHTML=sysHTML([EQ(S.a1,S.b1,S.c1,S.v),EQ(S.a2,S.b2,S.c2,S.v)]);steps(sid,walk(S))}
+ function load(){S=sel.value==='r'?newSys(kind):Object.assign({},list[+sel.value]);show()}
+ B.querySelector('[data-new]').addEventListener('click',()=>{sel.value='r';load()});
+ sel.addEventListener('change',load);load()}
+const SYS=(a1,b1,c1,a2,b2,c2,v,name)=>({a1,b1,c1,a2,b2,c2,v,name});
+makeLab('lab1',[SYS(4,-4,8,-8,1,19,['س','ص'],'مثال ١: ٤س − ٤ص = ٨ ، −٨س + ص = ١٩'),SYS(5,7,2,-2,7,9,['س','ص'],'تحقّق ١ أ: ٥س + ٧ص = ٢ ، −٢س + ٧ص = ٩'),SYS(3,-4,-10,5,8,-2,['س','ص'],'تحقّق ١ ب: ٣س − ٤ص = −١٠ ، ٥س + ٨ص = −٢'),SYS(1,-1,9,7,1,7,['س','ص'],'تحقّق ١ ج: س − ص = ٩ ، ٧س + ص = ٧'),SYS(5,-1,17,3,2,5,['س','ص'],'تحقّق ١ د: ٥س − ص = ١٧ ، ٣س + ٢ص = ٥'),SYS(2,3,-11,-8,-5,9,['س','ص'],'تأكّد ١: ٢س + ٣ص = −١١ ، −٨س − ٥ص = ٩'),SYS(3,4,11,2,1,-1,['س','ص'],'تأكّد ٢: ٣س + ٤ص = ١١ ، ٢س + ص = −١'),SYS(3,7,4,5,-7,-12,['س','ص'],'تأكّد ٤: ٣س + ٧ص = ٤ ، ٥س − ٧ص = −١٢')],'mix');
+makeLab('lab2',[SYS(1,1,169,1,-2,22,['جـ','ق'],'مثال ٢: جـ + ق = ١٦٩ ، جـ − ٢ق = ٢٢'),SYS(-3,1,50,-5,1,0,['س','ص'],'تحقّق ٢: −٣س + ص = ٥٠ ، −٥س + ص = ٠'),SYS(4,3,181,1,2,94,['س','ص'],'تأكّد ٥: ٤س + ٣ص = ١٨١ ، س + ٢ص = ٩٤'),SYS(1,1,720,1,-3,-80,['س','ص'],'تدرّب ٩: س + ص = ٧٢٠ ، س − ٣ص = −٨٠'),SYS(1,1,13000,1,-2,4000,['س','ص'],'تدرّب ١٠: س + ص = ١٣٠٠٠ ، س − ٢ص = ٤٠٠٠'),SYS(1,1,8,40,30,290,['س','ص'],'تدرّب ١٣: س + ص = ٨ ، ٤٠س + ٣٠ص = ٢٩٠'),SYS(4,1,13,6,-1,7,['س','ص'],'تحدٍّ ١٧: ٤س + ص = ١٣ ، ٦س − ص = ٧')],'mix');
+
+
+/* tools: calculator */
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+const CD=$('calc');
+function placeCalc(x,y){const w=CD.offsetWidth||300,h=CD.offsetHeight||420;x=Math.min(Math.max(4,x),innerWidth-w-4);y=Math.min(Math.max(4,y),innerHeight-h-4);CD.style.left=x+'px';CD.style.top=y+'px';return[x,y]}
+$('openCalc').addEventListener('click',()=>{if(CD.open){CD.close();return}CD.show();let pos=null;try{pos=JSON.parse(localStorage.getItem('x55-calc-pos')||'null')}catch(e){}
+ if(pos)placeCalc(pos[0],pos[1]);else placeCalc(16,innerHeight-CD.offsetHeight-80)});
+{const hd=CD.querySelector('header');let sx,sy,ox,oy,drag=false;
+ hd.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag=true;hd.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;ox=CD.offsetLeft;oy=CD.offsetTop});
+ hd.addEventListener('pointermove',e=>{if(drag)placeCalc(ox+e.clientX-sx,oy+e.clientY-sy)});
+ const end=()=>{if(!drag)return;drag=false;try{localStorage.setItem('x55-calc-pos',JSON.stringify([CD.offsetLeft,CD.offsetTop]))}catch(e){}};
+ hd.addEventListener('pointerup',end);hd.addEventListener('pointercancel',end);
+ addEventListener('resize',()=>{if(CD.open)placeCalc(CD.offsetLeft,CD.offsetTop)})}
+let cx='',justEq=false;
+const SY={'*':'×','/':'÷','-':'−'};
+const show=t=>t.split('').map(ch=>SY[ch]||ch).join('');
+function evalExpr(str){let i=0;const peek=()=>str[i];
+ const num=()=>{if(peek()==='('){i++;const v=add();if(peek()===')')i++;return v}
+  if(peek()==='-'){i++;return -num()}let j=i;while(i<str.length&&/[0-9.]/.test(str[i]))i++;if(j===i)throw 0;return parseFloat(str.slice(j,i))};
+ const mul=()=>{let v=num();while(peek()==='*'||peek()==='/'){const o=str[i++],w=num();v=o==='*'?v*w:v/w}return v};
+ const add=()=>{let v=mul();while(peek()==='+'||peek()==='-'){const o=str[i++],w=mul();v=o==='+'?v+w:v-w}return v};
+ const v=add();if(i<str.length)throw 0;return v}
+function fmt(v){if(!isFinite(v))return '؟';return AR(Math.round(v*1e8)/1e8)}
+function calcUpd(res){$('cEx').textContent=AR(show(cx));if(res!==undefined)$('cRs').textContent=res;else{try{$('cRs').textContent=cx?fmt(evalExpr(cx)):'٠'}catch(e){}}}
+function press(k){
+ if(k==='C'){cx='';justEq=false;$('cEx').textContent='';$('cRs').textContent='٠';return}
+ if(k==='B'){cx=cx.slice(0,-1);justEq=false;calcUpd();return}
+ if(k==='='){try{const v=evalExpr(cx);$('cEx').textContent=AR(show(cx))+' =';$('cRs').textContent=fmt(v);cx=isFinite(v)?String(Math.round(v*1e8)/1e8):'';justEq=true}catch(e){$('cRs').textContent='؟'}return}
+ if(k==='('){const o=(cx.match(/\(/g)||[]).length,c=(cx.match(/\)/g)||[]).length;k=(o>c&&/[0-9)]$/.test(cx))?')':'(';}
+ if(justEq&&/[0-9.]/.test(k[0]))cx='';justEq=false;
+ if(/[+\-*\/]/.test(k)&&/[+\-*\/]$/.test(cx)&&k!=='-')cx=cx.slice(0,-1);
+ cx+=k;calcUpd()}
+$('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(b)press(b.dataset.k)});
+$('calc').addEventListener('keydown',e=>{const m={'Enter':'=','Backspace':'B','Escape':null,'x':'*','X':'*'};let k=e.key in m?m[e.key]:e.key;
+ k=EN(k||'')||k;if(k&&/^[0-9.+\-*\/()=BC]$/.test(k)){e.preventDefault();press(k==='('||k===')'?'(':k)}});
+
+/* tools: name wheel */
+const WCOL=['#FFD6A5','#CDEAC0','#BDE0FE','#E4C1F9','#FFF1A8','#FFC8DD','#B9FBC0','#D0E1F9'];
+let wCls=CLS[0];try{const c=localStorage.getItem('x55-wheel-class');if(CLASSES[c])wCls=c}catch(e){}
+let names=[];function loadNames(){names=CLASSES[wCls].slice();try{const sv=JSON.parse(localStorage.getItem('x55-wheel-names-'+wCls)||'null');if(Array.isArray(sv)&&sv.length)names=sv}catch(e){}}loadNames();
+let rot=0,spinning=false;
+function drawWheel(){const g=$('wheelG'),n=names.length;
+ if(!n){g.innerHTML='<circle cx="150" cy="150" r="140" fill="#EEF4FB"/><text x="150" y="110" text-anchor="middle" style="font:700 16px Cairo,sans-serif;fill:#5A6780">أضيفي أسماء الطالبات</text>';return}
+ const s=360/n,P=a=>[150+140*Math.sin(a*R),150-140*Math.cos(a*R)];let h='';
+ names.forEach((nm,i)=>{const a0=i*s,a1=(i+1)*s,[x0,y0]=P(a0),[x1,y1]=P(a1);
+  h+=n===1?`<circle cx="150" cy="150" r="140" fill="${WCOL[0]}"/>`:`<path d="M150 150L${f(x0)} ${f(y0)}A140 140 0 ${s>180?1:0} 1 ${f(x1)} ${f(y1)}Z" fill="${WCOL[i%WCOL.length]}" stroke="#fff" stroke-width="2"/>`;
+  const m=a0+s/2,fs=n>24?10:n>14?12:14,label=nm.length>14?nm.slice(0,13)+'…':nm;
+  const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.textContent=label;
+  h+=`<text transform="rotate(${f(m-90)} 150 150)" x="276" y="150" dy="5" text-anchor="end" style="direction:ltr;font:700 ${fs}px Cairo,Tahoma,sans-serif;fill:#1E2B45">${t.textContent.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</text>`});
+ g.innerHTML=h+'<circle cx="150" cy="150" r="140" fill="none" stroke="#1E2B45" stroke-width="3"/>'}
+function saveNames(){names=$('names').value.split('\n').map(x=>x.trim()).filter(Boolean);try{localStorage.setItem('x55-wheel-names-'+wCls,JSON.stringify(names))}catch(e){}drawWheel();$('winner').textContent=''}
+$('openWheel').addEventListener('click',()=>{$('names').value=names.join('\n');$('namesBox').open=!names.length;drawWheel();$('wheel').showModal()});
+$('saveNames').addEventListener('click',saveNames);
+{const W=$('wCls');const paint=()=>W.innerHTML=CLS.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===wCls}">${c}</button>`).join('');paint();
+ W.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b||spinning)return;wCls=b.dataset.c;try{localStorage.setItem('x55-wheel-class',wCls)}catch(_){}loadNames();paint();$('names').value=names.join('\n');$('winner').textContent='';drawWheel()})}
+$('resetNames').addEventListener('click',()=>{names=CLASSES[wCls].slice();try{localStorage.removeItem('x55-wheel-names-'+wCls)}catch(e){}$('names').value=names.join('\n');drawWheel();$('winner').textContent=''});
+$('spin').addEventListener('click',()=>{if(spinning)return;if(!names.length){$('namesBox').open=true;$('names').focus();return}
+ spinning=true;$('winner').textContent='';rot+=360*5+Math.random()*360;$('wheelG').style.transform=`rotate(${rot}deg)`;
+ const done=()=>{spinning=false;const n=names.length,s=360/n,a=((360-rot%360)%360),i=Math.min(n-1,Math.floor(a/s)),w=names[i];
+  $('winner').textContent=w;
+  if($('rmPick').checked){setTimeout(()=>{names.splice(i,1);try{localStorage.setItem('x55-wheel-names-'+wCls,JSON.stringify(names))}catch(e){}$('names').value=names.join('\n');drawWheel()},1400)}};
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;setTimeout(done,reduce?50:4300)});
+
+/* ===== تحدي الصف: خادم رسائل مجاني (مثل سباق الأسئلة)، مستقل عن السبورة ===== */
+const NS='x55-lab-chal-v1';
+const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+const MQTT_LIBS=['https://unpkg.com/mqtt@4.3.7/dist/mqtt.min.js','https://cdn.jsdelivr.net/npm/mqtt@4.3.7/dist/mqtt.min.js'];
+const randId=n=>Math.random().toString(36).slice(2,2+n),newG=()=>randId(6),randPin=()=>String(Math.floor(1000+Math.random()*9000));
+const clean=(v,n)=>String(v==null?'':v).replace(/[\u0000-\u001f​-‏‪-‮⁠-⁤﻿]/g,'').trim().slice(0,n);
+const st=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LINK='https://danahwaleed2244-sys.github.io/school-math-work/ثالث-متوسط/elimination-apps-lab/student.html#join';
+const NET={client:null,up:false,subs:new Set(),handlers:[],onUp:[],started:false,failed:false};
+function loadScript(urls){return new Promise(res=>{if(window.mqtt)return res(true);let i=0;const next=()=>{if(i>=urls.length)return res(false);const sc=document.createElement('script');sc.src=urls[i++];sc.onload=()=>res(true);sc.onerror=next;document.head.appendChild(sc)};next()})}
+function setConn(t){const c=$('chConn');if(c)c.textContent=t==='on'?'متصل':t==='off'?'تعذّر الاتصال، تحققي من الإنترنت':'جارٍ الاتصال…'}
+async function netStart(){if(NET.started)return;NET.started=true;setConn('wait');if(!await loadScript(MQTT_LIBS)){NET.failed=true;setConn('off');jMsg();return}
+ let attempt=0;const tryB=()=>{const url=BROKERS[attempt%BROKERS.length];attempt++;let c;
+  try{c=mqtt.connect(url,{clientId:'x5_'+randId(10),clean:true,keepalive:30,connectTimeout:7000,reconnectPeriod:2500})}catch(e){if(attempt<6)setTimeout(tryB,500);else{NET.failed=true;setConn('off');jMsg()}return}
+  let once=false;const give=setTimeout(()=>{if(once)return;try{c.end(true)}catch(e){}if(attempt<6)tryB();else{NET.failed=true;setConn('off');jMsg()}},8000);
+  c.on('connect',()=>{once=true;clearTimeout(give);NET.client=c;NET.up=true;NET.failed=false;setConn('on');for(const t of NET.subs)c.subscribe(t,{qos:1});NET.onUp.forEach(f=>{try{f()}catch(e){console.error(e)}});jMsg()});
+  c.on('offline',()=>{if(once){NET.up=false;setConn('wait')}});c.on('reconnect',()=>{if(once)setConn('wait')});
+  c.on('message',(topic,buf)=>{const txt=String(buf||'');let d=null;if(txt){if(txt.length>20000)return;try{d=JSON.parse(txt)}catch(e){return}}NET.handlers.forEach(f=>{try{f(topic,d)}catch(e){console.error(e)}})})};
+ tryB()}
+const NS_subs=()=>new Set(NET.subs);
+const sub=t=>{if(NET.subs.has(t))return;NET.subs.add(t);if(NET.client&&NET.up)NET.client.subscribe(t,{qos:1})};
+const unsub=t=>{if(!NET.subs.delete(t))return;if(NET.client)NET.client.unsubscribe(t)};
+const pub=(t,o)=>{if(NET.client)NET.client.publish(t,o==null?'':JSON.stringify(o),{qos:1,retain:true})};
+const BANK=[
+  {t:'إذا كان معامل أحد المتغيرين في إحدى المعادلتين ١ أو −١ فالتعويض طريقة مناسبة لحل النظام.',ty:'tf',k:0},
+  {t:'إذا كان معاملا أحد المتغيرين في المعادلتين متساويين فالأفضل أن نجمع المعادلتين.',ty:'tf',k:1},
+  {t:'التمثيل البياني يعطي في الغالب حلًّا دقيقًا لنظام المعادلتين.',ty:'tf',k:1},
+  {t:'الطريقة الجبرية عادةً هي أفضل الطرق للحصول على إجابة دقيقة.',ty:'tf',k:0},
+  {t:'أفضل طريقة لحل النظام ٣س + ٢ص = ١٢ ، −٣س + ٥ص = ٩ هي:',ty:'mc',o:['الحذف بالجمع','الحذف بالطرح','التعويض','الحذف بالضرب'],k:0},
+  {t:'حل النظام ٤س − ٤ص = ٨ ، −٨س + ص = ١٩ هو:',ty:'mc',o:['(−٣ ، −٥)','(−٥ ، −٣)','(٣ ، ٥)','(−٣ ، ٥)'],k:0},
+  {t:'جـ + ق = ١٦٩ ، جـ = ٢ق + ٢٢. طول بطريق جالاباجوس (ق) يساوي:',ty:'mc',o:['٤٩ سم','١٢٠ سم','٢٢ سم','١٦٩ سم'],k:0},
+  {t:'يتطوع سعيد ٣ ساعات أسبوعيًا بعد ٥٠ ساعة، وأسامة ٥ ساعات أسبوعيًا. يتساوى عدد ساعاتهما بعد:',ty:'mc',o:['٢٥ أسبوعًا','٥٠ أسبوعًا','١٢٥ أسبوعًا','١٠ أسابيع'],k:0}];
+const ORD=['الأولى','الثانية','الثالثة'],BONUS=[5,3,2];
+const QF={};
+const SETS={
+  p1:[{t:'بطاقة دخول: ما أفضل طريقة لحل النظام ٥س + ٢ص = ١٦ ، ٣س + ٢ص = ١٢؟',ty:'mc',o:['الحذف بالطرح','الحذف بالجمع','التعويض','الحذف بالضرب'],k:0}],
+  p2:[{t:'بطاقة خروج: عددان مجموعهما ٤٥ وأحدهما يزيد على الآخر بمقدار ٧، فالعدد الأكبر يساوي:',ty:'mc',o:['٢٦','١٩','٢٨','٣٨'],k:0}]};
+
+/* teacher */
+const TC=Object.assign({pin:randPin(),g:'',s:'lobby',ty:'tf',opts:['صح','خطأ'],k:-1,text:'',f:'',set:'',idx:-1,rv:false,pts:{},done:[]},st('x5_tc')||{});
+TC.show=false;TC.names=false;TC.pl={};TC.arr={};let tcOn=false;
+if(TC.s!=='lobby'){TC.s='lobby';TC.set='';TC.idx=-1;TC.f='';TC.rv=false}
+const saveTC=()=>st('x5_tc',{pin:TC.pin,g:TC.g,s:TC.s,ty:TC.ty,opts:TC.opts,k:TC.k,text:TC.text,f:TC.f,set:TC.set,idx:TC.idx,rv:TC.rv,pts:TC.pts,done:TC.done,arr:TC.arr});
+const board=()=>Object.entries(TC.pts).sort((a,b)=>b[1]-a[1]);
+function drawEditor(){document.querySelectorAll('[data-ty]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ty===TC.ty));
+ if(TC.ty==='tf')TC.opts=['صح','خطأ'];else if(TC.opts.length!==4)TC.opts=['','','',''];
+ $('chOpts').innerHTML=TC.opts.map((v,i)=>`<div class="optIn"><input type="radio" name="chK" value="${i}" ${TC.k===i?'checked':''} aria-label="الإجابة الصحيحة"><input type="text" data-o="${i}" value="${esc(v)}" maxlength="40" ${TC.ty==='tf'?'readonly':''} placeholder="الخيار ${AR(i+1)}"></div>`).join('')}
+$('chBank').innerHTML=BANK.map((b,i)=>`<button type="button" data-b="${i}">${esc(b.t)}</button>`).join('');
+$('chBank').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;const q=BANK[+b.dataset.b];TC.ty=q.ty;TC.opts=q.ty==='tf'?['صح','خطأ']:q.o.slice();TC.k=q.k;$('chText').value=q.t;drawEditor()});
+document.querySelectorAll('[data-ty]').forEach(b=>b.addEventListener('click',()=>{TC.ty=b.dataset.ty;TC.k=-1;TC.opts=TC.ty==='tf'?['صح','خطأ']:['','','',''];drawEditor()}));
+$('chOpts').addEventListener('input',e=>{const i=e.target.dataset.o;if(i!=null)TC.opts[+i]=e.target.value});
+$('chOpts').addEventListener('change',e=>{if(e.target.name==='chK')TC.k=+e.target.value});
+function hostMsg(){const top=TC.rv?ranked().filter(p=>+p.ans===TC.k).slice(0,3).map(p=>p.n):[];
+ return {s:TC.s,g:TC.g,q:clean(TC.text,240),f:TC.f||'',ty:TC.ty,o:TC.opts.map(o=>clean(o,40)),k:TC.rv?TC.k:-1,top,lb:TC.s==='end'?board().slice(0,40):[],pr:TC.set&&SETS[TC.set].length>1?[TC.idx+1,SETS[TC.set].length]:0,t:Date.now()}}
+const pushHost=()=>pub(NS+'/'+TC.pin+'/host',hostMsg());
+function ranked(){const a=TC.arr[TC.g]||{};return Object.values(TC.pl).filter(p=>p.g===TC.g&&p.ans!==''&&p.ans!=null).map(p=>Object.assign({},p,{tr:a[p.id]||Infinity})).sort((x,y)=>x.tr-y.tr)}
+function tcSubscribe(){sub(NS+'/'+TC.pin+'/p/+');$('chPin').textContent=AR(TC.pin);$('chLink').textContent=LINK}
+NET.handlers.push((topic,d)=>{const pr=topic.split('/');if(pr[0]!==NS||pr[1]!==TC.pin||pr[2]!=='p'||!tcOn)return;const id=pr[3];
+ if(!d){delete TC.pl[id];renderLive();return}d.id=id;d.n=clean(d.n,30);TC.pl[id]=d;
+ if(d.g&&d.g===TC.g&&d.ans!==''&&d.ans!=null){TC.arr[TC.g]=TC.arr[TC.g]||{};if(!TC.arr[TC.g][id]){TC.arr[TC.g][id]=Date.now();saveTC()}}renderLive()});
+function renderLive(){const now=Date.now(),act=Object.values(TC.pl).filter(p=>now-(p.t||0)<3*3600e3),names=new Set(act.map(p=>p.n));$('chJoined').textContent=AR(names.size);renderBoard();
+ if(TC.s!=='live')return;const ans=ranked(),per=TC.opts.map(()=>[]);ans.forEach(p=>{if(per[+p.ans])per[+p.ans].push(p.n)});
+ $('chCount').textContent=`أجابت ${AR(ans.length)} من ${AR(names.size)} طالبة`;const mx=Math.max(1,ans.length);
+ $('chBars').innerHTML=TC.opts.map((o,i)=>`<div class="bar ${TC.rv&&i===TC.k?'ok':''}"><span class="lbl">${esc(o)}${TC.rv&&i===TC.k?' ✓':''}</span><div class="trk"><div class="fill" style="width:${TC.show?per[i].length/mx*100:0}%"></div></div><span class="num">${TC.show?AR(per[i].length):'؟'}</span>${TC.show&&TC.names&&per[i].length?`<p class="wh">${per[i].map(esc).join('، ')}</p>`:''}</div>`).join('');
+ let r=0;$('chOrder').innerHTML=ans.map((p,i)=>{const ok=+p.ans===TC.k;let tag='';if(TC.rv){if(ok){tag=r<3?' · '+ORD[r]:'';r++}}
+  return `<li><b style="min-width:2em">${AR(i+1)}.</b> ${esc(p.n)} ${TC.rv?(ok?'<span style="color:var(--ok);font-weight:800">صحيحة'+tag+'</span>':'<span style="color:var(--bad)">خطأ</span>'):''}</li>`}).join('')||'<li class="idea">لم تصل إجابات بعد.</li>';
+ const answered=new Set(ans.map(p=>p.n));$('chWho').innerHTML=[...names].sort((a,b)=>a.localeCompare(b,'ar')).map(n=>`<span class="${answered.has(n)?'ans':''}">${esc(n)}</span>`).join('');
+ $('chShow').textContent=TC.show?'أخفي الإجابات':'أظهري الإجابات';$('chNames').textContent=TC.names?'أخفي الأسماء':'أظهري الأسماء'}
+function renderBoard(){const L=Object.entries(TC.pts).sort((a,b)=>b[1]-a[1]);$('chBoard').innerHTML=L.map(([n,v],i)=>`<li><b style="min-width:2em">${AR(i+1)}.</b> ${esc(n)} <span style="margin-inline-start:auto;font-weight:800">${AR(v)}</span></li>`).join('')||'<li class="idea">تظهر النقاط بعد إظهار الإجابة الصحيحة.</li>'}
+function chView(){const live=TC.s==='live',end=TC.s==='end';{const T=$('tmChal');if(T){T.hidden=end;if(live)$('chQ').after(T);else document.querySelector('.chHead').after(T)}}$('chEdit').hidden=live||end;$('chReady').hidden=live||end;$('chLive').hidden=!live;$('chEnd').hidden=!end;
+ if(live){$('chQ').textContent=TC.text;$('chFig').innerHTML=TC.f&&QF[TC.f]||'';$('chProg').textContent=TC.set&&SETS[TC.set].length>1?`السؤال ${AR(TC.idx+1)} من ${AR(SETS[TC.set].length)}`:'';
+  $('chNextQ').hidden=!TC.set;$('chNextQ').textContent=TC.set&&TC.idx+1>=SETS[TC.set].length?'إنهاء وعرض الترتيب':'السؤال التالي';$('chNext').hidden=!!TC.set;renderLive()}
+ else if(end){$('chPodium').innerHTML=board().slice(0,40).map(([n,v],i)=>`<li><b style="min-width:3.5em">${i<3?ORD[i]:AR(i+1)}</b> ${esc(n)} <span style="margin-inline-start:auto;font-weight:800">${AR(v)} نقطة</span></li>`).join('')||'<li class="idea">لا توجد نقاط.</li>';renderBoard()}
+ else{drawEditor();renderBoard()}}
+function sendQ(q){TC.text=q.t;TC.ty=q.ty;TC.opts=q.ty==='tf'?['صح','خطأ']:q.o.slice();TC.k=q.k;TC.f=q.f||'';TC.g=newG();TC.s='live';TC.rv=false;TC.show=false;TC.names=false;TC.arr={[TC.g]:{}};saveTC();pushHost();chView()}
+document.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>{const x=$('chErr');if(!NET.up){x.hidden=false;x.textContent='لم يتم الاتصال بعد. انتظري ثواني ثم أعيدي المحاولة.';return}x.hidden=true;
+ TC.set=b.dataset.set;TC.idx=0;TC.pts={};TC.done=[];sendQ(SETS[TC.set][0])}));
+$('chNextQ').addEventListener('click',()=>{if(!TC.rv)$('chReveal').click();const L=SETS[TC.set];if(TC.idx+1>=L.length){TC.s='end';saveTC();pushHost();chView();return}TC.idx++;sendQ(L[TC.idx])});
+$('chAgain').addEventListener('click',()=>{TC.set='';TC.idx=-1;TC.s='lobby';TC.f='';saveTC();pushHost();chView()});
+$('chBack').addEventListener('click',()=>{TC.set='';TC.idx=-1;TC.s='lobby';TC.f='';saveTC();pushHost();chView()});
+$('openChal').addEventListener('click',()=>{$('chal').showModal();$('chErr').hidden=true;if(!tcOn){tcOn=true;tcSubscribe();NET.onUp.push(pushHost);netStart();if(NET.up)pushHost()}chView()});
+$('chSend').addEventListener('click',()=>{TC.text=$('chText').value.trim();const x=$('chErr');
+ if(!TC.text||TC.opts.some(o=>!o.trim())||TC.k<0){x.hidden=false;x.textContent='اكتبي السؤال والخيارات، وحدّدي الإجابة الصحيحة.';return}
+ if(!NET.up){x.hidden=false;x.textContent='لم يتم الاتصال بعد. انتظري ثواني ثم أعيدي المحاولة.';return}x.hidden=true;
+ TC.set='';TC.idx=-1;TC.f='';TC.g=newG();TC.s='live';TC.rv=false;TC.show=false;TC.names=false;TC.arr={[TC.g]:{}};saveTC();pushHost();chView()});
+$('chShow').addEventListener('click',()=>{TC.show=!TC.show;renderLive()});
+$('chNames').addEventListener('click',()=>{TC.names=!TC.names;if(TC.names)TC.show=true;renderLive()});
+$('chReveal').addEventListener('click',()=>{TC.rv=true;TC.show=true;
+ if(!TC.done.includes(TC.g)){TC.done.push(TC.g);ranked().filter(p=>+p.ans===TC.k).forEach((p,i)=>{TC.pts[p.n]=(TC.pts[p.n]||0)+10+(BONUS[i]||0)})}
+ saveTC();pushHost();renderLive()});
+$('chNext').addEventListener('click',()=>{TC.s='lobby';TC.f='';TC.rv=false;TC.text='';$('chText').value='';TC.k=-1;saveTC();pushHost();chView()});
+$('chResetPts').addEventListener('click',()=>{TC.pts={};TC.done=[];saveTC();renderBoard()});
+$('chNewPin').addEventListener('click',()=>{const old=TC.pin;pub(NS+'/'+old+'/host',{s:'closed',t:Date.now()});unsub(NS+'/'+old+'/p/+');TC.pin=randPin();TC.pl={};TC.s='lobby';TC.g='';saveTC();tcSubscribe();pushHost();chView()});
+/* student */
+const SJ=Object.assign({pin:'',n:'',g:'',ans:'',id:randId(10)},st('x5_join')||{});st('x5_join',SJ);let jHost=null,jOn=false;
+bindName('jName','jOther');
+/* اختيار الفصل أولًا: لا تظهر أسماء الفصل الآخر */
+{const sel=$('jName'),c=document.createElement('select');c.id='jCls';c.setAttribute('aria-label','الفصل');c.style.cssText='width:100%;margin-bottom:6px';
+ c.innerHTML='<option value="">اختاري فصلكِ</option>'+CLS.map(x=>`<option>${x}</option>`).join('');sel.before(c);
+ const fill=k=>{sel.innerHTML='<option value="">'+(k?'اختاري اسمكِ':'اختاري الفصل أولًا')+'</option>'+(k?CLASSES[k].map(n=>`<option value="${full(n,k)}">${n}</option>`).join(''):'')+'<option value="__other">اسم آخر (من خارج الفصل)…</option>';$('jOther').hidden=true};
+ c.addEventListener('change',()=>fill(c.value));fill('');window.jClsFill=(k)=>{c.value=k||'';fill(k||'')}}
+const jPush=()=>{if(SJ.pin&&SJ.n)pub(NS+'/'+SJ.pin+'/p/'+SJ.id,{n:SJ.n,g:SJ.g,ans:SJ.ans,t:Date.now()})};
+NET.handlers.push((topic,d)=>{if(topic!==NS+'/'+SJ.pin+'/host')return;jHost=d;jRender()});
+function jMsg(){if(!jOn)return;const x=$('jErr');if(NET.failed){x.hidden=false;x.textContent='تعذّر الاتصال. تحققي من الإنترنت ثم أغلقي النافذة وافتحيها.'}else x.hidden=true;if(NET.up)jRender()}
+function jRender(){const h=jHost,A=$('jAns'),Q=$('jQ'),fb=$('jFb');$('jHello').textContent='مرحبًا '+SJ.n+' · رمز التحدي '+AR(SJ.pin)+(h&&h.s==='live'&&Array.isArray(h.pr)?' · السؤال '+AR(h.pr[0])+' من '+AR(h.pr[1]):'');
+ $('jFig').innerHTML=h&&h.s==='live'&&h.f&&QF[h.f]||'';
+ if(h&&h.s==='end'){const lb=Array.isArray(h.lb)?h.lb:[];const me=lb.findIndex(x=>x[0]===SJ.n);Q.textContent='انتهى التحدي 🎉';A.innerHTML='';fb.hidden=false;fb.className='note '+(me>=0&&me<3?'ok':'');
+  fb.textContent=lb.slice(0,3).map((x,i)=>ORD[i]+': '+x[0]).join(' · ')+(me>=0&&me<3?' — مبروك يا '+SJ.n+'!':me>=0?' — ترتيبكِ '+AR(me+1)+'، أحسنتِ!':'');return}
+ if(!NET.up){Q.textContent='جارٍ الاتصال…';A.innerHTML='';fb.hidden=true;return}
+ if(!h||h.s==='closed'){Q.textContent=h?'انتهى هذا التحدي. اكتبي الرمز الجديد الظاهر على شاشة المعلمة.':'لا يوجد تحدٍّ بهذا الرمز. تأكّدي من الرمز.';A.innerHTML='';fb.hidden=true;return}
+ if(h.s!=='live'){Q.textContent='انتظري سؤال المعلمة…';A.innerHTML='';fb.hidden=true;return}
+ if(h.g!==SJ.g){SJ.g=h.g;SJ.ans='';st('x5_join',SJ);jPush()}
+ Q.textContent=h.q;const opts=Array.isArray(h.o)?h.o:[],k=typeof h.k==='number'?h.k:-1;
+ A.innerHTML=opts.map((o,i)=>`<button type="button" data-a="${i}" aria-pressed="${SJ.ans===String(i)}" ${SJ.ans!==''||k>=0?'disabled':''} style="${k===i?'background:#DDF3E7;border-color:#5FC79A':''}">${esc(o)}</button>`).join('');
+ fb.hidden=false;const top=Array.isArray(h.top)?h.top:[],pos=top.indexOf(SJ.n);
+ if(SJ.ans===''){if(k<0)fb.hidden=true;else{fb.className='note';fb.textContent='الإجابة الصحيحة: '+(opts[k]||'')}}
+ else if(k<0){fb.className='note';fb.textContent='وصلت إجابتكِ ✓ انتظري حتى تُظهر المعلمة الإجابة الصحيحة.'}
+ else{const r=+SJ.ans===k;fb.className='note '+(r?'ok':'bad');fb.textContent=r?'أحسنتِ! إجابتكِ صحيحة'+(pos>=0?' وأنتِ '+ORD[pos]+'!':'.'):'الإجابة الصحيحة: '+(opts[k]||'')}}
+$('jAns').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||SJ.ans!=='')return;SJ.ans=b.dataset.a;st('x5_join',SJ);jPush();jRender()});
+function jConnect(){jOn=true;const ht=NS+'/'+SJ.pin+'/host';[...NS_subs()].forEach(t=>{if(t.endsWith('/host')&&t!==ht)unsub(t)});if(!NET.subs.has(ht)){jHost=null;sub(ht)}if(!NET.onUp.includes(jPush))NET.onUp.push(jPush);netStart();if(NET.up)jPush();jRender()}
+function jShow(n){$('jStep1').hidden=n!==1;$('jStep2').hidden=n!==2}
+$('openJoin').addEventListener('click',()=>{$('join').showModal();$('jErr').hidden=true;if(SJ.pin&&SJ.n){jShow(2);jConnect()}else{jShow(1);$('jPin').value=SJ.pin?AR(SJ.pin):'';setName('jName','jOther',SJ.n)}});
+$('jGo').addEventListener('click',()=>{const p=EN($('jPin').value),n=getName('jName','jOther'),x=$('jErr');
+ if(!/^\d{4}$/.test(p)){x.hidden=false;x.textContent='اكتبي رمز التحدي (٤ أرقام).';return}if(!n){x.hidden=false;x.textContent='اختاري اسمك.';return}x.hidden=true;
+ if(SJ.pin!==p){SJ.g='';SJ.ans=''}if(SJ.pin&&SJ.pin!==p)pub(NS+'/'+SJ.pin+'/p/'+SJ.id,null);SJ.pin=p;SJ.n=n;st('x5_join',SJ);jShow(2);jConnect()});
+$('jLeave').addEventListener('click',()=>{jShow(1);$('jPin').value=AR(SJ.pin);setName('jName','jOther',SJ.n)});
+if(location.hash==='#join')setTimeout(()=>$('openJoin').click(),300);
+/* ===== القلم =====
+   - طبقة ملصقة على الصفحة (تتحرك معها بلا اهتزاز).
+   - قلم الآيباد والماوس يكتبان، والإصبع يحرّك الصفحة.
+   - الأزرار وخانات الإجابة والمؤشرات تعمل كالمعتاد والقلم شغّال (لا يُكتب فوقها).
+   - في وضع «الإصبع يكتب»: إصبع واحد يكتب، وإصبعان يحرّكان الصفحة.
+   - الرسم يعيد رسم الجزء المتغيّر فقط، فلا يثقل على الآيباد. */
+{const box=$('inkBox'),cv=$('ink'),bar=$('penBar'),ctx=cv.getContext('2d');const store={};
+ let on=false,color='#E2574C',wid=3,tool='pen',cur=null,key='',W=0,H=0,CH=0,dpr=1,fingerDraws=false,aid=null,pan=null,lastDraw=0;
+ const keyNow=()=>location.hash==='#p2'?'p2':'p1',strokes=()=>store[key]||(store[key]=[]);
+ const MAXPX=16e6;
+ function size(){const w=document.documentElement.clientWidth,ch=Math.max(document.body.offsetHeight,innerHeight);
+  if(w!==W||ch>H){W=w;H=Math.ceil((ch+600)/1200)*1200;dpr=Math.min(devicePixelRatio||1,Math.sqrt(MAXPX/(W*H)));cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.width=W+'px';cv.style.height=H+'px';full()}
+  if(ch!==CH){CH=ch;box.style.width=W+'px';box.style.height=CH+'px'}}
+ const bb=(p,w)=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const q of p){if(q[0]<a)a=q[0];if(q[1]<b)b=q[1];if(q[0]>c)c=q[0];if(q[1]>d)d=q[1]}const m=w/2+3;return[a-m,b-m,c+m,d+m]};
+ const hit=(r,s)=>s.b&&!(s.b[2]<r[0]||s.b[0]>r[2]||s.b[3]<r[1]||s.b[1]>r[3]);
+ function line(st){const p=st.p;if(!p||!p.length)return;ctx.save();ctx.strokeStyle=st.c;ctx.lineWidth=st.w;ctx.lineCap='round';ctx.lineJoin='round';ctx.globalAlpha=st.a;ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);
+  if(p.length===1)ctx.lineTo(p[0][0]+.1,p[0][1]);for(let k=1;k<p.length-1;k++){const mx=(p[k][0]+p[k+1][0])/2,my=(p[k][1]+p[k+1][1])/2;ctx.quadraticCurveTo(p[k][0],p[k][1],mx,my)}if(p.length>1)ctx.lineTo(p[p.length-1][0],p[p.length-1][1]);ctx.stroke();ctx.restore()}
+ function full(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);strokes().forEach(line);if(cur&&cur.p)line(cur)}
+ function part(r){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.save();ctx.beginPath();ctx.rect(r[0],r[1],r[2]-r[0],r[3]-r[1]);ctx.clip();ctx.clearRect(r[0],r[1],r[2]-r[0],r[3]-r[1]);
+  strokes().forEach(s=>{if(hit(r,s))line(s)});if(cur&&cur.p)line(cur);ctx.restore()}
+ function check(){const k=keyNow();if(k!==key){key=k;cur=null;aid=null;full()}}
+ setInterval(()=>{check();size()},400);addEventListener('resize',size);
+ const pos=e=>[e.pageX,e.pageY];
+ function erase(x,y){const a=strokes();for(let j=a.length-1;j>=0;j--)if(a[j].p.some(q=>Math.hypot(q[0]-x,q[1]-y)<18+a[j].w/2)){const s=a.splice(j,1)[0];part(s.b)}}
+ function start(e){check();const[x,y]=pos(e);if(tool==='er'){cur={er:1};erase(x,y);return}const w=tool==='hl'?22:wid;cur={c:color,w,a:tool==='hl'?.35:1,p:[[x,y]]};part(bb(cur.p,w))}
+ function move(e){if(!cur)return;let evs=e.getCoalescedEvents?e.getCoalescedEvents():[];if(!evs.length)evs=[e];
+  if(cur.er){evs.forEach(ev=>{const[x,y]=pos(ev);erase(x,y)});return}
+  const n0=cur.p.length;evs.forEach(ev=>cur.p.push(pos(ev)));part(bb(cur.p.slice(Math.max(0,n0-3)),cur.w))}
+ function end(){if(cur&&!cur.er&&cur.p.length){cur.b=bb(cur.p,cur.w);strokes().push(cur);lastDraw=Date.now()}cur=null;aid=null}
+ function cancel(){if(cur&&!cur.er&&cur.p){const r=bb(cur.p,cur.w);cur=null;part(r)}cur=null;aid=null}
+ /* ما لا يُكتب فوقه: الأزرار والخانات والمؤشرات والنوافذ */
+ const free=t=>!!(t&&t.closest&&t.closest('button,a,input,select,textarea,label,summary,.flip,dialog,.dock,#penBar,#calc,#kp,#wb'));
+ const writes=e=>e.pointerType==='pen'||e.pointerType==='mouse'||(e.pointerType==='touch'&&fingerDraws);
+ document.addEventListener('pointerdown',e=>{if(!on||free(e.target)||!writes(e)||pan)return;if(e.pointerType==='mouse'&&e.button!==0)return;
+  if(aid!==null){if(e.pointerType==='touch')return;cancel()}e.preventDefault();aid=e.pointerId;start(e)},true);
+ document.addEventListener('pointermove',e=>{if(aid===null||e.pointerId!==aid)return;e.preventDefault();move(e)},true);
+ ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,e=>{if(aid===null||e.pointerId!==aid)return;end()},true));
+ document.addEventListener('click',e=>{if(on&&Date.now()-lastDraw<350&&!free(e.target)){e.preventDefault();e.stopPropagation()}},true);
+ /* اللمس: منع تحريك الصفحة أثناء الكتابة فقط، وإصبعان يحرّكان الصفحة */
+ const stylus=e=>[...(e.changedTouches||[])].some(t=>t.touchType==='stylus');
+ const mid=T=>[(T[0].clientX+T[1].clientX)/2,(T[0].clientY+T[1].clientY)/2];
+ document.addEventListener('touchstart',e=>{if(!on||free(e.target))return;
+  if(fingerDraws&&e.touches.length>=2&&!stylus(e)){cancel();pan=mid(e.touches);e.preventDefault();return}
+  if(stylus(e)||fingerDraws)e.preventDefault()},{passive:false,capture:true});
+ document.addEventListener('touchmove',e=>{if(!on)return;
+  if(pan&&e.touches.length>=2){const m=mid(e.touches);scrollBy(pan[0]-m[0],pan[1]-m[1]);pan=m;e.preventDefault();return}
+  if(aid!==null||stylus(e))e.preventDefault()},{passive:false,capture:true});
+ ['touchend','touchcancel'].forEach(t=>document.addEventListener(t,e=>{if(e.touches.length<2)pan=null},{capture:true}));
+ document.addEventListener('selectstart',e=>{if(on&&aid!==null)e.preventDefault()});
+ function modeLabel(){const b=$('penMode');b.setAttribute('aria-pressed',fingerDraws);b.textContent=fingerDraws?'☝️ الإصبع يكتب':'✋ الإصبع يحرّك'}
+ function setOn(v){on=v;cancel();pan=null;document.body.classList.toggle('inking',on);bar.hidden=!on;$('openPen').setAttribute('aria-pressed',on);$('openPen').textContent=on?'إيقاف القلم':'القلم';size()}
+ $('openPen').addEventListener('click',()=>setOn(!on));$('penClose').addEventListener('click',()=>setOn(false));
+ $('penMode').addEventListener('click',()=>{fingerDraws=!fingerDraws;modeLabel()});modeLabel();
+ const pick=t=>{tool=t;bar.querySelectorAll('[data-pt]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.pt===t))};
+ bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.pt)pick(b.dataset.pt);
+  if(b.dataset.pc){color=b.dataset.pc;bar.querySelectorAll('[data-pc]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(tool==='er')pick('pen')}
+  if(b.dataset.pw){wid=+b.dataset.pw;bar.querySelectorAll('[data-pw]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(tool!=='pen')pick('pen')}});
+ const undo=()=>{const s=strokes().pop();if(s)part(s.b)};
+ $('penUndo').addEventListener('click',undo);
+ $('penClear').addEventListener('click',()=>{store[key]=[];full()});
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(b){e.preventDefault();scrollBy({top:+b.dataset.sc*innerHeight*.6,behavior:'smooth'})}});
+ addEventListener('keydown',e=>{if(!on||e.target.closest('input,textarea'))return;if(e.key==='Escape')setOn(false);if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();undo()}});
+ window.__ink={strokes:()=>strokes().length,on:()=>on};
+ check();size()}
+
+{const bar=$('penBar'),g=$('penGrip');let sx,sy,ox,oy,dr=false;
+ const place=(x,y)=>{const w=bar.offsetWidth,h=bar.offsetHeight;x=Math.min(Math.max(4,x),innerWidth-w-4);y=Math.min(Math.max(4,y),innerHeight-h-4);bar.classList.add('moved');bar.style.left=x+'px';bar.style.top=y+'px'};
+ g.addEventListener('pointerdown',e=>{dr=true;g.setPointerCapture(e.pointerId);const r=bar.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;e.preventDefault()});
+ g.addEventListener('pointermove',e=>{if(dr)place(ox+e.clientX-sx,oy+e.clientY-sy)});
+ const end=()=>{if(!dr)return;dr=false;try{localStorage.setItem('x55-pen-pos',JSON.stringify([bar.offsetLeft,bar.offsetTop]))}catch(e){}};
+ g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);
+ $('openPen').addEventListener('click',()=>setTimeout(()=>{if(bar.hidden)return;let pos=null;try{pos=JSON.parse(localStorage.getItem('x55-pen-pos')||'null')}catch(e){}if(pos)place(pos[0],pos[1])}));
+ addEventListener('resize',()=>{if(bar.classList.contains('moved'))place(bar.offsetLeft,bar.offsetTop)})}
+/* ===== إرسال نتائج الواجب للمعلمة ===== */
+{let sid=null;try{sid=localStorage.getItem('x55-hw-id')||null;if(!sid){sid=Math.random().toString(36).slice(2,12);localStorage.setItem('x55-hw-id',sid)}}catch(e){sid=Math.random().toString(36).slice(2,12)}
+ const HNS=P=>'x55-lab-hw-v1/hw'+P;
+ const sentMsg=(P,ok)=>{const e=$('hwSec'+P).querySelector('[data-sent]');if(!e)return;e.className='note '+(ok?'ok':'');e.textContent=ok?'✓ وصلت نتيجتكِ لمعلمتكِ.':'لم تصل النتيجة بعد (تحقّقي من الإنترنت). صوّري الشهادة وأرسليها لمعلمتكِ.'};
+ function send(P,r){if(r.sent){sentMsg(P,true);return}const key=HWS[P].key;
+  const go=()=>{if(!NET.client)return;NET.client.publish(HNS(P)+'/'+sid,JSON.stringify({n:r.n,v:r.v,a:r.a,t:r.t}),{qos:1,retain:true},err=>{sentMsg(P,!err);if(!err){r.sent=1;try{const x=JSON.parse(localStorage.getItem(key));if(x){x.sent=1;localStorage.setItem(key,JSON.stringify(x))}}catch(e){}}})};
+  if(NET.up)go();else{NET.onUp.push(go);netStart();setTimeout(()=>{if(!NET.up)sentMsg(P,false)},15000)}}
+ document.addEventListener('hw-done',e=>send(e.detail.P,e.detail.r));
+ const RES={},tOn={};let cur='1';
+ for(const P of ['1','2']){try{RES[P]=JSON.parse(localStorage.getItem('x55-hw'+P+'-results')||'{}')||{}}catch(e){RES[P]={}}}
+ const saveRes=P=>{try{localStorage.setItem('x55-hw'+P+'-results',JSON.stringify(RES[P]))}catch(e){}};
+ NET.handlers.push((topic,d)=>{for(const P of ['1','2']){if(!tOn[P]||!topic.startsWith(HNS(P)+'/'))continue;const id=topic.slice(HNS(P).length+1),HW=HWS[P].HW;
+  if(!d||!Array.isArray(d.a)||d.a.length!==HW.length||!Array.isArray(d.v))return;
+  RES[P][id]={n:String(d.n||'').slice(0,30),v:d.v.map(x=>(Array.isArray(x)?x:[]).map(y=>String(y).slice(0,12))),a:d.a.map(Boolean),t:+d.t||Date.now()};saveRes(P);if(P===cur)renderRes()}});
+ const herAns=(e,v)=>e.p[0]&&e.p[0].pair?pairTxt((v||[])[0]??'',(v||[])[1]??''):e.p.map((q,j)=>vTxt(q,(v||[])[j]??'')).join(' ، ');
+ function renderRes(){const P=cur,HW=HWS[P].HW,L=Object.values(RES[P]).sort((x,y)=>{const k=n=>(n.split(' · ')[1]||'ي')+n;return k(x.n).localeCompare(k(y.n),'ar')||x.t-y.t});
+  $('hwResTitle').textContent='نتائج واجب '+(P==='1'?'الحصة الأولى':'الحصة الثانية');
+  $('hwResInfo').textContent=(NET.up?'متصل · ':'')+'سلّمت: '+CLS.map(c=>`${c} ${AR(new Set(L.map(x=>x.n).filter(n=>n.endsWith(' · '+c))).size)} من ${AR(CLASSES[c].length)}`).join(' · ')+(L.some(x=>!CLASS.includes(x.n))?' (ومعهن أسماء من خارج الفصل)':'')+(L.length?'':'. تظهر النتائج هنا تلقائيًا عندما تسلّم الطالبات.');
+  const miss=HW.map((e,i)=>L.filter(x=>!x.a[i]).length),mx=Math.max(...miss);
+  $('hwResSum').innerHTML=L.length?`<p style="margin:8px 0 0;font-weight:700">عدد الأخطاء في كل سؤال:</p><div class="qbar">${HW.map((e,i)=>`<span class="${miss[i]&&miss[i]===mx?'hi':''}">${e.n}: ${AR(miss[i])}</span>`).join('')}</div>`:'';
+  const done=new Set(L.map(x=>x.n)),notYet=CLASS.filter(n=>!done.has(n));
+  $('hwResTab').innerHTML=L.length?`<tr><th>الطالبة</th><th>الدرجة</th><th>الأخطاء (إجابتها ← الصحيحة)</th><th>الوقت</th></tr>`+L.map(x=>{const s=x.a.filter(Boolean).length;
+   const er=HW.map((e,i)=>x.a[i]?'':`${e.n}: ${esc(herAns(e,x.v[i]))} ← ${esc(eAns(e))}`).filter(Boolean).join('<br>')||'<span style="color:var(--ok);font-weight:700">لا أخطاء</span>';
+   return `<tr><td><b>${esc(x.n)}</b>${CLASS.includes(x.n)?'':'<br><small style="color:var(--muted)">من خارج الفصل</small>'}</td><td style="white-space:nowrap;font-weight:800">${AR(s)} من ${AR(HW.length)}</td><td>${er}</td><td style="white-space:nowrap;color:var(--muted)">${hwDate(x.t)}</td></tr>`}).join('')
+   +CLS.map(c=>{const ny=CLASSES[c].filter(n=>!done.has(full(n,c)));return ny.length?`<tr><td colspan="4" style="color:var(--muted)">لم تسلّم بعد (${c}): ${ny.map(esc).join('، ')}</td></tr>`:''}).join(''):''}
+ for(const P of ['1','2']){
+  try{const r=JSON.parse(localStorage.getItem(HWS[P].key)||'null');if(r&&r.a)send(P,r)}catch(e){}
+  $('hwSec'+P).querySelector('[data-res]').addEventListener('click',()=>{cur=P;$('hwRes').showModal();if(!tOn[P]){tOn[P]=true;sub(HNS(P)+'/+');netStart()}renderRes()})}
+ NET.onUp.push(()=>{if($('hwRes').open)renderRes()});
+ $('hwResClear').addEventListener('click',()=>{RES[cur]={};saveRes(cur);renderRes()});
+ $('hwResCopy').addEventListener('click',async()=>{const HW=HWS[cur].HW,L=Object.values(RES[cur]).sort((x,y)=>x.n.localeCompare(y.n,'ar'));
+  const txt=L.map(x=>`${x.n}\t${x.a.filter(Boolean).length}/${HW.length}\t${HW.map((e,i)=>x.a[i]?'':e.n+' ('+herAns(e,x.v[i])+')').filter(Boolean).join('، ')}`).join('\n');
+  try{await navigator.clipboard.writeText(txt);$('hwResCopy').textContent='تم النسخ ✓'}catch(e){$('hwResCopy').textContent='تعذّر النسخ'}setTimeout(()=>$('hwResCopy').textContent='نسخ النتائج',2000)})}
+
+/* ===== لوحة الأرقام: تظهر عند الضغط على أي خانة إجابة، بدل لوحة مفاتيح الآيباد ===== */
+{const kp=$('kp');let cur=null;
+ const isNum=t=>t&&t.matches&&t.matches('main input[type=text]')&&!/^hwOther/.test(t.id);
+ document.addEventListener('pointerdown',e=>{if(isNum(e.target))e.target.setAttribute('inputmode','none')},true);
+ document.addEventListener('focusin',e=>{if(!isNum(e.target))return;const t=e.target;t.setAttribute('inputmode','none');if(cur&&cur!==t)cur.classList.remove('kpOn');cur=t;t.classList.add('kpOn');kp.hidden=false;document.body.classList.add('kpOpen');
+  requestAnimationFrame(()=>{const r=t.getBoundingClientRect(),top=innerHeight-kp.offsetHeight-90;if(r.bottom>top)scrollBy({top:r.bottom-top+12,behavior:'smooth'})})});
+ const close=()=>{kp.hidden=true;document.body.classList.remove('kpOpen');if(cur){cur.classList.remove('kpOn');cur.blur()}cur=null};
+ document.addEventListener('focusout',e=>{if(e.target===cur)setTimeout(()=>{if(document.activeElement!==cur){if(cur)cur.classList.remove('kpOn');kp.hidden=true;document.body.classList.remove('kpOpen');cur=null}},150)});
+ kp.addEventListener('pointerdown',e=>e.preventDefault());
+ kp.addEventListener('click',e=>{const b=e.target.closest('[data-kp]');if(!b||!cur||cur.disabled)return;const k=b.dataset.kp;
+  if(k==='ok'){close();return}
+  let a=cur.selectionStart??cur.value.length,z=cur.selectionEnd??a;
+  if(k==='del'){if(a===z&&a>0)a--;cur.setRangeText('',a,z,'end')}else cur.setRangeText(k,a,z,'end');
+  cur.dispatchEvent(new Event('input',{bubbles:true}));cur.focus({preventScroll:true})});
+}
+
+/* ===== السبورة الصغيرة (للمعلمة فقط) =====
+   لوحة على جنب الصفحة تُفتح وتُغلق، وفيها صفحات. قلم الآيباد والماوس يكتبان،
+   والإصبع يكتب أيضًا ما لم يُستعمل قلم الآيباد (فيُتجاهل لمس راحة اليد). تُحفظ في هذا الجهاز. */
+{const W=$('wb'),cv=$('wbCv'),ctx=cv.getContext('2d'),KEY='x55-wb-v1';
+ let pages=[[]],pg=0,color='#1E2B45',wid=3,tool='pen',bg='grid',cur=null,aid=null,penSeen=false,cw=0,ch=0,dpr=1;
+ try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&Array.isArray(d.pages)&&d.pages.length){pages=d.pages;pg=Math.min(d.pg||0,pages.length-1);bg=d.bg||'grid'}}catch(e){}
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({pages,pg,bg}))}catch(e){}};
+ const S=()=>pages[pg];
+ function back(){ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,cw,ch);if(bg==='plain')return;ctx.strokeStyle=bg==='grid'?'#E3ECF6':'#DCE7F3';ctx.lineWidth=1;ctx.beginPath();
+  const g=bg==='grid'?28:40;for(let y=g;y<ch;y+=g){ctx.moveTo(0,y+.5);ctx.lineTo(cw,y+.5)}if(bg==='grid')for(let x=g;x<cw;x+=g){ctx.moveTo(x+.5,0);ctx.lineTo(x+.5,ch)}ctx.stroke()}
+ function line(s){const p=s.p;if(!p.length)return;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.strokeStyle=s.c;ctx.lineWidth=s.w;ctx.globalAlpha=s.a||1;
+  ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);if(p.length===1)ctx.lineTo(p[0][0]+.1,p[0][1]);
+  for(let k=1;k<p.length-1;k++)ctx.quadraticCurveTo(p[k][0],p[k][1],(p[k][0]+p[k+1][0])/2,(p[k][1]+p[k+1][1])/2);if(p.length>1)ctx.lineTo(p[p.length-1][0],p[p.length-1][1]);ctx.stroke();ctx.restore()}
+ function full(){ctx.setTransform(dpr,0,0,dpr,0,0);back();const a=S();a.filter(x=>x.a).forEach(line);a.filter(x=>!x.a).forEach(line);if(cur&&!cur.er)line(cur);$('wbPg').textContent=`${AR(pg+1)} / ${AR(pages.length)}`}
+ function size(){const r=cv.getBoundingClientRect();if(!r.width)return;dpr=Math.min(devicePixelRatio||1,2);cw=r.width;ch=r.height;cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);full()}
+ const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ cv.addEventListener('pointerdown',e=>{if(e.pointerType==='pen')penSeen=true;if(e.pointerType==='touch'&&penSeen)return;if(e.pointerType==='mouse'&&e.button!==0)return;if(aid!==null)return;
+  e.preventDefault();aid=e.pointerId;try{cv.setPointerCapture(aid)}catch(_){}if(tool==='er'){cur={er:1};erase(pos(e));return}cur=tool==='hl'?{c:'#FFD60A',w:22,a:.45,p:[pos(e)]}:{c:color,w:wid,p:[pos(e)]};ctx.setTransform(dpr,0,0,dpr,0,0);line(cur)});
+ function erase([x,y]){const a=S(),n=a.length;for(let j=a.length-1;j>=0;j--)if(a[j].p.some(q=>Math.hypot(q[0]-x,q[1]-y)<14+a[j].w/2))a.splice(j,1);if(a.length!==n){full();cur.gone=1}}
+ cv.addEventListener('pointermove',e=>{if(e.pointerId!==aid||!cur)return;e.preventDefault();const ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];if(cur.er){(ev.length?ev:[e]).forEach(x=>erase(pos(x)));return}const n0=cur.p.length;(ev.length?ev:[e]).forEach(x=>cur.p.push(pos(x)));
+  if(cur.a){full();return}ctx.setTransform(dpr,0,0,dpr,0,0);line({...cur,p:cur.p.slice(Math.max(0,n0-2))})});
+ const end=e=>{if(e.pointerId!==aid)return;aid=null;if(cur&&cur.er){if(cur.gone)save();cur=null;return}if(cur){S().push(cur);cur=null;full();save()}};
+ cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+ cv.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});cv.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+ const bar=W.querySelector('.wbBar');
+ const mark=(sel,b)=>bar.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));
+ bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.c){color=b.dataset.c;tool='pen';mark('[data-c]',b);mark('[data-t]',bar.querySelector('[data-t="pen"]'))}
+  if(b.dataset.w){wid=+b.dataset.w;mark('[data-w]',b);tool='pen';mark('[data-t]',bar.querySelector('[data-t="pen"]'))}
+  if(b.dataset.t){tool=b.dataset.t;mark('[data-t]',b)}
+  if(b.dataset.bg){bg=b.dataset.bg;mark('[data-bg]',b);full();save()}
+  const a=b.dataset.a;
+  if(a==='undo'){S().pop();full();save()}
+  if(a==='clear'){if(S().length){pages[pg]=[];full();save()}}
+  if(a==='new'){pages.push([]);pg=pages.length-1;full();save()}
+  if(a==='prev'&&pg>0){pg--;full();save()}
+  if(a==='next'&&pg<pages.length-1){pg++;full();save()}
+  if(a==='big'){W.classList.toggle('big');b.textContent=W.classList.contains('big')?'تصغير':'تكبير';side();requestAnimationFrame(size)}
+  if(a==='side'){if(!b.dataset.wasFree)W.classList.toggle('right');delete b.dataset.wasFree;side();requestAnimationFrame(size)}
+  if(a==='close')openWB(false)});
+ function side(){const R=W.classList.contains('right'),o=!W.hidden&&!W.classList.contains('big')&&!W.classList.contains('free');document.body.classList.toggle('wbL',o&&!R);document.body.classList.toggle('wbR',o&&R)}
+ function openWB(v){W.hidden=!v;$('openWB').setAttribute('aria-pressed',v);$('openWB').textContent=v?'إغلاق السبورة':'السبورة';side();if(v)requestAnimationFrame(size)}
+ $('openWB').addEventListener('click',()=>openWB(W.hidden));
+ addEventListener('resize',()=>{if(!W.hidden)size()});addEventListener('wb-resize',()=>{if(!W.hidden)size()});
+ mark('[data-bg]',bar.querySelector(`[data-bg="${bg}"]`));
+ addEventListener('keydown',e=>{if(W.hidden||e.target.closest('input,textarea'))return;if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();S().pop();full();save()}})}
+
+/* ===== قلم الآيباد يضغط الأزرار =====
+   أحيانًا لا يحوّل الآيباد لمسة القلم على زر إلى ضغطة، فنضغط الزر بأنفسنا عند رفع القلم. */
+{let pd=null,sup=0;
+ document.addEventListener('pointerdown',e=>{if(e.pointerType!=='pen'){pd=null;return}const b=e.target.closest&&e.target.closest('button');pd=b?{b,x:e.clientX,y:e.clientY}:null},true);
+ document.addEventListener('pointerup',e=>{if(e.pointerType!=='pen'||!pd)return;const{b,x,y}=pd;pd=null;if(b.disabled||b.dataset.nopen!==undefined||Math.hypot(e.clientX-x,e.clientY-y)>14)return;
+  const t=document.elementFromPoint(e.clientX,e.clientY);if(!t||t.closest('button')!==b)return;sup=Date.now();b.click()},true);
+ document.addEventListener('click',e=>{if(sup&&e.isTrusted&&Date.now()-sup<600){e.preventDefault();e.stopImmediatePropagation();sup=0}},true)}
+
+/* السبورة: تحريك بالمقبض وتغيير الحجم من الزاوية */
+{const W=$('wb'),KP='x55-wb-pos';
+ const fix=()=>{W.classList.add('free');document.body.classList.remove('wbL','wbR')};
+ const keep=()=>{try{localStorage.setItem(KP,JSON.stringify([W.style.left,W.style.top,W.style.width,W.style.height]))}catch(e){}};
+ function drag(h,mv){h.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const r=W.getBoundingClientRect(),sx=e.clientX,sy=e.clientY;
+   if(!W.classList.contains('free')){W.style.left=r.left+'px';W.style.top=r.top+'px';W.style.width=r.width+'px';W.style.height=r.height+'px';fix()}
+   W.classList.remove('big');try{h.setPointerCapture(e.pointerId)}catch(_){}
+   const m=ev=>{mv(r,ev.clientX-sx,ev.clientY-sy);window.dispatchEvent(new Event('wb-resize'))},u=()=>{h.removeEventListener('pointermove',m);h.removeEventListener('pointerup',u);h.removeEventListener('pointercancel',u);keep()};
+   h.addEventListener('pointermove',m);h.addEventListener('pointerup',u);h.addEventListener('pointercancel',u)})}
+ drag(W.querySelector('.wbGrip'),(r,dx,dy)=>{const h=Math.min(r.height,innerHeight-16);W.style.height=h+'px';W.style.left=Math.min(Math.max(0,r.left+dx),innerWidth-120)+'px';W.style.top=Math.min(Math.max(0,r.top+dy),innerHeight-h-8)+'px'});
+ drag(W.querySelector('.wbRs'),(r,dx,dy)=>{W.style.width=Math.min(Math.max(300,r.width+dx),innerWidth-r.left-8)+'px';W.style.height=Math.min(Math.max(240,r.height+dy),innerHeight-r.top-8)+'px'});
+ try{const p=JSON.parse(localStorage.getItem(KP)||'null');if(p&&p[0]){[W.style.left,W.style.top,W.style.width,W.style.height]=p;W.classList.add('free')}}catch(e){}
+ W.querySelector('[data-a="side"]').addEventListener('click',e=>{if(W.classList.contains('free')){e.currentTarget.dataset.wasFree=1;W.classList.remove('free');W.style.left=W.style.top=W.style.width=W.style.height='';try{localStorage.removeItem(KP)}catch(e){}}},true)}
+
+}
+(function(){const cq=id=>document.getElementById(id);
+{const W=340,node=(id,x,y,cls,lines)=>({id,x,y,cls,lines,h:26+lines.length*30});
+ const N=[
+  node('n0',480,52,'root',['اختيار أفضل طريقة','لحل نظام معادلتين']),
+  node('n1',740,172,'idea',['طرائق جبرية','تعطي حلًّا دقيقًا']),
+  node('n2',740,292,'step',['التعويض: معامل أحد','المتغيرين ١ أو −١']),
+  node('n3',740,412,'rule',['الحذف بالجمع أو الطرح:','معاملان متعاكسان أو متساويان']),
+  node('n4',740,540,'exm',['مثال: ٤س − ٤ص = ٨','−٨س + <b style="background:#F9D3CE;color:#B5392E;border-radius:6px;padding:0 6px">ص</b> = ١٩','معامل ص = ١ ← التعويض']),
+  node('m1',220,172,'idea',['الحذف بالضرب','والتمثيل البياني']),
+  node('m2',220,292,'step',['لا معامل ١ أو −١','ولا جمع أو طرح مباشر']),
+  node('m3',220,412,'rule',['نضرب ثم نجمع أو نطرح','أو نقدّر الحل بيانيًا']),
+  node('m4',220,540,'exm',['مثال: ٣س − ٤ص = −١٠','٥س + ٨ص = −٢','نضرب الأولى في ٢'])];
+ const by=Object.fromEntries(N.map(n=>[n.id,n]));
+ const bot=n=>[n.x,n.y+n.h/2],top=n=>[n.x,n.y-n.h/2];
+ const E=[['e1','n0','n1'],['e2','n1','n2'],['e3','n2','n3'],['e4','n3','n4'],['f1','n0','m1'],['f2','m1','m2'],['f3','m2','m3'],['f4','m3','m4']]
+  .map(([id,a,b])=>({id,a:bot(by[a]),b:top(by[b])}));
+ const STEPS=[['n0'],['e1','n1'],['e2','n2'],['e3','n3'],['e4','n4'],['f1','m1'],['f2','m2'],['f3','m3'],['f4','m4']];
+ const F=a=>a.map(v=>Math.round(v)).join(' '),px=v=>(v/960*100).toFixed(2)+'%',py=v=>(v/600*100).toFixed(2)+'%';
+ let svg=`<defs><marker id="cmArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3A86C4"/></marker></defs>`;
+ let html='';
+ E.forEach(e=>{svg+=`<path class="ed" id="cm_${e.id}" pathLength="1" d="M${F(e.a)}L${F(e.b)}"/>`;
+  if(e.label)html+=`<div class="nd el" id="cm_${e.id}t" style="left:${px((e.a[0]+e.b[0])/2-100)};top:${py(e.a[1]-40)};width:${px(200)}">${e.label}</div>`});
+ N.forEach(n=>{html+=`<div class="nd ${n.cls}" id="cm_${n.id}" style="left:${px(n.x-W/2)};top:${py(n.y-n.h/2)};width:${px(W)};height:${py(n.h)}">`+n.lines.map(l=>`<span>${l}</span>`).join('')+`</div>`});
+ cq('cmSvg').innerHTML=svg;cq('cmSvg').insertAdjacentHTML('afterend',html);
+ let i=0,timer=null;
+ const show=ids=>ids.forEach(id=>{const a=cq('cm_'+id);if(a)a.classList.add('on');const t=cq('cm_'+id+'t');if(t)t.classList.add('on')});
+ const next=()=>{if(i>=STEPS.length){stop();return false}show(STEPS[i++]);if(i>=STEPS.length)stop();return true};
+ const stop=()=>{if(timer){clearInterval(timer);timer=null}cq('cmBuild').textContent='ابني الخريطة'};
+ const reset=()=>{stop();i=0;cq('cmBox').querySelectorAll('.on').forEach(e=>e.classList.remove('on'))};
+ cq('cmBuild').addEventListener('click',()=>{if(timer){stop();return}if(i>=STEPS.length)reset();cq('cmBuild').textContent='إيقاف مؤقت';next();timer=setInterval(next,1500)});
+ cq('cmNext').addEventListener('click',()=>{stop();if(i>=STEPS.length)return;next()});
+ cq('cmReset').addEventListener('click',reset)}
+})();
+</script>
+<script>
+(function(){const C=553;
+ function mkTimer(host,small){
+  host.innerHTML=`<div class="tmw${small?' sm':''}" data-s="ok"><div class="clock"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="bg" cx="100" cy="100" r="88"/><circle class="rg" cx="100" cy="100" r="88" stroke-dasharray="553" stroke-dashoffset="0"/></svg><div class="dg" aria-live="off"><b data-t>02:00</b><span data-l>جاهز</span></div></div>
+  <div class="ctl"><div class="row" data-pre><button type="button" data-m="2" aria-pressed="true">٢ دقيقة</button><button type="button" data-m="3" aria-pressed="false">٣ دقائق</button><button type="button" data-m="4" aria-pressed="false">٤ دقائق</button></div>
+  <div class="row"><button type="button" class="main" data-go>ابدئي</button><button type="button" data-rs>إعادة</button></div></div></div>`;
+  const R=host.firstElementChild,q=s=>R.querySelector(s);
+  let total=120e3,left=120e3,run=false,endAt=0,tick=null;
+  const st=()=>left<=0?'end':left<=Math.min(60e3,total*.25)?'low':left<=total*.5?'mid':'ok';
+  function draw(){const s=Math.max(0,Math.ceil(left/1000)),m=Math.floor(s/60),r=s%60,k=st();
+   q('[data-t]').textContent=String(m).padStart(2,'0')+':'+String(r).padStart(2,'0');
+   q('.rg').style.strokeDashoffset=String(left<=0?0:C*(1-left/total));
+   R.dataset.s=k;q('[data-l]').textContent=k==='end'?'انتهى الوقت ⏰':run?(k==='low'?'اقترب الوقت':'جارٍ العدّ'):(left<total?'متوقف':'جاهز');
+   q('[data-go]').textContent=run?'إيقاف':(left<total&&left>0?'متابعة':'ابدئي')}
+  const stop=()=>{run=false;clearInterval(tick);tick=null};
+  const loop=()=>{left=endAt-Date.now();if(left<=0){left=0;stop()}draw()};
+  q('[data-go]').addEventListener('click',()=>{if(run){left=endAt-Date.now();stop();draw();return}if(left<=0)left=total;endAt=Date.now()+left;run=true;tick=setInterval(loop,200);draw()});
+  q('[data-rs]').addEventListener('click',()=>{stop();left=total;draw()});
+  q('[data-pre]').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;stop();total=left=+b.dataset.m*60e3;q('[data-pre]').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+  draw();return{reset(){stop();left=total;draw()}}}
+ const g=id=>document.getElementById(id),D=g('tmr');
+ mkTimer(g('tmFloat'),false);
+ if(g('tmChal'))mkTimer(g('tmChal'),true);
+ const place=(x,y)=>{const w=D.offsetWidth||340,h=D.offsetHeight||440;x=Math.min(Math.max(4,x),innerWidth-w-4);y=Math.min(Math.max(4,y),innerHeight-h-4);D.style.left=x+'px';D.style.top=y+'px'};
+ g('openTimer').addEventListener('click',()=>{if(D.open){D.close();return}D.show();let p=null;try{p=JSON.parse(localStorage.getItem('x55-tmr-pos')||'null')}catch(e){}
+  if(p)place(p[0],p[1]);else place(innerWidth-D.offsetWidth-16,90)});
+ {const hd=D.querySelector('header');let sx,sy,ox,oy,d=false;
+  hd.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;d=true;hd.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;ox=D.offsetLeft;oy=D.offsetTop});
+  hd.addEventListener('pointermove',e=>{if(d)place(ox+e.clientX-sx,oy+e.clientY-sy)});
+  const en=()=>{if(!d)return;d=false;try{localStorage.setItem('x55-tmr-pos',JSON.stringify([D.offsetLeft,D.offsetTop]))}catch(e){}};
+  hd.addEventListener('pointerup',en);hd.addEventListener('pointercancel',en);addEventListener('resize',()=>{if(D.open)place(D.offsetLeft,D.offsetTop)})}
+})();
+</script>
+</body>
+</html>
