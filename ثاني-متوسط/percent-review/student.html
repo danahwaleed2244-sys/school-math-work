@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مراجعة الفصل ٤: النسبة المئوية · الصف الثاني المتوسط</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbfdff;--ink:#2b3445;--mute:#6b7690;--card:#ffffff;--line:#e3ecf7;--red:#ff5c7a;--grn:#1fc28e;--grnbg:#eafbf4;--nav:#3d9bff;--navbg:#edf6ff;--yel:#fff4b8;--org:#ffa53b;--soft:#e3f4f0;--sol:#eef6ff}
+body{margin:0;background:linear-gradient(180deg,#f2f9ff 0,#fffaf3 60%,#fbfdff 100%) fixed;color:var(--ink);font:17px/1.75 Tajawal,Tahoma,sans-serif}
+header{background:linear-gradient(120deg,#3d9bff,#ffa53b);color:#fff;padding:16px 20px}
+header h1{font-family:Cairo,sans-serif;margin:0;font-size:22px}
+header p{margin:4px 0 0;font-size:14px;opacity:.95}
+#sessions{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;background:#fff;border-bottom:1px solid var(--line)}
+#lessons{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px;background:var(--navbg);border-bottom:1px solid var(--line)}
+button{font-family:inherit}
+.tabbtn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer;font-size:15px}
+.tabbtn.on{background:var(--nav);color:#fff;border-color:var(--nav)}
+.tabbtn.sess{font-weight:700}
+.tabbtn.sess.on{background:var(--red);border-color:var(--red)}
+#dock{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line)}
+#dock button{border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:7px 12px;border-radius:999px;cursor:pointer;font-size:14px}
+#dock button.on{background:var(--grn);color:#fff;border-color:var(--grn)}
+main{max-width:860px;margin:0 auto;padding:16px 14px 40px}
+.bar{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.note{color:var(--mute);margin:0 0 10px}
+.sec{font-family:Cairo,sans-serif;font-weight:800;color:var(--nav);margin:20px 0 8px;font-size:19px;border-bottom:2px solid var(--line);padding-bottom:4px}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+.q .n{font-size:13px;color:var(--mute);margin-bottom:2px}
+.q .t{font-weight:700;margin-bottom:10px;line-height:1.9}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1px solid var(--line);background:var(--navbg);color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer;font-size:15px;transition:transform .12s}
+.opt:not(:disabled):hover{transform:translateY(-1px)}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--grnbg);border-color:var(--grn)}
+.opt.bad{background:#fff0f3;border-color:var(--red)}
+.sol{margin-top:10px;font-size:14px;background:var(--sol);border-radius:10px;padding:8px 10px;line-height:1.9}
+.tag{display:inline-block;background:var(--yel);color:#6b5a00;font-size:12px;padding:2px 9px;border-radius:999px;margin-bottom:6px}
+.reset{border:none;background:var(--org);color:#fff;padding:7px 14px;border-radius:999px;cursor:pointer}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.9em;line-height:1.15;margin:0 3px}
+.frac span{padding:0 3px}
+.frac span:first-child{border-bottom:1.5px solid currentColor}
+/* نوافذ الأدوات */
+.panel{position:fixed;z-index:20;width:270px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.14);display:none}
+.panel.open{display:block}
+#board{width:min(50vw,760px);min-width:340px}
+.ph{background:var(--nav);color:#fff;border-radius:16px 16px 0 0;padding:7px 10px;display:flex;justify-content:space-between;align-items:center;font-size:14px;cursor:grab;touch-action:none;user-select:none}
+.ph button{background:rgba(255,255,255,.25);border:none;color:#fff;border-radius:8px;padding:2px 9px;cursor:pointer}
+.pb{padding:10px}
+.min .pb{display:none}
+.disp{background:var(--navbg);border-radius:10px;padding:10px;font-size:22px;min-height:30px;direction:ltr;text-align:left;overflow:hidden;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.grid button{padding:10px 0;border:none;border-radius:10px;background:var(--navbg);color:var(--ink);font-size:17px;cursor:pointer}
+.grid button.op{background:var(--org);color:#fff}
+.grid button.z{grid-column:span 2}
+#bcanvas{width:100%;height:58vh;min-height:260px;border-radius:12px;background:#2f4a44;touch-action:none;display:block;cursor:crosshair}
+.tools{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.tools .sw{width:22px;height:22px;border-radius:50%;border:2px solid #fff;cursor:pointer;box-shadow:0 0 0 1px var(--line)}
+.tools button{border:1px solid var(--line);background:var(--navbg);color:var(--ink);border-radius:8px;padding:4px 8px;cursor:pointer;font-size:13px}
+#wheelBox{font-family:Cairo,sans-serif;font-size:30px;font-weight:800;text-align:center;background:var(--grnbg);border-radius:14px;padding:22px 8px;min-height:88px;color:var(--ink)}
+.wbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.wbtns button{border:none;background:var(--grn);color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;font-size:14px}
+.wbtns label{font-size:13px;color:var(--mute)}
+.stu .tOnly{display:none!important}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:20px 10px 40px;border-top:1px solid var(--line);margin-top:20px}
+</style>
+</head>
+<body class="stu">
+<header>
+  <h1>مراجعة الفصل ٤: النسبة المئوية</h1>
+  <p>إعداد المعلمة لطفية الطلحي · متوسطة السيل الصغير · الصف الثاني المتوسط</p>
+</header>
+<div id="sessions"></div>
+<div id="lessons"></div>
+<div id="dock">
+  <button id="b-calc" onclick="openPanel('calc')">الحاسبة</button>
+  <button id="b-board" onclick="openPanel('board')">السبورة</button>
+  <button id="b-wheel" class="tOnly" onclick="openPanel('wheel')">عجلة الأسماء</button>
+</div>
+<div id="calc" class="panel"></div>
+<div id="board" class="panel"></div>
+<div id="wheel" class="panel tOnly"></div>
+<main>
+  <div id="content"></div>
+</main>
+<footer>لطفيه الطلحي · متوسطة السيل الصغير · الصف الثاني المتوسط</footer>
+
+<script>
+const SESSIONS = [
+ { name: 'الحصة الأولى', lessons: [0,1,2] },
+ { name: 'الحصة الثانية', lessons: [3,4,5] }
+];
+
+const TABS = [
+{ name:'4-1 ذهنياً', title:'الدرس ٤-١: إيجاد النسب المئوية ذهنياً', sections:[
+ { name:'تأكد', items:[
+  ['استعمل الرياضيات الذهنية لإيجاد 75% من 120',['30','60','90','120'],2,'75% = {3/4}، و120 ÷ 4 = 30، ثم 30 × 3 = 90.']
+ ]},
+ { name:'تدرب وحل المسائل', items:[
+  ['احسب ذهنياً: 50% من 120',['50','60','70','120'],1,'50% = {1/2}، و120 ÷ 2 = 60.'],
+  ['احسب ذهنياً: %{1/3#33} من 60',['15','18','20','30'],2,'%{1/3#33} = {1/3}، و60 ÷ 3 = 20.'],
+  ['احسب ذهنياً: 37% من 72',['24','26.64','27','30'],1,'0.37 × 72 = 26.64.'],
+  ['احسب ذهنياً: 1% من 52',['0.052','0.52','5.2','52'],1,'0.01 × 52 = 0.52.'],
+  ['احسب ذهنياً: 10% من 350',['3.5','35','305','350'],1,'0.1 × 350 = 35.'],
+  ['احسب ذهنياً: 2% من 630',['6.3','12.6','63','126'],1,'0.02 × 630 = 12.6.'],
+  ['يكسب مؤلف 25% من إجمالي مبيعات كتابه، فإذا كانت المبيعات 168000 ريال، فكم المبلغ الذي يحصل عليه؟',['30000','42000','50000','60000'],1,'168000 ÷ 4 = 42000.'],
+  ['احسب ذهنياً: 25% من 44',['9','11','13','22'],1,'25% = {1/4}، و44 ÷ 4 = 11.'],
+  ['احسب ذهنياً: 40% من 35',['12','14','16','21'],1,'40% = {2/5}، و35 ÷ 5 = 7، ثم 7 × 2 = 14.'],
+  ['احسب ذهنياً: 62% من 160',['89.2','99.2','109.2','119.2'],1,'0.62 × 160 = 99.2.'],
+  ['احسب ذهنياً: 10% من 57',['0.57','5.7','57','570'],1,'0.1 × 57 = 5.7.'],
+  ['احسب ذهنياً: 3% من 130',['0.39','3.9','39','13'],1,'0.03 × 130 = 3.9.'],
+  ['احسب ذهنياً: 10% من 17.1',['0.171','1.71','17.1','171'],1,'0.1 × 17.1 = 1.71.'],
+  ['احسب ذهنياً: 7% من 210',['14.7','1.47','147','21'],0,'0.07 × 210 = 14.7.'],
+  ['احسب ذهنياً: 10% من 920',['9.2','82','92','920'],2,'0.1 × 920 = 92.'],
+  ['احسب ذهنياً: 80% من 45',['30','36','40','45'],1,'80% = {4/5}، و45 ÷ 5 = 9، ثم 9 × 4 = 36.'],
+  ['احسب ذهنياً: 12% من 160',['16','19.2','20','24'],1,'10% من 160 = 16، و2% من 160 = 3.2، فيكون المجموع 19.2.'],
+  ['احسب ذهنياً: 1% من 450',['0.45','4.5','45','450'],1,'0.01 × 450 = 4.5.'],
+  ['احسب ذهنياً: 3% من 22',['0.66','6.6','0.066','2.2'],0,'0.03 × 22 = 0.66.'],
+  ['احسب ذهنياً: 10% من 65',['0.65','6.5','65','650'],1,'0.1 × 65 = 6.5.'],
+  ['الزكاة: احسب 2.5% من 120000 ريال',['300','3000','30000','2500'],1,'0.025 × 120000 = 3000.'],
+  ['احسب ذهنياً: 75% من 120',['75','80','90','100'],2,'75% = {3/4}، و120 ÷ 4 = 30، ثم 30 × 3 = 90.'],
+  ['قياس: طول نهر الأمازون 4000 ميل، وطول النيل يعادل 104% من طول الأمازون. ما طول النيل؟',['4040','4104','4160','40400'],2,'1.04 × 4000 = 4160.'],
+  ['ضع الإشارة المناسبة (>، <، =): %{2/3#66} من 18 ...... 60% من 15',['>','<','='],0,'%{2/3#66} من 18 = 12، و60% من 15 = 9، إذن 12 > 9.'],
+  ['ضع الإشارة المناسبة (>، <، =): 1% من 150 ...... 10% من 15',['>','<','='],2,'1% من 150 = 1.5، و10% من 15 = 1.5، إذن 1.5 = 1.5.']
+ ]},
+ { name:'مهارات التفكير العليا', items:[
+  ['مجموع عددين صحيحين س، ص يساوي 90. إذا كان 20% من س يساوي 80% من ص، فأوجد العددين.',['س = 72، ص = 18','س = 18، ص = 72','س = 60، ص = 30','س = 45، ص = 45'],0,'0.2س = 0.8ص، إذن س = 4ص، و5ص = 90، فص = 18 و س = 72.'],
+  ['اكتشف الخطأ: يحسب ناصر 10% من 95 فيجد 9.5، ويحسبها علي فيجد 0.95. أيهما على صواب؟',['ناصر','علي'],0,'10% من 95 = 9.5، إذن إجابة ناصر صحيحة.']
+ ]},
+ { name:'تدرب على الاختبار', items:[
+  ['قطع أحمد ثلث مسافة رحلة طولها 1266 كم، وقطع سعد 40% منها، وقطع عبدالرحمن الباقي. ما أطول مسافة قطعها أحدهم؟',['337.6 كم','422 كم','506.4 كم','759.6 كم'],2,'سعد 40% = 506.4 كم، وهي أطول من أحمد (422 كم) وعبدالرحمن (337.6 كم).'],
+  ['اشترت الهنوف ربطة سعرها 25 ريالاً، وقميصاً 42 ريالاً، وتنورة 16 ريالاً، وحذاءً 47 ريالاً. كم ريالاً ستوفر إذا خُفِّض 20% على السعر الأصلي لكل صنف؟',['104','72','48','26'],3,'مجموع الأسعار 130، و20% من 130 = 26.'],
+  ['احسب ذهنياً: 20% من 200',['30','40','50','60'],1,'20% = {1/5}، و200 ÷ 5 = 40.'],
+  ['احسب ذهنياً: 62.5% من 96',['50','60','70','80'],1,'62.5% = {5/8}، و96 ÷ 8 = 12، ثم 12 × 5 = 60.'],
+  ['احسب ذهنياً: 75% من 84',['56','60','63','70'],2,'75% = {3/4}، و84 ÷ 4 = 21، ثم 21 × 3 = 63.'],
+  ['احسب ذهنياً: 6% من 150',['6','8','9','12'],2,'1% من 150 = 1.5، و6% = 1.5 × 6 = 9.']
+ ]},
+ { name:'اختبار الفصل', items:[
+  ['احسب ذهنياً: 30% من 60',['16','18','20','24'],1,'0.3 × 60 = 18.','test'],
+  ['احسب ذهنياً: 1% من 99',['9.9','0.99','99','0.099'],1,'0.01 × 99 = 0.99.','test'],
+  ['احسب: 62% من 48',['29.76','28.76','31.76','25.76'],0,'0.62 × 48 = 29.76.','test'],
+  ['احسب ذهنياً: %{1/3#33} من 90',['27','30','33','45'],1,'{1/3} من 90 = 30.','test'],
+  ['يعتزم فهد قراءة 192 صفحة من كتاب خلال ثلاثة أيام، وخطط أن يقرأ الليلة %{1/3#33} من تلك الصفحات. احسب ذهنياً عدد الصفحات التي سيقرؤها الليلة.',['48','64','96','72'],1,'{1/3} من 192 = 64.','test']
+ ]}
+]},
+{ name:'4-2 التقدير', title:'الدرس ٤-٢: النسبة المئوية والتقدير', sections:[
+ { name:'تأكد', items:[
+  ['قدّر 24% من 44',['8','11','15','22'],1,'24% ≈ 25% = {1/4}، و{1/4} من 44 ≈ 11.'],
+  ['قدّر 40% من 49',['15','20','25','30'],1,'49 ≈ 50، فيكون {2/5} × 50 = 20.'],
+  ['قدّر 13% من 65',['6','8','10','13'],1,'13% ≈ 12.5% = {1/8}، و65 ≈ 64، فيكون {1/8} من 64 = 8.'],
+  ['قدّر النسبة المئوية للعدد 8 من 25',['25%','%{1/3#33}','50%','60%'],1,'8 ≈ 8، و25 ≈ 24، فتكون النسبة {8/24} = {1/3} = %{1/3#33}.'],
+  ['قدّر النسبة المئوية للعدد 14 من 25',['50%','60%','75%','80%'],1,'{14/25} ≈ {15/25} = {3/5} = 60%.'],
+  ['قدّر النسبة المئوية للعدد 89 من 121',['50%','60%','75%','90%'],2,'89 ≈ 90 و121 ≈ 120، فتكون {90/120} = {3/4} = 75%.']
+ ]},
+ { name:'تدرب وحل المسائل', items:[
+  ['قدّر 49% من 160',['40','80','100','120'],1,'49% ≈ 50% = {1/2}، و{1/2} من 160 = 80.'],
+  ['قدّر 73% من 65',['30','49','55','60'],1,'73% ≈ 75% = {3/4}، و{3/4} من 65 ≈ 49.'],
+  ['قدّر %{2/3#66} من 20',['10','13','15','20'],1,'{2/3} من 20 ≈ 13.'],
+  ['قدّر 41% من 39',['8','12','16','20'],2,'41% ≈ 40% = {2/5}، و39 ≈ 40، فيكون {2/5} × 40 = 16.'],
+  ['قدّر النسبة المئوية للعدد 6 من 35',['10%','17%','25%','30%'],1,'6 ≈ 6، و35 ≈ 36، فتكون {6/36} = {1/6} ≈ 17%.'],
+  ['قدّر النسبة المئوية للعدد 8 من 79',['5%','10%','15%','20%'],1,'8 ≈ 8، و79 ≈ 80، فتكون {8/80} = 10%.'],
+  ['قدّر النسبة المئوية للعدد 14 من 19',['50%','60%','75%','100%'],2,'14 ≈ 15، و19 ≈ 20، فتكون {15/20} = {3/4} = 75%.'],
+  ['قدّر النسبة المئوية للعدد 33 من 98',['25%','33%','40%','50%'],1,'33 ≈ 33، و98 ≈ 99، فتكون {33/99} = {1/3} ≈ 33%.'],
+  ['قدّر 29% من 50',['10','15','20','25'],1,'29% ≈ 30% = {3/10}، و{3/10} من 50 = 15.'],
+  ['قدّر 67% من 93',['45','60','70','93'],1,'67% ≈ {2/3}، و93 ≈ 90، فيكون {2/3} من 90 = 60.'],
+  ['قدّر 21% من 71',['7','14','21','71'],1,'21% ≈ 20% = {1/5}، و71 ≈ 70، فيكون {1/5} من 70 = 14.'],
+  ['قدّر 92% من 41',['18','36','41','46'],1,'92% ≈ 90%، و41 ≈ 40، فيكون 90% من 40 = 36.']
+ ]},
+ { name:'مهارات التفكير العليا', items:[
+  ['إذا قُرِّب كل من العدد والنسبة المئوية إلى العدد الأكبر، فسيكون التقدير أكبر من الإجابة الحقيقية. هذه العبارة:',['صحيحة دائماً','صحيحة أحياناً','غير صحيحة أبداً'],0,'تقريب العدد والنسبة إلى الأكبر يجعل التقدير أكبر دائماً.'],
+  ['إذا قُرِّبت النسبة المئوية إلى الأكبر، وقُرِّب العدد إلى الأصغر، فسيكون التقدير أكبر من الإجابة الحقيقية. هذه العبارة:',['صحيحة دائماً','صحيحة أحياناً','غير صحيحة أبداً'],1,'التقدير قد يزيد أو ينقص حسب الأعداد، فهي صحيحة أحياناً.']
+ ]},
+ { name:'تدرب على الاختبار', items:[
+  ['أي العبارات تبيّن الطريقة التي استعملها فارس في تقدير 15% من 19.6؟',['15% من 19.6 ≈ 15% من 15','15% من 19.6 ≈ 10% من 20','15% من 19.6 ≈ 20% من 20','15% من 19.6 ≈ 15% من 20'],3,'19.6 ≈ 20، و15% تبقى كما هي.'],
+  ['شارك 325 طالباً في سباق جري، ووصل منهم 150 طالباً فقط إلى خط النهاية. قدّر النسبة المئوية للطلاب الذين وصلوا إلى خط النهاية.',['40%','45%','55%','60%'],1,'{150/325} ≈ 46%، والأقرب 45%.']
+ ]},
+ { name:'اختبار الفصل', items:[
+  ['قدّر 23% من 16',['2','4','6','8'],1,'23% ≈ 25% = {1/4}، و{1/4} من 16 = 4.','test'],
+  ['قدّر 9% من 81',['6','8','9','10'],1,'9% ≈ 10%، و81 ≈ 80، فيكون 10% من 80 = 8.','test'],
+  ['طب: إذا كان عدد سكان إحدى الدول 250 مليون نسمة، وكان 37% منهم من فصيلة الدم (O+)، فما عدد السكان الذين يحملون هذه الفصيلة؟',['87.5 مليون','92.5 مليون','97.5 مليون','75 مليون'],1,'0.37 × 250 = 92.5 مليون.','test']
+ ]}
+]},
+{ name:'4-3 المعقولية', title:'الدرس ٤-٣: استراتيجية التحقق من معقولية الإجابة', sections:[
+ { name:'تدرب وحل المسائل', items:[
+  ['يرغب أيمن في شراء مجموعة من الكتب تكلف 129 ريالاً. إذا اشتراها في موسم التخفيضات بـ 75% من ثمنها الأصلي، فهل يكون ثمن الشراء 30 ريالاً أم 60 ريالاً أم 90 ريالاً تقريباً؟',['30 ريالاً','60 ريالاً','90 ريالاً'],2,'75% × 129 ≈ 97، والأقرب 90 ريالاً.'],
+  ['مع عزام 350 ريالاً، ويريد أن يشتري ثوباً بـ 154 ريالاً وغترة بـ 90 ريالاً. هل يكفي المبلغ المتبقي لشراء حذاء بمبلغ 126 ريالاً؟',['نعم','لا'],1,'350 − (154 + 90) = 106، وهو أقل من 126، فلا يكفي.'],
+  ['يتقاضى بدر 30 ريالاً عن كل ساعة عمل، ويخطط لادخار 1160 ريالاً لشراء هاتف. أي عدد من الساعات يكفيه؟',['20 ساعة','30 ساعة','40 ساعة'],2,'40 × 30 = 1200، وهو أكبر من 1160، بينما 30 ساعة تعطي 900 فقط.'],
+  ['حسين أراد إقامة حفل، فكلفه استئجار المكان ربع المبلغ الذي معه، وكلفه التجهيز نصف ما تبقى، وبقي معه 750 ريالاً. ما المبلغ الذي كان معه؟',['1000','1500','2000','2500'],2,'بعد الإيجار يبقى 3/4، وبعد التجهيز يبقى 3/8 من المبلغ، إذن {3/8} × المبلغ = 750، فالمبلغ = 2000.'],
+  ['يعيش 6.75% تقريباً من المواطنين في منطقة المدينة المنورة، وعدد المواطنين في المملكة 20000000 نسمة تقريباً. ما العدد التقريبي للمواطنين في المنطقة؟',['135000','1350000','13500000','675000'],1,'0.0675 × 20000000 = 1350000.'],
+  ['في دراسة مسحية أجاب 44% من 1532 طالباً أنهم يمارسون الرياضة. هل يعتبر 600 أو 675 أو 715 طالباً عدداً معقولاً؟',['600','675','715'],1,'0.44 × 1532 ≈ 674، والأقرب 675.'],
+  ['أوجد ناتج 1111111 × 1111111 دون إجراء عملية الضرب، باستعمال النمط.',['1234567654321','1234321234321','12345654321','1234567'],0,'في النمط: 11 × 11 = 121، و111 × 111 = 12321، فيكون الناتج 1234567654321.']
+ ]}
+]},
+{ name:'4-4 المعادلة المئوية', title:'الدرس ٤-٤: الجبر والمعادلة المئوية', sections:[
+ { name:'تأكد', items:[
+  ['أوجد 35% من 88',['28.8','30.8','31.8','35'],1,'0.35 × 88 = 30.8.'],
+  ['أوجد 15% من 275',['40.25','41.25','42.5','45'],1,'0.15 × 275 = 41.25.'],
+  ['ما النسبة المئوية للعدد 62 من 186؟',['25%','30%','%{1/3#33}','35%'],2,'{62/186} = {1/3} = %{1/3#33}.'],
+  ['ما النسبة المئوية للعدد 6 من 750؟',['0.08%','0.8%','8%','1.25%'],1,'{6/750} = 0.008 = 0.8%.'],
+  ['ما العدد الذي 75% منه تساوي 210؟',['250','270','280','300'],2,'210 ÷ 0.75 = 280.'],
+  ['ما العدد الذي 18% منه تساوي 54؟',['270','300','320','350'],1,'54 ÷ 0.18 = 300.']
+ ]},
+ { name:'تدرب وحل المسائل', items:[
+  ['أوجد 85% من 920',['772','782','792','802'],1,'0.85 × 920 = 782.'],
+  ['ما العدد الذي 34% منه تساوي 680؟',['1500','2000','2500','3000'],1,'680 ÷ 0.34 = 2000.'],
+  ['ما النسبة المئوية للعدد 25 من 625؟',['2%','4%','5%','6%'],1,'{25/625} = 0.04 = 4%.'],
+  ['اشترى تاجر جهازاً كهربائياً بمبلغ 5300 ريال، وباعه بربح 40%. بكم باعه؟',['6360','7420','7300','7800'],1,'5300 × 1.40 = 7420.'],
+  ['أوجد 60% من 30',['15','18','20','24'],1,'0.6 × 30 = 18.'],
+  ['أوجد 24% من 84',['19.6','20.16','21','22.4'],1,'0.24 × 84 = 20.16.'],
+  ['ما النسبة المئوية للعدد 45 من 150؟',['3%','15%','30%','45%'],2,'{45/150} = 0.3 = 30%.'],
+  ['ما النسبة المئوية للعدد 6 من 3000؟',['0.02%','0.2%','2%','20%'],1,'{6/3000} = 0.002 = 0.2%.'],
+  ['ما العدد الذي 15% منه تساوي 30؟',['150','200','250','300'],1,'30 ÷ 0.15 = 200.'],
+  ['ما العدد الذي 3% منه تساوي 9؟',['30','90','300','900'],2,'9 ÷ 0.03 = 300.'],
+  ['اشترى تاجر معطفاً بمبلغ 260 ريالاً، وباعه بربح 7.5%. بكم يبيعه؟',['265.5','279.5','287','300'],1,'260 × 1.075 = 279.5.'],
+  ['ترفيه: تقطع سيارة 18 كم لكل لتر من البنزين، وإذا كانت الإطارات غير ممتلئة تقطع مسافة أقل بـ 15%. كم كيلومتراً تقطع بلتر واحد؟',['15.3','16.5','17.1','20.7'],0,'18 × 0.85 = 15.3.'],
+  ['غسالة اشتراها طارق بمبلغ 1380 ريالاً بعد خصم نسبته 8%. ما ثمنها قبل الخصم؟',['1380','1500','1520','1600'],1,'1380 ÷ 0.92 = 1500.'],
+  ['ما النسبة المئوية للعدد 360 من 270؟',['75%','100%','%{1/3#133}','150%'],2,'{360/270} = {4/3} = %{1/3#133}.']
+ ]},
+ { name:'مهارات التفكير العليا', items:[
+  ['هل العبارة (أ% من ب = ب% من أ) صحيحة دائماً أم أحياناً أم غير صحيحة أبداً؟',['صحيحة دائماً','صحيحة أحياناً','غير صحيحة أبداً'],0,'أ% من ب = أ × ب ÷ 100 = ب% من أ.'],
+  ['ارتفع سعر حذاء بنسبة 20%، ثم عُرض للبيع بخصم 20%. ظن ياسر أن تكلفته بعد الخصم أقل من ثمنه الأصلي. هل ظنه صحيح؟',['نعم','لا'],0,'1.2 × 0.8 = 0.96، أي أقل من الثمن الأصلي، فظنه صحيح.']
+ ]},
+ { name:'تدرب على الاختبار', items:[
+  ['يتقاضى سعيد 7% عمولة على مبيعاته الشهرية. إذا باع بمبلغ 129900 ريال في الشهر، فكم تكون العمولة؟',['909','9093','9293','90930'],1,'129900 × 0.07 = 9093.'],
+  ['باعت شركة 1400 طن من السماد عام 1437هـ، وباعت عام 1438هـ كمية تزيد 10% على ما باعته عام 1437هـ. كم طناً باعت عام 1438هـ؟',['140','1260','1410','1540'],3,'1400 × 1.10 = 1540.']
+ ]}
+]},
+{ name:'4-5 التغير المئوي', title:'الدرس ٤-٥: التغير المئوي', sections:[
+ { name:'تأكد', items:[
+  ['أوجد التغير المئوي من 40 إلى 32',['زيادة 20%','نقصان 20%','نقصان 8%','نقصان 25%'],1,'(32 − 40) ÷ 40 = 0−.2، والتغير نقصان 20%.'],
+  ['أوجد التغير المئوي من 25 قرصاً إلى 32 قرصاً',['زيادة 7%','زيادة 28%','زيادة 25%','زيادة 32%'],1,'(32 − 25) ÷ 25 = 0.28 = 28%، والتغير زيادة.'],
+  ['أوجد التغير المئوي من 325 ميلاً إلى 400 ميل',['زيادة 23.1%','زيادة 75%','زيادة 25%','نقصان 23.1%'],0,'(400 − 325) ÷ 325 ≈ 0.231 = 23.1%، والتغير زيادة.']
+ ]},
+ { name:'تدرب وحل المسائل', items:[
+  ['اشترى تاجر ثمن الطاولة 420 ريالاً، وربحه 55%. أوجد ثمن البيع.',['651','630','675','690'],0,'420 × 1.55 = 651.'],
+  ['ثمن شراء الحقيبة 25 ريالاً، والربح 30%. أوجد ثمن البيع.',['27.5','32.5','30','35'],1,'25 × 1.3 = 32.5.'],
+  ['طلب نواف كتاباً عبر الإنترنت ثمنه 96 ريالاً، وثمنه شاملاً أجور الشحن 108 ريالات. أوجد النسبة المئوية لأجور الشحن.',['12.5%','10%','15%','20%'],0,'أجور الشحن = 12، و12 ÷ 96 = 0.125 = 12.5%.'],
+  ['سكر ثمنه 14.5 ريالاً، والخصم 10%. أوجد ثمنه بعد الخصم.',['13.05','13.5','4.35','11.6'],0,'14.5 × 0.9 = 13.05.'],
+  ['قميص ثمنه 39.95 ريالاً، والخصم 25%. أوجد ثمنه بعد الخصم.',['29.96','30.96','9.99','40'],0,'39.95 × 0.75 ≈ 29.96.'],
+  ['اشترى تاجر كتاباً بمبلغ 60 ريالاً، وباعه بربح 35%. أوجد ثمن البيع.',['72','81','84','90'],1,'60 × 1.35 = 81.'],
+  ['اشترى تاجر حذاءً بمبلغ 87 ريالاً، وباعه بربح %{1/3#33}. أوجد ثمن البيع.',['96','110','116','120'],2,'87 × {4/3} = 116.'],
+  ['اشترى تاجر دراجة سعرها 490 ريالاً، ثم بيعت بعد خصم 40%. أوجد ثمن البيع.',['196','294','300','490'],1,'490 × 0.6 = 294.'],
+  ['زيادة في عدد التذاكر: من 6 تذاكر إلى 9 تذاكر. أوجد التغير المئوي.',['زيادة 50%','زيادة 33.3%','نقصان 50%','زيادة 150%'],0,'(9 − 6) ÷ 6 = 0.5 = 50%.'],
+  ['أوجد التغير المئوي من 27 ضيفاً إلى 39 ضيفاً.',['زيادة 12%','زيادة 44.4%','زيادة 30%','زيادة 46%'],1,'12 ÷ 27 ≈ 0.444 = 44.4%.'],
+  ['أوجد التغير المئوي من 80 ريالاً إلى 64 ريالاً.',['نقصان 16%','نقصان 20%','نقصان 25%','زيادة 20%'],1,'(64 − 80) ÷ 80 = 0−.2، أي نقصان 20%.'],
+  ['أوجد التغير المئوي من 560 ريالاً إلى 420 ريالاً.',['نقصان 140%','نقصان 25%','نقصان 20%','نقصان 30%'],1,'(420 − 560) ÷ 560 = 0−.25، أي نقصان 25%.'],
+  ['أوجد التغير المئوي من 68 درجة فهرنهايت إلى 51 درجة فهرنهايت.',['نقصان 17%','نقصان 25%','نقصان 33%','نقصان 75%'],1,'(51 − 68) ÷ 68 = 0−.25، أي نقصان 25%.'],
+  ['أوجد التغير المئوي من 150 إلى 98.',['نقصان 34.7%','نقصان 52%','زيادة 34.7%','نقصان 25%'],0,'(98 − 150) ÷ 150 ≈ 0−.347، أي نقصان 34.7%.'],
+  ['شاهد أحد البرامج الثقافية 17.8 مليون مشاهد يوم الثلاثاء، و16.6 مليون مشاهد يوم الأربعاء. أوجد النقصان المئوي.',['نقصان 1.2%','نقصان 6.7%','نقصان 7.2%','زيادة 6.7%'],1,'1.2 ÷ 17.8 ≈ 0.067، أي نقصان 6.7%.'],
+  ['غسالة ثمنها 700 ريال، والربح 30%. أوجد ثمن البيع.',['910','1000','630','700'],0,'700 × 1.3 = 910.'],
+  ['نعل حذاء ثمنه 120 ريالاً، والربح 20%. أوجد ثمن البيع.',['144','100','140','96'],0,'120 × 1.2 = 144.'],
+  ['قميص ثمنه 75 ريالاً، والخصم 25%. أوجد ثمنه بعد الخصم.',['56.25','50','60','18.75'],0,'75 × 0.75 = 56.25.'],
+  ['كرة ثمنها 19.50 ريال، والخصم 35%. أوجد ثمنها بعد الخصم.',['12.68','19.5','6.83','14'],0,'19.5 × 0.65 ≈ 12.68.'],
+  ['علبة حليب تحتوي على 2.6 كجم، وفيها زيادة 30% عما تحويه العلبة الأصلية. كم كيلوجراماً في العلبة الأصلية؟',['2','2.6','1.95','3.38'],0,'2.6 ÷ 1.3 = 2.'],
+  ['تكلفة تذكرة الطفل بعد خصم 20% هي 8 ريالات. ما سعر التذكرة الأصلي؟',['8','10','12','16'],1,'8 ÷ 0.8 = 10.'],
+  ['ارتفع ثمن تذكرة مباريات من 20 ريالاً إلى 25 ريالاً. قال راشد إن الزيادة 20%، وقال عمار إنها 25%. أيهما إجابته صحيحة؟',['راشد','عمار'],1,'الزيادة = 5، و5 ÷ 20 = 25%، فإجابة عمار صحيحة.']
+ ]},
+ { name:'تدرب على الاختبار', items:[
+  ['اشترت غادة تلفازاً ثمنه قبل التخفيض 1250 ريالاً، ونسبة التخفيض 30%. ما ثمنه بعد التخفيض؟',['875','675','425','375'],0,'1250 × 0.7 = 875.']
+ ]},
+ { name:'اختبار الفصل', items:[
+  ['أوجد التغير المئوي: قلم ثمنه 15 ريالاً صار 12 ريالاً.',['زيادة 20%','نقصان 20%','نقصان 25%','نقصان 3%'],1,'(12 − 15) ÷ 15 = 0−.2، أي نقصان 20%.','test'],
+  ['أوجد التغير المئوي: عدد السيارات من 40 سيارة إلى 55 سيارة.',['زيادة 15%','زيادة 37.5%','زيادة 27.5%','زيادة 40%'],1,'15 ÷ 40 = 0.375 = زيادة 37.5%.','test'],
+  ['قميص ثمنه 25 ريالاً، والربح 45%. أوجد ثمن البيع.',['36.25','11.25','32.5','45'],0,'25 × 1.45 = 36.25.','test'],
+  ['هاتف ثمنه 399 ريالاً، والخصم 15%. أوجد ثمنه بعد الخصم.',['339.15','384.15','359.1','300'],0,'399 × 0.85 = 339.15.','test'],
+  ['قطعة ثمن شرائها 40 ريالاً، وبيعت بربح 45%. أوجد ثمن البيع.',['58','18','52','45'],0,'40 × 1.45 = 58.','test']
+ ]}
+]},
+{ name:'الاختبار التراكمي', title:'الاختبار التراكمي (٤) من الكتاب', sections:[
+ { name:'تدرب على الاختبار', items:[
+  ['عرض لوح تزلج للبيع بخصم نسبته 35% من السعر الأصلي البالغ 200 ريال. ما سعر بيع هذا اللوح؟',['270','235','165','130'],3,'200 × 0.65 = 130.'],
+  ['تلفاز سعره الأصلي 1499.95 ريال، ومعروض بخصم مقداره {1/5} السعر الأصلي. أي العبارات تقدّر قيمة الخصم؟',['0.02 × 1500','0.05 × 1500','0.2 × 1500','0.5 × 1500'],2,'{1/5} = 0.2، و1499.95 ≈ 1500.'],
+  ['أراد نايف شراء غسالة سعرها الأصلي 2350 ريالاً، وهي معروضة بخصم 30%، وعليها تنزيلات إضافية بنسبة 20% من قيمتها بعد الخصم. ما سعر البيع النهائي؟',['1175','1316','1645','1880'],1,'2350 × 0.7 = 1645، ثم 1645 × 0.8 = 1316.'],
+  ['اشترى حمد وأخوه جهاز ألعاب بسعر أصلي 2000 ريال بخصم 25%، ويضاف إليه 6% أجور شحن من سعر الجهاز بعد الخصم. كم ريالاً يدفع كل منهما؟',['530','630','795','1590'],2,'2000 × 0.75 = 1500، ثم × 1.06 = 1590، ثم ÷ 2 = 795.'],
+  ['مربع مساحته 150 سم²، قدّر طول ضلعه:',['13','12','11','10'],1,'√150 ≈ 12.2 ≈ 12.'],
+  ['إذا كان 48% من عدد يساوي 60، فما هذا العدد؟',['120','125','130','150'],1,'60 ÷ 0.48 = 125.'],
+  ['عرض منطقة البداية 50 م، وعرض المنعطف 60 م. أوجد الزيادة المئوية في العرض من نقطة البداية إلى المنعطف.',['زيادة 10%','زيادة 20%','زيادة 25%','زيادة 16.7%'],1,'(60 − 50) ÷ 50 = 0.2، أي زيادة 20%.']
+ ]}
+]}
+];
+
+/* ---------- أدوات مساعدة: الأرقام العربية، الكسور، النسب ---------- */
+const AR = '٠١٢٣٤٥٦٧٨٩';
+function F(s){
+  return s
+    .replace(/%\{(\d+)\/(\d+)#(\d+)\}/g, '<span class="frac"><span>$1</span><span>$2</span></span><span>$3</span>%')
+    .replace(/\{(\d+)\/(\d+)#(\d+)\}/g, '<span class="frac"><span>$1</span><span>$2</span></span><span>$3</span>')
+    .replace(/\{(\d+)\/(\d+)\}/g, '<span class="frac"><span>$1</span><span>$2</span></span>');
+}
+function A(s){
+  return s
+    .replace(/(\d+(?:\.\d+)?)%/g, (m, n) => n.replace(/\d/g, d => AR[+d]).replace('.', '٫') + '٪')
+    .replace(/\d+(?:\.\d+)?/g, m => m.replace(/\d/g, d => AR[+d]).replace('.', '٫'))
+    .replace(/%/g, '٪');
+}
+function T(s){ return A(F(s)); }
+
+/* ---------- الحالة والتنقل ---------- */
+const answers = TABS.map(t => t.sections.reduce((k, s) => k + s.items.length, 0)).map(n => Array(n).fill(null));
+let curSession = 0, curLesson = 0;
+
+function renderNav(){
+  const sNav = document.getElementById('sessions');
+  sNav.innerHTML = SESSIONS.map((s, i) =>
+    `<button class="tabbtn sess ${i === curSession ? 'on' : ''}" onclick="goSession(${i})">${T(s.name)}</button>`).join('');
+  const lNav = document.getElementById('lessons');
+  lNav.innerHTML = SESSIONS[curSession].lessons.map(li =>
+    `<button class="tabbtn ${li === curLesson ? 'on' : ''}" onclick="goLesson(${li})">${T(TABS[li].name)}</button>`).join('');
+}
+function goSession(i){ curSession = i; curLesson = SESSIONS[i].lessons[0]; render(); }
+function goLesson(li){ curLesson = li; render(); }
+
+function render(){
+  renderNav();
+  const tab = TABS[curLesson];
+  const st = answers[curLesson];
+  const all = tab.sections.flatMap(s => s.items);
+  const answered = st.filter(x => x !== null).length;
+  const correct = all.reduce((n, it, j) => n + (st[j] === it[2] ? 1 : 0), 0);
+  let html = `<p class="note">${T(tab.title)}</p>`;
+  html += `<div class="bar"><span>${T(`أجبتِ ${answered} من ${all.length} · الصحيح: ${correct}`)}</span><button class="reset" onclick="resetTab()">إعادة الحل</button></div>`;
+  let k = 0;
+  tab.sections.forEach(sec => {
+    html += `<div class="sec">${T(sec.name)}</div>`;
+    sec.items.forEach(it => {
+      const j = k++;
+      const [q, opts, a, sol, mark] = it;
+      const chosen = st[j];
+      const isTF = opts.length === 2 && (opts[0] === 'صح' || opts[0] === 'نعم');
+      const kindLabel = isTF ? 'صح وخطأ' : 'اختياري';
+      const label = mark === 'test' ? `<span class="tag">من اختبار الفصل</span><br>` : `<span class="tag">${kindLabel}</span><br>`;
+      html += `<div class="q"><div class="n">${T('السؤال ' + (j + 1))}</div>${label}<div class="t">${T(q)}</div><div class="opts">`;
+      opts.forEach((o, c) => {
+        let cls = '', dis = '';
+        if (chosen !== null){
+          dis = 'disabled';
+          if (c === a) cls = 'ok';
+          else if (c === chosen) cls = 'bad';
+        }
+        html += `<button class="opt ${cls}" ${dis} onclick="pick(${j},${c})">${T(o)}</button>`;
+      });
+      html += `</div>`;
+      if (chosen !== null){
+        html += `<div class="sol">${T(chosen === a ? 'إجابة صحيحة ✔ ' : 'إجابة غير صحيحة ✘ ')}${T('الحل: ' + sol)}</div>`;
+      }
+      html += `</div>`;
+    });
+  });
+  document.getElementById('content').innerHTML = html;
+}
+function pick(j, c){
+  if (answers[curLesson][j] !== null) return;
+  answers[curLesson][j] = c;
+  render();
+}
+function resetTab(){
+  answers[curLesson] = answers[curLesson].map(() => null);
+  render();
+}
+
+/* ---------- النوافذ العائمة: قابلة للسحب ---------- */
+let zTop = 30;
+function openPanel(id){
+  const el = document.getElementById(id);
+  const open = !el.classList.contains('open');
+  el.classList.toggle('open', open);
+  document.getElementById('b-' + id).classList.toggle('on', open);
+  if (open) { zTop++; el.style.zIndex = zTop; }
+  if (open && id === 'board') requestAnimationFrame(sizeBoard);
+}
+function makeDraggable(el, h){
+  let sx = 0, sy = 0, ox = 0, oy = 0, on = false;
+  h.addEventListener('pointerdown', e => {
+    if (e.target.tagName === 'BUTTON') return;
+    on = true;
+    const r = el.getBoundingClientRect();
+    sx = e.clientX; sy = e.clientY; ox = r.left; oy = r.top;
+    h.setPointerCapture(e.pointerId);
+    zTop++; el.style.zIndex = zTop;
+    e.preventDefault();
+  });
+  h.addEventListener('pointermove', e => {
+    if (!on) return;
+    const x = Math.min(Math.max(0, ox + e.clientX - sx), window.innerWidth - el.offsetWidth);
+    const y = Math.min(Math.max(0, oy + e.clientY - sy), window.innerHeight - el.offsetHeight);
+    el.style.left = x + 'px'; el.style.top = y + 'px';
+  });
+  const end = () => { on = false; };
+  h.addEventListener('pointerup', end); h.addEventListener('pointercancel', end);
+}
+function minPanel(id){ document.getElementById(id).classList.toggle('min'); }
+
+/* ---------- الحاسبة ---------- */
+let cexpr = '';
+const ROWS = [
+  [['C','C'],['⌫','BS'],['÷','/'],['×','*']],
+  [['7','7'],['8','8'],['9','9'],['−','-']],
+  [['4','4'],['5','5'],['6','6'],['+','+']],
+  [['1','1'],['2','2'],['3','3'],['=','=']],
+  [['0','0','z'],['٫','.']]
+];
+const KEYS = ROWS.flat();
+function evalExpr(s){
+  const toks = s.match(/\d+\.?\d*|\.\d+|[+\-*\/]/g) || [];
+  if (!toks.length) return 0;
+  let i = 0, sign = 1;
+  if (toks[0] === '-') { sign = -1; i = 1; }
+  let cur = sign * parseFloat(toks[i]); i++;
+  const vals = [], ops = [];
+  while (i < toks.length) {
+    const op = toks[i], num = parseFloat(toks[i+1]); i += 2;
+    if (op === '*') cur *= num;
+    else if (op === '/') cur /= num;
+    else { vals.push(cur); ops.push(op); cur = num; }
+  }
+  vals.push(cur);
+  let res = vals[0];
+  for (let k = 0; k < ops.length; k++) res = ops[k] === '+' ? res + vals[k+1] : res - vals[k+1];
+  return res;
+}
+function calcShow(){
+  const shown = (cexpr || '0').replace(/\*/g,'×').replace(/\//g,'÷').replace(/-/g,'−');
+  document.getElementById('cdisp').textContent = A(shown);
+}
+function calcPress(k){
+  if (k === 'C') cexpr = '';
+  else if (k === 'BS') cexpr = cexpr.slice(0,-1);
+  else if (k === '=') {
+    const v = evalExpr(cexpr.replace(/[+\-*\/]+$/,''));
+    cexpr = isFinite(v) ? String(Math.round(v*1e10)/1e10) : '';
+  }
+  else if (['+','-','*','/'].includes(k)) {
+    if (cexpr === '') { if (k === '-') cexpr = '-'; }
+    else if (/[+\-*\/]$/.test(cexpr)) cexpr = cexpr.slice(0,-1) + k;
+    else cexpr += k;
+  }
+  else {
+    if (k === '.') {
+      const part = cexpr.split(/[+\-*\/]/).pop();
+      if (part.indexOf('.') >= 0) return;
+      if (part === '') cexpr += '0';
+    }
+    cexpr += k;
+  }
+  calcShow();
+}
+function calcKey(n){ calcPress(KEYS[n][1]); }
+
+/* ---------- السبورة ---------- */
+const BCOLORS = ['#ffffff','#ffd166','#7ee8c7','#ff8fab','#8ecae6'];
+let bcolor = '#ffffff', bsize = 3, erasing = false, drawing = false, last = null, bctx = null;
+function setColor(c){ bcolor = c; erasing = false; }
+function setColorIdx(i){ setColor(BCOLORS[i]); }
+function setEraser(){ erasing = true; }
+function setSizeIdx(i){ bsize = [2,6][i]; }
+let bw = 320, bh = 220;
+function clearBoard(){ if (!bctx) return; bctx.fillStyle = '#2f4a44'; bctx.fillRect(0,0,bw,bh); }
+function bpos(c,e){ const r = c.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+function sizeBoard(){
+  const c = document.getElementById('bcanvas');
+  const r = c.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  const dpr = window.devicePixelRatio || 1;
+  const snap = (bctx && c.width) ? c.toDataURL() : null;
+  bw = r.width; bh = r.height;
+  c.width = Math.round(bw * dpr); c.height = Math.round(bh * dpr);
+  bctx = c.getContext('2d'); bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  bctx.lineCap = 'round'; bctx.lineJoin = 'round';
+  clearBoard();
+  if (snap) { const img = new Image(); img.onload = () => bctx.drawImage(img, 0, 0, bw, bh); img.src = snap; }
+}
+function initBoard(){
+  const c = document.getElementById('bcanvas');
+  window.addEventListener('resize', () => { if (document.getElementById('board').classList.contains('open')) sizeBoard(); });
+  c.addEventListener('pointerdown', e => { drawing = true; last = bpos(c,e); c.setPointerCapture(e.pointerId); });
+  c.addEventListener('pointermove', e => {
+    if (!drawing) return;
+    const p = bpos(c,e);
+    bctx.strokeStyle = erasing ? '#2f4a44' : bcolor;
+    bctx.lineWidth = erasing ? 18 : bsize;
+    bctx.beginPath(); bctx.moveTo(last.x,last.y); bctx.lineTo(p.x,p.y); bctx.stroke();
+    last = p;
+  });
+  const end = () => { drawing = false; };
+  c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
+}
+
+/* ---------- عجلة الأسماء ---------- */
+const NAMES = ['تالا ع','تالا م','تالين','جمانه','جوانا','حور','ديم','ديما','ربا','ربى','رغد','ريفال','رينا','علياء','عليشا','غدير','غنى ف','غنى م','فيروز','لمى','وضحى'];
+let pool = [...NAMES], spinning = false;
+function spinWheel(){
+  if (spinning) return;
+  if (!pool.length) pool = [...NAMES];
+  spinning = true;
+  const box = document.getElementById('wheelBox');
+  const removeAfter = document.getElementById('rmChk').checked;
+  let steps = 0;
+  const timer = setInterval(() => {
+    box.textContent = pool[Math.floor(Math.random() * pool.length)];
+    steps++;
+    if (steps >= 18) {
+      clearInterval(timer);
+      const idx = Math.floor(Math.random() * pool.length);
+      const name = pool[idx];
+      box.textContent = name;
+      if (removeAfter) pool.splice(idx, 1);
+      document.getElementById('wheelLeft').textContent = `الأسماء المتبقية: ${pool.length}`;
+      spinning = false;
+    }
+  }, 90);
+}
+function resetWheel(){ pool = [...NAMES]; document.getElementById('wheelBox').textContent = 'اضغطي «اختاري»'; document.getElementById('wheelLeft').textContent = `الأسماء المتبقية: ${pool.length}`; }
+
+/* ---------- بناء النوافذ ---------- */
+function buildPanels(){
+  const cEl = document.getElementById('calc');
+  let g = '';
+  KEYS.forEach((k, n) => {
+    const cls = ['/','*','-','+','='].includes(k[1]) ? 'op' : '';
+    g += `<button class='${cls}${k[2] ? ' z' : ''}' onclick='calcKey(${n})'>${A(k[0])}</button>`;
+  });
+  cEl.innerHTML = `<div class='ph'><span>الحاسبة</span><button onclick='minPanel("calc")'>−</button></div><div class='pb'><div class='disp' id='cdisp'>${A('0')}</div><div class='grid'>${g}</div></div>`;
+
+  const bEl = document.getElementById('board');
+  const sw = BCOLORS.map((c, i) => `<span class='sw' style='background:${c}' onclick='setColorIdx(${i})'></span>`).join('');
+  bEl.innerHTML = `<div class='ph'><span>السبورة</span><button onclick='minPanel("board")'>−</button></div><div class='pb'><canvas id='bcanvas'></canvas><div class='tools'>${sw}<button onclick='setEraser()'>ممحاة</button><button onclick='setSizeIdx(0)'>قلم رفيع</button><button onclick='setSizeIdx(1)'>قلم عريض</button><button onclick='clearBoard()'>مسح الكل</button></div></div>`;
+
+  const wEl = document.getElementById('wheel');
+  wEl.innerHTML = `<div class='ph'><span>عجلة الأسماء</span><button onclick='minPanel("wheel")'>−</button></div><div class='pb'><div id='wheelBox'>اضغطي «اختاري»</div><div class='wbtns'><button onclick='spinWheel()'>اختاري</button><button onclick='resetWheel()'>إعادة القائمة</button><label><input type='checkbox' id='rmChk' checked> احذفي الاسم بعد اختياره</label></div><p id='wheelLeft' class='note' style='margin:8px 0 0'>الأسماء المتبقية: ${NAMES.length}</p></div>`;
+
+  cEl.style.left = Math.max(8, window.innerWidth - 300) + 'px';
+  cEl.style.top = '150px';
+  bEl.style.left = '16px';
+  bEl.style.top = '120px';
+  wEl.style.left = Math.max(8, window.innerWidth - 300) + 'px';
+  wEl.style.top = Math.max(330, window.innerHeight - 300) + 'px';
+  makeDraggable(cEl, cEl.querySelector('.ph'));
+  makeDraggable(bEl, bEl.querySelector('.ph'));
+  makeDraggable(wEl, wEl.querySelector('.ph'));
+  initBoard();
+}
+
+render();
+buildPanels();
+</script>
+</body>
+</html>

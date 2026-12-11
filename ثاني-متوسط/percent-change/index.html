@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التغير المئوي - درس تفاعلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: معلم واضح ومشجع، كتاب مدرسي حي
+   IDEA: صفحات الكتاب المدرسي (شريط أحمر للعنوان، صندوق فكرة الدرس الأخضر، مفهوم أساسي كحلي) تتحول إلى سبورة تفاعلية
+   PICTURE: عمودان (الأصلي والجديد) يتحركان مع نسبة التغير
+   COLOUR and TYPE: أحمر الكتاب ‎#d7262e‎، أخضر ‎#3f9a3a‎، كحلي ‎#1f3c88‎ على أبيض؛ Cairo للعناوين وTajawal للنص
+   LAYOUT: تبويبات علوية، أقسام بعرض كامل، أسئلة في عمود واحد هادئ */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;
+--bg:#fbfdff;--ink:#2b3445;--mute:#6b7690;
+--card:#ffffff;--line:#e3ecf7;
+--red:#ff5c7a;--redbg:#fff0f3;
+--grn:#1fc28e;--grnbg:#eafbf4;
+--nav:#3d9bff;--navbg:#edf6ff;
+--yel:#fff4b8;--org:#ffa53b}
+body{background:linear-gradient(180deg,#f2f9ff 0,#fffaf3 60%,#fbfdff 100%) fixed}
+.q,.pc,.def,.lab,.pic,.ol li{box-shadow:0 4px 14px rgba(61,155,255,.08)}
+.ribbon,.btn,nav a.on,.num,.qn{box-shadow:0 3px 10px rgba(255,92,122,.18)}
+main{position:relative}
+#ink,#live{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:4;pointer-events:none}
+body.draw #live{pointer-events:auto;touch-action:none;cursor:crosshair}
+body.draw{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.draw :is(input,textarea,select){-webkit-user-select:text;user-select:text}
+body.draw main :is(input,select,textarea,button,label,a.btn){position:relative;z-index:5}
+.pen{position:fixed;bottom:14px;left:14px;z-index:6;display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:26px;padding:6px;box-shadow:0 6px 24px rgba(61,155,255,.25);max-width:calc(100vw - 28px)}
+.pen .tools{display:none;gap:6px;align-items:center;flex-wrap:wrap}
+body.draw .pen .tools{display:flex}
+.pen button{min-width:44px;height:44px;border-radius:999px;border:2px solid var(--line);background:#fff;font:700 14px Tajawal,sans-serif;color:var(--ink);cursor:pointer;padding:0 12px;display:inline-flex;align-items:center;gap:6px}
+.pen button[aria-pressed=true]{background:var(--nav);color:#fff;border-color:var(--nav)}
+#penOn[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.pen .sw{min-width:34px;width:34px;height:34px;padding:0;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.pen .sw[aria-pressed=true]{background-clip:padding-box;box-shadow:0 0 0 3px var(--ink)}
+.pen .sep{width:1px;height:28px;background:var(--line)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cairo,Tajawal,sans-serif;line-height:1.25;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(36px,7vw,56px);font-weight:800}
+h2{font-size:clamp(24px,4vw,32px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+p{margin:.4em 0}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;padding:8px max(4vw,12px);flex-wrap:wrap}
+.brand{font-family:Cairo;font-weight:800;color:var(--red);font-size:18px;white-space:nowrap}
+nav{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--ink);padding:9px 16px;border-radius:999px;font-weight:700;font-size:15px;border:1px solid var(--line);min-height:44px;display:flex;align-items:center}
+nav a.on{background:var(--red);color:#fff;border-color:var(--red)}
+.tg{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);cursor:pointer;white-space:nowrap;min-height:44px}
+.tg input{width:20px;height:20px;accent-color:var(--grn)}
+main{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px) 60px}
+.view{display:none}.view.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.view.on{animation:none}.bars i{transition:none!important}}
+section{margin-top:34px}
+.ribbon{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;border-radius:14px;padding:6px 18px;font-family:Cairo;font-weight:800;font-size:20px;margin-bottom:14px}
+.ribbon.g{background:var(--grn)}.ribbon.n{background:var(--nav)}.ribbon.o{background:var(--org)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;padding-top:28px}
+.num{display:inline-block;background:var(--red);color:#fff;font-family:Cairo;font-weight:800;font-size:28px;padding:4px 22px;border-radius:18px;margin-bottom:10px}
+.lead{font-size:19px;color:var(--mute)}
+.tch{display:inline-block;margin-top:8px;background:var(--navbg);color:var(--nav);border-radius:999px;padding:4px 16px;font-weight:700;font-size:16px}
+.school{text-align:center;font-family:Cairo,sans-serif;font-weight:700;color:var(--nav);margin:0 0 10px}
+.pic{background:var(--card);border-radius:22px;padding:22px;border:1px solid var(--line)}
+.bars{display:grid;gap:14px}
+.bars div{display:grid;grid-template-columns:5.5em minmax(0,1fr);align-items:center;gap:10px;font-weight:700}
+.bars i{display:block;height:44px;border-radius:10px;transition:width .6s ease;position:relative}
+.bars i span{position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);color:#fff;font-style:normal;font-size:15px;white-space:nowrap}
+.bo{background:var(--nav)}.bn{background:var(--grn)}.bn.dec{background:var(--red)}
+.big{font-family:Cairo;font-weight:800;font-size:clamp(30px,6vw,46px);line-height:1.1;margin-top:12px}
+.big small{display:block;font-size:16px;font-family:Tajawal;color:var(--mute);font-weight:500}
+.idea{background:var(--grnbg);border:2px solid var(--grn);border-radius:18px;padding:18px 22px}
+.idea h3{color:var(--grn)}
+.vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.vc{perspective:800px;min-height:130px;cursor:pointer;border:0;background:none;padding:0;font:inherit;color:inherit;text-align:inherit}
+.vc .in{position:relative;height:100%;min-height:130px;transition:transform .5s;transform-style:preserve-3d}
+.vc.f .in{transform:rotateY(180deg)}
+.vc .fa,.vc .ba{position:absolute;inset:0;border-radius:16px;padding:14px;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center}
+.vc .fa{background:var(--yel);font-family:Cairo;font-weight:800;font-size:21px;text-align:center;align-items:center}
+.vc .fa small{font-family:Tajawal;font-size:13px;font-weight:500;color:var(--mute)}
+.vc .ba{background:var(--navbg);border:1px solid var(--nav);transform:rotateY(180deg);font-size:15px;line-height:1.6}
+.concept{border:2px solid var(--nav);border-radius:18px;overflow:hidden}
+.concept .hd{background:var(--nav);color:#fff;padding:10px 20px;font-family:Cairo;font-weight:800;font-size:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.concept .hd small{font-size:14px;background:var(--grn);padding:2px 12px;border-radius:999px;align-self:center}
+.concept .bd{padding:16px 22px;background:var(--navbg)}
+.lbl{color:var(--red);font-weight:700}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:2px 6px}
+.fr>b{font-weight:700;padding:0 6px}.fr>b:first-child{border-bottom:2px solid currentColor}
+.fr .t{color:var(--red)}.fr .b2{color:#1b8fd1}
+.plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column}
+.pc ul{margin:6px 0 14px;padding-inline-start:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 18px;border-radius:12px;border:2px solid var(--nav);background:var(--nav);color:#fff;font:700 15px Tajawal,sans-serif;cursor:pointer;text-decoration:none}
+.btn.l{background:transparent;color:var(--nav)}
+.btn.r{background:var(--red);border-color:var(--red)}
+.btn.g{background:var(--grn);border-color:var(--grn)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,nav a:focus-visible,.vc:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.pc .btn{margin-top:auto;align-self:flex-start}
+.tip{background:var(--navbg);border-inline-start:5px solid var(--nav);border-radius:12px;padding:12px 16px;font-size:15.5px}
+.tip b{color:var(--red)}
+.def{background:var(--card);border-radius:16px;padding:16px 20px;border:1px solid var(--line)}
+mark{background:var(--yel);color:inherit;padding:0 4px;border-radius:4px;font-weight:700}
+.tbl{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;min-width:100%;font-weight:700;text-align:center}
+th,td{border:2px solid var(--org);padding:8px 12px;white-space:nowrap}
+th{background:var(--redbg);color:var(--red)}
+.ol{counter-reset:k;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.ol li{background:var(--card);border-radius:14px;padding:12px 16px;border:1px solid var(--line)}
+.ol .ans{display:none;margin-top:8px;color:var(--grn);font-weight:700}
+.ol li.o .ans,body.t .ol .ans{display:block}
+.ex{border:2px solid var(--org);border-radius:18px;padding:18px 20px;margin-top:16px}
+.ex .h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.ex .h b.n{background:var(--org);color:#fff;border-radius:50%;width:32px;height:32px;display:inline-grid;place-items:center;font-family:Cairo;flex:none}
+.ex .k{color:var(--nav);font-weight:800}
+.st{display:none;padding:8px 0;border-top:1px dashed var(--line)}
+.st.o,body.t .st{display:block;animation:fade .3s}
+.st .sn{color:var(--nav);font-weight:800;margin-inline-end:6px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+body.t .ctl.stp{display:none}
+.mths{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.mths button[aria-pressed=true]{background:var(--nav);color:#fff}
+.lab{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;background:var(--card);border-radius:20px;padding:20px;border:1px solid var(--line)}
+.fld{display:grid;gap:4px;margin-bottom:10px;font-weight:700;font-size:15px}
+input,select,textarea{font:16px Tajawal,sans-serif;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.seg{display:flex;gap:6px;margin-bottom:10px}.seg button{flex:1}
+.seg button[aria-pressed=true]{background:var(--nav);color:#fff}
+.steps p{margin:.3em 0}
+.qs{display:grid;gap:12px}
+.gh{font-family:Cairo;font-weight:800;color:var(--red);font-size:19px;margin:18px 0 0}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.q.ok{border-color:var(--grn);background:var(--grnbg)}.q.no{border-color:var(--red);background:var(--redbg)}
+.qt{display:flex;gap:10px;align-items:flex-start}
+.qn{flex:none;background:var(--red);color:#fff;font-family:Cairo;font-weight:800;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;font-size:15px}
+.qa{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;padding-inline-start:42px}
+.qa input{width:130px;direction:ltr;text-align:center}
+.qa textarea{width:100%;resize:vertical}
+.qa label{display:flex;gap:6px;align-items:center;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.fb{padding-inline-start:42px;font-weight:700;margin-top:6px}
+.fb.ok{color:var(--grn)}.fb.no{color:var(--red)}
+.sol{display:none;margin-top:8px;margin-inline-start:42px;background:var(--bg);border-radius:12px;padding:10px 14px;border:1px dashed var(--grn)}
+.q.s .sol,body.t .sol{display:block}
+.sheet{border:2px solid var(--line);border-radius:22px;padding:20px;margin-top:16px}
+.sheet .top{display:flex;gap:12px;flex-wrap:wrap;align-items:end;justify-content:space-between;border-bottom:2px solid var(--line);padding-bottom:12px;margin-bottom:6px}
+.sheet .top .fld{margin:0;flex:1 1 180px}
+.subs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.subs button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.sp{display:none}.sp.on{display:block}
+.score{font-family:Cairo;font-weight:800;font-size:20px;color:var(--grn)}
+.foot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.note{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.hero,.lab,.plan{grid-template-columns:minmax(0,1fr)}.qa,.fb{padding-inline-start:0}.sol{margin-inline-start:0}.brand{display:none}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<span class="brand">٤-٥ التغير المئوي</span>
+<nav id="nav">
+<a href="#intro">الدرس</a><a href="#lesson1">الحصة الأولى</a><a href="#lesson2">الحصة الثانية</a><a href="#worksheet">ورقة العمل</a><a href="#homework">الواجب المنزلي</a>
+</nav>
+<label class="tg"><input type="checkbox" id="teacher"> وضع المعلم: إظهار الحلول</label>
+</div></header>
+<main>
+
+<!-- ============ المقدمة ============ -->
+<div class="view" id="v-intro">
+<div class="hero">
+<div>
+<span class="num">4 - 5</span>
+<h1>التغير المئوي</h1>
+<p class="lead">الفصل 4: النسبة المئوية — الفصل الدراسي الأول</p>
+<p class="tch">أ. لطفيه الطلحي · الصف الثاني المتوسط · متوسطة السيل الصغير</p>
+<div class="idea" style="margin-top:16px">
+<h3>فكرة الدرس</h3>
+<p>أجد الزيادة المئوية أو النقصان المئوي، وأستعملهما.</p>
+</div>
+</div>
+<div class="pic" aria-label="مثال يوضح التغير المئوي">
+<div class="bars">
+<div>الأصلي<i class="bo" id="hb1" style="width:80%"><span>20 ريالًا</span></i></div>
+<div>الجديد<i class="bn" id="hb2" style="width:100%"><span>25 ريالًا</span></i></div>
+</div>
+<div class="big" id="hbig">25% <small>زيادة مئوية: التغير 5 من الأصل 20</small></div>
+</div>
+</div>
+
+<section>
+<span class="ribbon">المفردات</span>
+<p class="note">اضغط على البطاقة لترى التعريف.</p>
+<div class="vocab" id="vocab"></div>
+</section>
+
+<section>
+<div class="concept">
+<div class="hd">التغير المئوي <small>مفهوم أساسي</small></div>
+<div class="bd">
+<p><span class="lbl">التعبير اللفظي:</span> التغير المئوي هو نسبة تقارن مقدار التغير في كمية ما بالكمية الأصلية.</p>
+<p><span class="lbl">الرموز:</span> التغير المئوي = <span class="fr"><b class="t">مقدار التغير</b><b class="b2">الكمية الأصلية</b></span> × 100</p>
+<p style="margin-top:12px"><b>طريقة الحل في خطوة واحدة:</b> نطرح الكميتين في البسط، ونقسم على الكمية الأصلية، ونضرب في 100 مباشرة.</p>
+<p>مثال: التغير المئوي = <span class="fr"><b class="t">25 − 20</b><b class="b2">20</b></span> × 100 = <span class="fr"><b class="t">5</b><b class="b2">20</b></span> × 100 = <b>25%</b></p>
+</div></div>
+</section>
+
+<section>
+<span class="ribbon n">خطة الدرس: حصتان</span>
+<div class="plan">
+<div class="pc"><h3>الحصة الأولى: الزيادة والنقصان المئوي</h3>
+<ul><li>استعد: رواتب</li><li>التغير المئوي: الزيادة المئوية والنقصان المئوي</li><li>المثالان 1 و 2</li><li>مختبر التغير المئوي</li><li>تحقق من فهمك (أ – د)</li><li>ورقة عمل 1 + واجب 1</li></ul>
+<a class="btn" href="#lesson1">ابدأ الحصة الأولى</a></div>
+<div class="pc"><h3>الحصة الثانية: الربح وثمن البيع والخصم</h3>
+<ul><li>الربح وثمن البيع: المثال 3 بطريقتين</li><li>الخصم: المثال 4 بطريقتين</li><li>اختبر طريقتك (هـ – ط)</li><li>مختبر الأسعار</li><li>ورقة عمل 2 + واجب 2</li></ul>
+<a class="btn r" href="#lesson2">ابدأ الحصة الثانية</a></div>
+</div>
+</section>
+</div>
+
+<!-- ============ الحصة الأولى ============ -->
+<div class="view" id="v-lesson1">
+<section>
+<span class="ribbon o">استعد</span>
+<p><b style="color:var(--nav)">رواتب:</b> يوضح الجدول مقدار التغير في راتب رتبة «ملازم» من الدرجة الثانية إلى الدرجة الخامسة بالريال.</p>
+<div class="tbl"><table><tr><th>الدرجة</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><th>ملازم</th><td>7970</td><td>8350</td><td>8730</td><td>9110</td></tr></table></div>
+<ol class="ol">
+<li><b>1)</b> ما مقدار الزيادة في الراتب من الدرجة (2) إلى الدرجة (3)؟ <button class="btn l rev">الإجابة</button><div class="ans">8350 − 7970 = 380 ريالًا</div></li>
+<li><b>2)</b> اكتب النسبة <span class="fr"><b>مقدار الزيادة</b><b>راتب الدرجة (2)</b></span> ثم عبّر عنها في صورة نسبة مئوية. <button class="btn l rev">الإجابة</button><div class="ans"><span class="fr"><b>380</b><b>7970</b></span> × 100 ≈ 4.8%</div></li>
+<li><b>3)</b> ما مقدار الزيادة من الدرجة (3) إلى الدرجة (4)؟ اكتب النسبة <span class="fr"><b>مقدار الزيادة</b><b>راتب الدرجة (3)</b></span> بصورة نسبة مئوية. <button class="btn l rev">الإجابة</button><div class="ans"><span class="fr"><b>8730 − 8350</b><b>8350</b></span> × 100 = <span class="fr"><b>380</b><b>8350</b></span> × 100 ≈ 4.6%</div></li>
+<li><b>4)</b> ما مقدار الزيادة من الدرجة (4) إلى الدرجة (5)؟ اكتب النسبة <span class="fr"><b>مقدار الزيادة</b><b>راتب الدرجة (4)</b></span> بصورة نسبة مئوية. <button class="btn l rev">الإجابة</button><div class="ans"><span class="fr"><b>9110 − 8730</b><b>8730</b></span> × 100 = <span class="fr"><b>380</b><b>8730</b></span> × 100 ≈ 4.4%</div></li>
+<li><b>5) خمّن:</b> لماذا تختلف النسبة المئوية مع أن مقدار التغير في الراتب ثابت؟ <button class="btn l rev">الإجابة</button><div class="ans">لأن مقدار الزيادة نفسه (380) يُقسم كل مرة على راتب أصلي أكبر، فتصغر النسبة المئوية.</div></li>
+</ol>
+</section>
+
+<section>
+<span class="ribbon">التغير المئوي</span>
+<div class="def">
+<p>تسمى النسبة المئوية لمقدار التغير من الكمية الأصلية <mark>التغير المئوي</mark>.</p>
+<p>إذا كانت الكمية الجديدة <b>أكبر</b> من الكمية الأصلية فإن التغير المئوي يسمى <mark>الزيادة المئوية</mark>.</p>
+<p>وإذا كانت الكمية الجديدة <b>أصغر</b> من الكمية الأصلية فإن التغير المئوي يسمى <mark>النقصان المئوي</mark>.</p>
+</div>
+<div class="tip" style="margin-top:12px"><b>إرشاد للدراسة:</b> عند إيجاد التغير المئوي استعمل دائمًا الكمية الأصلية بوصفها الكل (المقام).</div>
+</section>
+
+<section>
+<span class="ribbon g">مثالان من واقع الحياة: إيجاد التغير المئوي</span>
+<div class="ex"><div class="h"><b class="n">1</b><span><span class="k">كتب:</span> باعت إحدى المكتبات 174 كتابًا في شهر رجب، و 200 كتاب في شهر شعبان. أوجد التغير المئوي، وقرّب الناتج إلى أقرب عُشر، وبيّن إذا كان التغير زيادة أم نقصانًا.</span></div>
+<div class="st"><span class="sn">الحل:</span> التغير المئوي = <span class="fr"><b class="t">مقدار التغير</b><b class="b2">الكمية الأصلية</b></span> × 100 = <span class="fr"><b class="t">200 − 174</b><b class="b2">174</b></span> × 100 = <span class="fr"><b class="t">26</b><b class="b2">174</b></span> × 100 ≈ 14.94% ≈ <b>14.9%</b></div>
+<div class="st">بما أن عدد الكتب الجديدة المبيعة أكبر من عدد الكتب الأصلي، فالتغير يعبّر عن <mark>زيادة مئوية</mark>.</div>
+<div class="ctl stp"><button class="btn next">أظهر الحل</button><button class="btn l again">إعادة</button></div>
+</div>
+
+<div class="ex"><div class="h"><b class="n">2</b><span><span class="k">طقس:</span> إذا كان معدل تساقط المطر في مدينة الرياض خلال شهر فبراير من كل عام 5.8 ملم، وبلغ التساقط خلال شهر فبراير من عام 2016م 6.4 ملم، فأوجد التغير المئوي، وقرّب الناتج إلى أقرب عُشر، وبيّن إذا كان زيادة أم نقصانًا.</span></div>
+<div class="st"><span class="sn">الحل:</span> التغير المئوي = <span class="fr"><b class="t">6.4 − 5.8</b><b class="b2">5.8</b></span> × 100 = <span class="fr"><b class="t">0.6</b><b class="b2">5.8</b></span> × 100 ≈ 10.34% ≈ <b>10.3%</b></div>
+<div class="st">بما أن معدل التساقط الجديد أكبر من المعدل السابق، فالتغير يعبّر عن <mark>زيادة مئوية</mark>.</div>
+<div class="ctl stp"><button class="btn next">أظهر الحل</button><button class="btn l again">إعادة</button></div>
+</div>
+</section>
+
+<section>
+<span class="ribbon n">مختبر التغير المئوي</span>
+<p class="note">غيّر القيمتين وشاهد الحل بالقاعدة: (مقدار التغير ÷ الكمية الأصلية) × 100. جرّب الأرقام من الأمثلة.</p>
+<div class="lab">
+<div>
+<label class="fld">الكمية الأصلية<input id="l1o" inputmode="decimal" value="174" dir="ltr"></label>
+<label class="fld">الكمية الجديدة<input id="l1n" inputmode="decimal" value="200" dir="ltr"></label>
+<div class="bars" style="margin-top:14px">
+<div>الأصلي<i class="bo" id="l1b1"><span id="l1s1"></span></i></div>
+<div>الجديد<i class="bn" id="l1b2"><span id="l1s2"></span></i></div>
+</div>
+</div>
+<div><div class="big" id="l1big"></div><div class="steps" id="l1steps"></div></div>
+</div>
+</section>
+
+<section>
+<span class="ribbon">تحقق من فهمك</span>
+<p>أوجد التغير المئوي في كل مما يأتي، وقرّب الناتج إلى أقرب عُشر إذا لزم الأمر، وبيّن إذا كان التغير زيادة أم نقصانًا:</p>
+<div class="qs" id="s-l1"></div>
+</section>
+<div class="foot"><a class="btn g" href="#worksheet" data-go="ws1">انتقل إلى ورقة عمل الحصة الأولى</a><a class="btn l" href="#homework" data-go="hw1">واجب الحصة الأولى</a></div>
+</div>
+
+<!-- ============ الحصة الثانية ============ -->
+<div class="view" id="v-lesson2">
+<section>
+<span class="ribbon">الربح وثمن البيع</span>
+<div class="def"><p>عندما يبيع متجر شيئًا ما بمبلغ أكبر مما دفعه عند شرائه فإن المبلغ الإضافي يسمى <mark>ربحًا</mark>. والربح المئوي هو زيادة مئوية. ويسمى المبلغ الذي يدفعه المشتري <mark>ثمن البيع</mark>.</p></div>
+<div class="ex"><div class="h"><b class="n">3</b><span>اشترى منذر بضاعة بمبلغ 914 ريالًا، وباعها بربح 75%. بكم باعها؟</span></div>
+<div class="mths"><button class="btn l mth" data-m="a" aria-pressed="true">الطريقة الأولى: إيجاد مقدار الربح أولًا</button><button class="btn l mth" data-m="b" aria-pressed="false">الطريقة الثانية: إيجاد النسبة الكلية أولًا</button></div>
+<div class="m" data-m="a">
+<p>الكل = 914 ريالًا، والنسبة = 75%، والمطلوب مقدار الربح (الجزء). افترض أن الجزء = جـ</p>
+<p>الجزء = النسبة المئوية × الكل</p>
+<p>جـ = 0.75 × 914 ≈ 686</p>
+<p>ثمن البيع = 914 + 686 = <b>1600 ريال</b></p>
+</div>
+<div class="m" data-m="b" hidden>
+<p>يدفع المشتري 100% زائد 75% = 175% من ثمن الشراء. افترض أن ثمن البيع = م</p>
+<p>م = 1.75 × 914 ≈ 1600</p>
+<p>إذن ثمن البيع يساوي <b>1600 ريال</b></p>
+</div>
+<div class="tip" style="margin-top:10px"><b>التحقق من المعقولية:</b> 75% من 914 حوالي 75% من 1000 = 750، فثمن البيع ≈ 900 + 750 = 1650 تقريبًا، والإجابة 1600 معقولة.</div>
+</div>
+</section>
+
+<section>
+<span class="ribbon">اختبر طريقتك</span>
+<p>أوجد ثمن البيع لكل قطعة مما يأتي:</p>
+<div class="qs" id="s-l2a"></div>
+</section>
+
+<section>
+<span class="ribbon g">الخصم</span>
+<div class="def"><p>يسمى المبلغ الذي يتم طرحه من المبلغ الأصلي <mark>خصمًا</mark>. والتغير المئوي هو نقصان مئوي.</p></div>
+<div class="ex"><div class="h"><b class="n">4</b><span><span class="k">تعلم إلكتروني:</span> يباع برنامج تعليمي حاسوبي في أحد العروض بخصم نسبته 20%. إذا كان ثمن أحد البرامج 60 ريالًا، فكم يصبح ثمنه بعد الخصم؟</span></div>
+<div class="mths"><button class="btn l mth" data-m="a" aria-pressed="true">الطريقة الأولى: إيجاد قيمة الخصم أولًا</button><button class="btn l mth" data-m="b" aria-pressed="false">الطريقة الثانية: إيجاد النسبة المئوية أولًا</button></div>
+<div class="m" data-m="a">
+<p>النسبة = 20%، والكل = 60 ريالًا. افترض أن قيمة الخصم = خ</p>
+<p>خ = 0.20 × 60 = 12 ريالًا</p>
+<p>الثمن بعد الخصم = 60 − 12 = <b>48 ريالًا</b></p>
+</div>
+<div class="m" data-m="b" hidden>
+<p>إذا كانت نسبة الخصم 20% فإن النسبة المدفوعة = 100% − 20% = 80%. افترض أن الثمن بعد الخصم = ث</p>
+<p>ث = 0.80 × 60 = 48</p>
+<p>إذن الثمن بعد الخصم يساوي <b>48 ريالًا</b></p>
+</div>
+</div>
+</section>
+
+<section>
+<span class="ribbon">اختبر طريقتك</span>
+<p>أوجد ثمن البيع بعد الخصم لكل مما يأتي:</p>
+<div class="qs" id="s-l2b"></div>
+</section>
+
+<section>
+<span class="ribbon n">مختبر الأسعار</span>
+<div class="lab">
+<div>
+<div class="seg"><button class="btn l" id="mP" aria-pressed="true">ربح</button><button class="btn l" id="mD" aria-pressed="false">خصم</button></div>
+<label class="fld">الثمن الأصلي (ريال)<input id="l2p" inputmode="decimal" value="914" dir="ltr"></label>
+<label class="fld"><span id="l2rl">نسبة الربح %</span><input id="l2r" inputmode="decimal" value="75" dir="ltr"></label>
+<div class="bars" style="margin-top:14px">
+<div>الأصلي<i class="bo" id="l2b1"><span id="l2s1"></span></i></div>
+<div>البيع<i class="bn" id="l2b2"><span id="l2s2"></span></i></div>
+</div>
+</div>
+<div><div class="big" id="l2big"></div><div class="steps" id="l2steps"></div></div>
+</div>
+</section>
+<div class="foot"><a class="btn g" href="#worksheet" data-go="ws2">انتقل إلى ورقة عمل الحصة الثانية</a><a class="btn l" href="#homework" data-go="hw2">واجب الحصة الثانية</a></div>
+</div>
+
+<!-- ============ ورقة العمل ============ -->
+<div class="view" id="v-worksheet">
+<section>
+<h2>ورقة عمل: التغير المئوي</h2>
+<p class="note">يكتب الطالب إجابته ثم يضغط «تحقق»، أو يحل الورقة كاملة ثم يضغط «صحّح الورقة». أسئلة الورقة من فقرات «تأكد» و«تدرب وحل المسائل» في الكتاب.</p>
+<div class="subs" data-grp="ws"><button class="btn l" data-sub="ws1" aria-pressed="true">ورقة عمل الحصة الأولى: الزيادة والنقصان</button><button class="btn l" data-sub="ws2" aria-pressed="false">ورقة عمل الحصة الثانية: الربح والخصم</button></div>
+<div class="sp on" id="p-ws1"><div class="sheet">
+<p class="school">متوسطة السيل الصغير · الصف الثاني المتوسط · المعلمة: لطفيه الطلحي</p>
+<div class="top"><label class="fld">اسم الطالب<input></label><label class="fld">الفصل<input></label></div>
+<div class="qs" id="s-ws1"></div>
+<div class="foot"><button class="btn g grade" data-set="ws1">صحّح الورقة</button><button class="btn l reset" data-set="ws1">مسح الإجابات</button><span class="score" id="sc-ws1"></span></div>
+</div></div>
+<div class="sp" id="p-ws2"><div class="sheet">
+<p class="school">متوسطة السيل الصغير · الصف الثاني المتوسط · المعلمة: لطفيه الطلحي</p>
+<div class="top"><label class="fld">اسم الطالب<input></label><label class="fld">الفصل<input></label></div>
+<div class="qs" id="s-ws2"></div>
+<div class="foot"><button class="btn g grade" data-set="ws2">صحّح الورقة</button><button class="btn l reset" data-set="ws2">مسح الإجابات</button><span class="score" id="sc-ws2"></span></div>
+</div></div>
+</section>
+</div>
+
+<!-- ============ الواجب المنزلي ============ -->
+<div class="view" id="v-homework">
+<section>
+<h2>الواجب المنزلي</h2>
+<p class="note">مسائل جديدة غير موجودة في الكتاب، من واقع الحياة، لكل حصة واجبها.</p>
+<div class="subs" data-grp="hw"><button class="btn l" data-sub="hw1" aria-pressed="true">واجب الحصة الأولى</button><button class="btn l" data-sub="hw2" aria-pressed="false">واجب الحصة الثانية</button></div>
+<div class="sp on" id="p-hw1"><div class="sheet">
+<p class="school">متوسطة السيل الصغير · الصف الثاني المتوسط · المعلمة: لطفيه الطلحي</p>
+<div class="top"><label class="fld">اسم الطالب<input></label><label class="fld">تاريخ التسليم<input></label></div>
+<div class="qs" id="s-hw1"></div>
+<div class="foot"><button class="btn g grade" data-set="hw1">صحّح الواجب</button><button class="btn l reset" data-set="hw1">مسح الإجابات</button><span class="score" id="sc-hw1"></span></div>
+</div></div>
+<div class="sp" id="p-hw2"><div class="sheet">
+<p class="school">متوسطة السيل الصغير · الصف الثاني المتوسط · المعلمة: لطفيه الطلحي</p>
+<div class="top"><label class="fld">اسم الطالب<input></label><label class="fld">تاريخ التسليم<input></label></div>
+<div class="qs" id="s-hw2"></div>
+<div class="foot"><button class="btn g grade" data-set="hw2">صحّح الواجب</button><button class="btn l reset" data-set="hw2">مسح الإجابات</button><span class="score" id="sc-hw2"></span></div>
+</div></div>
+</section>
+</div>
+</main>
+<canvas id="ink" aria-hidden="true"></canvas><canvas id="live" aria-hidden="true"></canvas>
+<div class="pen" id="pen">
+<button id="penOn" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4L8 20l-5 1 1-5z"/></svg>القلم</button>
+<div class="tools">
+<button data-t="pen" aria-pressed="true">قلم</button>
+<button data-t="hl" aria-pressed="false">تظليل</button>
+<button data-t="ls" aria-pressed="false">مؤشر</button>
+<button data-t="er" aria-pressed="false">ممحاة</button>
+<span class="sep"></span>
+<button class="sw" data-c="#ff2d55" style="background:#ff2d55" aria-label="أحمر" aria-pressed="true"></button>
+<button class="sw" data-c="#1e88ff" style="background:#1e88ff" aria-label="أزرق" aria-pressed="false"></button>
+<button class="sw" data-c="#00b386" style="background:#00b386" aria-label="أخضر" aria-pressed="false"></button>
+<button class="sw" data-c="#ff8c00" style="background:#ff8c00" aria-label="برتقالي" aria-pressed="false"></button>
+<button class="sw" data-c="#ffd60a" style="background:#ffd60a" aria-label="أصفر" aria-pressed="false"></button>
+<button class="sw" data-c="#2b3445" style="background:#2b3445" aria-label="أسود" aria-pressed="false"></button>
+<span class="sep"></span>
+<button id="penUndo">تراجع</button>
+<button id="penClr">مسح الصفحة</button>
+</div>
+</div>
+
+<script>
+{
+const F=(a,b)=>`<span class="fr"><b>${a}</b><b>${b}</b></span>`;
+const PC=(o,n,ch,dec,r,res)=>`${F(ch.split(' = ')[0],o)} × 100 = ${F(dec,o)} × 100 ${Math.abs(dec/o*100-parseFloat(res))<1e-9?'=':'≈'} <b>${res}</b>`;
+const VOC=[
+['التغير المئوي','نسبة تقارن مقدار التغير في كمية ما بالكمية الأصلية.'],
+['الزيادة المئوية','التغير المئوي عندما تكون الكمية الجديدة أكبر من الكمية الأصلية.'],
+['النقصان المئوي','التغير المئوي عندما تكون الكمية الجديدة أصغر من الكمية الأصلية.'],
+['الربح','المبلغ الإضافي عندما يبيع المتجر شيئًا بأكبر مما دفعه عند شرائه، والربح المئوي زيادة مئوية.'],
+['ثمن البيع','المبلغ الذي يدفعه المشتري.'],
+['الخصم','المبلغ الذي يُطرح من المبلغ الأصلي، والتغير المئوي فيه نقصان مئوي.']];
+const S={
+l1:[
+{n:'أ',k:'pc',t:'الزمن الأصلي: 6 ساعات، الزمن الجديد: 10 ساعات',a:66.67,d:'inc',s:PC(6,10,'10 − 6 = 4',4,'0.667','66.7% زيادة')},
+{n:'ب',k:'pc',t:'الكمية الأصلية: 80 زجاجة ماء، الكمية الجديدة: 55 زجاجة ماء',a:31.25,d:'dec',s:PC(80,55,'80 − 55 = 25',25,'0.3125','31.3% نقصان')},
+{n:'ج',k:'pc',t:'الارتفاع الأصلي: 15 مترًا، الارتفاع الجديد: 6 أمتار',a:60,d:'dec',s:PC(15,6,'15 − 6 = 9',9,'0.6','60% نقصان')},
+{n:'د',k:'pc',t:'المدة الأصلية: 1.25 ساعة، المدة الجديدة: 3.5 ساعات',a:180,d:'inc',s:PC(1.25,3.5,'3.5 − 1.25 = 2.25',2.25,'1.8','180% زيادة')}],
+l2a:[
+{n:'هـ',k:'num',u:'ريالًا',t:'ثمن شراء الطاولة = 420 ريالًا، الربح: 55%',a:651,s:'1.55 × 420 = <b>651 ريالًا</b>'},
+{n:'و',k:'num',u:'ريالًا',t:'ثمن شراء الحقيبة = 25 ريالًا، الربح: 30%',a:32.5,s:'1.30 × 25 = <b>32.5 ريالًا</b>'},
+{n:'ز',k:'num',u:'%',t:'<b>شحن:</b> طلب نواف شراء كتاب عن طريق شبكة الإنترنت. إذا كان ثمن الكتاب 96 ريالًا، وثمنه شاملًا أجور الشحن 108 ريالات، فأوجد النسبة المئوية لأجور الشحن.',a:12.5,s:`${F('108 − 96',96)} × 100 = ${F(12,96)} × 100 = <b>12.5%</b>`}],
+l2b:[
+{n:'ح',k:'num',u:'ريالًا',t:'سكّر: 14.5 ريالًا، والخصم 10%',a:13.05,s:'0.90 × 14.5 = <b>13.05 ريالًا</b>'},
+{n:'ط',k:'num',u:'ريالًا',t:'قميص: 39.95 ريالًا، والخصم 25%',a:29.9625,s:'0.75 × 39.95 ≈ <b>29.96 ريالًا</b>'}],
+ws1:[
+{g:'تأكد',n:'1',k:'pc',t:'الثمن الأصلي = 40 ريالًا، الثمن الجديد = 32 ريالًا',a:20,d:'dec',s:PC(40,32,'40 − 32 = 8',8,'0.2','20% نقصان')},
+{n:'2',k:'pc',t:'العدد الأصلي = 25 قرصًا، العدد الجديد = 32 قرصًا',a:28,d:'inc',s:PC(25,32,'32 − 25 = 7',7,'0.28','28% زيادة')},
+{n:'3',k:'pc',t:'المسافة الأصلية = 325 ميلًا، المسافة الجديدة = 400 ميل',a:23.08,d:'inc',s:PC(325,400,'400 − 325 = 75',75,'0.2308','23.1% زيادة')},
+{g:'تدرب وحل المسائل',n:'7',k:'pc',t:'الأصلي: 6 تذاكر، الجديد: 9 تذاكر',a:50,d:'inc',s:PC(6,9,'9 − 6 = 3',3,'0.5','50% زيادة')},
+{n:'8',k:'pc',t:'الأصلي: 27 ضيفًا، الجديد: 39 ضيفًا',a:44.44,d:'inc',s:PC(27,39,'39 − 27 = 12',12,'0.444','44.4% زيادة')},
+{n:'9',k:'pc',t:'الأصلي: 80 ريالًا، الجديد: 64 ريالًا',a:20,d:'dec',s:PC(80,64,'80 − 64 = 16',16,'0.2','20% نقصان')},
+{n:'10',k:'pc',t:'الأصلي: 560 ريالًا، الجديد: 420 ريالًا',a:25,d:'dec',s:PC(560,420,'560 − 420 = 140',140,'0.25','25% نقصان')},
+{n:'11',k:'pc',t:'الأصلي: 68° ف، الجديد: 51° ف',a:25,d:'dec',s:PC(68,51,'68 − 51 = 17',17,'0.25','25% نقصان')},
+{n:'12',k:'pc',t:'الأصلي: 150 رسالة إلكترونية، الجديد: 98 رسالة إلكترونية',a:34.67,d:'dec',s:PC(150,98,'150 − 98 = 52',52,'0.347','34.7% نقصان')},
+{n:'13',k:'pc',t:'<b>تلفاز:</b> شاهد 17.8 مليون مشاهد أحد البرامج الثقافية في التلفاز يوم الثلاثاء، وشاهد البرنامج نفسه 16.6 مليون مشاهد يوم الأربعاء. أوجد النقصان المئوي في عدد المشاهدين.',a:6.74,d:'dec',s:PC(17.8,16.6,'17.8 − 16.6 = 1.2',1.2,'0.0674','6.7% نقصان')},
+{g:'مسائل مهارات التفكير العليا',n:'20',k:'mc',t:'<b>اكتشف الخطأ:</b> ارتفع ثمن تذكرة حضور مباريات دوري المحترفين لكرة القدم من 20 ريالًا إلى 25 ريالًا. حلّ راشد: '+F(5,25)+' = 20%، وحلّ عمّار: '+F(5,20)+' = 25%. أيهما إجابته صحيحة؟',o:['راشد','عمّار'],a:1,s:'إجابة <b>عمّار</b> صحيحة؛ لأن مقام النسبة يجب أن يكون الكمية الأصلية (20)، أما راشد فقسم على الكمية الجديدة (25).'}],
+ws2:[
+{g:'تأكد',n:'4',k:'num',u:'ريالًا',t:'كتاب: 60 ريالًا، بربح 35%',a:81,s:'1.35 × 60 = <b>81 ريالًا</b>'},
+{n:'5',k:'num',u:'ريالًا',t:'حذاء: 87 ريالًا، بربح 33%',a:115.71,s:'1.33 × 87 ≈ <b>115.71 ريالًا</b>'},
+{n:'6',k:'num',u:'ريالًا',t:'<b>دراجات:</b> أوجد ثمن البيع لدراجة سعرها الأصلي 490 ريالًا بعد خصم 40% من ثمنها.',a:294,s:'0.60 × 490 = <b>294 ريالًا</b>'},
+{g:'تدرب وحل المسائل',n:'14',k:'num',u:'ريالًا',t:'غسالة: 700 ريال، والربح 30%',a:910,s:'1.30 × 700 = <b>910 ريالات</b>'},
+{n:'15',k:'num',u:'ريالًا',t:'حذاء: 120 ريالًا، والربح 20%',a:144,s:'1.20 × 120 = <b>144 ريالًا</b>'},
+{n:'16',k:'num',u:'ريالًا',t:'ثوب: 75 ريالًا، والخصم 25%',a:56.25,s:'0.75 × 75 = <b>56.25 ريالًا</b>'},
+{n:'17',k:'num',u:'ريالًا',t:'كرة: 19.50 ريالًا، والخصم 35%',a:12.675,s:'0.65 × 19.5 ≈ <b>12.68 ريالًا</b>'},
+{n:'18',k:'num',u:'كجم',t:'<b>إعلان:</b> تحوي علبة الحليب المخصصة للدعاية زيادة مجانية بنسبة 30% عما تحويه العلبة الأصلية. إذا كانت العلبة الجديدة تحتوي على 2.6 كيلوجرام من الحليب، فما عدد كيلوجرامات الحليب في العلبة الأصلية؟',a:2,s:'العلبة الجديدة = 130% من الأصلية ← 1.3 × س = 2.6 ← س = <b>2 كجم</b>'},
+{n:'19',k:'num',u:'ريالات',t:'<b>ترفيه:</b> يحصل الصغار على خصم قدره 20% من السعر الأصلي لتذكرة دخول متنزه. إذا كان سعر تذكرة الصغير 8 ريالات، فما السعر الأصلي للتذكرة؟',a:10,s:'الصغير يدفع 80% ← 0.8 × س = 8 ← س = <b>10 ريالات</b> (قيمة الخصم جـ = 2)'},
+{g:'تدريب على اختبار',n:'22',k:'num',u:'ريالًا',t:'اشترت غادة تلفازًا ثمنه قبل التخفيض 1250 ريالًا. إذا كانت نسبة التخفيض 30%، فما قيمته؟',a:875,s:'0.70 × 1250 = <b>875 ريالًا</b>'}],
+hw1:[
+{n:'1',k:'pc',t:'ارتفع سعر كيلو التمر من 40 ريالًا إلى 50 ريالًا. أوجد التغير المئوي.',a:25,d:'inc',s:PC(40,50,'50 − 40 = 10',10,'0.25','25% زيادة')},
+{n:'2',k:'pc',t:'كان عدد أعضاء نادي الرياضيات في المدرسة 60 طالبًا، فأصبح 45 طالبًا. أوجد التغير المئوي.',a:25,d:'dec',s:PC(60,45,'60 − 45 = 15',15,'0.25','25% نقصان')},
+{n:'3',k:'pc',t:'انخفضت درجة الحرارة في أحد الأيام من 45° س إلى 36° س. أوجد التغير المئوي.',a:20,d:'dec',s:PC(45,36,'45 − 36 = 9',9,'0.2','20% نقصان')},
+{n:'4',k:'pc',t:'زار معرض الكتاب 250 ألف زائر في عام، و 400 ألف زائر في العام التالي. أوجد التغير المئوي.',a:60,d:'inc',s:PC(250,400,'400 − 250 = 150',150,'0.6','60% زيادة')},
+{n:'5',k:'pc',t:'زاد وزن قطة صغيرة من 2.5 كجم إلى 3.1 كجم. أوجد التغير المئوي.',a:24,d:'inc',s:PC(2.5,3.1,'3.1 − 2.5 = 0.6',0.6,'0.24','24% زيادة')},
+{n:'6',k:'open',t:'<b>اكتب</b> مسألة من واقع الحياة تتضمن زيادة أو نقصانًا بنسبة 25% في بعض الكميات، ثم حلها.',s:'مثال: كان سعر قلم 8 ريالات فأصبح 10 ريالات: '+F('10 − 8',8)+' × 100 = '+F(2,8)+' × 100 = 25% زيادة.'}],
+hw2:[
+{n:'1',k:'num',u:'ريالًا',t:'اشترى تاجر جوالًا بمبلغ 1200 ريال، وباعه بربح 15%. بكم باعه؟',a:1380,s:'1.15 × 1200 = <b>1380 ريالًا</b>'},
+{n:'2',k:'num',u:'ريالًا',t:'حقيبة مدرسية سعرها 85 ريالًا، عليها خصم 20%. كم ثمنها بعد الخصم؟',a:68,s:'0.80 × 85 = <b>68 ريالًا</b>'},
+{n:'3',k:'num',u:'ريالًا',t:'ساعة سعرها 350 ريالًا، وفي عروض اليوم الوطني خُفّض سعرها 30%. كم أصبح سعرها؟',a:245,s:'0.70 × 350 = <b>245 ريالًا</b>'},
+{n:'4',k:'num',u:'%',t:'اشترى سلمان دراجة بمبلغ 400 ريال، وباعها بمبلغ 500 ريال. ما النسبة المئوية للربح؟',a:25,s:`${F('500 − 400',400)} × 100 = ${F(100,400)} × 100 = <b>25%</b>`},
+{n:'5',k:'num',u:'ريالًا',t:'أصبح سعر لعبة 90 ريالًا بعد خصم 25%. ما سعرها الأصلي؟',a:120,s:'المدفوع 75% ← 0.75 × س = 90 ← س = <b>120 ريالًا</b>'},
+{n:'6',k:'num',u:'ريالًا',t:'<b>تحدٍّ:</b> قطعة سعرها 200 ريال، زاد سعرها 10% ثم خُفّض السعر الجديد 10%. كم سعرها النهائي؟ وهل عادت إلى سعرها الأصلي؟',a:198,s:'1.10 × 200 = 220 ثم 0.90 × 220 = <b>198 ريالًا</b>؛ لا يعود إلى 200 لأن الخصم حُسب من مبلغ أكبر.'}]};
+
+const AD='٠١٢٣٤٥٦٧٨٩';
+function ar(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const L=[];let n;while(n=w.nextNode())L.push(n);
+for(const t of L){if(t.parentElement.closest('script,style,textarea'))continue;const v=t.nodeValue.replace(/(\d)\.(\d)/g,'$1٫$2').replace(/\d/g,d=>AD[d]).replace(/%/g,'٪');if(v!==t.nodeValue)t.nodeValue=v}}
+function num(s){s=String(s).replace(/[٠-٩]/g,d=>AD.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٫,]/g,'.').replace(/[٪%\s]/g,'');return s===''?NaN:Number(s)}
+const r2=x=>String(Math.round(x*100)/100);
+
+function rq(it,set,i){
+let a='';
+if(it.k==='pc')a=`<input inputmode="decimal" aria-label="النسبة المئوية"><span>%</span><select aria-label="نوع التغير"><option value="">زيادة أم نقصان؟</option><option value="inc">زيادة</option><option value="dec">نقصان</option></select>`;
+else if(it.k==='num')a=`<input inputmode="decimal" aria-label="الإجابة"><span>${it.u||''}</span>`;
+else if(it.k==='mc')a=it.o.map((o,j)=>`<label><input type="radio" name="${set}-${i}" value="${j}">${o}</label>`).join('');
+else a=`<textarea rows="3" placeholder="اكتب المسألة وحلها هنا"></textarea>`;
+return (it.g?`<div class="gh">${it.g}</div>`:'')+`<div class="q" data-set="${set}" data-i="${i}"><div class="qt"><span class="qn">${it.n}</span><div>${it.t}</div></div>
+<div class="qa">${a}${it.k==='open'?'':'<button class="btn chk">تحقق</button>'}<button class="btn l shw">الحل</button></div><div class="fb"></div><div class="sol">${it.s}</div></div>`}
+function render(set){const el=document.getElementById('s-'+set);el.innerHTML=S[set].map((it,i)=>rq(it,set,i)).join('');ar(el);const sc=document.getElementById('sc-'+set);if(sc)sc.textContent=''}
+const SETS={l1:1,l2a:1,l2b:1,ws1:1,ws2:1,hw1:1,hw2:1};Object.keys(SETS).forEach(render);
+
+function check(q){
+const it=S[q.dataset.set][+q.dataset.i],fb=q.querySelector('.fb');let ok;
+if(it.k==='open'){fb.className='fb';fb.textContent='يقيّمها المعلم.';return null}
+if(it.k==='mc'){const c=q.querySelector('input:checked');ok=!!c&&+c.value===it.a}
+else{const v=num(q.querySelector('input').value);ok=!isNaN(v)&&Math.abs(v-it.a)<=0.06;
+if(it.k==='pc'){const d=q.querySelector('select').value;if(ok&&d!==it.d){q.className='q no';fb.className='fb no';fb.textContent='النسبة صحيحة، لكن راجع: هل التغير زيادة أم نقصان؟';return false}}}
+q.className='q '+(ok?'ok':'no');fb.className='fb '+(ok?'ok':'no');
+fb.textContent=ok?'إجابة صحيحة، أحسنت!':'حاول مرة أخرى، وتذكّر أن تقسم على الكمية الأصلية.';ar(fb);return ok}
+
+document.addEventListener('click',e=>{
+const b=e.target.closest('button,.vc,a[data-go]');if(!b)return;
+if(b.matches('a[data-go]')){showSub(b.dataset.go);return}
+if(b.classList.contains('chk'))check(b.closest('.q'));
+else if(b.classList.contains('shw'))b.closest('.q').classList.toggle('s');
+else if(b.classList.contains('grade')){const set=b.dataset.set;let c=0,t=0;document.querySelectorAll(`#s-${set} .q`).forEach(q=>{const r=check(q);if(r!==null){t++;if(r)c++}});const sc=document.getElementById('sc-'+set);sc.textContent=`الدرجة: ${c} من ${t}`;ar(sc)}
+else if(b.classList.contains('reset'))render(b.dataset.set);
+else if(b.classList.contains('next')){const s=b.closest('.ex').querySelector('.st:not(.o)');if(s)s.classList.add('o')}
+else if(b.classList.contains('again'))b.closest('.ex').querySelectorAll('.st').forEach(s=>s.classList.remove('o'));
+else if(b.classList.contains('rev'))b.closest('li').classList.toggle('o');
+else if(b.classList.contains('vc'))b.classList.toggle('f');
+else if(b.classList.contains('mth')){const ex=b.closest('.ex');ex.querySelectorAll('.mth').forEach(x=>x.setAttribute('aria-pressed',x===b));ex.querySelectorAll('.m').forEach(m=>m.hidden=m.dataset.m!==b.dataset.m)}
+else if(b.dataset.sub)showSub(b.dataset.sub);
+});
+function showSub(id){const g=id.slice(0,2);document.querySelectorAll(`[data-grp=${g}] button`).forEach(x=>x.setAttribute('aria-pressed',x.dataset.sub===id));['1','2'].forEach(k=>document.getElementById('p-'+g+k).classList.toggle('on',g+k===id));setTimeout(inkRefresh,0)}
+
+document.getElementById('vocab').innerHTML=VOC.map(([w,d])=>`<button class="vc" aria-label="${w}"><div class="in"><div class="fa">${w}<small>اضغط للتعريف</small></div><div class="ba">${d}</div></div></button>`).join('');
+
+document.getElementById('teacher').addEventListener('change',e=>document.body.classList.toggle('t',e.target.checked));
+
+const VIEWS=['intro','lesson1','lesson2','worksheet','homework'];
+function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'intro';
+VIEWS.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));
+document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);route();
+
+function bars(b1,b2,s1,s2,o,n,dec){const m=Math.max(o,n)||1;b1.style.width=Math.max(18,o/m*100)+'%';b2.style.width=Math.max(18,n/m*100)+'%';b2.classList.toggle('dec',dec);s1.textContent=r2(o);s2.textContent=r2(n);ar(s1);ar(s2)}
+const $=id=>document.getElementById(id);
+function lab1(){const o=num($('l1o').value),n=num($('l1n').value),big=$('l1big'),st=$('l1steps');
+if(!(o>0)||isNaN(n)||n<0){big.innerHTML='<small>أدخل كمية أصلية أكبر من صفر.</small>';st.innerHTML='';return}
+const d=Math.abs(n-o),r=d/o,p=Math.round(r*1000)/10,dec=n<o;
+bars($('l1b1'),$('l1b2'),$('l1s1'),$('l1s2'),o,n,dec);
+const kind=d===0?'لا يوجد تغير':dec?'نقصان مئوي':'زيادة مئوية';
+big.innerHTML=`${p}% <small>${kind}</small>`;
+st.innerHTML=`<p><b>التغير المئوي</b> = ${F(r2(Math.max(o,n))+' − '+r2(Math.min(o,n)),r2(o))} × 100 = ${F(r2(d),r2(o))} × 100 ${Number.isInteger(p)?'=':'≈'} <b>${p}%</b></p><p>${d?'الكمية الجديدة '+(dec?'أصغر':'أكبر')+' من الأصلية ← '+kind:kind}</p>`;ar(big);ar(st)}
+let mode='p';
+function lab2(){const p=num($('l2p').value),r=num($('l2r').value),big=$('l2big'),st=$('l2steps');
+if(!(p>0)||isNaN(r)||r<0||(mode==='d'&&r>100)){big.innerHTML='<small>أدخل ثمنًا ونسبة صحيحين.</small>';st.innerHTML='';return}
+const part=p*r/100,tot=mode==='p'?p+part:p-part,f=mode==='p'?100+r:100-r;
+bars($('l2b1'),$('l2b2'),$('l2s1'),$('l2s2'),p,tot,mode==='d');
+big.innerHTML=`${r2(tot)} ريالًا <small>${mode==='p'?'ثمن البيع بعد الربح':'الثمن بعد الخصم'}</small>`;
+st.innerHTML=`<p><b>الطريقة الأولى:</b> ${mode==='p'?'الربح':'الخصم'} = ${r2(r/100)} × ${r2(p)} = ${r2(part)} ← ${r2(p)} ${mode==='p'?'+':'−'} ${r2(part)} = ${r2(tot)}</p><p><b>الطريقة الثانية:</b> 100% ${mode==='p'?'+':'−'} ${r2(r)}% = ${r2(f)}% ← ${r2(f/100)} × ${r2(p)} = ${r2(tot)}</p>`;ar(big);ar(st)}
+['l1o','l1n'].forEach(i=>$(i).addEventListener('input',lab1));['l2p','l2r'].forEach(i=>$(i).addEventListener('input',lab2));
+$('mP').addEventListener('click',()=>{mode='p';$('mP').setAttribute('aria-pressed',true);$('mD').setAttribute('aria-pressed',false);$('l2rl').textContent='نسبة الربح ٪';lab2()});
+$('mD').addEventListener('click',()=>{mode='d';$('mD').setAttribute('aria-pressed',true);$('mP').setAttribute('aria-pressed',false);$('l2rl').textContent='نسبة الخصم ٪';lab2()});
+
+/* ===== القلم والتأشير ===== */
+const base=$('ink'),live=$('live'),bx=base.getContext('2d',{desynchronized:true}),lx=live.getContext('2d',{desynchronized:true}),MAIN=document.querySelector('main');
+let ink={},cur=null,tool='pen',color='#ff2d55',inkColor='#ff2d55',sawPen=false,scrolling=false,lastTY=0,laser=[],raf=0,braf=0,D=1,OX=0,OY=0;
+try{ink=JSON.parse(localStorage.getItem('pc-ink')||'{}')||{}}catch(_){ink={}}
+const save=()=>{try{localStorage.setItem('pc-ink',JSON.stringify(ink))}catch(_){}};
+function key(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'intro';
+if(v==='worksheet'||v==='homework'){const b=document.querySelector(`[data-grp=${v==='worksheet'?'ws':'hw'}] [aria-pressed=true]`);return b?b.dataset.sub:v}return v}
+function off(){const r=MAIN.getBoundingClientRect();OX=r.left;OY=r.top}
+function size(){D=Math.min(window.devicePixelRatio||1,2);const W=Math.round(innerWidth*D),H=Math.round(innerHeight*D);
+for(const c of [base,live]){if(c.width!==W||c.height!==H){c.width=W;c.height=H}}redraw();drawLive()}
+function prep(ctx){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,ctx.canvas.width,ctx.canvas.height);ctx.setTransform(D,0,0,D,D*OX,D*OY)}
+function stroke(ctx,s,a){const p=s.p;if(!p.length)return;const A=a==null?1:a;
+ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=s.c;
+ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);
+if(p.length<3){for(const q of p)ctx.lineTo(q[0]+.01,q[1])}
+else{for(let i=1;i<p.length-1;i++)ctx.quadraticCurveTo(p[i][0],p[i][1],(p[i][0]+p[i+1][0])/2,(p[i][1]+p[i+1][1])/2);const l=p[p.length-1];ctx.lineTo(l[0],l[1])}
+if(s.t==='ls'){ctx.globalAlpha=.25*A;ctx.lineWidth=16;ctx.stroke();ctx.globalAlpha=A;ctx.lineWidth=5;ctx.stroke()}
+else{ctx.globalAlpha=(s.t==='hl'?.38:1)*A;ctx.lineWidth=s.t==='hl'?22:3.5;ctx.stroke()}
+ctx.globalAlpha=1}
+function redraw(){braf=0;off();prep(bx);for(const s of ink[key()]||[])stroke(bx,s)}
+function drawLive(){raf=0;off();prep(lx);if(cur&&cur.p&&cur.t!=='ls')stroke(lx,cur);
+const now=performance.now();laser=laser.filter(s=>s.on||now-s.end<900);for(const s of laser)stroke(lx,s,s.on?1:1-(now-s.end)/900);
+if(laser.length)raf=requestAnimationFrame(drawLive)}
+const sched=()=>{if(!raf)raf=requestAnimationFrame(drawLive)};
+const schedB=()=>{if(!braf)braf=requestAnimationFrame(redraw)};
+function inkRefresh(){laser=[];size()}
+const pt=e=>[Math.round((e.clientX-OX)*10)/10,Math.round((e.clientY-OY)*10)/10];
+function erase(p){const k=key(),L=ink[k]||[];const N=L.filter(s=>!s.p.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<16));if(N.length!==L.length){ink[k]=N;redraw()}}
+live.addEventListener('pointerdown',e=>{if(e.pointerType==='pen')sawPen=true;
+if(sawPen&&e.pointerType==='touch'){scrolling=true;lastTY=e.clientY;return}
+e.preventDefault();try{live.setPointerCapture(e.pointerId)}catch(_){}off();
+if(tool==='er'){cur={er:1};erase(pt(e));return}
+cur={t:tool,c:tool==='ls'?'#ff2d55':color,p:[pt(e)]};
+if(tool==='ls'){cur.on=true;laser.push(cur)}sched()});
+live.addEventListener('pointermove',e=>{if(scrolling){window.scrollBy(0,lastTY-e.clientY);lastTY=e.clientY;return}if(!cur)return;e.preventDefault();
+if(cur.er){erase(pt(e));return}const evs=e.getCoalescedEvents?e.getCoalescedEvents():[];for(const ev of (evs.length?evs:[e]))cur.p.push(pt(ev));sched()});
+function up(){scrolling=false;if(!cur)return;const s=cur;cur=null;
+if(s.t==='ls'){s.on=false;s.end=performance.now()}
+else if(!s.er){const k=key();(ink[k]=ink[k]||[]).push(s);off();bx.setTransform(D,0,0,D,D*OX,D*OY);stroke(bx,s);save()}
+else save();sched()}
+live.addEventListener('pointerup',up);live.addEventListener('pointercancel',up);
+$('pen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.id==='penOn'){const on=!document.body.classList.contains('draw');document.body.classList.toggle('draw',on);b.setAttribute('aria-pressed',on);if(on)size();return}
+if(b.id==='penUndo'){const L=ink[key()]||[];L.pop();redraw();save();return}
+if(b.id==='penClr'){ink[key()]=[];redraw();save();return}
+if(b.dataset.t){tool=b.dataset.t;document.querySelectorAll('#pen [data-t]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+if(tool==='hl'&&color!=='#ffd60a'){inkColor=color;setColor('#ffd60a')}else if(tool==='pen'&&color==='#ffd60a')setColor(inkColor==='#ffd60a'?'#ff2d55':inkColor);return}
+if(b.dataset.c)setColor(b.dataset.c)});
+function setColor(c){color=c;document.querySelectorAll('#pen .sw').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===c))}
+window.addEventListener('hashchange',()=>requestAnimationFrame(inkRefresh));
+window.addEventListener('scroll',()=>{schedB();if(cur)sched()},{passive:true});
+window.addEventListener('resize',size);
+const inkRO=new ResizeObserver(schedB);inkRO.observe(MAIN);
+size();
+
+ar(document.querySelector('main'));ar(document.querySelector('header'));lab1();lab2();
+}
+</script>
+</body>
+</html>

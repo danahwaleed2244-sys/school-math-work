@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبر التغير المئوي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbfdff;--ink:#2b3445;--mute:#6b7690;--card:#fff;--line:#e3ecf7;
+--red:#ff5c7a;--redbg:#fff0f3;--grn:#1fc28e;--grnbg:#eafbf4;--nav:#3d9bff;--navbg:#edf6ff;--yel:#fff4b8;--org:#ffa53b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(180deg,#f2f9ff 0,#fffaf3 60%,#fbfdff 100%) fixed;color:var(--ink);font:17px/1.75 Tajawal,Tahoma,sans-serif;overflow-x:clip}
+main{max-width:1000px;margin:0 auto;padding:28px max(4vw,14px) 60px}
+h1,h2{font-family:Cairo,sans-serif;line-height:1.25;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,48px);color:var(--red)}
+h2{font-size:clamp(22px,4vw,28px)}
+p{margin:.3em 0}
+.sub{color:var(--mute);font-size:18px}
+.tch{display:inline-block;background:var(--navbg);color:var(--nav);border-radius:999px;padding:4px 16px;font-weight:700;font-size:16px;margin:0 0 6px}
+section{margin-top:30px}
+.ribbon{display:inline-block;background:var(--nav);color:#fff;border-radius:14px;padding:6px 18px;font-family:Cairo;font-weight:800;font-size:20px;margin-bottom:12px;box-shadow:0 3px 10px rgba(61,155,255,.25)}
+.ribbon.r{background:var(--red);box-shadow:0 3px 10px rgba(255,92,122,.25)}
+.rule{background:var(--navbg);border-radius:16px;padding:12px 18px;border:1px solid #cfe5ff;margin-top:14px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:2px 6px}
+.fr>b{font-weight:700;padding:0 6px}.fr>b:first-child{border-bottom:2px solid currentColor;color:var(--red)}.fr>b:last-child{color:#1b8fd1}
+.lab{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;background:var(--card);border-radius:22px;padding:22px;border:1px solid var(--line);box-shadow:0 6px 20px rgba(61,155,255,.1)}
+.fld{display:grid;gap:4px;margin-bottom:10px;font-weight:700;font-size:15px}
+input,select{font:16px Tajawal,sans-serif;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);min-height:46px}
+input{direction:ltr;text-align:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.chips button{border:1px solid var(--line);background:var(--yel);border-radius:999px;padding:6px 12px;font:700 14px Tajawal;cursor:pointer;min-height:38px;color:var(--ink)}
+.bars{display:grid;gap:12px;margin-top:10px}
+.bars div{display:grid;grid-template-columns:4.5em minmax(0,1fr);align-items:center;gap:10px;font-weight:700}
+.bars i{display:block;height:42px;border-radius:10px;transition:width .5s ease;position:relative}
+.bars i span{position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);color:#fff;font-style:normal;font-size:15px;white-space:nowrap}
+.bo{background:var(--nav)}.bn{background:var(--grn)}.bn.dec{background:var(--red)}
+.big{font-family:Cairo;font-weight:800;font-size:clamp(32px,6vw,48px);line-height:1.1}
+.big small{display:block;font-size:16px;font-family:Tajawal;color:var(--mute);font-weight:500}
+.steps p{padding:8px 0;border-top:1px dashed var(--line)}
+.steps b{color:var(--nav)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 18px;border-radius:12px;border:2px solid var(--nav);background:var(--nav);color:#fff;font:700 16px Tajawal,sans-serif;cursor:pointer}
+.btn.l{background:#fff;color:var(--nav)}.btn.g{background:var(--grn);border-color:var(--grn)}.btn.r{background:var(--red);border-color:var(--red)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.chips button:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.prac{background:var(--card);border-radius:22px;padding:22px;border:2px solid var(--line);box-shadow:0 6px 20px rgba(255,92,122,.08);transition:border-color .2s,background .2s}
+.prac.ok{border-color:var(--grn);background:var(--grnbg)}.prac.no{border-color:var(--red);background:var(--redbg)}
+.score{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.score span{background:var(--navbg);border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px}
+.qtxt{font-size:19px;font-weight:700;margin-bottom:6px}
+.ask{color:var(--mute)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.row input{width:130px}
+.fb{font-weight:800;margin-top:10px;min-height:1.5em}
+.fb.ok{color:#0f9e70}.fb.no{color:#e0334f}
+.hints p{background:#fff;border-radius:12px;padding:8px 14px;border:1px dashed var(--nav);margin-top:8px}
+.stars{font-size:22px;color:var(--org);letter-spacing:2px}
+.pbar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:12px}.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--org));transition:width .4s}
+.cert{margin-top:16px;text-align:center;background:#fff;border-radius:26px;padding:28px 20px;border:6px double var(--org);box-shadow:0 10px 30px rgba(255,165,59,.25);background-image:radial-gradient(circle at 10% 10%,#fff4b8 0,transparent 30%),radial-gradient(circle at 90% 90%,#edf6ff 0,transparent 35%)}
+.ct{font-family:Cairo;font-weight:800;font-size:clamp(30px,6vw,44px);color:var(--red)}
+.cs{font-weight:700;color:var(--nav);font-size:19px}
+.cn{font-family:Cairo;font-weight:800;font-size:clamp(24px,5vw,34px);margin:14px 0 6px;color:var(--ink)}
+.cstars{font-size:clamp(40px,10vw,60px);color:#ffb703;letter-spacing:4px;line-height:1.2}.cstars span{color:#e3ecf7}
+.cscore{font-family:Cairo;font-weight:800;font-size:24px;color:#0f9e70}
+.cmsg{font-size:18px;font-weight:700;margin:4px 0 12px}
+.cres{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:12px}.cres span{border-radius:999px;padding:2px 10px;font-weight:700;font-size:14px}.cres .y{background:var(--grnbg);color:#0f9e70}.cres .x{background:var(--redbg);color:#e0334f}
+.cdt{color:var(--mute);font-size:15px}.csch{color:var(--mute);font-size:14px;margin:4px 0 12px}
+.cnote{display:inline-block;background:var(--yel);border-radius:999px;padding:6px 18px;font-weight:800;margin-bottom:14px}
+@media(max-width:700px){.lab{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.bars i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>مختبر التغير المئوي</h1>
+<p class="tch">أ. لطفيه الطلحي · الصف الثاني المتوسط · متوسطة السيل الصغير</p>
+<p class="sub">جرّبي بنفسك، ثم تدرّبي على أسئلة جديدة في كل مرة.</p>
+<div class="rule">التغير المئوي = <span class="fr"><b>مقدار التغير</b><b>الكمية الأصلية</b></span> × 100<br>إذا كانت الكمية الجديدة <b>أكبر</b> فهو <b>زيادة مئوية</b>، وإذا كانت <b>أصغر</b> فهو <b>نقصان مئوي</b>.</div>
+
+<section>
+<span class="ribbon">١) استكشفي</span>
+<p>اكتبي الكمية الأصلية والكمية الجديدة، وشاهدي الحل بالقاعدة مباشرة.</p>
+<div class="lab">
+<div>
+<label class="fld">الكمية الأصلية<input id="o" inputmode="decimal" value="20"></label>
+<label class="fld">الكمية الجديدة<input id="n" inputmode="decimal" value="25"></label>
+<div class="chips" id="chips"></div>
+<div class="bars">
+<div>الأصلي<i class="bo" id="b1"><span id="s1"></span></i></div>
+<div>الجديد<i class="bn" id="b2"><span id="s2"></span></i></div>
+</div>
+</div>
+<div><div class="big" id="big"></div><div class="steps" id="steps"></div></div>
+</div>
+</section>
+
+<section>
+<span class="ribbon r">٢) تدرّبي</span>
+<p>تدريب من <b>10 أسئلة</b>. في النهاية تظهر لكِ شهادة فيها نجومك، صوّريها وأرسليها للمعلمة.</p>
+<div class="prac" id="start">
+<label class="fld">اكتبي اسمك الثلاثي<input id="nm" dir="rtl" style="text-align:right" placeholder="مثال: سارة محمد العتيبي"></label>
+<button class="btn r" id="go">ابدئي التدريب</button>
+<div class="fb no" id="nmfb"></div>
+</div>
+<div class="prac" id="prac" hidden>
+<div class="score"><span id="prog"></span><span id="sc"></span></div>
+<div class="pbar"><i id="pb"></i></div>
+<div class="qtxt" id="qt"></div>
+<p class="ask">أوجدي التغير المئوي، وبيّني هل هو زيادة أم نقصان.</p>
+<div class="row">
+<input id="ans" inputmode="decimal" aria-label="النسبة المئوية" placeholder="النسبة"><span>%</span>
+<select id="dir" aria-label="نوع التغير"><option value="">زيادة أم نقصان؟</option><option value="inc">زيادة</option><option value="dec">نقصان</option></select>
+<button class="btn g" id="chk">تحقق</button>
+<button class="btn l" id="hint">تلميح</button>
+<button class="btn r" id="nxt" hidden>السؤال التالي</button>
+</div>
+<div class="fb" id="fb"></div>
+<div class="hints" id="hints"></div>
+</div>
+<div class="cert" id="cert" hidden></div>
+</section>
+</main>
+<script>
+{
+const AD='٠١٢٣٤٥٦٧٨٩',$=id=>document.getElementById(id);
+const A=s=>String(s).replace(/(\d)\.(\d)/g,'$1٫$2').replace(/\d/g,d=>AD[d]).replace(/%/g,'٪');
+function ar(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const L=[];let t;while(t=w.nextNode())L.push(t);for(const x of L){if(x.parentElement.closest('script,style'))continue;const v=A(x.nodeValue);if(v!==x.nodeValue)x.nodeValue=v}}
+const num=s=>{s=String(s).replace(/[٠-٩]/g,d=>AD.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٫,]/g,'.').replace(/[٪%\s]/g,'');return s===''?NaN:Number(s)};
+const r2=x=>String(Math.round(x*100)/100);
+const F=(a,b)=>`<span class="fr"><b>${a}</b><b>${b}</b></span>`;
+
+/* المختبر */
+const PRE=[[20,25],[174,200],[5.8,6.4],[80,55],[40,32],[15,6]];
+$('chips').innerHTML='<span style="font-size:14px;color:var(--mute);align-self:center">أمثلة:</span>'+PRE.map(([a,b])=>`<button data-o="${a}" data-n="${b}">${a} ← ${b}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('o').value=A(b.dataset.o);$('n').value=A(b.dataset.n);lab()});
+function lab(){const o=num($('o').value),n=num($('n').value),big=$('big'),st=$('steps');
+if(!(o>0)||isNaN(n)||n<0){big.innerHTML='<small>اكتبي كمية أصلية أكبر من صفر.</small>';st.innerHTML='';return}
+const d=Math.abs(n-o),r=d/o,p=Math.round(r*1000)/10,dec=n<o,m=Math.max(o,n);
+$('b1').style.width=Math.max(18,o/m*100)+'%';$('b2').style.width=Math.max(18,n/m*100)+'%';$('b2').classList.toggle('dec',dec);
+$('s1').textContent=A(r2(o));$('s2').textContent=A(r2(n));
+const kind=d===0?'لا يوجد تغير':dec?'نقصان مئوي':'زيادة مئوية';
+big.innerHTML=`${p}% <small>${kind}</small>`;
+st.innerHTML=`<p><b>التغير المئوي</b> = ${F(r2(m)+' − '+r2(Math.min(o,n)),r2(o))} × 100 = ${F(r2(d),r2(o))} × 100 ${Number.isInteger(p)?'=':'≈'} <b>${p}%</b></p><p>${d?'الكمية الجديدة '+(dec?'أصغر':'أكبر')+' من الأصلية ← '+kind:kind}</p>`;
+ar(big);ar(st)}
+$('o').addEventListener('input',lab);$('n').addEventListener('input',lab);
+
+/* التدريب */
+const ITEMS=['حقيبة','ساعة','كتاب','قميص','عباءة','لعبة','سماعة'];
+const T=[
+(o,n,inc)=>`كان سعر ${ITEMS[Math.floor(Math.random()*ITEMS.length)]} ${o} ريالًا، وأصبح ${n} ريالًا.`,
+(o,n)=>`كان عدد طالبات النادي ${o} طالبة، وأصبح ${n} طالبة.`,
+(o,n)=>`قرأت سارة ${o} صفحة في الأسبوع الأول، و ${n} صفحة في الأسبوع الثاني.`,
+(o,n)=>`زار المعرض ${o} زائرًا يوم الأحد، و ${n} زائرًا يوم الاثنين.`,
+(o,n)=>`كانت مسافة الرحلة ${o} كيلومترًا، وأصبحت ${n} كيلومترًا بعد تغيير الطريق.`,
+(o,n)=>`باعت مكتبة ${o} قلمًا في شهر، و ${n} قلمًا في الشهر الذي يليه.`,
+(o,n)=>`كان عدد متابعي حساب المدرسة ${o} متابعًا، وأصبح ${n} متابعًا.`];
+const PI=[5,10,15,20,25,30,40,50,60,75,100],PD=[5,10,15,20,25,30,40,50,60,75];
+const N=10;let Q=null,qi=0,c=0,hn=0,tried=false,done=false,res=[],who='';
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function upd(){$('prog').textContent=A(`السؤال ${Math.min(qi+1,N)} من ${N}`);$('sc').textContent=A(`الصحيحة: ${c}`);$('pb').style.width=(qi/N*100)+'%'}
+function newQ(f){const inc=Math.random()<.5,p=pick(inc?PI:PD),o=20*(1+Math.floor(Math.random()*20)),ch=o*p/100,n=inc?o+ch:o-ch;
+Q={o,n,p,inc,ch};hn=0;tried=false;done=false;$('qt').textContent=A(pick(T)(o,n));$('ans').value='';$('dir').value='';
+$('fb').textContent='';$('fb').className='fb';$('hints').innerHTML='';$('prac').className='prac';$('nxt').hidden=true;$('chk').hidden=false;upd();if(f===true)$('ans').focus({preventScroll:true})}
+function hint(){if(!Q)return;const H=[`<b>القاعدة:</b> التغير المئوي = ${F('مقدار التغير','الكمية الأصلية')} × 100`,
+`<b>عوّضي:</b> ${F(Math.max(Q.o,Q.n)+' − '+Math.min(Q.o,Q.n),Q.o)} × 100 = ${F(Q.ch,Q.o)} × 100`];
+if(hn<H.length){const p=document.createElement('p');p.innerHTML=H[hn++];ar(p);$('hints').appendChild(p)}}
+function check(){if(!Q||done)return;const v=num($('ans').value),d=$('dir').value,fb=$('fb');
+if(isNaN(v)){fb.className='fb no';fb.textContent='اكتبي النسبة أولًا.';return}
+if(!d){fb.className='fb no';fb.textContent='اختاري: زيادة أم نقصان؟';return}
+const ok=Math.abs(v-Q.p)<=0.06&&(d==='inc')===Q.inc,okP=Math.abs(v-Q.p)<=0.06;
+if(!tried){tried=true;res.push(ok);if(ok)c++}
+if(ok){done=true;$('prac').className='prac ok';fb.className='fb ok';fb.textContent=pick(['ممتازة!','أحسنتِ!','إجابة صحيحة، رائعة!','بطلة!'])+` التغير ${Q.p}% ${Q.inc?'زيادة':'نقصان'}.`;$('chk').hidden=true}
+else{$('prac').className='prac no';fb.className='fb no';
+fb.textContent=(okP?'النسبة صحيحة، لكن راجعي: هل الكمية الجديدة أكبر أم أصغر؟':'راجعي النسبة، وتذكّري أن تقسمي على الكمية الأصلية ثم تضربي في 100.')+' حاولي مرة ثانية، أو انتقلي للسؤال التالي.'}
+$('nxt').hidden=false;$('nxt').textContent=qi+1>=N?'اعرضي النتيجة':'السؤال التالي';ar(fb);upd()}
+function next(){qi++;if(qi>=N){cert();return}newQ(true)}
+function cert(){$('prac').hidden=true;const k=c>=10?5:c>=8?4:c>=6?3:c>=4?2:1,msg=['استمري في التدريب، ستتحسنين!','بداية جيدة، تدرّبي أكثر.','جيد، أنتِ في الطريق الصحيح.','ممتاز، أداء رائع!','مثالي! أنتِ بطلة التغير المئوي.'][k-1];
+const now=new Date();let dt='';try{dt=now.toLocaleDateString('ar-SA',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' — '+now.toLocaleTimeString('ar-SA',{hour:'numeric',minute:'2-digit'})}catch(_){dt=now.toString()}
+const el=$('cert');el.hidden=false;
+el.innerHTML=`<div class="ct">شهادة إنجاز</div><div class="cs">مختبر التغير المئوي</div>
+<div class="cn"></div>
+<div class="cstars" aria-label="${k} نجوم من 5">${'★'.repeat(k)}<span>${'★'.repeat(5-k)}</span></div>
+<div class="cscore">${c} من ${N} إجابات صحيحة</div>
+<div class="cmsg">${msg}</div>
+<div class="cres">${res.map((r,i)=>`<span class="${r?'y':'x'}">${i+1} ${r?'✓':'✗'}</span>`).join('')}</div>
+<div class="cdt">${dt}</div>
+<div class="csch">المعلمة: أ. لطفيه الطلحي · الصف الثاني المتوسط · متوسطة السيل الصغير</div>
+<div class="cnote">📸 صوّري هذه الشاشة وأرسليها للمعلمة</div>
+<button class="btn l" id="again">جولة جديدة</button>`;
+el.querySelector('.cn').textContent=who;ar(el);el.querySelector('.cdt').textContent=dt;
+$('again').addEventListener('click',start);el.scrollIntoView({behavior:'smooth',block:'start'})}
+function start(){qi=0;c=0;res=[];$('cert').hidden=true;$('start').hidden=true;$('prac').hidden=false;newQ(true)}
+$('go').addEventListener('click',()=>{who=$('nm').value.trim();if(who.split(/\s+/).length<2){$('nmfb').textContent='اكتبي اسمك الثلاثي أولًا.';return}$('nmfb').textContent='';start()});
+$('chk').addEventListener('click',check);$('hint').addEventListener('click',hint);$('nxt').addEventListener('click',next);
+$('ans').addEventListener('keydown',e=>{if(e.key==='Enter')check()});
+ar(document.querySelector('main'));lab();window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
