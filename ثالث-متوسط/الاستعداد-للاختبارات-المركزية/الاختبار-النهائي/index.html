@@ -35,7 +35,7 @@ header p{margin:4px 0 0;opacity:.9;font-size:14px}
 .btn{font-family:inherit;font-size:16px;padding:8px 16px;border-radius:10px;border:2px solid var(--plum);background:var(--plum);color:#fff;cursor:pointer;margin:4px 0}
 .btn.alt{background:#fff;color:var(--plum)}
 select{font-family:inherit;font-size:16px;padding:6px;border-radius:8px;border:1px solid #888;min-width:110px}
-textarea{width:100%;font-family:inherit;font-size:16px;padding:8px;border-radius:10px;border:1px solid #888;min-height:80px}
+textarea{width:100%;font-family:inherit;font-size:16px;padding:8px;border-radius:10px;border:1px solid #888;min-height:170px}
 .model{display:none;margin-top:8px;padding:10px;border-radius:10px;background:#fff7ed;border:1px solid #fed7aa;font-size:16px}
 .model p{margin:4px 0}
 table.dt{border-collapse:collapse;margin:6px auto;font-size:15px}
@@ -243,7 +243,7 @@ const $=id=>document.getElementById(id);
  ['touchend','touchcancel'].forEach(t=>document.addEventListener(t,e=>{if(e.touches.length<2)pan=null},{capture:true}));
  document.addEventListener('selectstart',e=>{if(on&&aid!==null)e.preventDefault()});
  function modeLabel(){const b=$('penMode');b.setAttribute('aria-pressed',fingerDraws);b.textContent=fingerDraws?'☝️ الإصبع يكتب':'✋ الإصبع يحرّك'}
- function setOn(v){on=v;cancel();pan=null;document.body.classList.toggle('inking',on);
+ function setOn(v){on=v;cancel();pan=null;document.body.classList.toggle('inking',on);document.querySelectorAll('textarea').forEach(t=>t.readOnly=on);
  bar.hidden=!on;$('openPen').setAttribute('aria-pressed',on);$('openPen').textContent=on?'إيقاف القلم':'القلم';size()}
  $('openPen').addEventListener('click',()=>setOn(!on));$('penClose').addEventListener('click',()=>setOn(false));
  $('penMode').addEventListener('click',()=>{fingerDraws=!fingerDraws;modeLabel()});modeLabel();
@@ -707,7 +707,7 @@ function renderEssay() {
     div.className = 'card';
     var h = '<div class="q"><span class="num">' + toAr(i + 1) + '</span>' + it.q + '</div>';
     if (it.table) { h += '<div style="margin:6px 0">' + it.table + '</div>'; }
-    h += '<textarea readonly placeholder="اضغطي زر «القلم» أعلى الصفحة، ثم اكتبي حلك هنا بالقلم"></textarea>';
+    h += '<textarea placeholder="اكتبي حلك هنا بالكيبورد، أو فعّلي زر «القلم» أعلى الصفحة واكتبي بخطك"></textarea>';
     h += '<div><button class="btn alt" onclick="showModel(' + i + ')">أظهري الحل النموذجي</button></div>';
     h += '<div class="model" id="md' + i + '">' + it.model
       + '<div style="margin-top:8px"><button class="btn" onclick="selfMark(' + i + ',true)">حلّي صحيح ✓</button> '
