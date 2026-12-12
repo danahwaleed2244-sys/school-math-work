@@ -243,7 +243,8 @@ const $=id=>document.getElementById(id);
  ['touchend','touchcancel'].forEach(t=>document.addEventListener(t,e=>{if(e.touches.length<2)pan=null},{capture:true}));
  document.addEventListener('selectstart',e=>{if(on&&aid!==null)e.preventDefault()});
  function modeLabel(){const b=$('penMode');b.setAttribute('aria-pressed',fingerDraws);b.textContent=fingerDraws?'☝️ الإصبع يكتب':'✋ الإصبع يحرّك'}
- function setOn(v){on=v;cancel();pan=null;document.body.classList.toggle('inking',on);bar.hidden=!on;$('openPen').setAttribute('aria-pressed',on);$('openPen').textContent=on?'إيقاف القلم':'القلم';size()}
+ function setOn(v){on=v;cancel();pan=null;document.body.classList.toggle('inking',on);
+ document.querySelectorAll('textarea').forEach(t=>t.readOnly=on);bar.hidden=!on;$('openPen').setAttribute('aria-pressed',on);$('openPen').textContent=on?'إيقاف القلم':'القلم';size()}
  $('openPen').addEventListener('click',()=>setOn(!on));$('penClose').addEventListener('click',()=>setOn(false));
  $('penMode').addEventListener('click',()=>{fingerDraws=!fingerDraws;modeLabel()});modeLabel();
  const pick=t=>{tool=t;bar.querySelectorAll('[data-pt]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.pt===t))};
