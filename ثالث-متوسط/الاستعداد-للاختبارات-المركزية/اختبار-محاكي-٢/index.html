@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الاختبار النهائي — الرياضيات — ثالث متوسط</title>
-<meta name="claude:search" content="تفاعلي للاختبار النهائي في الرياضيات للصف الثاني المتوسط: أسئلة اختيار من متعدد وصح وخطأ ومزاوجة تُصحح فورًا مع عرض الحل، وأسئلة مقالية بحل نموذجي، وسبورة للحل باللمس.">
+<title>اختبار محاكي للاختبارات المركزية (٢) — الرياضيات — ثالث متوسط</title>
+<meta name="claude:search" content="محاكاة للاختبارات المركزية في الرياضيات للصف الثالث المتوسط: أسئلة اختيار وصح وخطأ ومزاوجة تُصحح فورًا مع عرض الحل، وأسئلة مقالية بحل نموذجي، وسبورة وقلم للحل على الشاشة.">
 <style>
-:root{--ink:#14213d;--plum:#1e3a5f;--teal:#e07a1f;--ok:#15803d;--bad:#b91c1c;--bg:#eef3f8;--card:#fff;--line:#c9d6e5}
+:root{--ink:#2e1065;--plum:#4c1d95;--teal:#be185d;--ok:#15803d;--bad:#b91c1c;--bg:#f5f3ff;--card:#fff;--line:#ddd6fe}
 *{box-sizing:border-box}
 body{padding-bottom:90px;font-family:'Noto Sans Arabic','Segoe UI',Tahoma,sans-serif;margin:0;background:var(--bg);color:var(--ink);line-height:1.9}
 header{background:linear-gradient(135deg,var(--plum),var(--teal));color:#fff;padding:18px 16px;border-radius:0 0 18px 18px}
@@ -36,7 +36,7 @@ header p{margin:4px 0 0;opacity:.9;font-size:14px}
 .btn.alt{background:#fff;color:var(--plum)}
 select{font-family:inherit;font-size:16px;padding:6px;border-radius:8px;border:1px solid #888;min-width:110px}
 textarea{width:100%;font-family:inherit;font-size:16px;padding:8px;border-radius:10px;border:1px solid #888;min-height:170px}
-.model{display:none;margin-top:8px;padding:10px;border-radius:10px;background:#fff7ed;border:1px solid #fed7aa;font-size:16px}
+.model{display:none;margin-top:8px;padding:10px;border-radius:10px;background:#fdf2f8;border:1px solid #fbcfe8;font-size:16px}
 .model p{margin:4px 0}
 table.dt{border-collapse:collapse;margin:6px auto;font-size:15px}
 table.dt th,table.dt td{border:1px solid #888;padding:4px 14px;text-align:center}
@@ -114,8 +114,8 @@ table.mt{width:100%;border-collapse:collapse;margin-top:6px;font-size:16px}table
 </head>
 <body class="wbL">
 <header>
-  <h1>الاختبار النهائي في الرياضيات</h1>
-  <p>الصف الثالث المتوسط · تصحيح فوري للاختيار من متعدد والصح والخطأ والمزاوجة · حل نموذجي لكل سؤال مقالي</p>
+  <h1>اختبار محاكي للاختبارات المركزية (٢)</h1>
+  <p>الرياضيات · الصف الثالث المتوسط · محاكاة لأسئلة الاختبار المركزي · تصحيح فوري للاختيار من متعدد والصح والخطأ والمزاوجة · حل نموذجي لكل سؤال مقالي</p>
 </header>
 
 <div class="wrap">
@@ -472,7 +472,7 @@ var curveC = '<svg viewBox="0 0 200 200" style="width:100%;max-width:200px;displ
   + '<path d="M150 40 C 40 60, 40 140, 150 165" fill="none" stroke="#1565c0" stroke-width="3" marker-end="url(#ab)"/>'
   + '</svg>';
 var dotsD = grid([], [[-1, 1], [1, 1], [1, 2], [0, 0]]);
-var lineGraph = function () { return grid([{ f: function (x) { return (4 / 3) * x + 4; }, c: '#e07a1f' }]); };
+var lineGraph = function () { return grid([{ f: function (x) { return (4 / 3) * x + 4; }, c: '#be185d' }]); };
 var linesGraph = function () { return grid([
   { f: function (x) { return x / 2; }, c: '#111' },
   { f: function (x) { return (10 - 3 * x) / 4; }, c: '#d32f2f' }
@@ -486,12 +486,12 @@ var redSeg = nlSvg(function (X) {
     + '<circle cx="' + X(2) + '" cy="30" r="7" fill="#fff" stroke="#d32f2f" stroke-width="3"/>';
 });
 var solNL = nlSvg(function (X) {
-  return '<line x1="10" y1="30" x2="' + X(-2) + '" y2="30" stroke="#e07a1f" stroke-width="5"/>'
-    + '<polygon points="10,30 22,24 22,36" fill="#e07a1f"/>'
-    + '<circle cx="' + X(-2) + '" cy="30" r="7" fill="#e07a1f"/>'
-    + '<line x1="' + X(4) + '" y1="30" x2="446" y2="30" stroke="#e07a1f" stroke-width="5"/>'
-    + '<polygon points="446,30 434,24 434,36" fill="#e07a1f"/>'
-    + '<circle cx="' + X(4) + '" cy="30" r="7" fill="#e07a1f"/>';
+  return '<line x1="10" y1="30" x2="' + X(-2) + '" y2="30" stroke="#be185d" stroke-width="5"/>'
+    + '<polygon points="10,30 22,24 22,36" fill="#be185d"/>'
+    + '<circle cx="' + X(-2) + '" cy="30" r="7" fill="#be185d"/>'
+    + '<line x1="' + X(4) + '" y1="30" x2="446" y2="30" stroke="#be185d" stroke-width="5"/>'
+    + '<polygon points="446,30 434,24 434,36" fill="#be185d"/>'
+    + '<circle cx="' + X(4) + '" cy="30" r="7" fill="#be185d"/>';
 });
 
 /* ---------- data: السؤال الأول (أ) ---------- */

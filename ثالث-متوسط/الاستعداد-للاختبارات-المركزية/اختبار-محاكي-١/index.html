@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار محاكي للاختبارات المركزية (١) — الرياضيات — ثالث متوسط</title>
+<meta name="claude:search" content="تفاعلي لاختبار محاكي للاختبارات المركزية في الرياضيات للصف الثاني المتوسط: أسئلة اختيار من متعدد وصح وخطأ ومزاوجة تُصحح فورًا مع عرض الحل، وأسئلة مقالية بحل نموذجي، وسبورة للحل باللمس.">
+<style>
+:root{--ink:#14213d;--plum:#1e3a5f;--teal:#e07a1f;--ok:#15803d;--bad:#b91c1c;--bg:#eef3f8;--card:#fff;--line:#c9d6e5}
+*{box-sizing:border-box}
+body{padding-bottom:90px;font-family:'Noto Sans Arabic','Segoe UI',Tahoma,sans-serif;margin:0;background:var(--bg);color:var(--ink);line-height:1.9}
+header{background:linear-gradient(135deg,var(--plum),var(--teal));color:#fff;padding:18px 16px;border-radius:0 0 18px 18px}
+header h1{margin:0;font-size:22px}
+header p{margin:4px 0 0;opacity:.9;font-size:14px}
+.wrap{max-width:840px;margin:0 auto;padding:12px}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border:2px solid var(--plum);border-radius:12px;padding:8px 12px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-weight:bold}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 1px 4px rgba(40,20,70,.06)}
+.sec{font-size:18px;color:var(--plum);margin:22px 0 6px;border-right:5px solid var(--teal);padding-right:10px}
+.q{font-weight:bold;margin-bottom:8px}
+.num{display:inline-block;background:var(--plum);color:#fff;border-radius:50%;width:26px;height:26px;text-align:center;line-height:26px;margin-left:6px;font-size:14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{font-family:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;text-align:center;direction:rtl;color:var(--ink)}
+.opt .l{font-weight:bold;color:var(--teal);margin-left:6px}
+.opt.ok{border-color:var(--ok);background:#dcfce7}
+.opt.bad{border-color:var(--bad);background:#fee2e2}
+.opt:disabled{cursor:default}
+.fb{margin-top:8px;padding:8px 10px;border-radius:10px;font-size:15px;display:none}
+.fb.ok{display:block;background:#dcfce7;color:#14532d}
+.fb.bad{display:block;background:#fee2e2;color:#7f1d1d}
+.tf{display:flex;gap:8px;margin-top:4px}
+.tf button{font-family:inherit;font-size:20px;padding:6px 18px;border-radius:10px;border:2px solid var(--line);background:#fff;cursor:pointer;min-width:64px}
+.tf button:disabled{cursor:default}
+.tf button.ok{border-color:var(--ok);background:#dcfce7}
+.tf button.bad{border-color:var(--bad);background:#fee2e2}
+.btn{font-family:inherit;font-size:16px;padding:8px 16px;border-radius:10px;border:2px solid var(--plum);background:var(--plum);color:#fff;cursor:pointer;margin:4px 0}
+.btn.alt{background:#fff;color:var(--plum)}
+select{font-family:inherit;font-size:16px;padding:6px;border-radius:8px;border:1px solid #888;min-width:110px}
+textarea{width:100%;font-family:inherit;font-size:16px;padding:8px;border-radius:10px;border:1px solid #888;min-height:170px}
+.model{display:none;margin-top:8px;padding:10px;border-radius:10px;background:#fff7ed;border:1px solid #fed7aa;font-size:16px}
+.model p{margin:4px 0}
+table.dt{border-collapse:collapse;margin:6px auto;font-size:15px}
+table.dt th,table.dt td{border:1px solid #888;padding:4px 14px;text-align:center}
+table.dt th{background:#eee}
+.sd{display:none}
+#board{width:100%;height:190px;touch-action:none;background:#fff;display:block}
+#dock{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:3px solid var(--teal);box-shadow:0 -4px 16px rgba(0,0,0,.14)}
+.dockbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding:6px 10px;background:var(--plum);color:#fff}
+.dtitle{font-weight:bold}
+.dockbar .tools button{padding:4px 9px;font-size:14px;margin:2px;border-radius:6px}
+.dockbar .tools button:active{background:#e6e6e6}
+body{padding-bottom:230px}
+#dock.collapsed #dockBody{display:none}
+@media (max-width:600px){#board{height:150px}body{padding-bottom:200px}}
+.tools button{font-family:inherit;font-size:16px;padding:8px 12px;margin:3px;border:1px solid #888;border-radius:8px;background:#fff;cursor:pointer}
+.tools button:active{background:#e6e6e6}
+.sp{font-size:14px;color:#555}
+
+.dockbar{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.dockbar .tools button{background:#fff;color:var(--ink);border:1px solid #9aa8bb}
+.dockbar .tools button[aria-pressed=true],.dockbar .tools button.on{outline:2px solid var(--ink)}
+.dockbar .sw{min-width:34px;padding:4px}
+.dockbar .sw span{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:middle}
+#board{background:#fff}
+#dock{background:#fff;border-top:2px solid var(--line)}
+#calc{position:fixed;right:10px;bottom:250px;z-index:30;width:280px;max-width:94vw;background:#fff;border:1px solid #9aa8bb;border-radius:10px;padding:8px;box-shadow:0 10px 24px -12px rgba(20,30,60,.45)}
+#calc[hidden]{display:none}
+.chead{display:flex;justify-content:space-between;align-items:center;font-weight:bold;padding:2px 4px 6px}
+.chead button{font-family:inherit;border:1px solid #9aa8bb;background:#fff;border-radius:6px;padding:2px 8px;cursor:pointer}
+.cscreen{background:#f4f6fa;border-radius:8px;padding:6px 10px;text-align:left;direction:ltr;min-height:70px}
+#cEx{font-size:14px;color:#555;min-height:20px;direction:rtl;text-align:left}
+#cRs{font-size:26px;font-weight:bold;direction:ltr}
+.ckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.ckeys button{font-family:inherit;font-size:20px;min-height:46px;border:1px solid #9aa8bb;border-radius:8px;background:#fff;cursor:pointer}
+.ckeys button:active{background:#e6e6e6}
+.ckeys .eq{background:var(--plum);color:#fff;border-color:var(--plum)}
+#wb{position:fixed;top:8px;bottom:72px;left:8px;width:min(560px,46vw);z-index:24;background:#fff;border:2px solid #CFDDEE;border-radius:16px;box-shadow:0 16px 34px -14px rgba(20,30,60,.45);display:flex;flex-direction:column;overflow:hidden}
+#wb[hidden]{display:none!important}
+#wb.right{left:auto;right:8px}#wb.big{left:8px;right:8px;width:auto}
+.wbBar{display:flex;flex-wrap:wrap;gap:4px;padding:6px;background:var(--soft);border-bottom:2px solid #DCE7F3;align-items:center}
+.wbBar button{min-height:38px;min-width:38px;padding:2px 9px;font-size:14px}
+.wbBar .sw{width:32px;height:32px;min-width:32px;min-height:32px;border-radius:50%;padding:0;border:3px solid #fff;box-shadow:0 0 0 2px #CFDDEE}
+.wbBar .sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.wbBar .sep{width:1px;align-self:stretch;background:#DCE7F3;margin:0 2px}.wbBar .pgN{font-weight:800;min-width:44px;text-align:center}
+#wbCv{flex:1;width:100%;min-height:0;touch-action:none;display:block;cursor:crosshair}
+body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(min(560px,46vw) + 14px)}
+@media(max-width:700px){#wb{width:auto;right:8px}body.wbL,body.wbR{padding:0}}
+
+#wb.free{right:auto;bottom:auto}
+#wb.big{left:8px!important;right:8px!important;top:8px!important;bottom:72px!important;width:auto!important;height:auto!important}
+.wbGrip{cursor:move;touch-action:none;background:#fff!important;font-weight:800}
+.wbRs{position:absolute;right:2px;bottom:0;width:30px;height:30px;display:grid;place-items:center;color:#8A9BB3;font-size:18px;cursor:nwse-resize;touch-action:none;user-select:none;-webkit-user-select:none}
+#wb{position:fixed}
+#wb .wbBar button{touch-action:manipulation}
+:root{--soft:#F0F6FC}
+.wbBar button{font-family:inherit;font-size:14px;border:1px solid #9aa8bb;background:#fff;border-radius:8px;cursor:pointer;color:var(--ink);padding:2px 8px;min-height:36px}
+.wbBar button[aria-pressed=true]{background:#e8f0fb;border-color:#2F6FB3}
+body.wbL{padding-left:calc(min(560px,46vw) + 14px)}
+@media(max-width:700px){body.wbL{padding-left:0}}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;font-size:.92em;direction:rtl;margin:0 2px}.fr i{font-style:normal;display:block;padding:0 3px}.fr i:first-child{border-bottom:1.5px solid currentColor}
+:root{--paper:#fff;--soft:#F0F6FC;--muted:#5b6b82}
+#inkBox{position:absolute;top:0;left:0;z-index:15;pointer-events:none;overflow:hidden}
+#ink{display:block}
+#penBar{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:25;background:#fff;border:2px solid #DCE7F3;border-radius:16px;padding:5px;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;max-width:96vw;width:max-content;box-shadow:0 10px 24px -12px rgba(20,30,60,.45)}
+#penBar button{min-height:40px;min-width:40px;padding:4px 7px;font-size:14px}
+#penBar .sw{width:26px;height:26px;border-radius:50%;display:inline-block;vertical-align:middle;border:2px solid #fff;box-shadow:0 0 0 1px #c9d6e6}
+#penBar [aria-pressed=true]{outline:3px solid #2F6FB3;outline-offset:1px}
+#penGrip{cursor:move;touch-action:none;user-select:none;text-align:center;font:700 13px 'Tajawal',sans-serif;color:#5b6b82;background:#F0F6FC;border-radius:10px;padding:9px 8px;min-height:40px}
+#penBar.moved{inset:auto;transform:none}
+#penBar .grp{display:flex;gap:4px}
+@media(max-width:600px){#penBar{top:auto;bottom:64px}}
+body.inking{cursor:crosshair}
+table.mt{width:100%;border-collapse:collapse;margin-top:6px;font-size:16px}table.mt th,table.mt td{border:1px solid #bbb;padding:8px;vertical-align:middle}table.mt th{background:#f1f5f9}table.mt td:nth-child(2){text-align:center;width:130px}
+</style>
+</head>
+<body class="wbL">
+<header>
+  <h1>اختبار محاكي للاختبارات المركزية (١)</h1>
+  <p>الصف الثالث المتوسط · تصحيح فوري للاختيار من متعدد والصح والخطأ والمزاوجة · حل نموذجي لكل سؤال مقالي</p>
+</header>
+
+<div class="wrap">
+
+  <div class="card">
+    <label>اسم الطالبة: <input id="stuName" type="text" style="font-family:inherit;font-size:16px;padding:6px;width:60%;border-radius:8px;border:1px solid #888"></label>
+  </div>
+
+  <div class="bar">
+    <span>النتيجة: <span id="score">٠</span> من <span id="total">٣٤</span></span>
+    <span class="sp">المقالية تُصحَّح ذاتيًا بعد عرض الحل النموذجي</span>
+  </div>
+
+
+  <div class="sec">السؤال الأول (أ): اختاري الإجابة الصحيحة لكل فقرة مما يأتي</div>
+  <div id="mcq"></div>
+
+  <div class="sec">السؤال الثاني (أ): ضعي علامة ✓ أمام العبارات الصحيحة وعلامة ✗ أمام العبارات الخاطئة</div>
+  <div id="tf"></div>
+
+  <div class="sec">السؤال الثاني (ب): ضعي رمز العبارة من العمود الثاني أمام ما يناسبها من العمود الأول</div>
+  <div class="card">
+    <div id="match"></div>
+    <button class="btn" onclick="checkMatch()">تحقّقي من الإجابات</button>
+    <div id="matchMsg" class="fb"></div>
+  </div>
+
+  <div class="sec">السؤال الثالث: أجيبي عن جميع الأسئلة التالية</div>
+  <div id="essay"></div>
+
+</div>
+
+<div id="dock" class="dock"><div class="dockbar"><button type="button" id="openWB" aria-pressed="true">إغلاق السبورة</button><button type="button" id="openPen">القلم</button><button type="button" id="openCalc">الحاسبة</button></div></div>
+
+<div id="wb" aria-label="السبورة">
+<div class="wbBar">
+<button type="button" class="wbGrip" data-nopen aria-label="اسحبي لتحريك السبورة">⠿ تحريك</button>
+<button type="button" data-t="pen" aria-pressed="true">✏️ قلم</button><button type="button" data-t="hl" aria-pressed="false">🖍️ تظليل</button><button type="button" data-t="er" aria-pressed="false">ممحاة</button>
+<span class="sep"></span>
+<button type="button" class="sw" data-c="#1E2B45" aria-label="أسود" aria-pressed="true" style="background:#1E2B45"></button><button type="button" class="sw" data-c="#2F6FB3" aria-label="أزرق" aria-pressed="false" style="background:#2F6FB3"></button><button type="button" class="sw" data-c="#E2574C" aria-label="أحمر" aria-pressed="false" style="background:#E2574C"></button><button type="button" class="sw" data-c="#1F9D6B" aria-label="أخضر" aria-pressed="false" style="background:#1F9D6B"></button>
+<button type="button" data-w="3" aria-pressed="true" aria-label="خط رفيع">رفيع</button><button type="button" data-w="6" aria-pressed="false" aria-label="خط عريض">عريض</button>
+<span class="sep"></span>
+<button type="button" data-a="undo">تراجع</button><button type="button" data-a="clear">مسح الصفحة</button>
+<span class="sep"></span>
+<button type="button" data-bg="grid" aria-pressed="true">مربعات</button><button type="button" data-bg="lines" aria-pressed="false">سطور</button><button type="button" data-bg="plain" aria-pressed="false">بيضاء</button>
+<span class="sep"></span>
+<button type="button" data-a="prev" aria-label="الصفحة السابقة">→</button><span id="wbPg" class="pgN">١ / ١</span><button type="button" data-a="next" aria-label="الصفحة التالية">←</button><button type="button" data-a="new">+ صفحة</button>
+<span class="sep"></span>
+<button type="button" data-a="side" aria-label="نقل السبورة للجهة الأخرى">⇄</button><button type="button" data-a="big">تكبير</button><button type="button" data-a="close" aria-label="إغلاق السبورة">✕</button>
+</div>
+<canvas id="wbCv"></canvas>
+<div class="wbRs" aria-label="اسحبي لتغيير حجم السبورة">◢</div>
+</div>
+
+<div id="inkBox" aria-hidden="true"><canvas id="ink"></canvas></div>
+<div id="penBar" hidden role="toolbar" aria-label="أدوات القلم">
+<div id="penGrip" title="اسحبي لتحريك الأدوات">⠿</div>
+<button type="button" id="penMode" aria-pressed="false" title="قلم الآيباد والماوس يكتبان دائمًا. «الإصبع يكتب»: إصبع واحد يكتب وإصبعان يحرّكان الصفحة">✋ الإصبع يحرّك</button>
+<div class="grp"><button type="button" data-pc="#E2574C" aria-pressed="true" aria-label="أحمر"><span class="sw" style="background:#E2574C"></span></button><button type="button" data-pc="#1F6FB8" aria-pressed="false" aria-label="أزرق"><span class="sw" style="background:#1F6FB8"></span></button><button type="button" data-pc="#1E8A5A" aria-pressed="false" aria-label="أخضر"><span class="sw" style="background:#1E8A5A"></span></button><button type="button" data-pc="#1E2B45" aria-pressed="false" aria-label="أسود"><span class="sw" style="background:#1E2B45"></span></button></div>
+<div class="grp"><button type="button" data-pw="3" aria-pressed="true">رفيع</button><button type="button" data-pw="7" aria-pressed="false">عريض</button></div>
+<div class="grp"><button type="button" data-pt="pen" aria-pressed="true">✏️ قلم</button><button type="button" data-pt="er" aria-pressed="false">ممحاة</button></div>
+<div class="grp"><button type="button" id="penUndo">تراجع</button><button type="button" data-pt="hl" aria-pressed="false">تظليل</button></div>
+<div class="grp"><button type="button" data-sc="-1" aria-label="للأعلى">▲</button><button type="button" data-sc="1" aria-label="للأسفل">▼</button></div>
+<div class="grp"><button type="button" id="penClear">مسح الكل</button><button type="button" id="penClose" aria-label="إغلاق القلم">✕</button></div>
+</div>
+<div id="calc" hidden>
+  <div class="chead">الحاسبة <button id="calcClose" aria-label="إغلاق">✕</button></div>
+  <div class="cscreen"><div id="cEx"></div><div id="cRs">٠</div></div>
+  <div class="ckeys">
+    <button data-k="C">C</button><button data-k="B">⌫</button><button data-k="(">(</button><button data-k=")">)</button>
+    <button data-k="7">٧</button><button data-k="8">٨</button><button data-k="9">٩</button><button data-k="/">÷</button>
+    <button data-k="4">٤</button><button data-k="5">٥</button><button data-k="6">٦</button><button data-k="*">×</button>
+    <button data-k="1">١</button><button data-k="2">٢</button><button data-k="3">٣</button><button data-k="-">−</button>
+    <button data-k="0">٠</button><button data-k=".">٫</button><button data-k="+">+</button><button data-k="=" class="eq">=</button>
+  </div>
+</div>
+
+<script>
+
+const $=id=>document.getElementById(id);
+{const box=$('inkBox'),cv=$('ink'),bar=$('penBar'),ctx=cv.getContext('2d');const store={};
+ let on=false,color='#E2574C',wid=3,tool='pen',cur=null,key='',W=0,H=0,CH=0,dpr=1,fingerDraws=false,aid=null,pan=null,lastDraw=0;
+ const keyNow=()=>location.hash==='#p2'?'p2':'p1',strokes=()=>store[key]||(store[key]=[]);
+ const MAXPX=16e6;
+ function size(){const w=document.documentElement.clientWidth,ch=Math.max(document.body.offsetHeight,innerHeight);
+  if(w!==W||ch>H){W=w;H=Math.ceil((ch+600)/1200)*1200;dpr=Math.min(devicePixelRatio||1,Math.sqrt(MAXPX/(W*H)));cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.width=W+'px';cv.style.height=H+'px';full()}
+  if(ch!==CH){CH=ch;box.style.width=W+'px';box.style.height=CH+'px'}}
+ const bb=(p,w)=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const q of p){if(q[0]<a)a=q[0];if(q[1]<b)b=q[1];if(q[0]>c)c=q[0];if(q[1]>d)d=q[1]}const m=w/2+3;return[a-m,b-m,c+m,d+m]};
+ const hit=(r,s)=>s.b&&!(s.b[2]<r[0]||s.b[0]>r[2]||s.b[3]<r[1]||s.b[1]>r[3]);
+ function line(st){const p=st.p;if(!p||!p.length)return;ctx.save();ctx.strokeStyle=st.c;ctx.lineWidth=st.w;ctx.lineCap='round';ctx.lineJoin='round';ctx.globalAlpha=st.a;ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);
+  if(p.length===1)ctx.lineTo(p[0][0]+.1,p[0][1]);for(let k=1;k<p.length-1;k++){const mx=(p[k][0]+p[k+1][0])/2,my=(p[k][1]+p[k+1][1])/2;ctx.quadraticCurveTo(p[k][0],p[k][1],mx,my)}if(p.length>1)ctx.lineTo(p[p.length-1][0],p[p.length-1][1]);ctx.stroke();ctx.restore()}
+ function full(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);strokes().forEach(line);if(cur&&cur.p)line(cur)}
+ function part(r){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.save();ctx.beginPath();ctx.rect(r[0],r[1],r[2]-r[0],r[3]-r[1]);ctx.clip();ctx.clearRect(r[0],r[1],r[2]-r[0],r[3]-r[1]);
+  strokes().forEach(s=>{if(hit(r,s))line(s)});if(cur&&cur.p)line(cur);ctx.restore()}
+ function check(){const k=keyNow();if(k!==key){key=k;cur=null;aid=null;full()}}
+ setInterval(()=>{check();size()},400);addEventListener('resize',size);
+ const pos=e=>[e.pageX,e.pageY];
+ function erase(x,y){const a=strokes();for(let j=a.length-1;j>=0;j--)if(a[j].p.some(q=>Math.hypot(q[0]-x,q[1]-y)<18+a[j].w/2)){const s=a.splice(j,1)[0];part(s.b)}}
+ function start(e){check();const[x,y]=pos(e);if(tool==='er'){cur={er:1};erase(x,y);return}const w=tool==='hl'?22:wid;cur={c:color,w,a:tool==='hl'?.35:1,p:[[x,y]]};part(bb(cur.p,w))}
+ function move(e){if(!cur)return;let evs=e.getCoalescedEvents?e.getCoalescedEvents():[];if(!evs.length)evs=[e];
+  if(cur.er){evs.forEach(ev=>{const[x,y]=pos(ev);erase(x,y)});return}
+  const n0=cur.p.length;evs.forEach(ev=>cur.p.push(pos(ev)));part(bb(cur.p.slice(Math.max(0,n0-3)),cur.w))}
+ function end(){if(cur&&!cur.er&&cur.p.length){cur.b=bb(cur.p,cur.w);strokes().push(cur);lastDraw=Date.now()}cur=null;aid=null}
+ function cancel(){if(cur&&!cur.er&&cur.p){const r=bb(cur.p,cur.w);cur=null;part(r)}cur=null;aid=null}
+ /* ما لا يُكتب فوقه: الأزرار والخانات والمؤشرات والنوافذ */
+ const free=t=>!!(t&&t.closest&&t.closest('button,a,input,select,textarea,label,summary,.flip,dialog,.dock,#penBar,#calc,#kp,#wb'));
+ /* الخانة المفتوحة (مربع الحل) يكتب فيها القلم، والإصبع والكيبورد يبقون للكتابة العادية */
+ const field=t=>!!(t&&t.closest&&t.closest('textarea'));
+ const freeP=e=>free(e.target)&&!(field(e.target)&&e.pointerType==='pen');
+ const writes=e=>e.pointerType==='pen'||e.pointerType==='mouse'||(e.pointerType==='touch'&&fingerDraws);
+ document.addEventListener('pointerdown',e=>{if(!on||freeP(e)||!writes(e)||pan)return;if(e.pointerType==='mouse'&&e.button!==0)return;
+  if(aid!==null){if(e.pointerType==='touch')return;cancel()}e.preventDefault();aid=e.pointerId;start(e)},true);
+ document.addEventListener('pointermove',e=>{if(aid===null||e.pointerId!==aid)return;e.preventDefault();move(e)},true);
+ ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,e=>{if(aid===null||e.pointerId!==aid)return;end()},true));
+ document.addEventListener('click',e=>{if(on&&Date.now()-lastDraw<350&&(!free(e.target)||field(e.target))){e.preventDefault();e.stopPropagation()}},true);
+ /* اللمس: منع تحريك الصفحة أثناء الكتابة فقط، وإصبعان يحرّكان الصفحة */
+ const stylus=e=>[...(e.changedTouches||[])].some(t=>t.touchType==='stylus');
+ const mid=T=>[(T[0].clientX+T[1].clientX)/2,(T[0].clientY+T[1].clientY)/2];
+ document.addEventListener('touchstart',e=>{if(!on||(free(e.target)&&!(field(e.target)&&stylus(e))))return;
+  if(fingerDraws&&e.touches.length>=2&&!stylus(e)){cancel();pan=mid(e.touches);e.preventDefault();return}
+  if(stylus(e)||fingerDraws)e.preventDefault()},{passive:false,capture:true});
+ document.addEventListener('touchmove',e=>{if(!on)return;
+  if(pan&&e.touches.length>=2){const m=mid(e.touches);scrollBy(pan[0]-m[0],pan[1]-m[1]);pan=m;e.preventDefault();return}
+  if(aid!==null||stylus(e))e.preventDefault()},{passive:false,capture:true});
+ ['touchend','touchcancel'].forEach(t=>document.addEventListener(t,e=>{if(e.touches.length<2)pan=null},{capture:true}));
+ document.addEventListener('selectstart',e=>{if(on&&aid!==null)e.preventDefault()});
+ function modeLabel(){const b=$('penMode');b.setAttribute('aria-pressed',fingerDraws);b.textContent=fingerDraws?'☝️ الإصبع يكتب':'✋ الإصبع يحرّك'}
+ function setOn(v){on=v;cancel();pan=null;document.body.classList.toggle('inking',on);document.querySelectorAll('textarea').forEach(t=>t.readOnly=on);
+ bar.hidden=!on;$('openPen').setAttribute('aria-pressed',on);$('openPen').textContent=on?'إيقاف القلم':'القلم';size()}
+ $('openPen').addEventListener('click',()=>setOn(!on));$('penClose').addEventListener('click',()=>setOn(false));
+ $('penMode').addEventListener('click',()=>{fingerDraws=!fingerDraws;modeLabel()});modeLabel();
+ const pick=t=>{tool=t;bar.querySelectorAll('[data-pt]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.pt===t))};
+ bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.pt)pick(b.dataset.pt);
+  if(b.dataset.pc){color=b.dataset.pc;bar.querySelectorAll('[data-pc]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(tool==='er')pick('pen')}
+  if(b.dataset.pw){wid=+b.dataset.pw;bar.querySelectorAll('[data-pw]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(tool!=='pen')pick('pen')}});
+ const undo=()=>{const s=strokes().pop();if(s)part(s.b)};
+ $('penUndo').addEventListener('click',undo);
+ $('penClear').addEventListener('click',()=>{store[key]=[];full()});
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(b){e.preventDefault();scrollBy({top:+b.dataset.sc*innerHeight*.6,behavior:'smooth'})}});
+ addEventListener('keydown',e=>{if(!on||e.target.closest('input,textarea'))return;if(e.key==='Escape')setOn(false);if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();undo()}});
+ window.__ink={strokes:()=>strokes().length,on:()=>on};
+ check();size()}
+
+{const bar=$('penBar'),g=$('penGrip');let sx,sy,ox,oy,dr=false;
+ const place=(x,y)=>{const w=bar.offsetWidth,h=bar.offsetHeight;x=Math.min(Math.max(4,x),innerWidth-w-4);y=Math.min(Math.max(4,y),innerHeight-h-4);bar.classList.add('moved');bar.style.left=x+'px';bar.style.top=y+'px'};
+ g.addEventListener('pointerdown',e=>{dr=true;g.setPointerCapture(e.pointerId);const r=bar.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;e.preventDefault()});
+ g.addEventListener('pointermove',e=>{if(dr)place(ox+e.clientX-sx,oy+e.clientY-sy)});
+ const end=()=>{if(!dr)return;dr=false;try{localStorage.setItem('elim-pen-pos',JSON.stringify([bar.offsetLeft,bar.offsetTop]))}catch(e){}};
+ g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);
+ $('openPen').addEventListener('click',()=>setTimeout(()=>{if(bar.hidden)return;let pos=null;try{pos=JSON.parse(localStorage.getItem('elim-pen-pos')||'null')}catch(e){}if(pos)place(pos[0],pos[1])}));
+ addEventListener('resize',()=>{if(bar.classList.contains('moved'))place(bar.offsetLeft,bar.offsetTop)})}
+function ARN(n){return toAr(n)}
+(function () {
+  /* الحاسبة: العمليات الأربع مع الأقواس فقط، بنفس منطق حاسبة المختبر */
+  var calc = document.getElementById('calc');
+  var cx = '', justEq = false;
+  var SY = { '*': '×', '/': '÷', '-': '−' };
+  function show(t) { return t.split('').map(function (ch) { return SY[ch] || ch; }).join(''); }
+  function evalExpr(str) {
+    var i = 0;
+    var peek = function () { return str[i]; };
+    var num = function () {
+      if (peek() === '(') { i++; var v = add(); if (peek() === ')') { i++; } return v; }
+      if (peek() === '-') { i++; return -num(); }
+      var j = i;
+      while (i < str.length && /[0-9.]/.test(str[i])) { i++; }
+      if (j === i) { throw 0; }
+      return parseFloat(str.slice(j, i));
+    };
+    var mul = function () {
+      var v = num();
+      while (peek() === '*' || peek() === '/') { var o = str[i++], w = num(); v = o === '*' ? v * w : v / w; }
+      return v;
+    };
+    var add = function () {
+      var v = mul();
+      while (peek() === '+' || peek() === '-') { var o = str[i++], w = mul(); v = o === '+' ? v + w : v - w; }
+      return v;
+    };
+    var v = add();
+    if (i < str.length) { throw 0; }
+    return v;
+  }
+  function fmt(v) { if (!isFinite(v)) { return '؟'; } return toAr(Math.round(v * 1e8) / 1e8); }
+  function press(k) {
+    if (k === 'C') { cx = ''; justEq = false; document.getElementById('cEx').textContent = ''; document.getElementById('cRs').textContent = '٠'; return; }
+    if (k === 'B') { cx = cx.slice(0, -1); justEq = false; }
+    else if (k === '=') {
+      try {
+        var v = evalExpr(cx);
+        document.getElementById('cEx').textContent = toAr(show(cx)) + ' =';
+        document.getElementById('cRs').textContent = fmt(v);
+        cx = isFinite(v) ? String(Math.round(v * 1e8) / 1e8) : '';
+        justEq = true;
+      } catch (e) { document.getElementById('cRs').textContent = '؟'; }
+      return;
+    }
+    else if (k === '(') {
+      var o = (cx.match(/\(/g) || []).length, c = (cx.match(/\)/g) || []).length;
+      k = (o > c && /[0-9)]$/.test(cx)) ? ')' : '(';
+    }
+    if (k !== 'B') {
+      if (justEq && /[0-9.]/.test(k)) { cx = ''; }
+      justEq = false;
+      if (/[+\-*\/]/.test(k) && /[+\-*\/]$/.test(cx) && k !== '-') { cx = cx.slice(0, -1); }
+      cx += k;
+    }
+    document.getElementById('cEx').textContent = toAr(show(cx));
+    try { document.getElementById('cRs').textContent = cx ? fmt(evalExpr(cx)) : '٠'; } catch (e) { }
+  }
+  document.getElementById('openCalc').addEventListener('click', function () { calc.hidden = !calc.hidden; });
+  document.getElementById('calcClose').addEventListener('click', function () { calc.hidden = true; });
+  document.querySelectorAll('#calc [data-k]').forEach(function (b) {
+    b.addEventListener('click', function () { press(b.getAttribute('data-k')); });
+  });
+})();
+
+{const W=$('wb'),cv=$('wbCv'),ctx=cv.getContext('2d'),KEY='elim-wb-v1';
+ let pages=[[]],pg=0,color='#1E2B45',wid=3,tool='pen',bg='grid',cur=null,aid=null,penSeen=false,cw=0,ch=0,dpr=1;
+ try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&Array.isArray(d.pages)&&d.pages.length){pages=d.pages;pg=Math.min(d.pg||0,pages.length-1);bg=d.bg||'grid'}}catch(e){}
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({pages,pg,bg}))}catch(e){}};
+ const S=()=>pages[pg];
+ function back(){ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,cw,ch);if(bg==='plain')return;ctx.strokeStyle=bg==='grid'?'#E3ECF6':'#DCE7F3';ctx.lineWidth=1;ctx.beginPath();
+  const g=bg==='grid'?28:40;for(let y=g;y<ch;y+=g){ctx.moveTo(0,y+.5);ctx.lineTo(cw,y+.5)}if(bg==='grid')for(let x=g;x<cw;x+=g){ctx.moveTo(x+.5,0);ctx.lineTo(x+.5,ch)}ctx.stroke()}
+ function line(s){const p=s.p;if(!p.length)return;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.strokeStyle=s.c;ctx.lineWidth=s.w;ctx.globalAlpha=s.a||1;
+  ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);if(p.length===1)ctx.lineTo(p[0][0]+.1,p[0][1]);
+  for(let k=1;k<p.length-1;k++)ctx.quadraticCurveTo(p[k][0],p[k][1],(p[k][0]+p[k+1][0])/2,(p[k][1]+p[k+1][1])/2);if(p.length>1)ctx.lineTo(p[p.length-1][0],p[p.length-1][1]);ctx.stroke();ctx.restore()}
+ function full(){ctx.setTransform(dpr,0,0,dpr,0,0);back();const a=S();a.filter(x=>x.a).forEach(line);a.filter(x=>!x.a).forEach(line);if(cur&&!cur.er)line(cur);$('wbPg').textContent=`${ARN(pg+1)} / ${ARN(pages.length)}`}
+ function size(){const r=cv.getBoundingClientRect();if(!r.width)return;dpr=Math.min(devicePixelRatio||1,2);cw=r.width;ch=r.height;cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);full()}
+ const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ cv.addEventListener('pointerdown',e=>{if(e.pointerType==='pen')penSeen=true;if(e.pointerType==='touch'&&penSeen)return;if(e.pointerType==='mouse'&&e.button!==0)return;if(aid!==null)return;
+  e.preventDefault();aid=e.pointerId;try{cv.setPointerCapture(aid)}catch(_){}if(tool==='er'){cur={er:1};erase(pos(e));return}cur=tool==='hl'?{c:'#FFD60A',w:22,a:.45,p:[pos(e)]}:{c:color,w:wid,p:[pos(e)]};ctx.setTransform(dpr,0,0,dpr,0,0);line(cur)});
+ function erase([x,y]){const a=S(),n=a.length;for(let j=a.length-1;j>=0;j--)if(a[j].p.some(q=>Math.hypot(q[0]-x,q[1]-y)<14+a[j].w/2))a.splice(j,1);if(a.length!==n){full();cur.gone=1}}
+ cv.addEventListener('pointermove',e=>{if(e.pointerId!==aid||!cur)return;e.preventDefault();const ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];if(cur.er){(ev.length?ev:[e]).forEach(x=>erase(pos(x)));return}const n0=cur.p.length;(ev.length?ev:[e]).forEach(x=>cur.p.push(pos(x)));
+  if(cur.a){full();return}ctx.setTransform(dpr,0,0,dpr,0,0);line({...cur,p:cur.p.slice(Math.max(0,n0-2))})});
+ const end=e=>{if(e.pointerId!==aid)return;aid=null;if(cur&&cur.er){if(cur.gone)save();cur=null;return}if(cur){S().push(cur);cur=null;full();save()}};
+ cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+ cv.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});cv.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+ const bar=W.querySelector('.wbBar');
+ const mark=(sel,b)=>bar.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));
+ bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.c){color=b.dataset.c;tool='pen';mark('[data-c]',b);mark('[data-t]',bar.querySelector('[data-t="pen"]'))}
+  if(b.dataset.w){wid=+b.dataset.w;mark('[data-w]',b);tool='pen';mark('[data-t]',bar.querySelector('[data-t="pen"]'))}
+  if(b.dataset.t){tool=b.dataset.t;mark('[data-t]',b)}
+  if(b.dataset.bg){bg=b.dataset.bg;mark('[data-bg]',b);full();save()}
+  const a=b.dataset.a;
+  if(a==='undo'){S().pop();full();save()}
+  if(a==='clear'){if(S().length){pages[pg]=[];full();save()}}
+  if(a==='new'){pages.push([]);pg=pages.length-1;full();save()}
+  if(a==='prev'&&pg>0){pg--;full();save()}
+  if(a==='next'&&pg<pages.length-1){pg++;full();save()}
+  if(a==='big'){W.classList.toggle('big');b.textContent=W.classList.contains('big')?'تصغير':'تكبير';side();requestAnimationFrame(size)}
+  if(a==='side'){if(!b.dataset.wasFree)W.classList.toggle('right');delete b.dataset.wasFree;side();requestAnimationFrame(size)}
+  if(a==='close')openWB(false)});
+ function side(){const R=W.classList.contains('right'),o=!W.hidden&&!W.classList.contains('big')&&!W.classList.contains('free');document.body.classList.toggle('wbL',o&&!R);document.body.classList.toggle('wbR',o&&R)}
+ function openWB(v){W.hidden=!v;$('openWB').setAttribute('aria-pressed',v);$('openWB').textContent=v?'إغلاق السبورة':'السبورة';side();if(v)requestAnimationFrame(size)}
+ $('openWB').addEventListener('click',()=>openWB(W.hidden));
+ addEventListener('resize',()=>{if(!W.hidden)size()});addEventListener('wb-resize',()=>{if(!W.hidden)size()});
+ mark('[data-bg]',bar.querySelector(`[data-bg="${bg}"]`));
+ addEventListener('keydown',e=>{if(W.hidden||e.target.closest('input,textarea'))return;if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();S().pop();full();save()}})}
+
+/* ===== قلم الآيباد يضغط الأزرار =====
+   أحيانًا لا يحوّل الآيباد لمسة القلم على زر إلى ضغطة، فنضغط الزر بأنفسنا عند رفع القلم. */
+{let pd=null,sup=0;
+ document.addEventListener('pointerdown',e=>{if(e.pointerType!=='pen'){pd=null;return}const b=e.target.closest&&e.target.closest('button');pd=b?{b,x:e.clientX,y:e.clientY}:null},true);
+ document.addEventListener('pointerup',e=>{if(e.pointerType!=='pen'||!pd)return;const{b,x,y}=pd;pd=null;if(b.disabled||b.dataset.nopen!==undefined||Math.hypot(e.clientX-x,e.clientY-y)>14)return;
+  const t=document.elementFromPoint(e.clientX,e.clientY);if(!t||t.closest('button')!==b)return;sup=Date.now();b.click()},true);
+ document.addEventListener('click',e=>{if(sup&&e.isTrusted&&Date.now()-sup<600){e.preventDefault();e.stopImmediatePropagation();sup=0}},true)}
+
+/* السبورة: تحريك بالمقبض وتغيير الحجم من الزاوية */
+{const W=$('wb'),KP='elim-wb-pos';
+ const fix=()=>{W.classList.add('free');document.body.classList.remove('wbL','wbR')};
+ const keep=()=>{try{localStorage.setItem(KP,JSON.stringify([W.style.left,W.style.top,W.style.width,W.style.height]))}catch(e){}};
+ function drag(h,mv){h.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const r=W.getBoundingClientRect(),sx=e.clientX,sy=e.clientY;
+   if(!W.classList.contains('free')){W.style.left=r.left+'px';W.style.top=r.top+'px';W.style.width=r.width+'px';W.style.height=r.height+'px';fix()}
+   W.classList.remove('big');try{h.setPointerCapture(e.pointerId)}catch(_){}
+   const m=ev=>{mv(r,ev.clientX-sx,ev.clientY-sy);window.dispatchEvent(new Event('wb-resize'))},u=()=>{h.removeEventListener('pointermove',m);h.removeEventListener('pointerup',u);h.removeEventListener('pointercancel',u);keep()};
+   h.addEventListener('pointermove',m);h.addEventListener('pointerup',u);h.addEventListener('pointercancel',u)})}
+ drag(W.querySelector('.wbGrip'),(r,dx,dy)=>{const h=Math.min(r.height,innerHeight-16);W.style.height=h+'px';W.style.left=Math.min(Math.max(0,r.left+dx),innerWidth-120)+'px';W.style.top=Math.min(Math.max(0,r.top+dy),innerHeight-h-8)+'px'});
+ drag(W.querySelector('.wbRs'),(r,dx,dy)=>{W.style.width=Math.min(Math.max(300,r.width+dx),innerWidth-r.left-8)+'px';W.style.height=Math.min(Math.max(240,r.height+dy),innerHeight-r.top-8)+'px'});
+ try{const p=JSON.parse(localStorage.getItem(KP)||'null');if(p&&p[0]){[W.style.left,W.style.top,W.style.width,W.style.height]=p;W.classList.add('free')}}catch(e){}
+ W.querySelector('[data-a="side"]').addEventListener('click',e=>{if(W.classList.contains('free')){e.currentTarget.dataset.wasFree=1;W.classList.remove('free');W.style.left=W.style.top=W.style.width=W.style.height='';try{localStorage.removeItem(KP)}catch(e){}}},true)}
+
+
+
+
+/* ---------- helpers ---------- */
+var AR = '٠١٢٣٤٥٦٧٨٩';
+function toAr(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[d]; }).replace(/-/g, '−'); }
+var L = ['أ', 'ب', 'جـ', 'د'];
+var mcqDone = [], mcqScore = 0, tfDone = [], tfScore = 0, matchScore = 0;
+
+function nlSvg(extraFn) {
+  var x0 = 30, u = 36, W = 456, H = 60;
+  var X = function (v) { return x0 + (v + 5) * u; };
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-width:456px;display:block;margin:auto">';
+  s += '<line x1="10" y1="30" x2="' + (W - 10) + '" y2="30" stroke="#111" stroke-width="3"/>';
+  s += '<polygon points="10,30 22,24 22,36" fill="#111"/><polygon points="' + (W - 10) + ',30 ' + (W - 22) + ',24 ' + (W - 22) + ',36" fill="#111"/>';
+  for (var i = -5; i <= 6; i++) {
+    s += '<line x1="' + X(i) + '" y1="24" x2="' + X(i) + '" y2="36" stroke="#111" stroke-width="2"/>';
+    s += '<text x="' + X(i) + '" y="54" font-size="13" text-anchor="middle" fill="#111">' + toAr(i) + '</text>';
+  }
+  s += extraFn(X);
+  return s + '</svg>';
+}
+function nl(dots) {
+  return nlSvg(function (X) {
+    return dots.map(function (d) { return '<circle cx="' + X(d) + '" cy="30" r="7" fill="#111"/>'; }).join('');
+  });
+}
+function grid(lines, pts) {
+  var n = 5, u = 24, c = n * u + 20, W = 2 * c;
+  var X = function (x) { return c + x * u; }, Y = function (y) { return c - y * u; };
+  var s = '<svg viewBox="0 0 ' + W + ' ' + W + '" style="width:100%;max-width:280px;display:block;margin:auto">';
+  for (var i = -n; i <= n; i++) {
+    s += '<line x1="' + X(i) + '" y1="' + Y(-n) + '" x2="' + X(i) + '" y2="' + Y(n) + '" stroke="#d6d3e0"/>';
+    s += '<line x1="' + X(-n) + '" y1="' + Y(i) + '" x2="' + X(n) + '" y2="' + Y(i) + '" stroke="#d6d3e0"/>';
+  }
+  s += '<line x1="' + X(-n) + '" y1="' + Y(0) + '" x2="' + X(n) + '" y2="' + Y(0) + '" stroke="#111" stroke-width="2.5"/>';
+  s += '<line x1="' + X(0) + '" y1="' + Y(-n) + '" x2="' + X(0) + '" y2="' + Y(n) + '" stroke="#111" stroke-width="2.5"/>';
+  s += '<text x="' + (X(n) - 10) + '" y="' + (Y(0) - 6) + '" font-size="14" fill="#111">س</text>';
+  s += '<text x="' + (X(0) + 6) + '" y="' + (Y(n) + 12) + '" font-size="14" fill="#111">ص</text>';
+  (lines || []).forEach(function (ln) {
+    var d = '';
+    for (var x = -n; x <= n + 1e-9; x += 0.05) {
+      var y = ln.f(x);
+      if (Math.abs(y) <= n) { d += (d ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1) + ' '; }
+    }
+    s += '<path d="' + d + '" fill="none" stroke="' + ln.c + '" stroke-width="3"/>';
+  });
+  (pts || []).forEach(function (p) {
+    s += '<circle cx="' + X(p[0]) + '" cy="' + Y(p[1]) + '" r="5" fill="#111"/>';
+  });
+  return s + '</svg>';
+}
+var tableA = '<table class="dt"><tr><th>المجال</th><th>المدى</th></tr>'
+  + '<tr><td>٢</td><td>٧</td></tr><tr><td>٥</td><td>٧</td></tr><tr><td>٦</td><td>٧</td></tr><tr><td>٧</td><td>٧</td></tr></table>';
+var mapB = '<svg viewBox="0 0 240 170" style="width:100%;max-width:240px;display:block;margin:auto">'
+  + '<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#111"/></marker></defs>'
+  + '<rect x="40" y="5" width="50" height="160" rx="25" fill="none" stroke="#111" stroke-width="2"/>'
+  + '<rect x="150" y="5" width="50" height="160" rx="25" fill="none" stroke="#111" stroke-width="2"/>'
+  + '<g font-size="15" text-anchor="middle" fill="#c62828"><text x="65" y="30">−٣</text><text x="65" y="70">٤</text><text x="65" y="110">٠</text><text x="65" y="150">−٤</text></g>'
+  + '<g font-size="15" text-anchor="middle" fill="#111"><text x="175" y="30">١</text><text x="175" y="70">٥</text><text x="175" y="110">٧</text><text x="175" y="150">٦</text></g>'
+  + '<line x1="148" y1="25" x2="94" y2="65" stroke="#111" stroke-width="2" marker-end="url(#ar)"/>'
+  + '<line x1="148" y1="65" x2="94" y2="105" stroke="#111" stroke-width="2" marker-end="url(#ar)"/>'
+  + '<line x1="148" y1="105" x2="94" y2="145" stroke="#111" stroke-width="2" marker-end="url(#ar)"/>'
+  + '</svg>';
+var curveC = '<svg viewBox="0 0 200 200" style="width:100%;max-width:200px;display:block;margin:auto">'
+  + '<defs><marker id="ab" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1565c0"/></marker></defs>'
+  + '<line x1="100" y1="10" x2="100" y2="190" stroke="#111" stroke-width="2.5"/>'
+  + '<line x1="10" y1="100" x2="190" y2="100" stroke="#111" stroke-width="2.5"/>'
+  + '<path d="M150 40 C 40 60, 40 140, 150 165" fill="none" stroke="#1565c0" stroke-width="3" marker-end="url(#ab)"/>'
+  + '</svg>';
+var dotsD = grid([], [[-1, 1], [1, 1], [1, 2], [0, 0]]);
+var lineGraph = function () { return grid([{ f: function (x) { return (4 / 3) * x + 4; }, c: '#e07a1f' }]); };
+var linesGraph = function () { return grid([
+  { f: function (x) { return x / 2; }, c: '#111' },
+  { f: function (x) { return (10 - 3 * x) / 4; }, c: '#d32f2f' }
+]); };
+var redSeg = nlSvg(function (X) {
+  return '<line x1="10" y1="30" x2="' + X(-1) + '" y2="30" stroke="#d32f2f" stroke-width="5"/>'
+    + '<polygon points="10,30 22,24 22,36" fill="#d32f2f"/>'
+    + '<circle cx="' + X(-1) + '" cy="30" r="7" fill="#d32f2f"/>'
+    + '<line x1="' + X(2) + '" y1="30" x2="446" y2="30" stroke="#d32f2f" stroke-width="5"/>'
+    + '<polygon points="446,30 434,24 434,36" fill="#d32f2f"/>'
+    + '<circle cx="' + X(2) + '" cy="30" r="7" fill="#fff" stroke="#d32f2f" stroke-width="3"/>';
+});
+var solNL = nlSvg(function (X) {
+  return '<line x1="10" y1="30" x2="' + X(-2) + '" y2="30" stroke="#e07a1f" stroke-width="5"/>'
+    + '<polygon points="10,30 22,24 22,36" fill="#e07a1f"/>'
+    + '<circle cx="' + X(-2) + '" cy="30" r="7" fill="#e07a1f"/>'
+    + '<line x1="' + X(4) + '" y1="30" x2="446" y2="30" stroke="#e07a1f" stroke-width="5"/>'
+    + '<polygon points="446,30 434,24 434,36" fill="#e07a1f"/>'
+    + '<circle cx="' + X(4) + '" cy="30" r="7" fill="#e07a1f"/>';
+});
+
+/* ---------- data: السؤال الأول (أ) ---------- */
+var MCQ = [
+  { q: 'ما مجموعة حل المعادلة ٣س − ١ = ٥ إذا كانت مجموعة التعويض {−٢، ٢، ٤، ٦}؟', opts: ['{٢}', '{−٢}', '{٤}', '{٦}'], ans: 0,
+    why: '٣س − ١ = ٥ ← ٣س = ٦ ← س = ٢، والعدد ٢ موجود في مجموعة التعويض.' },
+  { q: 'أي المعادلات الآتية لا تكافئ المعادلة: ٧س − ١ = ٦س + ٤ ؟', opts: ['٦س = ٣٠', 'س − ٧ = −٩', 'س = ٥', '<span class="fr"><i>٢</i><i>٥</i></span> س = ٢'], ans: 1,
+    why: 'حل المعادلة الأصلية: س = ٥. أما س − ٧ = −٩ فحلها س = −٢، وهو مختلف.' },
+  { q: 'المعادلة التي تمثل المسألة: (حاصل جمع ثلاثة أمثال عدد مع ٤ يساوي خمسة أمثال ذلك العدد)', opts: ['٣س − ٤ = ٥س', '٤س + ٣ = ٥س', '٥س + ٤ = ٣س', '٣س + ٤ = ٥س'], ans: 3,
+    why: 'ثلاثة أمثال العدد مع ٤ ← ٣س + ٤، ويساوي خمسة أمثال العدد ← ٥س.' },
+  { q: 'أي العبارات التالية تمثل متطابقة؟', opts: ['٢س + ٥ = ٧', '٢(س + ٥) = ٢س + ٧', '٢(س + ٥) = ٢س + ١٠', '٢س + ٥ = ٧س'], ans: 2,
+    why: 'المتطابقة صحيحة لكل قيمة لـ س. بالتوزيع: ٢(س + ٥) = ٢س + ١٠.' },
+  { q: 'احسبي قيمة |٣ن − ٤| − ١ إذا كانت ن = ١', opts: ['−١', 'صفر', '١', '٢'], ans: 1,
+    why: '|٣(١) − ٤| − ١ = |−١| − ١ = ١ − ١ = صفر.' },
+  { q: 'التمثيل البياني لمجموعة حل المعادلة |٢س − ١| = ٥', opts: [nl([-4, 6]), nl([-3, 2]), nl([-2, 3]), nl([-2, 6])], ans: 2,
+    why: '٢س − ١ = ٥ ← س = ٣، و٢س − ١ = −٥ ← س = −٢. الحل {−٢، ٣}، ويُمثَّل بنقطتين مملوءتين عند −٢ و٣.' },
+  { q: 'أي مما يأتي معادلة خطية؟', opts: ['<span class="fr"><i>١</i><i>س</i></span> − ص = ٧', 'س² − ٤ = ص', '٣ = س ص', 'س − ص = ٤'], ans: 3,
+    why: 'المعادلة الخطية لا يوجد فيها متغير في المقام، ولا أس، ولا ضرب بين متغيرين. المعادلة س − ص = ٤ خطية.' },
+  { q: 'ما الصورة القياسية للمعادلة ص − ٨ = ٢(س + ٣)؟', opts: ['٢س − ص = −١٤', '٢س + ص = −١٤', 'ص = ٢س + ١٤', 'ص − ٢س = ١١'], ans: 0,
+    why: 'ص − ٨ = ٢س + ٦ ← ص = ٢س + ١٤ ← ٢س − ص = −١٤.' },
+  { q: 'أي العلاقات التالية تمثل دالة؟', opts: [tableA, mapB, curveC, dotsD], ans: 0,
+    why: 'الدالة: كل عنصر في المجال يرتبط بعنصر واحد فقط في المدى. الجدول (أ) كل عنصر من المجال له قيمة واحدة. في (ب) العنصر ٦ من المجال لا يرتبط بأي عنصر. في (ج) يقطع المنحنى الخط الرأسي أكثر من مرة. في (د) للعنصر ١ من المجال قيمتان من المدى (١ و٢).' },
+  { q: 'الحد النوني للمتتابعة الحسابية ٥، ٩، ١٣، ١٧، ... هو', opts: ['أن = ٤ن + ١', 'أن = ٥ن', 'أن = ٥ن − ١', 'أن = ١٧ن + ٥'], ans: 0,
+    why: 'الفرق المشترك ٤، والحد الأول ٥ ← أن = ٥ + (ن − ١)(٤) = ٤ن + ١.' },
+  { q: 'أي مما يأتي هي معادلة المستقيم المار بالنقطة (٠، −٦) وميله −٣ بصيغة الميل والمقطع؟', opts: ['ص = −٦س − ٣', 'ص = −٣س − ٦', 'ص = −٦ص + ٣', 'ص = −٣ص − ٦'], ans: 1,
+    why: 'صيغة الميل والمقطع: ص = م س + ب، والنقطة (٠، −٦) تعني ب = −٦. إذن ص = −٣س − ٦.' },
+  { q: 'معادلة المستقيم المار بالنقطة (١، −٨) ويوازي المستقيم ص = ٥س − ٣ بصيغة الميل ونقطة هي:', opts: ['ص − ٨ = ٥(س − ١)', 'ص − ٨ = −٥(س + ١)', 'ص + ٨ = ٥(س + ١)', 'ص + ٨ = ٥(س − ١)'], ans: 3,
+    why: 'المستقيمان المتوازيان لهما الميل نفسه ٥. بصيغة الميل ونقطة: ص − ص١ = م(س − س١) ← ص + ٨ = ٥(س − ١).' },
+  { q: 'ما معادلة المستقيم المار بالنقطة (١٩، −٧) وميله غير معرّف؟', opts: ['ص = −٧', '١٩س = ٧ص', 'س = ١٩', 'س = ١٢'], ans: 2,
+    why: 'الميل غير المعرّف يعني مستقيمًا رأسيًا، وكل نقطة عليه لها الإحداثي س نفسه، وهو ١٩. إذن س = ١٩.' },
+  { q: 'حسب البيانات في الشكل المجاور، أي مما يأتي يمثل معادلة المستقيم المبيّن في الشكل المجاور؟', fig: lineGraph(),
+    opts: ['ص = <span class="fr"><i>٣</i><i>٤</i></span> س + ٤', 'ص = <span class="fr"><i>٤</i><i>٣</i></span> س + ٤', 'ص = −<span class="fr"><i>٤</i><i>٣</i></span> س − ٤', 'ص = −<span class="fr"><i>٣</i><i>٤</i></span> س + ٣'], ans: 1,
+    why: 'المستقيم يقطع محور الصادات عند ٤، وميله موجب <span class="fr"><i>٤</i><i>٣</i></span> (يرتفع ٤ وحدات كلما تحرك ٣ وحدات إلى اليمين). إذن ص = <span class="fr"><i>٤</i><i>٣</i></span> س + ٤.' },
+  { q: 'جذر المعادلة الخطية المرتبطة بالتمثيل المجاور هو', fig: lineGraph(),
+    opts: ['٤', '٤−', '٣', '٣−'], ans: 3,
+    why: 'جذر المعادلة هو قيمة س عندما ص = صفر، أي نقطة تقاطع المستقيم مع محور السينات، وهي عند س = −٣.' },
+  { q: 'حلّي المتباينة: <span class="fr"><i>٤</i><i>٥</i></span> ك < −١٢', opts: ['ك > ١٥', 'ك > ١٢', 'ك ≥ ١٢', 'ك < −١٥'], ans: 3,
+    why: 'نضرب الطرفين في <span class="fr"><i>٥</i><i>٤</i></span> (عدد موجب فلا تتغير الإشارة): ك < −١٢ × <span class="fr"><i>٥</i><i>٤</i></span> = −١٥.' },
+  { q: 'ما المتباينة المركبة التي تعبّر عن التمثيل البياني المجاور؟', fig: redSeg,
+    opts: ['−١ < س ⩽ ٢', '−١ ⩽ س < ٢', 'س ⩽ −١ أو س > ٢', 'س > −١ أو س ⩽ ٢'], ans: 2,
+    why: 'النقطة المملوءة عند −١ والشعاع إلى يسارها يعني س ⩽ −١. والدائرة الفارغة عند ٢ والشعاع إلى يمينها يعني س > ٢. الحل: س ⩽ −١ أو س > ٢.' },
+  { q: 'حلّي المتباينة −٣ص ⩽ −١٢', opts: ['∅', 'ص ⩾ ٤', 'ص < −٤', 'ص > ١٤'], ans: 1,
+    why: 'نقسم الطرفين على −٣ فتنعكس إشارة المتباينة: ص ⩾ ٤.' },
+  { q: 'أي المتباينات الآتية مجموعة حلها هي: {س | س > ٣ أو س < −٣}؟', opts: ['|٢س| ⩽ ٦', '|٢س| < ٦', '|٢س| ⩾ ٦', '|٢س| > ٦'], ans: 3,
+    why: '|٢س| > ٦ ← ٢س > ٦ أو ٢س < −٦ ← س > ٣ أو س < −٣.' },
+  { q: 'عند حلّ نظام مكوّن من معادلتين خطيتين إذا كانت معاملا أحد المتغيّرين في المعادلتين متساويين، فإن أفضل طريقة للحل هي:', opts: ['الحذف باستعمال الجمع', 'الحذف باستعمال الضرب', 'الحذف باستعمال الطرح', 'التعويض'], ans: 2,
+    why: 'إذا تساوى المعاملان، نطرح المعادلتين فيُحذف المتغير مباشرة.' },
+  { q: 'حلّي النظام: ٣أ + ٧ب = ١٧ ، ٥أ − ٧ب = −٩', opts: ['(١، ٢)', '(٢، −١)', '(٢، ٢)', '(٢، ١)'], ans: 0,
+    why: 'نجمع المعادلتين: ٨أ = ٨ ← أ = ١. ثم ٣(١) + ٧ب = ١٧ ← ب = ٢. الحل (١، ٢).' },
+  { q: 'إذا كان س = ٢ص + ١ ، س + ص = ٤ ، فما قيمة س؟', opts: ['٥', '٤', '٤−', '٣'], ans: 3,
+    why: 'نعوّض س = ٢ص + ١ في س + ص = ٤: ٣ص + ١ = ٤ ← ص = ١، إذن س = ٢(١) + ١ = ٣.' },
+  { q: 'في الشكل المقابل، أي العبارات التالية صحيحة تمامًا؟', fig: linesGraph(),
+    opts: ['النظام متسق ومستقل وحل النظام (١، ٢)', 'النظام متسق وغير مستقل وحل النظام (٢، ١)', 'النظام غير متسق وله عدد لانهائي من الحلول', 'النظام متسق ومستقل وحل النظام (٢، ١)'], ans: 3,
+    why: 'المستقيمان يتقاطعان عند (٢، ١) ولهما ميلان مختلفان، فالنظام متسق (له حل) ومستقل (حل واحد).' },
+  { q: 'أي الأنظمة التالية يعبّر عن: (اشترى فيصل ٨ كتب ومجلات لأبنائه بقيمة ٥٠ ريالًا. فإذا كان ثمن الكتاب ٥ ريالات، وثمن المجلة ٧ ريالات)', opts: ['س + ص = ٨<br>٥س + ٧ص = ٥٠', 'س − ص = ٨<br>٥س + ٧ص = ٥٠', 'س + ص = ٨<br>٥٠س + ٧ص = ٥', 'س + ص = ٥٠<br>٥س + ٧ص = ٨'], ans: 0,
+    why: 'س عدد الكتب، وص عدد المجلات: س + ص = ٨، و٥س + ٧ص = ٥٠ (قيمة المشتريات).' }
+];
+
+/* ---------- data: السؤال الثاني (أ) ---------- */
+var TF = [
+  { q: 'ثلاثة أعداد زوجية متتالية مجموعها ٦٠ فإن أوسطها هو ٢٠', ans: true,
+    why: 'الأعداد ١٨ و٢٠ و٢٢ مجموعها ٦٠، وأوسطها ٢٠. العبارة صحيحة.' },
+  { q: 'المتغير المستقل في العلاقة (كلما قلت كمية المطر انخفض مستوى سطح الماء في النهر) هو كمية المطر', ans: true,
+    why: 'كمية المطر هي السبب، فهي المتغير المستقل، ومستوى سطح الماء يتغيّر تبعًا لها. العبارة صحيحة.' },
+  { q: 'ميل المستقيم العمودي على المستقيم ص = −(<span class="fr"><i>٥</i><i>٩</i></span>)س + ٥ هو −(<span class="fr"><i>٩</i><i>٥</i></span>)', ans: false,
+    why: 'ميل العمودي هو مقلوب الميل المعاكس في الإشارة، أي <span class="fr"><i>٩</i><i>٥</i></span> (موجب). فالعبارة خاطئة.' },
+  { q: 'حلّ المتباينة: ل + ٣ ⩽ ٢ هو ل ⩾ −١', ans: false,
+    why: 'ل + ٣ ⩽ ٢ ← ل ⩽ −١، وليس ⩾. العبارة خاطئة.' },
+  { q: 'إذا كانت نتيجة حل النظام جملةً خطأ مثل ٣ = ٧ فلا يوجد حل للنظام', ans: true,
+    why: 'الجملة الخاطئة تعني أن المعادلتين متناقضتان، فلا يوجد حل. العبارة صحيحة.' }
+];
+
+/* ---------- data: السؤال الثاني (ب) ---------- */
+var MR = [
+  { q: 'مجموعة حل المعادلة |س − ٨| = −٩', ans: 'ج', why: 'القيمة المطلقة لا تكون سالبة، فلا يوجد حل: المجموعة الخالية ∅.' },
+  { q: 'إذا كان د(س) = ٣(س − ٥)، فأوجدي د(٤)', ans: 'و', why: 'د(٤) = ٣(٤ − ٥) = ٣(−١) = −٣.' },
+  { q: 'ميل المستقيم المار بالنقطتين (٣، ٧)، (٥، ١١) هو', ans: 'ب', why: 'الميل = (١١ − ٧) ÷ (٥ − ٣) = ٤ ÷ ٢ = ٢.' },
+  { q: 'ما مجموعة حل المتباينة: ن − ٧ ⩽ ٨ ؟', ans: 'أ', why: 'ن − ٧ ⩽ ٨ ← ن ⩽ ١٥.' },
+  { q: 'في النظام ٥س + ٤ص = ٩ ، ٢س − ص = ١، لحذف المتغير ص نضرب المعادلة الثانية في العدد', ans: 'هـ', why: 'نضرب المعادلة الثانية في ٤: ٨س − ٤ص = ٤، ثم نجمعها مع الأولى فيُحذف ص.' }
+];
+var MRC = [['أ', '{ ن | ن ⩽ ١٥ }'], ['ب', '٢'], ['ج', '∅'], ['د', '{ ن | ن ⩽ ١ }'], ['هـ', '٤'], ['و', '−٣']];
+
+/* ---------- data: السؤال الثالث ---------- */
+var ESSAY = [
+  { q: '(أ) اكتبي معادلة تمثل الجملة التالية: (خماسي منتظم محيطه يساوي ٣٠ سم)، ثم أوجدي طول الضلع.',
+    model: '<p><b>المعادلة:</b> ٥س = ٣٠ (عدد الأضلاع ٥ × طول الضلع س = المحيط ٣٠).</p><p><b>طول الضلع:</b> س = ٣٠ ÷ ٥ = ٦ سم.</p>' },
+  { q: '(ب) الجدول المجاور يمثل المسافة المتبقية لوصول عائلة أحمد إلى مزرعتهم.<br>(١) أوجدي المقطع الصادي.<br>(٢) أوجدي معدل التغيّر، وفسّري معناه.',
+    table: '<table class="dt"><tr><th>الزمن (دقيقة) س</th><th>المسافة المتبقية ص</th></tr><tr><td>٠</td><td>٥٠</td></tr><tr><td>١</td><td>٢٥</td></tr><tr><td>٢</td><td>٠</td></tr></table>',
+    model: '<p><b>(١)</b> المقطع الصادي = ٥٠ (عند الزمن ٠ تكون المسافة المتبقية ٥٠).</p><p><b>(٢)</b> معدل التغيّر = (٢٥ − ٥٠) ÷ (١ − ٠) = −٢٥.</p><p><b>المعنى:</b> المسافة المتبقية تنقص بمقدار ٢٥ كل دقيقة.</p>' },
+  { q: '(ج) تحتاج شركة بناء إلى استئجار آلة حفريات لمدة س ساعة، وتتقاضى شركة التأجير ٣٢٠ ريالًا عن كل ساعة عمل، إضافة إلى ١٠٠ ريال رسوم خدمات غير مستردة. اكتبي معادلة لإيجاد التكلفة الكلية ص لاستئجار الآلة لمدة س ساعة.',
+    model: '<p><b>المعادلة:</b> ص = ٣٢٠س + ١٠٠</p><p>التكلفة = سعر الساعة × عدد الساعات + رسوم الخدمة الثابتة.</p>' },
+  { q: '(د) حلّي المتباينة |س − ١| ⩾ ٣ ومثّلي حلّها بيانيًا.',
+    model: '<p>س − ١ ⩾ ٣ ← س ⩾ ٤ ، أو س − ١ ⩽ −٣ ← س ⩽ −٢.</p><p><b>الحل:</b> { س | س ⩽ −٢ أو س ⩾ ٤ }</p>' + solNL }
+];
+
+/* ---------- render ---------- */
+function renderMCQ() {
+  var host = document.getElementById('mcq');
+  MCQ.forEach(function (it, i) {
+    var div = document.createElement('div');
+    div.className = 'card';
+    var h = '<div class="q"><span class="num">' + toAr(i + 1) + '</span>' + it.q + '</div>';
+    if (it.fig) { h += '<div style="margin:6px 0">' + it.fig + '</div>'; }
+    h += '<div class="opts">';
+    it.opts.forEach(function (o, j) {
+      h += '<button class="opt" id="m' + i + '_' + j + '" onclick="pickMCQ(' + i + ',' + j + ')"><span class="l">' + L[j] + ')</span>' + o + '</button>';
+    });
+    h += '</div><div class="fb" id="mf' + i + '"></div>';
+    div.innerHTML = h;
+    host.appendChild(div);
+  });
+}
+function pickMCQ(i, j) {
+  if (mcqDone[i]) { return; }
+  mcqDone[i] = true;
+  var it = MCQ[i];
+  var fb = document.getElementById('mf' + i);
+  for (var k = 0; k < it.opts.length; k++) { document.getElementById('m' + i + '_' + k).disabled = true; }
+  if (j === it.ans) {
+    mcqScore++;
+    document.getElementById('m' + i + '_' + j).classList.add('ok');
+    fb.className = 'fb ok';
+    fb.innerHTML = 'إجابة صحيحة ✓<br>' + it.why;
+  } else {
+    document.getElementById('m' + i + '_' + j).classList.add('bad');
+    document.getElementById('m' + i + '_' + it.ans).classList.add('ok');
+    fb.className = 'fb bad';
+    fb.innerHTML = 'إجابتك غير صحيحة ✗ — الإجابة الصحيحة: ' + L[it.ans] + ')<br>أين الخطأ؟ ' + it.why;
+  }
+  updateScore();
+}
+
+function renderTF() {
+  var host = document.getElementById('tf');
+  TF.forEach(function (it, i) {
+    var div = document.createElement('div');
+    div.className = 'card';
+    div.innerHTML = '<div class="q"><span class="num">' + toAr(i + 1) + '</span>' + it.q + '</div>'
+      + '<div class="tf"><button id="t' + i + '_y" onclick="pickTF(' + i + ',true)">✓</button>'
+      + '<button id="t' + i + '_n" onclick="pickTF(' + i + ',false)">✗</button></div>'
+      + '<div class="fb" id="tfb' + i + '"></div>';
+    host.appendChild(div);
+  });
+}
+function pickTF(i, v) {
+  if (tfDone[i] !== undefined) { return; }
+  tfDone[i] = v;
+  var it = TF[i];
+  var yes = document.getElementById('t' + i + '_y'), no = document.getElementById('t' + i + '_n');
+  yes.disabled = true; no.disabled = true;
+  var fb = document.getElementById('tfb' + i);
+  var pickedBtn = v ? yes : no, rightBtn = it.ans ? yes : no;
+  if (v === it.ans) {
+    tfScore++;
+    pickedBtn.classList.add('ok');
+    fb.className = 'fb ok';
+    fb.innerHTML = 'إجابة صحيحة ✓<br>' + it.why;
+  } else {
+    pickedBtn.classList.add('bad');
+    rightBtn.classList.add('ok');
+    fb.className = 'fb bad';
+    fb.innerHTML = 'إجابتك غير صحيحة ✗<br>أين الخطأ؟ ' + it.why;
+  }
+  updateScore();
+}
+
+function renderMatch() {
+  var host = document.getElementById('match');
+  var letters = MRC.map(function (x) { return x[0]; });
+  var rows = Math.max(MR.length, MRC.length);
+  var h = '<table class="mt"><tr><th>العمود الأول</th><th>الإجابة</th><th>العمود الثاني</th></tr>';
+  for (var i = 0; i < rows; i++) {
+    h += '<tr><td>';
+    if (MR[i]) {
+      h += '<span class="num">' + toAr(i + 1) + '</span>' + MR[i].q + ' <span id="mr' + i + '"></span>';
+    }
+    h += '</td><td>';
+    if (MR[i]) {
+      h += '<select id="sel' + i + '"><option value="">اختاري</option>';
+      letters.forEach(function (c) { h += '<option value="' + c + '">' + c + '</option>'; });
+      h += '</select>';
+    }
+    h += '</td><td>';
+    if (MRC[i]) { h += '<b>' + MRC[i][0] + ')</b> ' + MRC[i][1]; }
+    h += '</td></tr>';
+  }
+  h += '</table>';
+  host.innerHTML = h;
+}
+var matchChecked = false;
+function checkMatch() {
+  if (matchChecked) { return; }
+  matchChecked = true;
+  var sc = 0;
+  MR.forEach(function (r, i) {
+    var sel = document.getElementById('sel' + i).value;
+    var out = document.getElementById('mr' + i);
+    if (sel === r.ans) { sc++; out.innerHTML = '<b style="color:#15803d">✓</b>'; }
+    else { out.innerHTML = '<b style="color:#b91c1c">✗</b> الإجابة الصحيحة: ' + r.ans + ' — ' + r.why; }
+    document.getElementById('sel' + i).disabled = true;
+  });
+  matchScore = sc;
+  var msg = document.getElementById('matchMsg');
+  msg.className = 'fb ' + (sc === MR.length ? 'ok' : 'bad');
+  msg.innerHTML = 'درجتك في المزاوجة: ' + toAr(sc) + ' من ' + toAr(MR.length);
+  updateScore();
+}
+
+function renderEssay() {
+  var host = document.getElementById('essay');
+  ESSAY.forEach(function (it, i) {
+    var div = document.createElement('div');
+    div.className = 'card';
+    var h = '<div class="q"><span class="num">' + toAr(i + 1) + '</span>' + it.q + '</div>';
+    if (it.table) { h += '<div style="margin:6px 0">' + it.table + '</div>'; }
+    h += '<textarea placeholder="اكتبي حلك هنا بالكيبورد، أو فعّلي زر «القلم» أعلى الصفحة واكتبي بخطك"></textarea>';
+    h += '<div><button class="btn alt" onclick="showModel(' + i + ')">أظهري الحل النموذجي</button></div>';
+    h += '<div class="model" id="md' + i + '">' + it.model
+      + '<div style="margin-top:8px"><button class="btn" onclick="selfMark(' + i + ',true)">حلّي صحيح ✓</button> '
+      + '<button class="btn alt" onclick="selfMark(' + i + ',false)">فيه خطأ ✗</button></div>'
+      + '<div class="fb" id="sm' + i + '"></div></div>';
+    div.innerHTML = h;
+    host.appendChild(div);
+  });
+}
+function showModel(i) {
+  document.getElementById('md' + i).style.display = 'block';
+}
+function selfMark(i, ok) {
+  var fb = document.getElementById('sm' + i);
+  if (ok) { fb.className = 'fb ok'; fb.innerHTML = 'أحسنتِ، حلّك مطابق للحل النموذجي.'; }
+  else { fb.className = 'fb bad'; fb.innerHTML = 'راجعي الخطوات في الحل النموذجي، ثم أعيدي الحل على السبورة.'; }
+}
+
+function updateScore() {
+  var s = mcqScore + tfScore + matchScore;
+  document.getElementById('score').textContent = toAr(s);
+  document.getElementById('total').textContent = toAr(MCQ.length + TF.length + MR.length);
+}
+
+renderMCQ();
+renderTF();
+renderMatch();
+renderEssay();
+updateScore();
+</script>
+</body>
+</html>
