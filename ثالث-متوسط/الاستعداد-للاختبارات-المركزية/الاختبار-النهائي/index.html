@@ -244,7 +244,7 @@ const $=id=>document.getElementById(id);
  document.addEventListener('selectstart',e=>{if(on&&aid!==null)e.preventDefault()});
  function modeLabel(){const b=$('penMode');b.setAttribute('aria-pressed',fingerDraws);b.textContent=fingerDraws?'☝️ الإصبع يكتب':'✋ الإصبع يحرّك'}
  function setOn(v){on=v;cancel();pan=null;document.body.classList.toggle('inking',on);
- document.querySelectorAll('textarea').forEach(t=>t.readOnly=on);bar.hidden=!on;$('openPen').setAttribute('aria-pressed',on);$('openPen').textContent=on?'إيقاف القلم':'القلم';size()}
+ bar.hidden=!on;$('openPen').setAttribute('aria-pressed',on);$('openPen').textContent=on?'إيقاف القلم':'القلم';size()}
  $('openPen').addEventListener('click',()=>setOn(!on));$('penClose').addEventListener('click',()=>setOn(false));
  $('penMode').addEventListener('click',()=>{fingerDraws=!fingerDraws;modeLabel()});modeLabel();
  const pick=t=>{tool=t;bar.querySelectorAll('[data-pt]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.pt===t))};
@@ -707,7 +707,7 @@ function renderEssay() {
     div.className = 'card';
     var h = '<div class="q"><span class="num">' + toAr(i + 1) + '</span>' + it.q + '</div>';
     if (it.table) { h += '<div style="margin:6px 0">' + it.table + '</div>'; }
-    h += '<textarea placeholder="اكتبي حلك هنا، أو على السبورة بالأعلى"></textarea>';
+    h += '<textarea readonly placeholder="اضغطي زر «القلم» أعلى الصفحة، ثم اكتبي حلك هنا بالقلم"></textarea>';
     h += '<div><button class="btn alt" onclick="showModel(' + i + ')">أظهري الحل النموذجي</button></div>';
     h += '<div class="model" id="md' + i + '">' + it.model
       + '<div style="margin-top:8px"><button class="btn" onclick="selfMark(' + i + ',true)">حلّي صحيح ✓</button> '
