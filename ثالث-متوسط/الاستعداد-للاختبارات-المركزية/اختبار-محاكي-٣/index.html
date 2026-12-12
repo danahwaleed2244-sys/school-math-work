@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار نهائي محاكي للاختبارات المركزية (٣)</title>
+<style>
+  :root{--ink:#1d2b4f;--accent:#2a6f97;--accent2:#e9c46a;--ok:#2d6a4f;--bad:#b23a48;--paper:#fbfaf6;--line:#d9dde7}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Tahoma","Segoe UI","Noto Naskh Arabic","Arial",sans-serif;color:var(--ink);
+       background:linear-gradient(180deg,#eef4fa 0%,#f7f3ea 100%);min-height:100vh;position:relative;overflow-x:hidden}
+  .bgsym{position:fixed;pointer-events:none;color:#1d2b4f;opacity:.06;font-size:44px;user-select:none;z-index:0}
+  .wrap{max-width:900px;margin:0 auto;padding:18px 14px 40px;position:relative;z-index:1}
+  header{background:var(--ink);color:#fff;border-radius:14px;padding:16px 18px;text-align:center}
+  header h1{margin:0 0 4px;font-size:22px}
+  header .sub{opacity:.85;font-size:14px}
+  .notice{background:#fff7e0;border:1px solid var(--accent2);border-right:6px solid var(--accent2);border-radius:10px;padding:12px 16px;margin:14px 0;line-height:1.9;font-size:15px}
+  .score{position:sticky;top:6px;z-index:5;background:#fff;border:2px solid var(--accent);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 4px 14px rgba(0,0,0,.08);margin-bottom:14px}
+  .score b{font-size:20px;color:var(--accent)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+  .qhead{display:flex;gap:10px;align-items:flex-start}
+  .qnum{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold}
+  .qtext{font-size:17px;line-height:1.9;font-weight:600}
+  .fig-box{margin:10px 0 4px;text-align:center}
+  .fig,.grid{max-width:100%;height:auto}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .opts.one{grid-template-columns:1fr}
+  .opt{display:flex;align-items:center;gap:10px;text-align:right;background:#f5f8fc;border:2px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;cursor:pointer;font-family:inherit;color:var(--ink);min-height:52px;direction:rtl;transition:.15s}
+  .opt:hover{border-color:var(--accent);background:#eaf3fb}
+  .opt .lt{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:14px}
+  .opt.correct{border-color:var(--ok);background:#e6f4ec}
+  .opt.correct .lt{background:var(--ok)}
+  .opt.wrong{border-color:var(--bad);background:#fbeaec}
+  .opt.wrong .lt{background:var(--bad)}
+  .opt[disabled]{cursor:default}
+  .fb{margin-top:10px;border-radius:10px;padding:10px 12px;line-height:1.9;font-size:15px}
+  .fb.ok{background:#e6f4ec;color:var(--ok)}
+  .fb.no{background:#fbeaec;color:var(--bad)}
+  .fb.skip{background:#eef1f6;color:var(--ink)}
+  .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.9em;direction:rtl;margin:0 2px}
+  .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+  .fr>span:last-child{padding:0 3px}
+  table.mini{border-collapse:collapse;margin:6px auto;font-size:16px;direction:rtl}
+  table.mini th,table.mini td{border:1.5px solid var(--ink);padding:6px 16px;text-align:center}
+  table.mini th{background:#eaf1fb}
+  .setbox{direction:ltr;text-align:right;line-height:1.9;font-size:16px}
+  footer{margin-top:26px;text-align:center;font-size:14px;color:#4a5878;border-top:1px dashed #aab;padding-top:14px}
+  .finish{display:none;text-align:center;font-size:18px;font-weight:bold;padding:14px;background:#fff;border-radius:12px;border:2px solid var(--ok);margin-top:10px}
+  @media (max-width:600px){.opts{grid-template-columns:1fr}.qtext{font-size:16px}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div class="wrap">
+  <header>
+    <h1>اختبار نهائي محاكي للاختبارات المركزية (3)</h1>
+    <div class="sub">مادة الرياضيات — الصف الثالث المتوسط</div>
+  </header>
+
+  <div class="notice">
+    هذا اختبار محاكي للاختبارات المركزية، وهو للتدريب فقط. أسئلته ليست بالضرورة نفس أسئلة الاختبار الفعلي، لكنها شاملة ومن نفس المنهج وتغطي أفكاره الأساسية، وهو خطوة نحو اختبار النهاية في الرياضيات. جميع أسئلة هذا الاختبار اختيارية وللتدريب فقط.
+  </div>
+
+  <div class="score">
+    <span>الدرجة الحالية</span>
+    <b id="sc">0 / 0</b>
+    <span id="pr"></span>
+  </div>
+
+  <div id="qs"></div>
+  <div class="finish" id="fin"></div>
+
+  <footer>إعداد: لطفيه الطلحي — متوسطة السيل الصغير — الطائف</footer>
+</div>
+
+<script>
+const AR = '٠١٢٣٤٥٦٧٨٩';
+const LET = ['أ','ب','جـ','د'];
+function toAr(s){ return String(s).replace(/[0-9]/g, d => AR[d]); }
+// text formatting: {{num|den}} => fraction; digits => Arabic-Indic; newline => <br>
+function fmt(s){
+  s = String(s).replace(/\{\{(.+?)\|(.+?)\}\}/g, (m,a,b) =>
+    `<span class="fr"><span>${toAr(a)}</span><span>${toAr(b)}</span></span>`);
+  return toAr(s).replace(/\n/g, '<br>');
+}
+
+// ---------- figures ----------
+function nl(o){
+  const W=640, H=80, pad=40, y=36;
+  const sx = v => pad + (v-o.lo)*(W-2*pad)/(o.hi-o.lo);
+  let s = `<svg viewBox="0 0 ${W} ${H}" class="fig" width="${W}" height="${H}">`;
+  s += `<line x1="8" y1="${y}" x2="${W-8}" y2="${y}" stroke="#1d2b4f" stroke-width="3"/>`;
+  s += `<polygon points="8,${y} 20,${y-7} 20,${y+7}" fill="#1d2b4f"/><polygon points="${W-8},${y} ${W-20},${y-7} ${W-20},${y+7}" fill="#1d2b4f"/>`;
+  for(let v=o.lo; v<=o.hi; v++){
+    const x = sx(v);
+    s += `<line x1="${x}" y1="${y-6}" x2="${x}" y2="${y+6}" stroke="#1d2b4f" stroke-width="2"/>`;
+    s += `<text x="${x}" y="${y+24}" font-size="14" text-anchor="middle" fill="#1d2b4f">${toAr(v<0?(-v)+'−':v)}</text>`;
+  }
+  if(o.seg) s += `<line x1="${sx(o.seg.a)}" y1="${y}" x2="${sx(o.seg.b)}" y2="${y}" stroke="#d62828" stroke-width="6"/>`;
+  if(o.ray){
+    if(o.ray.dir==='left') s += `<line x1="8" y1="${y}" x2="${sx(o.ray.from)}" y2="${y}" stroke="#d62828" stroke-width="6"/>`;
+    else s += `<line x1="${sx(o.ray.from)}" y1="${y}" x2="${W-8}" y2="${y}" stroke="#d62828" stroke-width="6"/>`;
+  }
+  (o.pts||[]).forEach(p => {
+    s += p.open
+      ? `<circle cx="${sx(p.v)}" cy="${y}" r="8" fill="#fff" stroke="#d62828" stroke-width="3"/>`
+      : `<circle cx="${sx(p.v)}" cy="${y}" r="8" fill="#d62828"/>`;
+  });
+  return s + '</svg>';
+}
+// coordinate grid, x,y in [-4,4]
+function grid(o){
+  const S=30, M=20, N=4;
+  const X = x => M + (x+N)*S, Y = y => M + (N-y)*S;
+  const size = M*2 + 2*N*S;
+  let s = `<svg viewBox="0 0 ${size+20} ${size+20}" class="grid" width="${size+20}" height="${size+20}"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1d2b4f"/></marker></defs>`;
+  for(let i=-N;i<=N;i++){
+    s += `<line x1="${X(i)}" y1="${Y(-N)}" x2="${X(i)}" y2="${Y(N)}" stroke="#c9d1e0" stroke-width="1"/>`;
+    s += `<line x1="${X(-N)}" y1="${Y(i)}" x2="${X(N)}" y2="${Y(i)}" stroke="#c9d1e0" stroke-width="1"/>`;
+  }
+  s += `<line x1="${X(-N)-6}" y1="${Y(0)}" x2="${X(N)+6}" y2="${Y(0)}" stroke="#1d2b4f" stroke-width="2.5"/>`;
+  s += `<line x1="${X(0)}" y1="${Y(-N)-6}" x2="${X(0)}" y2="${Y(N)+6}" stroke="#1d2b4f" stroke-width="2.5"/>`;
+  s += `<text x="${X(N)+4}" y="${Y(0)-6}" font-size="14" fill="#1d2b4f">${toAr('س')}</text>`;
+  s += `<text x="${X(0)+6}" y="${Y(N)+2}" font-size="14" fill="#1d2b4f">${toAr('ص')}</text>`;
+  (o.lines||[]).forEach(l => {
+    s += `<line x1="${X(l.p1[0])}" y1="${Y(l.p1[1])}" x2="${X(l.p2[0])}" y2="${Y(l.p2[1])}" stroke="#1d2b4f" stroke-width="2.5" marker-end="url(#ar)" marker-start="url(#ar)"/>`;
+  });
+  if(o.curve){
+    const d = o.curve.map((p,i)=>(i?'L':'M')+X(p[0])+' '+Y(p[1])).join(' ');
+    s += `<path d="${d}" fill="none" stroke="#2a6f97" stroke-width="2.5" marker-end="url(#ar)" marker-start="url(#ar)"/>`;
+  }
+  (o.pts||[]).forEach(p => s += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="6" fill="#1d2b4f"/>`);
+  return s + '</svg>';
+}
+
+// ---------- questions ----------
+// k = index of correct option (0..3). excl = true => not scored (under review).
+const Q = [
+{n:1, q:'حل المعادلة: 2س − 6 = 4 هي س =', o:['10','12','1','5'], k:3,
+ e:'نضيف 6 إلى الطرفين فنحصل على 2س = 10، ثم نقسم على 2: س = 5.'},
+{n:2, q:'حل المعادلة: 4−س = 24 هي س =', o:['28−','26−','6−','6'], k:2,
+ e:'نقسم طرفي المعادلة على 4−: س = 6−.'},
+{n:3, q:'مجموعة حل المعادلة: 5س − 7 = 5س + 2 هي', o:['{0}','{7−}','مجموعة الأعداد الحقيقية','∅'], k:3,
+ e:'بطرح 5س من الطرفين نحصل على 7− = 2، وهذا غير صحيح لأي قيمة لـ س، لذلك مجموعة الحل ∅.'},
+{n:4, q:'أي العبارات التالية تمثل متطابقة؟', o:['2س + 5 = 7','2(س + 5) = 2س + 10','2(س + 5) = 2س + 7','2س + 5 = 7س'], k:1,
+ e:'المتطابقة صحيحة لكل قيم س، فـ 2(س + 5) = 2س + 10 دائمًا.'},
+{n:5, q:'مجموعة حل المعادلة: |ف + 10| = 1 هي', o:['{11، 9}','{5−، 4}','{1، 1−}','{9−، 11−}'], k:3,
+ e:'ف + 10 = 1 ← ف = 9−، أو ف + 10 = 1− ← ف = 11−.'},
+{n:6, q:'مجموعة الحل للمعادلة: |ن − 7| = 3− هي', o:['∅','{7، 7−}','{3، 3−}','{4، 4−}'], k:0,
+ e:'القيمة المطلقة لا تكون سالبة أبدًا، لذلك لا يوجد حل، ونكتب ∅.'},
+{n:7, q:'المعادلة التي تتضمن القيمة المطلقة الممثلة أمامك:', fig:()=>nl({lo:-5,hi:6,pts:[{v:-3},{v:5}]}),
+ o:['|س + 4| = 4','|س − 1| = 4','|س − 1| = 1','|س + 4| = 1'], k:1,
+ e:'النقطتان على خط الأعداد هما 3− و5، وبعدهما عن 1 يساوي 4، إذن |س − 1| = 4.'},
+{n:8, q:'حل المعادلة: {{2|5}} ك = 6', o:['15−','6−','6','15'], k:3,
+ e:'نضرب طرفي المعادلة في {{5|2}}: ك = 15.'},
+{n:9, q:'لأي ثلاثة أعداد متتالية ن، ن + 1، ن + 2، إذا كان مجموعها 15 فإن معادلة المسألة هي:', o:['ن + 3 = 15','ن + 1 = 5','3ن + 3 = 15','3ن = 15'], k:2,
+ e:'ن + (ن + 1) + (ن + 2) = 15 ← 3ن + 3 = 15.'},
+{n:10, q:'إذا كانت د(س) = 2س + 3 فإن د(1) =', o:['5','5−','6','6−'], k:0,
+ e:'د(1) = 2 × 1 + 3 = 5.'},
+{n:11, q:'معدل التغير للدالة الممثلة بالجدول المجاور:',
+ fig:()=>`<table class="mini"><tr><th>${toAr('س')}</th><th>5</th><th>10</th><th>15</th><th>20</th></tr><tr><th>${toAr('ص')}</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></table>`.replace(/<th>(\d+)<\/th>/g,(m,d)=>'<th>'+toAr(d)+'</th>'),
+ o:['{{1|5}}','{{1|5}}−','5−','5'], k:0,
+ e:'معدل التغير = تغير ص ÷ تغير س = (3 − 2) ÷ (10 − 5) = 1 ÷ 5 = {{1|5}}.'},
+{n:12, q:'معادلة الحد النوني للمتتابعة الحسابية: 7−، 4−، 1−، 2، ... هي', o:['أ_ن = 3ن − 4','أ_ن = 7−ن + 1','أ_ن = 3ن − 10','أ_ن = 7−ن − 4'], k:2,
+ e:'الفرق المشترك d = 3، والحد الأول أ₁ = 7−، إذن أ_ن = 7− + 3(ن − 1) = 3ن − 10.'},
+{n:13, q:'المتغير المستقل للعلاقة: (يزداد ضغط الهواء داخل إطار السيارة مع ازدياد درجة الحرارة) هو:', o:['درجة الحرارة','ضغط الهواء','إطار السيارة','حركة السيارة'], k:0,
+ e:'المتغير المستقل هو السبب الذي نغيّره، وهو درجة الحرارة، أما ضغط الهواء فيتغير تبعًا لها.'},
+{n:14, q:'المقطع السيني للمعادلة الخطية 2س + ص = 4 يساوي', o:['2','2−','4','4−'], k:0,
+ e:'نضع ص = 0 فنحصل على 2س = 4، إذن س = 2.'},
+{n:15, q:'الحد العاشر لمتتابعة حسابية حدها النوني أ_ن = 4ن − 16 هو', o:['24','34','44','54'], k:0,
+ e:'أ₁₀ = 4 × 10 − 16 = 24.'},
+{n:16, q:'أي المعادلات الآتية خطية؟', o:['ص = 2س<sup>2</sup> − 3','ص = 2س<sup>3</sup> − 3','ص = 2س<sup>2</sup>','ص = 2س + 3'], k:3,
+ e:'المعادلة الخطية يكون أُس المتغير فيها 1 فقط، وهي ص = 2س + 3.'},
+{n:17, q:'ما اسم مجموعة القيم {2، 4، 5} في العلاقة {(4، 2)، (2، 4)، (5، 1−)}؟', o:['المدى','المجال','الدالة','العلاقة'], k:1,
+ e:'المجال هو مجموعة القيم الأولى (س) في الأزواج المرتبة، وهي 4 و2 و5.'},
+{n:18, q:'ما ميل المستقيم المار بالنقطتين (3−، 1−)، (2، 1−)؟', o:['2','1','0','1−'], k:2,
+ e:'الميل = (1− − 1−) ÷ (2 − 3−) = 0 ÷ 5 = 0.'},
+{n:19, q:'معادلة المستقيم المار بالنقطة (3، 5−) وميله 7 بصيغة الميل ونقطة هي', o:['ص + 5 = 7(س − 3)','ص − 5 = 7(س + 3)','ص + 5 = 3(س − 7)','ص = 7س − 26'], k:0,
+ e:'ص − ص₁ = م(س − س₁) ← ص + 5 = 7(س − 3).'},
+{n:20, q:'مستقيم مقطعه الصادي 3− ويوازي المستقيم: ص = {{4|5}} س + 42، فإن معادلته تكون على الصورة:', o:['ص − 3 = {{4|5}} س','ص = {{4|5}} س − 3','ص = {{5|4}} س − 3','ص = 3−س + 42'], k:1,
+ e:'المستقيمان المتوازيان لهما الميل نفسه {{4|5}}، والمقطع الصادي 3−، إذن ص = {{4|5}} س − 3.'},
+{n:21, q:'اشترى خالد أجهزة كهربائية بالتقسيط وسدد مبلغ 950 ريالًا كدفعة أولى، ويدفع 100 ريال كل أسبوع. ما هي معادلة المبلغ الكلي (ل) للأجهزة الذي سيدفعه بعد (س) أسبوعًا؟',
+ o:['ل = 100س + 950','ل = 950س + 100','ل = 100س','ل = 100س − 950'], k:0,
+ e:'المبلغ الكلي = الدفعة الأولى + 100 × عدد الأسابيع، إذن ل = 100س + 950.'},
+{n:22, q:'المستقيمان ص = 2−س، و2س + ص = 3 هما مستقيمان', o:['متعامدان','متقاطعان','متوازيان','غير ذلك'], k:2,
+ e:'ميل كل منهما 2−، والمقطع الصادي مختلف (0 و3)، لذلك هما متوازيان ولا يتقاطعان.'},
+{n:23, q:'يكون المستقيمان غير الرأسيين متعامدين إذا كان حاصل ضرب ميليهما يساوي:', o:['0','1','2','1−'], k:3,
+ e:'شرط تعامد مستقيمين غير رأسيين أن يكون حاصل ضرب ميليهما يساوي 1−.'},
+{n:24, q:'أي مما يأتي يمثل معادلة المستقيم المبين في الشكل المجاور؟',
+ fig:()=>grid({lines:[{p1:[-4,2],p2:[4,0],arrow:1}]}),
+ o:['ص = 3−س + 1','ص = 3−س + 3','ص = {{1|4}}−س + 1','ص = {{1|4}}−س + 3'], k:2,
+ e:'المقطع الصادي = 1، والميل = (0 − 2) ÷ (4 − 4−) = {{1|4}}−، إذن ص = {{1|4}}−س + 1.'},
+{n:25, q:'مجموعة حل المتباينة س − 5 > 9 هي:', o:['{س | س < 4}','{س | س > 4}','{س | س > 14}','{س | س < 14}'], k:2,
+ e:'نضيف 5 إلى الطرفين: س > 14.'},
+{n:26, q:'ما حل المتباينة |ت + 5| ≤ 1−؟', o:['ت ≥ 6−','ت ≤ 4','ت ≤ 6−','∅'], k:3,
+ e:'القيمة المطلقة لا تكون أقل من صفر، فلا توجد قيمة لـ ت تحقق المتباينة، إذن الحل ∅.'},
+{n:27, q:'المتباينة التي تمثل الجملة: «ناتج جمع عدد مع أربعة لا يقل عن ستة» هي', o:['ن + 4 ≤ 6','ن + 4 ≥ 6','ن + 6 ≤ 4','ن + 6 > 4'], k:1,
+ e:'«لا يقل عن» تعني ≥، فنكتب ن + 4 ≥ 6.'},
+{n:28, q:'حل المتباينة المركبة المبينة في التمثيل البياني المجاور:', fig:()=>nl({lo:-3,hi:8,pts:[{v:1,open:true},{v:7}],seg:{a:1,b:7}}),
+ o:['1 < ن ≤ 7','1 ≤ ن ≤ 7','ن > 1 أو ن ≤ 7','1 < ن < 7'], k:0,
+ e:'الدائرة عند 1 مفرغة فلا تشمل 1، والدائرة عند 7 ممتلئة فتشمل 7، إذن 1 < ن ≤ 7.'},
+{n:29, q:'مجموعة حل المتباينة: 12س + 5 > 17س − 10 هي', o:['{س | س < 3−}','{س | س > 3−}','{س | س < 3}','{س | س > 3}'], k:2,
+ e:'بطرح 12س من الطرفين: 15 > 5س، إذن س < 3.'},
+{n:30, q:'مجموعة حل المتباينة: |س + 2| > 11 هي', o:['{س | 2 < س < 11}','{س | 11 < س < 2}','{س | 9 > س > 13−}','{س | س < 13− أو س > 9}'], k:3,
+ e:'س + 2 > 11 ← س > 9، أو س + 2 < 11− ← س < 13−.'},
+{n:31, q:'ما التمثيل البياني الذي يمثل مجموعة حل المتباينة 5س ≤ 12 + 4س؟',
+ o:[
+   {html: nl({lo:0,hi:14,pts:[{v:3}],ray:{from:3,dir:'right'}})},
+   {html: nl({lo:0,hi:14,pts:[{v:9}],ray:{from:9,dir:'right'}})},
+   {html: nl({lo:0,hi:14,pts:[{v:12}],ray:{from:12,dir:'left'}})},
+   {html: nl({lo:0,hi:14,pts:[{v:6}],ray:{from:6,dir:'left'}})}
+ ], k:2,
+ e:'بطرح 4س من الطرفين: س ≤ 12، لذلك تكون النقطة 12 ممتلئة والسهم نحو اليسار.'},
+{n:32, q:'أي الأنظمة التالية تمثل العبارة: «مجموع عددين يساوي 12 وحاصل طرح أحدهما من ضعف الآخر يساوي 18»؟',
+ o:['س + ص = 12\nس + 2ص = 18','س + ص = 12\nس − ص = 18','س + ص = 12\n2س − 2ص = 18','س + ص = 12\n2س − ص = 18'], k:3,
+ e:'مجموع العددين: س + ص = 12، وضعف أحدهما مطروحًا منه الآخر: 2س − ص = 18.'},
+{n:33, q:'أي الأنظمة التالية ليس لها حل؟',
+ o:['ص = 3−س + 4\nص = 3−س − 4','ص = 3−س − 4\nص = 3−س − 4','ص = 3س + 4\nص = 3−س + 4','ص = 3−س − 4\nص = 3س − 4'], k:0,
+ e:'في النظام الأول الميلان متساويان (3−) والمقطعان الصاديان مختلفان (4 و4−)، لذلك المستقيمان متوازيان ولا يتقاطعان، والنظام ليس له حل.'},
+{n:34, q:'أفضل طريقة لحل النظام: 5س + 6ص = 11، 2س + 6ص = 4− هي', o:['الحذف بالجمع','الحذف بالضرب','الحذف بالطرح','التعويض'], k:2,
+ e:'معامل ص متساوٍ (6) في المعادلتين، لذلك نطرح المعادلة الثانية من الأولى لحذف ص.'},
+{n:35, q:'حل النظام: س− + ص = 7، س + ص = 1 بطريقة الحذف هو', o:['(4، 3)','(3−، 4)','(3، 4)','(4−، 1−)'], k:1,
+ e:'نجمع المعادلتين: 2ص = 8 ← ص = 4، وبالتعويض في س + ص = 1 نجد س = 3−.'},
+{n:36, q:'إذا كان النظام له عدد لانهائي من الحلول فإنه يسمى:', o:['متسق وغير مستقل','متسق ومستقل','غير متسق','مستقلًا'], k:0,
+ e:'النظام المتسق له حل، وإذا كان له عدد لانهائي من الحلول فهو متسق وغير مستقل.'},
+{n:37, q:'أي الطرائق الآتية ليست طريقة جبرية لحل أنظمة المعادلات الخطية؟', o:['الحذف باستعمال الضرب','التعويض','الحذف باستعمال الجمع','التمثيل البياني'], k:3,
+ e:'التمثيل البياني طريقة بيانية وليست جبرية.'},
+{n:38, q:'أي المصطلحات التالية تصف نظام المعادلتين الممثلة بيانيًا في الشكل المجاور؟',
+ fig:()=>grid({lines:[{p1:[-3,4],p2:[3,-2]},{p1:[-3,2],p2:[3,-4]}]}),
+ o:['متسق ومستقل','متسق وغير مستقل','غير متسق','غير مستقل'], k:2,
+ e:'المستقيمان متوازيان ولا يتقاطعان، فالنظام غير متسق (لا حل له).'}
+];
+
+// ---------- render ----------
+const total = Q.filter(x=>!x.excl).length;
+let score = 0, answered = 0;
+const root = document.getElementById('qs');
+
+Q.forEach((item, idx) => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  let html = `<div class="qhead"><div class="qnum">${toAr(item.n)}</div><div class="qtext">${fmt(item.q)}</div></div>`;
+  if(item.fig) html += `<div class="fig-box">${item.fig()}</div>`;
+  if(item.note) html += `<div class="fb skip" style="margin-top:8px">${fmt(item.note)}</div>`;
+  const allHtml = item.o.every(x => typeof x === 'string' && x.length < 40);
+  html += `<div class="opts ${item.o.some(x=>typeof x!=='string' && x.html && x.html.length>200) ? 'one' : ''}">`;
+  item.o.forEach((opt, i) => {
+    const content = typeof opt === 'string' ? fmt(opt) : opt.html;
+    html += `<button class="opt" data-i="${i}"><span class="lt">${LET[i]}</span><span style="flex:1">${content}</span></button>`;
+  });
+  html += `</div><div class="fb" style="display:none"></div>`;
+  card.innerHTML = html;
+  root.appendChild(card);
+
+  const fb = card.querySelector('.fb');
+  card.querySelectorAll('.opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if(answered_flag(card)) return;
+      const chosen = +btn.dataset.i;
+      const ok = chosen === item.k;
+      card.dataset.done = '1';
+      card.querySelectorAll('.opt').forEach((b,i)=>{
+        b.disabled = true;
+        if(i === item.k) b.classList.add('correct');
+      });
+      if(!ok) btn.classList.add('wrong');
+      if(!item.excl){ answered++; if(ok) score++; }
+      else answered++;
+      const correctTxt = typeof item.o[item.k]==='string' ? fmt(item.o[item.k]) : `(${LET[item.k]})`;
+      if(item.excl){
+        fb.className = 'fb skip';
+        fb.innerHTML = `${fmt(item.e)}`;
+      } else if(ok){
+        fb.className = 'fb ok';
+        fb.innerHTML = `✓ إجابة صحيحة. ${fmt(item.e)}`;
+      } else {
+        fb.className = 'fb no';
+        fb.innerHTML = `✗ الإجابة الصحيحة: ${LET[item.k]}${typeof item.o[item.k]==='string' ? ' — ' + correctTxt : ''}. ${fmt(item.e)}`;
+      }
+      fb.style.display = 'block';
+      updateScore();
+    });
+  });
+});
+
+function answered_flag(card){ return card.dataset.done === '1'; }
+
+function updateScore(){
+  document.getElementById('sc').textContent = `${toAr(score)} / ${toAr(total)}`;
+  const pct = total ? Math.round(score*100/total) : 0;
+  document.getElementById('pr').textContent = toAr(pct) + '٪';
+  if(answered === Q.length){
+    const f = document.getElementById('fin');
+    f.style.display = 'block';
+    f.innerHTML = `انتهى الاختبار — الدرجة: ${toAr(score)} من ${toAr(total)} (${toAr(pct)}٪)`;
+  }
+}
+updateScore();
+
+// background math symbols
+const bg = document.getElementById('bg');
+const syms = ['π','∑','√','∞','Δ','≠','±','∫','θ','≤','≥','%','÷','×','∠','⊥'];
+for(let i=0;i<40;i++){
+  const d = document.createElement('div');
+  d.className = 'bgsym';
+  d.textContent = syms[i % syms.length];
+  d.style.left = (Math.random()*100) + 'vw';
+  d.style.top = (Math.random()*100) + 'vh';
+  d.style.fontSize = (24 + Math.random()*40) + 'px';
+  d.style.transform = `rotate(${Math.round(Math.random()*40-20)}deg)`;
+  bg.appendChild(d);
+}
+</script>
+</body>
+</html>
