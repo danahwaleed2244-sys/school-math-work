@@ -222,16 +222,19 @@ const $=id=>document.getElementById(id);
  function cancel(){if(cur&&!cur.er&&cur.p){const r=bb(cur.p,cur.w);cur=null;part(r)}cur=null;aid=null}
  /* ما لا يُكتب فوقه: الأزرار والخانات والمؤشرات والنوافذ */
  const free=t=>!!(t&&t.closest&&t.closest('button,a,input,select,textarea,label,summary,.flip,dialog,.dock,#penBar,#calc,#kp,#wb'));
+ /* الخانة المفتوحة (مربع الحل) يكتب فيها القلم، والإصبع والكيبورد يبقون للكتابة العادية */
+ const field=t=>!!(t&&t.closest&&t.closest('textarea'));
+ const freeP=e=>free(e.target)&&!(field(e.target)&&e.pointerType==='pen');
  const writes=e=>e.pointerType==='pen'||e.pointerType==='mouse'||(e.pointerType==='touch'&&fingerDraws);
- document.addEventListener('pointerdown',e=>{if(!on||free(e.target)||!writes(e)||pan)return;if(e.pointerType==='mouse'&&e.button!==0)return;
+ document.addEventListener('pointerdown',e=>{if(!on||freeP(e)||!writes(e)||pan)return;if(e.pointerType==='mouse'&&e.button!==0)return;
   if(aid!==null){if(e.pointerType==='touch')return;cancel()}e.preventDefault();aid=e.pointerId;start(e)},true);
  document.addEventListener('pointermove',e=>{if(aid===null||e.pointerId!==aid)return;e.preventDefault();move(e)},true);
  ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,e=>{if(aid===null||e.pointerId!==aid)return;end()},true));
- document.addEventListener('click',e=>{if(on&&Date.now()-lastDraw<350&&!free(e.target)){e.preventDefault();e.stopPropagation()}},true);
+ document.addEventListener('click',e=>{if(on&&Date.now()-lastDraw<350&&(!free(e.target)||field(e.target))){e.preventDefault();e.stopPropagation()}},true);
  /* اللمس: منع تحريك الصفحة أثناء الكتابة فقط، وإصبعان يحرّكان الصفحة */
  const stylus=e=>[...(e.changedTouches||[])].some(t=>t.touchType==='stylus');
  const mid=T=>[(T[0].clientX+T[1].clientX)/2,(T[0].clientY+T[1].clientY)/2];
- document.addEventListener('touchstart',e=>{if(!on||free(e.target))return;
+ document.addEventListener('touchstart',e=>{if(!on||(free(e.target)&&!(field(e.target)&&stylus(e))))return;
   if(fingerDraws&&e.touches.length>=2&&!stylus(e)){cancel();pan=mid(e.touches);e.preventDefault();return}
   if(stylus(e)||fingerDraws)e.preventDefault()},{passive:false,capture:true});
  document.addEventListener('touchmove',e=>{if(!on)return;
