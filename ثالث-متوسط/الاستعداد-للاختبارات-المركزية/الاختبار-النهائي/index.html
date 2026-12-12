@@ -109,6 +109,7 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}
 #penBar .grp{display:flex;gap:4px}
 @media(max-width:600px){#penBar{top:auto;bottom:64px}}
 body.inking{cursor:crosshair}
+table.mt{width:100%;border-collapse:collapse;margin-top:6px;font-size:16px}table.mt th,table.mt td{border:1px solid #bbb;padding:8px;vertical-align:middle}table.mt th{background:#f1f5f9}table.mt td:nth-child(2){text-align:center;width:130px}
 </style>
 </head>
 <body class="wbL">
@@ -656,16 +657,24 @@ function pickTF(i, v) {
 function renderMatch() {
   var host = document.getElementById('match');
   var letters = MRC.map(function (x) { return x[0]; });
-  var h = '';
-  MR.forEach(function (r, i) {
-    h += '<div class="q" style="margin-top:8px"><span class="num">' + toAr(i + 1) + '</span>' + r.q + ' ';
-    h += '<select id="sel' + i + '"><option value="">اختاري</option>';
-    letters.forEach(function (c) { h += '<option value="' + c + '">' + c + '</option>'; });
-    h += '</select> <span id="mr' + i + '"></span></div>';
-  });
-  h += '<div style="margin-top:10px;font-size:15px"><b>العمود الثاني:</b> ';
-  h += MRC.map(function (x) { return x[0] + ') ' + x[1]; }).join('، ');
-  h += '</div>';
+  var rows = Math.max(MR.length, MRC.length);
+  var h = '<table class="mt"><tr><th>العمود الأول</th><th>الإجابة</th><th>العمود الثاني</th></tr>';
+  for (var i = 0; i < rows; i++) {
+    h += '<tr><td>';
+    if (MR[i]) {
+      h += '<span class="num">' + toAr(i + 1) + '</span>' + MR[i].q + ' <span id="mr' + i + '"></span>';
+    }
+    h += '</td><td>';
+    if (MR[i]) {
+      h += '<select id="sel' + i + '"><option value="">اختاري</option>';
+      letters.forEach(function (c) { h += '<option value="' + c + '">' + c + '</option>'; });
+      h += '</select>';
+    }
+    h += '</td><td>';
+    if (MRC[i]) { h += '<b>' + MRC[i][0] + ')</b> ' + MRC[i][1]; }
+    h += '</td></tr>';
+  }
+  h += '</table>';
   host.innerHTML = h;
 }
 var matchChecked = false;
