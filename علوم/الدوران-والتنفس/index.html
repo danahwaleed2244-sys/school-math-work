@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الدوران والتنفس</title>
+<meta name="claude:search" content="رسم تفاعلي واقعي للدورة الدموية والتنفس لطلاب ثاني متوسط في مادة العلوم. جسم أزرق مضيء شفاف فيه قلب ينبض ورئتان تتنفسان وأوعية دموية متفرعة، والدم يسري خطوة بخطوة من الوريد إلى القلب والرئتين ثم الجسم. الأزرق للدم غير المؤكسج والأحمر للدم المؤكسج.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* عالم واحد داكن: أزرق طبي مضيء، والأحمر والأزرق للدم فقط */
+  --bg:#061335; --panel:#0c2152; --ink:#e8f1ff; --muted:#9fb6de; --accent:#4fd1ff; --line:#1f3f80; --hl:#facc15;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font-family:"Tajawal","Segoe UI",Tahoma,sans-serif;line-height:1.7;font-size:17px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{text-align:center;padding:18px 16px 8px}
+header h1{margin:0;font-size:1.7rem;text-wrap:balance;color:#fff;text-shadow:0 0 18px rgba(79,209,255,.6)}
+header p{margin:2px 0 0;color:var(--muted)}
+.names{display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:center;margin-top:10px}
+.names span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 14px;color:var(--muted)}
+.names b{color:var(--hl);font-weight:700}
+main{max-width:1000px;margin:0 auto;padding:8px 16px 24px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 12px}
+.steps button{flex:1 1 160px;max-width:220px;background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:8px 10px;font:inherit;color:var(--ink);cursor:pointer}
+.steps button b{display:block;font-size:1.15rem;color:var(--hl)}
+.steps button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 14px rgba(79,209,255,.45)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+</style>
+<header>
+  <h1>الدوران والتنفس</h1>
+  <p>الدورة الدموية: اختر الخطوة أو شغّل الدورة كاملة</p>
+  <div class="names">
+    <span>إعداد الطالبة: <b>دانة وليد الغريبي</b></span>
+    <span>المعلمة: <b>أسماء المطيري</b></span>
+  </div>
+</header>
+<main>
+<nav class="steps" id="steps" aria-label="خطوات الدورة الدموية"></nav>
+
+<style>
+.stage{position:relative;width:100%;aspect-ratio:1000/720;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 0 30px rgba(40,120,255,.25)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lbl{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;cursor:pointer;color:#fff;font-family:inherit;font-weight:700;font-size:clamp(10px,1.6vw,15px);line-height:1.5;padding:0 8px;background:rgba(6,19,53,.6);border:1px solid rgba(160,220,255,.7);border-radius:999px;text-shadow:0 0 4px #000}
+.lbl:hover{border-color:#fff}
+.lbl.sel{background:var(--hl);color:#0b1d45;text-shadow:none;border-color:#fff}
+.viewer{display:grid;gap:12px}
+@media (min-width:860px){.viewer{grid-template-columns:1fr 250px;align-items:start}}
+.def{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--hl);border-radius:14px;padding:12px 14px}
+.def h3{margin:0 0 6px;color:var(--hl);font-size:1.2rem}
+.def p{margin:4px 0}
+.def .hint{color:var(--muted)}
+.def .kind{display:inline-block;font-size:.85rem;padding:0 8px;border-radius:999px;margin-bottom:4px}
+.def button{margin-top:8px;font:inherit;background:transparent;color:var(--accent);border:1px solid var(--line);border-radius:8px;padding:2px 12px;cursor:pointer}
+.mk{position:absolute;transform:translate(-50%,-50%);width:clamp(22px,3vw,30px);height:clamp(22px,3vw,30px);border-radius:50%;background:var(--hl);color:#0b1d45;border:2px solid #fff;font-family:inherit;font-weight:700;font-size:clamp(12px,1.6vw,16px);cursor:pointer;padding:0;box-shadow:0 0 8px rgba(250,204,21,.7)}
+.mk.cur{box-shadow:0 0 0 3px #4fd1ff,0 0 14px rgba(250,204,21,.9)}
+</style>
+<div class="viewer">
+<div class="stage" id="stage">
+  <canvas id="cv" role="img" aria-label="رسم الدورة الدموية: القلب والرئتان والأوعية الدموية داخل الجسم، والدم يتحرك فيها"></canvas>
+  <div id="overlay"></div>
+</div>
+<aside class="def" id="def" aria-live="polite">
+  <h3>تعريف الأجزاء</h3>
+  <p class="hint">اضغطي على اسم أي جزء في الرسمة، فيظهر تعريفه هنا ويضيء الجزء نفسه.</p>
+</aside>
+</div>
+
+<style>
+.legend{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:10px;font-size:.95rem;color:var(--muted)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;margin-left:6px}
+.info{margin-top:12px;background:var(--panel);border-right:6px solid var(--accent);border-radius:12px;padding:12px 16px}
+.info h2{margin:0 0 4px;font-size:1.25rem;color:var(--accent);text-wrap:balance}
+.info p{margin:4px 0}
+.info .sub{color:var(--muted)}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-top:12px}
+.ctrl button{font:inherit;border:0;border-radius:10px;padding:9px 16px;background:var(--accent);color:#06203f;font-weight:700;cursor:pointer}
+.ctrl button.alt{background:var(--panel);color:var(--ink);border:1px solid var(--line);font-weight:500}
+.ctrl label{font-size:.95rem;color:var(--muted)}
+.ctrl input[type=range]{vertical-align:middle;accent-color:var(--accent)}
+details{margin-top:12px;background:var(--panel);border:1px dashed var(--accent);border-radius:12px;padding:8px 14px}
+summary{cursor:pointer;font-weight:700;color:var(--hl)}
+details p{margin:6px 0 2px}
+</style>
+<div class="legend" aria-label="مفتاح الألوان">
+  <span><i class="sw" style="background:#5b7cff"></i>دم غير مؤكسج</span>
+  <span><i class="sw" style="background:#ff4d5a"></i>دم مؤكسج</span>
+  <span><i class="sw" style="background:#4fe3ff"></i>الأكسجين</span>
+  <span><i class="sw" style="background:#c9d1dc"></i>ثاني أكسيد الكربون</span>
+</div>
+
+<section class="info" aria-live="polite">
+  <h2 id="stTitle"></h2>
+  <p id="stText"></p>
+  <p id="stSub" class="sub"></p>
+</section>
+
+<div class="ctrl">
+  <button id="prev" class="alt" type="button">السابق</button>
+  <button id="playBtn" type="button">إيقاف مؤقت</button>
+  <button id="next" class="alt" type="button">التالي</button>
+  <button id="autoBtn" class="alt" type="button">الدورة كاملة (تلقائي)</button>
+  <label>السرعة
+    <input id="speed" type="range" min="0.5" max="2" step="0.25" value="1" aria-label="سرعة الحركة">
+    <span id="speedVal">١×</span>
+  </label>
+</div>
+
+<details>
+  <summary>أقرأ الشكل: أين يُضخ الدم غير المؤكسج؟</summary>
+  <p>إلى الرئتين (الخطوة ٢).</p>
+</details>
+</main>
+
+<script>
+(function(){
+const $ = id => document.getElementById(id);
+const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]).replace('.', '٫');
+const W = 1000, H = 720;
+
+/* ---------- أدوات ---------- */
+function rngFrom(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const rng = rngFrom(20261214);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+function smooth(pts, n){
+  n = n || 12;
+  const out = [];
+  for (let i = 0; i < pts.length - 1; i++){
+    const p0 = pts[i-1] || pts[i], p1 = pts[i], p2 = pts[i+1], p3 = pts[i+2] || p2;
+    for (let s = 0; s < n; s++){
+      const t = s / n, t2 = t*t, t3 = t2*t;
+      out.push([0,1].map(k => 0.5*((2*p1[k]) + (-p0[k]+p2[k])*t + (2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*t2 + (-p0[k]+3*p1[k]-3*p2[k]+p3[k])*t3)));
+    }
+  }
+  out.push(pts[pts.length-1].slice());
+  return out;
+}
+function nearestIdx(pts, x, y){ let b = 0, bd = 1e9; pts.forEach((p, i) => { const d = (p[0]-x)**2 + (p[1]-y)**2; if (d < bd){ bd = d; b = i; } }); return b; }
+const cutTo = (pts, x, y) => pts.slice(0, nearestIdx(pts, x, y) + 1);
+const join = (...parts) => parts.reduce((a, b) => a.concat(b), []);
+
+/* ---------- أشكال الجسم والرئتين ---------- */
+const mirror = cmds => cmds.map(c => c.map((v, i) => i === 0 ? v : (i % 2 === 1 ? W - v : v)));
+function toPath(cmds){
+  const p = new Path2D();
+  cmds.forEach(c => { if (c[0] === 'M') p.moveTo(c[1], c[2]); else if (c[0] === 'L') p.lineTo(c[1], c[2]); else p.bezierCurveTo(c[1], c[2], c[3], c[4], c[5], c[6]); });
+  p.closePath();
+  return p;
+}
+const TORSO = toPath([['M',428,-5],['L',425,105],['C',400,135,300,140,215,165],['C',165,180,150,215,170,270],['C',215,330,235,420,240,730],['L',760,730],['C',765,420,785,330,830,270],['C',850,215,835,180,785,165],['C',700,140,600,135,575,105],['L',572,-5]]);
+const ARM_L_CMD = [['M',178,172],['C',118,190,92,262,94,335],['L',78,730],['L',205,730],['L',214,385],['C',220,300,222,228,178,172]];
+const ARM_L = toPath(ARM_L_CMD), ARM_R = toPath(mirror(ARM_L_CMD));
+const LUNG_L_CMD = [['M',385,212],['C',420,215,450,260,455,330],['C',458,420,440,500,465,575],['C',400,600,320,615,268,595],['C',250,480,255,330,300,260],['C',325,225,355,210,385,212]];
+const LUNGS = [toPath(LUNG_L_CMD), toPath(mirror(LUNG_L_CMD))];
+const HILUM = [[440,380],[560,380]];
+
+const scratch = document.createElement('canvas').getContext('2d');
+const inLung = (i, x, y) => scratch.isPointInPath(LUNGS[i], x, y);
+const inBody = (x, y) => scratch.isPointInPath(TORSO, x, y) || scratch.isPointInPath(ARM_L, x, y) || scratch.isPointInPath(ARM_R, x, y);
+
+/* ---------- أشجار الأوعية المتفرعة ---------- */
+function grow(x, y, ang, len, w, depth, inside, flat){
+  let x2 = x + Math.cos(ang) * len, y2 = y + Math.sin(ang) * len;
+  if (!inside(x2, y2)){ len *= 0.5; x2 = x + Math.cos(ang)*len; y2 = y + Math.sin(ang)*len; if (!inside(x2, y2)) return null; }
+  const seg = { x1:x, y1:y, x2, y2, w, kids:[] };
+  flat.push(seg);
+  if (depth > 0){
+    const spread = 0.32 + rng() * 0.3;
+    [-1, 1].forEach(s => {
+      const k = grow(x2, y2, ang + s * spread + (rng() - 0.5) * 0.2, len * (0.7 + rng() * 0.12), Math.max(0.8, w * 0.7), depth - 1, inside, flat);
+      if (k) seg.kids.push(k);
+    });
+  }
+  return seg;
+}
+function makeTree(root, angles, len, w, depth, inside){
+  const flat = [], tops = [], leaves = [];
+  angles.forEach(a => { const s = grow(root[0], root[1], a, len, w, depth, inside, flat); if (s) tops.push(s); });
+  const collect = (s, pre) => { const p = pre.concat([[s.x2, s.y2]]); if (!s.kids.length) leaves.push(p); else s.kids.forEach(k => collect(k, p)); };
+  tops.forEach(s => collect(s, [root.slice()]));
+  return { flat, leaves };
+}
+const mirA = a => Math.PI - a;
+const angL_A = [-1.87, -2.45, 3.05, 2.4, 1.95];
+const angL_V = [-2.55, 3.0, 2.45, 1.9];
+const TREES = {
+  treeAL: { t: makeTree([425,332], angL_A, 58, 7, 5, (x,y) => inLung(0,x,y)), kind:'v', lung:0 },
+  treeAR: { t: makeTree([578,330], angL_A.map(mirA), 58, 7, 5, (x,y) => inLung(1,x,y)), kind:'v', lung:1 },
+  treeVL: { t: makeTree([440,455], angL_V, 52, 6.5, 5, (x,y) => inLung(0,x,y)), kind:'a', lung:0 },
+  treeVR: { t: makeTree([562,455], angL_V.map(mirA), 52, 6.5, 5, (x,y) => inLung(1,x,y) || (x > 540 && x < 600 && y > 400 && y < 520)), kind:'a', lung:1 }
+};
+// لكل نهاية شريان رئوي: أقرب نهاية وريد رئوي (لتبادل الغازات)
+['L','R'].forEach(s => {
+  const A = TREES['treeA' + s].t, V = TREES['treeV' + s].t;
+  A.match = A.leaves.map(p => { const e = p[p.length-1]; let best = V.leaves[0], bd = 1e9; V.leaves.forEach(q => { const f = q[q.length-1]; const d = (f[0]-e[0])**2 + (f[1]-e[1])**2; if (d < bd){ bd = d; best = q; } }); return best; });
+});
+
+/* ---------- الأوعية الكبيرة ---------- */
+const VES = {};
+function vessel(id, raw, w, kind){ VES[id] = { pts: smooth(raw), w, kind, id }; }
+vessel('ivc',   [[470,730],[468,630],[465,560],[462,500]], 13, 'v');
+vessel('jug',   [[462,-5],[462,100],[460,205]], 9, 'v');
+vessel('armVL', [[118,730],[122,520],[135,380],[165,272],[250,207],[370,199],[460,205]], 8, 'v');
+vessel('armVR', [[882,730],[878,520],[865,380],[835,272],[750,207],[620,201],[460,205]], 8, 'v');
+vessel('svc',   [[460,205],[458,280],[458,350],[462,418]], 13, 'v');
+vessel('aorta', [[545,490],[525,430],[512,380],[508,330],[515,285],[530,262],[548,252],[565,252],[580,262],[598,300],[600,380],[590,470],[570,600],[555,730]], 15, 'a');
+vessel('armAL', [[530,262],[505,242],[470,226],[350,212],[240,222],[180,292],[160,450],[150,730]], 8, 'a');
+vessel('carR',  [[505,242],[492,180],[490,-5]], 7, 'a');
+vessel('carL',  [[548,252],[545,150],[542,-5]], 7, 'a');
+vessel('armAR', [[565,252],[620,222],[700,210],[770,224],[825,292],[845,450],[852,730]], 8, 'a');
+vessel('pvL',   [[440,455],[480,440],[520,422],[548,412]], 10, 'a');
+vessel('pvR',   [[562,455],[558,432],[548,412]], 10, 'a');
+vessel('pTrunk',[[478,470],[492,430],[505,385],[515,350],[525,325]], 14, 'v');
+vessel('pAL',   [[525,325],[490,312],[455,318],[425,332]], 11, 'v');
+vessel('pAR',   [[525,325],[552,316],[578,330]], 11, 'v');
+const RA_RV = smooth([[462,418],[468,445],[478,470]]);
+const IVC_RV = smooth([[462,500],[470,482],[478,470]]);
+const LA_LV = smooth([[548,412],[558,450],[545,490]]);
+const TRACHEA = smooth([[500,-5],[500,100],[500,215]]);
+const BRONCHI = [smooth([[500,215],[472,242],[445,272],[428,300]]), smooth([[500,215],[528,242],[555,272],[572,300]])];
+const DRAW_ORDER = ['ivc','jug','armVL','armVR','svc','pvL','pvR','aorta','armAL','carR','carL','armAR','pTrunk','pAL','pAR'];
+
+// فروع صغيرة على أوعية الذراعين والرقبة لتبدو طبيعية
+const TWIGS = [];
+['armVL','armVR','armAL','armAR','carR','carL','jug'].forEach(id => {
+  const v = VES[id]; let acc = 0, side = 1;
+  for (let i = 1; i < v.pts.length - 1; i++){
+    const a = v.pts[i-1], b = v.pts[i];
+    acc += Math.hypot(b[0]-a[0], b[1]-a[1]);
+    if (acc > 48){
+      acc = 0; side = -side;
+      const dir = Math.atan2(b[1]-a[1], b[0]-a[0]);
+      const flat = [];
+      grow(b[0], b[1], dir + side * (0.6 + rng() * 0.5), 20 + rng() * 18, v.w * 0.42, 2, inBody, flat);
+      flat.forEach(s => TWIGS.push({ s, kind: v.kind }));
+    }
+  }
+});
+
+/* ---------- الألوان ---------- */
+const COL = {
+  a: { dark:'#7d0f1e', mid:'#d8293a', light:'#ff9aa2', glow:'rgba(255,70,90,.95)' },
+  v: { dark:'#18287a', mid:'#3f63e6', light:'#a9bcff', glow:'rgba(110,150,255,.95)' }
+};
+
+/* ---------- اللوحة ---------- */
+const stage = $('stage'), cv = $('cv'), ctx = cv.getContext('2d');
+let k = 1, staticLayer = null, lungLayers = [];
+
+function strokeSeg(g, s){ g.beginPath(); g.moveTo(s.x1, s.y1); g.lineTo(s.x2, s.y2); g.stroke(); }
+function polyPath(g, pts){ g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]); }
+
+function drawStatic(g){
+  const bg = g.createRadialGradient(500, 300, 40, 500, 330, 720);
+  bg.addColorStop(0, '#1c56c4'); bg.addColorStop(0.5, '#0b2468'); bg.addColorStop(1, '#040c2b');
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+
+  // الجسم: زجاجي أزرق مع حافة مضيئة
+  [ARM_L, ARM_R, TORSO].forEach(p => {
+    const gr = g.createLinearGradient(0, 100, 0, 720);
+    gr.addColorStop(0, 'rgba(90,170,255,.42)'); gr.addColorStop(1, 'rgba(40,100,230,.28)');
+    g.fillStyle = gr; g.fill(p);
+    g.save();
+    g.shadowColor = '#5fd8ff'; g.shadowBlur = 26;
+    g.strokeStyle = 'rgba(170,235,255,.95)'; g.lineWidth = 3; g.stroke(p);
+    g.restore();
+    g.save(); g.clip(p);
+    g.strokeStyle = 'rgba(120,210,255,.35)'; g.lineWidth = 14; g.filter = 'blur(6px)'; g.stroke(p);
+    g.restore();
+  });
+
+  // القصبة الهوائية والشعبتان
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  [TRACHEA].concat(BRONCHI).forEach((pts, i) => {
+    polyPath(g, pts);
+    g.strokeStyle = 'rgba(150,200,255,.35)'; g.lineWidth = i ? 14 : 22; g.stroke();
+    g.strokeStyle = 'rgba(210,235,255,.3)'; g.lineWidth = i ? 5 : 8; g.stroke();
+  });
+  g.strokeStyle = 'rgba(220,240,255,.35)'; g.lineWidth = 2;
+  for (let y = 10; y < 205; y += 11){ g.beginPath(); g.moveTo(490, y); g.quadraticCurveTo(500, y + 4, 510, y); g.stroke(); }
+
+  // فروع صغيرة
+  TWIGS.forEach(({ s, kind }) => {
+    g.strokeStyle = COL[kind].mid; g.globalAlpha = 0.55; g.lineWidth = s.w; strokeSeg(g, s);
+  });
+  g.globalAlpha = 1;
+}
+
+function drawLung(g, i){
+  const p = LUNGS[i];
+  const cx = i ? 650 : 350;
+  const gr = g.createRadialGradient(cx, 330, 20, cx, 420, 260);
+  gr.addColorStop(0, 'rgba(120,170,255,.45)'); gr.addColorStop(1, 'rgba(30,70,190,.32)');
+  g.fillStyle = gr; g.fill(p);
+  g.save(); g.clip(p);
+  // شبكة دقيقة (الحويصلات والشعيرات)
+  const r = rngFrom(77 + i), pts = [];
+  while (pts.length < 240){ const x = (i ? 535 : 250) + r() * 215, y = 205 + r() * 410; if (inLung(i, x, y)) pts.push([x, y]); }
+  pts.forEach((a, j) => {
+    const near = pts.map((b, m) => [m, (b[0]-a[0])**2 + (b[1]-a[1])**2]).sort((u, v) => u[1] - v[1]).slice(1, 4);
+    near.forEach(([m]) => {
+      const b = pts[m];
+      g.strokeStyle = (j % 4 === 0) ? 'rgba(255,120,150,.22)' : 'rgba(190,220,255,.24)';
+      g.lineWidth = 0.8;
+      g.beginPath(); g.moveTo(a[0], a[1]);
+      g.quadraticCurveTo((a[0]+b[0])/2 + (r()-0.5)*10, (a[1]+b[1])/2 + (r()-0.5)*10, b[0], b[1]); g.stroke();
+    });
+  });
+  // شق بين الفصوص
+  g.strokeStyle = 'rgba(170,210,255,.35)'; g.lineWidth = 2;
+  g.beginPath();
+  if (i){ g.moveTo(560, 300); g.bezierCurveTo(640, 380, 700, 460, 735, 560); }
+  else { g.moveTo(440, 300); g.bezierCurveTo(360, 380, 300, 460, 265, 560); }
+  g.stroke();
+  g.restore();
+  g.save();
+  g.shadowColor = '#7fd6ff'; g.shadowBlur = 14;
+  g.strokeStyle = 'rgba(180,225,255,.75)'; g.lineWidth = 2; g.stroke(p);
+  g.restore();
+}
+
+function makeLayer(fn){
+  const c = document.createElement('canvas');
+  c.width = cv.width; c.height = cv.height;
+  const g = c.getContext('2d');
+  g.setTransform(k, 0, 0, k, 0, 0);
+  fn(g);
+  return c;
+}
+function resize(){
+  const w = stage.clientWidth, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = Math.round(w * dpr); cv.height = Math.round(w * H / W * dpr);
+  k = cv.width / W;
+  staticLayer = makeLayer(drawStatic);
+  lungLayers = [makeLayer(g => drawLung(g, 0)), makeLayer(g => drawLung(g, 1))];
+}
+
+/* ---------- الرسم المتحرك ---------- */
+function drawVessel(v, on){
+  const c = COL[v.kind], w = v.w;
+  ctx.globalAlpha = on ? 1 : 0.42;
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  polyPath(ctx, v.pts);
+  if (on){ ctx.shadowColor = c.glow; ctx.shadowBlur = 18; }
+  ctx.strokeStyle = c.dark; ctx.lineWidth = w; ctx.stroke();
+  ctx.shadowBlur = 0;
+  ctx.save(); ctx.translate(-w * 0.12, -w * 0.12);
+  polyPath(ctx, v.pts); ctx.strokeStyle = c.mid; ctx.lineWidth = w * 0.62; ctx.stroke();
+  ctx.translate(-w * 0.1, -w * 0.1);
+  polyPath(ctx, v.pts); ctx.strokeStyle = c.light; ctx.globalAlpha *= 0.55; ctx.lineWidth = Math.max(1, w * 0.18); ctx.stroke();
+  ctx.restore();
+  ctx.globalAlpha = 1;
+}
+function drawTree(tr, on){
+  const c = COL[tr.kind];
+  ctx.globalAlpha = on ? 1 : 0.4;
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = c.dark; tr.t.flat.forEach(s => { ctx.lineWidth = s.w; strokeSeg(ctx, s); });
+  ctx.strokeStyle = on ? c.light : c.mid; tr.t.flat.forEach(s => { ctx.lineWidth = Math.max(0.6, s.w * 0.45); strokeSeg(ctx, s); });
+  ctx.globalAlpha = 1;
+}
+
+function heartPath(){
+  ctx.beginPath();
+  ctx.moveTo(-10, -70);
+  ctx.bezierCurveTo(-60, -80, -85, -40, -80, 0);
+  ctx.bezierCurveTo(-75, 45, -30, 80, 15, 95);
+  ctx.bezierCurveTo(55, 80, 80, 40, 78, -5);
+  ctx.bezierCurveTo(76, -50, 45, -78, -10, -70);
+  ctx.closePath();
+}
+function drawHeart(s, ven){
+  ctx.save();
+  ctx.translate(505, 455); ctx.rotate(-0.38); ctx.scale(s, s);
+
+  // الأذينان من الأعلى
+  const au = (x, y, rx, ry, rot, c1, c2) => {
+    const g = ctx.createRadialGradient(x - 6, y - 6, 2, x, y, rx);
+    g.addColorStop(0, c1); g.addColorStop(1, c2);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(x, y, rx, ry, rot, 0, Math.PI * 2); ctx.fill();
+  };
+  au(-62, -56, 28, 19, -0.5, '#c4648c', '#5d1d47');
+  au(58, -66, 23, 15, 0.4, '#ff7b6b', '#8a1823');
+
+  const hf = focus && focus.has('heart');
+  const tintR = !focus && (idx === 0 || idx === 1), tintL = !focus && idx === 3;
+  if (hf){ ctx.shadowColor = 'rgba(255,225,140,.95)'; ctx.shadowBlur = 45; }
+  else if (tintR || tintL){ ctx.shadowColor = tintR ? 'rgba(100,140,255,.9)' : 'rgba(255,120,80,.9)'; ctx.shadowBlur = 30; }
+  heartPath();
+  const g = ctx.createRadialGradient(-28, -28, 4, 0, 5, 125);
+  g.addColorStop(0, '#ffc29e'); g.addColorStop(0.3, '#f4623f'); g.addColorStop(0.68, '#c32329'); g.addColorStop(1, '#5e0b15');
+  ctx.fillStyle = g; ctx.fill();
+  ctx.shadowBlur = 0;
+
+  ctx.save(); heartPath(); ctx.clip();
+  // ألياف العضلة
+  ctx.strokeStyle = 'rgba(255,215,190,.17)'; ctx.lineWidth = 1.2;
+  for (let i = 0; i < 28; i++){
+    const x0 = -82 + i * 6;
+    ctx.beginPath(); ctx.moveTo(x0, -82);
+    ctx.bezierCurveTo(x0 + 32, -20, x0 + 8, 40, 15 + x0 * 0.12, 100); ctx.stroke();
+  }
+  // إضاءة الجهة النشطة
+  if (tintR || tintL){
+    ctx.beginPath(); ctx.moveTo(-5, -68); ctx.quadraticCurveTo(-30, 15, 15, 95);
+    if (tintR){ ctx.lineTo(-160, 160); ctx.lineTo(-160, -160); ctx.fillStyle = `rgba(80,120,255,${0.26 + 0.18 * ven})`; }
+    else { ctx.lineTo(160, 160); ctx.lineTo(160, -160); ctx.fillStyle = `rgba(255,170,90,${0.2 + 0.18 * ven})`; }
+    ctx.closePath(); ctx.fill();
+  }
+  // الأخدود والشريان التاجي
+  ctx.beginPath(); ctx.moveTo(-5, -68); ctx.quadraticCurveTo(-30, 15, 15, 95);
+  ctx.strokeStyle = 'rgba(100,12,22,.75)'; ctx.lineWidth = 5; ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,180,130,.6)'; ctx.lineWidth = 1.8; ctx.stroke();
+  [[-18, -20, -45, 10], [-22, 10, -55, 40], [-12, 45, -35, 70], [-16, -30, 20, -10], [-18, 15, 30, 25]].forEach(([x1, y1, x2, y2]) => {
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo((x1 + x2) / 2, (y1 + y2) / 2 - 8, x2, y2);
+    ctx.strokeStyle = 'rgba(255,170,130,.45)'; ctx.lineWidth = 1.3; ctx.stroke();
+  });
+  // لمعة وظل
+  const sp = ctx.createRadialGradient(-40, -38, 2, -40, -38, 50);
+  sp.addColorStop(0, 'rgba(255,255,255,.5)'); sp.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = sp; ctx.fillRect(-100, -100, 200, 200);
+  const sh = ctx.createRadialGradient(45, 60, 10, 45, 60, 90);
+  sh.addColorStop(0, 'rgba(40,0,10,.35)'); sh.addColorStop(1, 'rgba(40,0,10,0)');
+  ctx.fillStyle = sh; ctx.fillRect(-100, -100, 200, 200);
+  ctx.restore();
+
+  heartPath(); ctx.strokeStyle = 'rgba(80,8,18,.65)'; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.restore();
+}
+
+/* ---------- كرات الدم والغازات ---------- */
+function sprite(color){
+  const c = document.createElement('canvas'); c.width = c.height = 48;
+  const g = c.getContext('2d'), r = g.createRadialGradient(24, 24, 1, 24, 24, 24);
+  r.addColorStop(0, '#ffffff'); r.addColorStop(0.25, color); r.addColorStop(0.6, color + '88'); r.addColorStop(1, color + '00');
+  g.fillStyle = r; g.fillRect(0, 0, 48, 48);
+  return c;
+}
+const SPR = { blue: sprite('#5b7cff'), red: sprite('#ff4d5a'), o2: sprite('#4fe3ff'), co2: sprite('#c9d1dc') };
+let parts = [];
+function spawn(pts, col, opt){
+  opt = opt || {};
+  const cum = [0];
+  for (let i = 1; i < pts.length; i++) cum.push(cum[i-1] + Math.hypot(pts[i][0] - pts[i-1][0], pts[i][1] - pts[i-1][1]));
+  parts.push({ pts, cum, total: cum[cum.length-1], d: -(opt.delay || 0), i: 0, col, size: opt.size || 24, onEnd: opt.onEnd });
+}
+
+/* ---------- الخطوات (نصوص الكتاب) ---------- */
+const STEPS = [
+  { name:'يدخل القلب',
+    title:'الخطوة ١: يدخل الدم غير المؤكسج إلى القلب',
+    text:'يتدفّقُ الدمُ غيرُ المؤكسج (غيرُ المحمَّلِ بالأكسجين) إلى القلب.',
+    sub:'يأتي من أعضاء الجسم في الوريد الأجوف، ويدخل الأذين الأيمن ثم البطين الأيمن.',
+    on:['jug','svc','armVL','armVR','ivc'] },
+  { name:'يُضخ إلى الرئتين',
+    title:'الخطوة ٢: يُضخ الدم غير المؤكسج إلى الرئتين',
+    text:'يُضخُّ الدمُ غيرُ المؤكسج إلى الرئتين.',
+    sub:'ينقبض البطين الأيمن فيدفع الدم في الشريان الرئوي إلى الرئتين.',
+    on:['pTrunk','pAL','pAR','treeAL','treeAR'] },
+  { name:'تبادل الغازات',
+    title:'الخطوة ٣: تبادل الغازات في الرئتين',
+    text:'يتخلّصُ الدمُ في الرئتين من ثاني أكسيد الكربون ويُحمَّلُ بالأكسجين.',
+    sub:'في الشعيرات الدموية يتحول لون الدم من الأزرق إلى الأحمر، ويخرج ثاني أكسيد الكربون مع الزفير عبر القصبة الهوائية ويدخل الأكسجين مع الشهيق.',
+    on:['treeAL','treeAR','treeVL','treeVR','lungs'] },
+  { name:'يُضخ إلى الجسم',
+    title:'الخطوة ٤: يعود الدم المؤكسج إلى القلب ثم يُضخ إلى الجسم',
+    text:'يتدفّقُ الدمُ المؤكسَجُ (المحمَّلُ بالأكسجين) إلى القلب، ثم يُضخُّ إلى سائرِ أجزاءِ الجسم.',
+    sub:'يعود من الرئتين في الأوردة الرئوية إلى الأذين الأيسر ثم البطين الأيسر، ثم يخرج في الشريان الأورطي إلى الرأس والذراعين وبقية الجسم.',
+    on:['pvL','pvR','treeVL','treeVR','aorta','armAL','armAR','carR','carL'] }
+];
+
+const BODY_ROUTES = () => {
+  const ao = VES.aorta.pts;
+  return [
+    ao,
+    join(cutTo(ao, 530, 262), VES.armAL.pts),
+    join(cutTo(ao, 530, 262), cutTo(VES.armAL.pts, 505, 242), VES.carR.pts),
+    join(cutTo(ao, 548, 252), VES.carL.pts),
+    join(cutTo(ao, 565, 252), VES.armAR.pts)
+  ];
+};
+let bodyRoutes;
+
+function onBeat(){
+  if (idx === 0){
+    spawn(join(VES.jug.pts, VES.svc.pts, RA_RV), 'blue', { delay: Math.random() * 30 });
+    spawn(join(VES.armVL.pts, VES.svc.pts, RA_RV), 'blue', { delay: Math.random() * 30 });
+    spawn(join(VES.armVR.pts, VES.svc.pts, RA_RV), 'blue', { delay: Math.random() * 30 });
+    spawn(join(VES.ivc.pts, IVC_RV), 'blue', { delay: Math.random() * 30 });
+  } else if (idx === 1){
+    for (let n = 0; n < 2; n++){
+      spawn(join(VES.pTrunk.pts, VES.pAL.pts, pick(TREES.treeAL.t.leaves)), 'blue', { delay: n * 25 });
+      spawn(join(VES.pTrunk.pts, VES.pAR.pts, pick(TREES.treeAR.t.leaves)), 'blue', { delay: n * 25 });
+    }
+  } else if (idx === 3){
+    for (let n = 0; n < 3; n++){
+      const L = Math.random() < 0.5;
+      const leaf = pick(TREES[L ? 'treeVL' : 'treeVR'].t.leaves).slice().reverse();
+      spawn(join(leaf, VES[L ? 'pvL' : 'pvR'].pts, LA_LV, pick(bodyRoutes)), 'red', { delay: n * 30 });
+    }
+  }
+}
+function lungBlood(){
+  const s = Math.random() < 0.5 ? 'L' : 'R';
+  const A = TREES['treeA' + s].t, j = Math.floor(Math.random() * A.leaves.length);
+  spawn(A.leaves[j], 'blue', { onEnd: () => spawn(A.match[j].slice().reverse(), 'red') });
+}
+function gas(){
+  const side = Math.random() < 0.5 ? 0 : 1;
+  const tree = TREES[side ? 'treeAR' : 'treeAL'].t;
+  const end = pick(tree.leaves); const e = end[end.length - 1];
+  const b = BRONCHI[side], bEnd = b[b.length - 1];
+  const inPath = join(TRACHEA, b, smooth([bEnd, e], 6));
+  if (breathIn) spawn(inPath, 'o2', { size: 18 });
+  else spawn(inPath.slice().reverse(), 'co2', { size: 18 });
+}
+
+/* ---------- الحالة والحلقة ---------- */
+let idx = 0, playing = true, auto = false, speed = 1;
+let beatPhase = 0, breath = 0, accBlood = 0, accGas = 0, autoAcc = 0, breathIn = true;
+const PERIOD = 0.85, BREATH = 3.2;
+const bump = (p, a, b) => (p < a || p > b) ? 0 : Math.sin(Math.PI * (p - a) / (b - a));
+
+function update(dt){
+  beatPhase += dt;
+  if (beatPhase >= PERIOD){ beatPhase -= PERIOD; onBeat(); }
+  breath = (breath + dt) % BREATH;
+  breathIn = breath < BREATH / 2;
+  if (idx === 2){
+    accBlood += dt; while (accBlood > 0.2){ accBlood -= 0.2; lungBlood(); }
+    accGas += dt; while (accGas > 0.32){ accGas -= 0.32; gas(); }
+  }
+  if (auto){ autoAcc += dt; if (autoAcc > 8){ autoAcc = 0; setStep(idx + 1); } }
+  const v = 130 * dt;
+  parts = parts.filter(p => {
+    p.d += v;
+    if (p.d >= p.total){ if (p.onEnd) p.onEnd(); return false; }
+    while (p.i < p.cum.length - 2 && p.cum[p.i + 1] < p.d) p.i++;
+    return true;
+  });
+}
+
+function render(){
+  const on = focus || new Set(STEPS[idx].on);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.drawImage(staticLayer, 0, 0);
+  ctx.setTransform(k, 0, 0, k, 0, 0);
+
+  // الرئتان (تتنفسان)
+  const br = Math.sin(2 * Math.PI * breath / BREATH);
+  const ls = 1 + (on.has('lungs') ? 0.035 : 0.01) * br;
+  [0, 1].forEach(i => {
+    ctx.save();
+    ctx.translate(HILUM[i][0], HILUM[i][1]); ctx.scale(ls, ls); ctx.translate(-HILUM[i][0], -HILUM[i][1]);
+    if (on.has('lungs')){ ctx.save(); ctx.shadowColor = '#8fe3ff'; ctx.shadowBlur = 28; ctx.fillStyle = 'rgba(120,200,255,.12)'; ctx.fill(LUNGS[i]); ctx.restore(); }
+    ctx.drawImage(lungLayers[i], 0, 0, W, H);
+    ['A', 'V'].forEach(t => { const id = 'tree' + t + (i ? 'R' : 'L'); drawTree(TREES[id], on.has(id)); });
+    ctx.restore();
+  });
+
+  if (on.has('lungs') || on.has('trachea')){
+    ctx.save(); ctx.lineCap = 'round';
+    ctx.shadowColor = '#8fe3ff'; ctx.shadowBlur = 16; ctx.strokeStyle = 'rgba(150,230,255,.45)';
+    [TRACHEA].concat(BRONCHI).forEach((p, j) => { polyPath(ctx, p); ctx.lineWidth = j ? 10 : 16; ctx.stroke(); });
+    ctx.restore();
+  }
+
+  DRAW_ORDER.forEach(id => drawVessel(VES[id], on.has(id)));
+
+  const atr = bump(beatPhase, 0, 0.14), ven = bump(beatPhase, 0.14, 0.36);
+  drawHeart(1.1 * (1 - 0.055 * ven - 0.015 * atr), ven);
+
+  parts.forEach(p => {
+    if (p.d < 0) return;
+    const a = p.pts[p.i], b = p.pts[p.i + 1] || a;
+    const seg = (p.cum[p.i + 1] || p.cum[p.i]) - p.cum[p.i] || 1;
+    const t = Math.min(1, (p.d - p.cum[p.i]) / seg);
+    const x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t;
+    ctx.drawImage(SPR[p.col], x - p.size / 2, y - p.size / 2, p.size, p.size);
+  });
+}
+
+let last = 0;
+function frame(ts){
+  const dt = last ? Math.min(0.05, (ts - last) / 1000) : 0;
+  last = ts;
+  if (playing) update(dt * speed);
+  render();
+  requestAnimationFrame(frame);
+}
+
+/* ---------- التسميات والأرقام ---------- */
+const overlay = $('overlay');
+function place(el, x, y){ el.style.left = (x / W * 100) + '%'; el.style.top = (y / H * 100) + '%'; overlay.appendChild(el); }
+const PARTS = [
+  { n:'الوريد الأجوف', x:385, y:232, ids:['svc','ivc'], k:'v',
+    d:'أكبر وريد في الجسم. يجمع الدم غير المؤكسج من أعضاء الجسم ويصبّه في الأذين الأيمن من القلب.',
+    e:'له فرعان: علوي يأتي بالدم من الرأس والذراعين، وسفلي يأتي به من أسفل الجسم.' },
+  { n:'الشريان الأورطي', x:668, y:240, ids:['aorta','armAL','armAR','carR','carL'], k:'a',
+    d:'أكبر شريان في الجسم، ويسمى أيضاً الأبهر. يخرج من البطين الأيسر ويحمل الدم المؤكسج إلى جميع أعضاء الجسم.',
+    e:'جداره سميك ومرن ليتحمل قوة ضخ القلب.' },
+  { n:'الشريان الرئوي', x:440, y:345, ids:['pTrunk','pAL','pAR','treeAL','treeAR'], k:'v',
+    d:'يخرج من البطين الأيمن ويحمل الدم غير المؤكسج إلى الرئتين.',
+    e:'هو الشريان الوحيد في الجسم الذي يحمل دماً غير مؤكسج.' },
+  { n:'الوريد الرئوي', x:392, y:458, ids:['pvL','pvR','treeVL','treeVR'], k:'a',
+    d:'يحمل الدم المؤكسج من الرئتين إلى الأذين الأيسر من القلب.',
+    e:'هو الوريد الوحيد في الجسم الذي يحمل دماً مؤكسجاً.' },
+  { n:'القلب', x:640, y:545, ids:['heart'],
+    d:'عضو عضلي بحجم قبضة اليد تقريباً، يضخ الدم إلى جميع أجزاء الجسم.',
+    e:'فيه أربع حجرات: أذينان في الأعلى يستقبلان الدم، وبطينان في الأسفل يضخانه. الجانب الأيمن للدم غير المؤكسج، والأيسر للدم المؤكسج.' },
+  { n:'الرئة اليمنى', x:335, y:645, ids:['lungs'],
+    d:'عضو التنفس. فيها يتخلص الدم من ثاني أكسيد الكربون ويأخذ الأكسجين.',
+    e:'الرئة اليمنى أكبر من اليسرى، وتتكون من ثلاثة فصوص.' },
+  { n:'الرئة اليسرى', x:665, y:645, ids:['lungs'],
+    d:'عضو التنفس. فيها يتخلص الدم من ثاني أكسيد الكربون ويأخذ الأكسجين.',
+    e:'الرئة اليسرى أصغر من اليمنى لتترك مكاناً للقلب، وتتكون من فصّين.' },
+  { n:'شعيرات دموية', x:335, y:520, ids:['treeAL','treeAR','treeVL','treeVR'],
+    d:'أوعية دموية دقيقة جداً وجدرانها رقيقة، تصل الشرايين بالأوردة.',
+    e:'عبر جدرانها الرقيقة تنتقل الغازات والمواد بين الدم وخلايا الجسم، وفي الرئتين يأخذ الدم الأكسجين ويترك ثاني أكسيد الكربون.' },
+  { n:'القصبة الهوائية', x:500, y:62, ids:['trachea'],
+    d:'أنبوب يمر فيه الهواء من الأنف والفم إلى الرئتين.',
+    e:'تتفرع في أسفلها إلى شعبتين، تدخل كل شعبة إلى رئة.' },
+  { n:'أعضاء الجسم', x:500, y:698, ids:['aorta','armAL','armAR','carR','carL','armVL','armVR','jug','ivc'],
+    d:'تأخذ الأكسجين والغذاء من الدم المؤكسج، وتعطيه ثاني أكسيد الكربون والفضلات.',
+    e:'لذلك يعود الدم منها غير مؤكسج في الأوردة إلى القلب.' }
+];
+const KIND = { a:['شريان: يحمل الدم مبتعداً عن القلب','#ff4d5a'], v:['وريد: يحمل الدم عائداً إلى القلب','#5b7cff'] };
+const KIND_FIX = { 'الشريان الرئوي':'a', 'الوريد الرئوي':'v' };
+let focus = null, focusName = null;
+const lblEls = PARTS.map(P => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'lbl'; b.textContent = P.n;
+  b.addEventListener('click', () => showPart(P));
+  place(b, P.x, P.y);
+  return b;
+});
+function clearFocus(){
+  focus = null; focusName = null;
+  lblEls.forEach(b => b.classList.remove('sel'));
+  $('def').innerHTML = '<h3>تعريف الأجزاء</h3><p class="hint">اضغطي على اسم أي جزء في الرسمة، فيظهر تعريفه هنا ويضيء الجزء نفسه.</p>';
+}
+function showPart(P){
+  if (focusName === P.n){ clearFocus(); return; }
+  focus = new Set(P.ids); focusName = P.n;
+  lblEls.forEach((b, j) => b.classList.toggle('sel', PARTS[j].n === P.n));
+  const box = $('def'); box.innerHTML = '';
+  const h = document.createElement('h3'); h.textContent = P.n; box.appendChild(h);
+  const kk = KIND_FIX[P.n] || P.k;
+  if (kk){ const t = document.createElement('span'); t.className = 'kind'; t.textContent = KIND[kk][0]; t.style.background = KIND[kk][1] + '33'; t.style.border = '1px solid ' + KIND[kk][1]; box.appendChild(t); }
+  [P.d, P.e].forEach(x => { const p = document.createElement('p'); p.textContent = x; box.appendChild(p); });
+  const c = document.createElement('button'); c.type = 'button'; c.textContent = 'إغلاق'; c.addEventListener('click', clearFocus); box.appendChild(c);
+}
+const MARKS = [[405, 300, 0], [470, 292, 1], [320, 410, 2], [690, 410, 2], [640, 300, 3]];
+const markEls = MARKS.map(([x, y, i]) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'mk'; b.textContent = AR(i + 1);
+  b.setAttribute('aria-label', 'الخطوة ' + AR(i + 1));
+  b.addEventListener('click', () => setStep(i));
+  place(b, x, y);
+  return { b, i };
+});
+
+/* ---------- التحكم ---------- */
+function setStep(i){
+  idx = (i + STEPS.length) % STEPS.length;
+  const st = STEPS[idx];
+  parts = []; accBlood = accGas = autoAcc = 0; beatPhase = PERIOD - 0.05;
+  if (typeof clearFocus === 'function' && focus) clearFocus();
+  document.querySelectorAll('#steps button').forEach((b, j) => b.setAttribute('aria-pressed', String(j === idx)));
+  markEls.forEach(m => m.b.classList.toggle('cur', m.i === idx));
+  $('stTitle').textContent = st.title;
+  $('stText').textContent = st.text;
+  $('stSub').textContent = st.sub;
+}
+const bar = $('steps');
+STEPS.forEach((s, i) => {
+  const b = document.createElement('button'); b.type = 'button';
+  const n = document.createElement('b'); n.textContent = AR(i + 1);
+  b.appendChild(n); b.appendChild(document.createTextNode(s.name));
+  b.addEventListener('click', () => setStep(i));
+  bar.appendChild(b);
+});
+$('prev').addEventListener('click', () => setStep(idx - 1));
+$('next').addEventListener('click', () => setStep(idx + 1));
+$('playBtn').addEventListener('click', () => { playing = !playing; $('playBtn').textContent = playing ? 'إيقاف مؤقت' : 'تشغيل'; });
+$('autoBtn').addEventListener('click', () => {
+  auto = !auto; autoAcc = 0;
+  $('autoBtn').textContent = auto ? 'إيقاف الدورة الكاملة' : 'الدورة كاملة (تلقائي)';
+  if (auto && !playing){ playing = true; $('playBtn').textContent = 'إيقاف مؤقت'; }
+});
+$('speed').addEventListener('input', e => { speed = parseFloat(e.target.value); $('speedVal').textContent = AR(speed) + '×'; });
+
+bodyRoutes = BODY_ROUTES();
+resize();
+window.addEventListener('resize', resize);
+setStep(0);
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
