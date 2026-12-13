@@ -28,7 +28,8 @@ header p{margin:2px 0 0;color:var(--muted)}
 .names{display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:center;margin-top:10px}
 .names span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 14px;color:var(--muted)}
 .names b{color:var(--hl);font-weight:700}
-main{max-width:1000px;margin:0 auto;padding:8px 16px 24px}
+main{max-width:1500px;margin:0 auto;padding:8px 16px 24px}
+@media (min-width:1400px){body{font-size:19px}}
 .steps{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 12px}
 .steps button{flex:1 1 160px;max-width:220px;background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:8px 10px;font:inherit;color:var(--ink);cursor:pointer}
 .steps button b{display:block;font-size:1.15rem;color:var(--hl)}
@@ -47,20 +48,27 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--hl);outline-o
 <nav class="steps" id="steps" aria-label="خطوات الدورة الدموية"></nav>
 
 <style>
-.stage{position:relative;width:100%;aspect-ratio:1000/720;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 0 30px rgba(40,120,255,.25)}
+.stage{position:relative;width:100%;max-width:calc((100vh - 40px) * 1000 / 720);justify-self:center;margin:0 auto;aspect-ratio:1000/720;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 0 30px rgba(40,120,255,.25)}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.lbl{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;cursor:pointer;color:#fff;font-family:inherit;font-weight:700;font-size:clamp(10px,1.6vw,15px);line-height:1.5;padding:0 8px;background:rgba(6,19,53,.6);border:1px solid rgba(160,220,255,.7);border-radius:999px;text-shadow:0 0 4px #000}
+.lbl{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;cursor:pointer;color:#fff;font-family:inherit;font-weight:700;font-size:clamp(10px,1.15vw,22px);line-height:1.5;padding:0 8px;background:rgba(6,19,53,.6);border:1px solid rgba(160,220,255,.7);border-radius:999px;text-shadow:0 0 4px #000}
 .lbl:hover{border-color:#fff}
 .lbl.sel{background:var(--hl);color:#0b1d45;text-shadow:none;border-color:#fff}
 .viewer{display:grid;gap:12px}
-@media (min-width:860px){.viewer{grid-template-columns:1fr 250px;align-items:start}}
+@media (min-width:860px){.viewer{grid-template-columns:minmax(0,1fr) clamp(250px,22vw,340px);align-items:start}}
+/* وضع العرض على البروجيكتور والشاشات */
+main.fs{position:fixed;inset:0;z-index:50;max-width:none;margin:0;overflow:auto;background:var(--bg);display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,24vw,400px);grid-auto-rows:min-content;column-gap:18px;align-content:start;padding:12px 18px;font-size:clamp(16px,1.2vw,22px)}
+main.fs .viewer{display:contents}
+main.fs .steps{grid-column:1/-1;margin:0 0 10px}
+main.fs .stage{grid-column:1;grid-row:2 / span 6;width:min(100%, calc((100vh - 110px) * 1000 / 720));max-width:none;align-self:start}
+main.fs .def,main.fs .legend,main.fs .info,main.fs .ctrl,main.fs details{grid-column:2;margin-top:0;margin-bottom:10px}
+main.fs .legend,main.fs .ctrl{justify-content:flex-start}
 .def{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--hl);border-radius:14px;padding:12px 14px}
 .def h3{margin:0 0 6px;color:var(--hl);font-size:1.2rem}
 .def p{margin:4px 0}
 .def .hint{color:var(--muted)}
 .def .kind{display:inline-block;font-size:.85rem;padding:0 8px;border-radius:999px;margin-bottom:4px}
 .def button{margin-top:8px;font:inherit;background:transparent;color:var(--accent);border:1px solid var(--line);border-radius:8px;padding:2px 12px;cursor:pointer}
-.mk{position:absolute;transform:translate(-50%,-50%);width:clamp(22px,3vw,30px);height:clamp(22px,3vw,30px);border-radius:50%;background:var(--hl);color:#0b1d45;border:2px solid #fff;font-family:inherit;font-weight:700;font-size:clamp(12px,1.6vw,16px);cursor:pointer;padding:0;box-shadow:0 0 8px rgba(250,204,21,.7)}
+.mk{position:absolute;transform:translate(-50%,-50%);width:clamp(22px,2.2vw,44px);height:clamp(22px,2.2vw,44px);border-radius:50%;background:var(--hl);color:#0b1d45;border:2px solid #fff;font-family:inherit;font-weight:700;font-size:clamp(12px,1.3vw,24px);cursor:pointer;padding:0;box-shadow:0 0 8px rgba(250,204,21,.7)}
 .mk.cur{box-shadow:0 0 0 3px #4fd1ff,0 0 14px rgba(250,204,21,.9)}
 </style>
 <div class="viewer">
@@ -108,6 +116,7 @@ details p{margin:6px 0 2px}
   <button id="playBtn" type="button">إيقاف مؤقت</button>
   <button id="next" class="alt" type="button">التالي</button>
   <button id="autoBtn" class="alt" type="button">الدورة كاملة (تلقائي)</button>
+  <button id="fsBtn" type="button">ملء الشاشة</button>
   <label>السرعة
     <input id="speed" type="range" min="0.5" max="2" step="0.25" value="1" aria-label="سرعة الحركة">
     <span id="speedVal">١×</span>
@@ -698,6 +707,29 @@ $('autoBtn').addEventListener('click', () => {
   if (auto && !playing){ playing = true; $('playBtn').textContent = 'إيقاف مؤقت'; }
 });
 $('speed').addEventListener('input', e => { speed = parseFloat(e.target.value); $('speedVal').textContent = AR(speed) + '×'; });
+
+/* ملء الشاشة للعرض */
+const mainEl = document.querySelector('main');
+function setFs(onFs){
+  mainEl.classList.toggle('fs', onFs);
+  $('fsBtn').textContent = onFs ? 'خروج من ملء الشاشة' : 'ملء الشاشة';
+  requestAnimationFrame(resize);
+}
+$('fsBtn').addEventListener('click', () => {
+  const going = !mainEl.classList.contains('fs');
+  setFs(going);
+  try {
+    if (going && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+    else if (!going && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  } catch (e) {}
+});
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && mainEl.classList.contains('fs')) setFs(false); else resize(); });
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowLeft') setStep(idx + 1);
+  else if (e.key === 'ArrowRight') setStep(idx - 1);
+  else if (e.key === 'Escape' && mainEl.classList.contains('fs')) setFs(false);
+});
 
 bodyRoutes = BODY_ROUTES();
 resize();
