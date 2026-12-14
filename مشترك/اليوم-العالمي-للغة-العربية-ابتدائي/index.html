@@ -174,7 +174,8 @@ footer p{margin:0 0 6px}
 <p class="intro">اكتبي اسمك وعبارتك عن لغتنا، أو اختاري عبارة جاهزة.</p>
 <div class="card form" id="wallForm-wrap">
 <form class="form" id="wallForm">
-<div class="field"><label for="name">اسمك (مطلوب)</label><input id="name" type="text" maxlength="40" placeholder="اكتبي اسمك"></div>
+<div class="field"><label for="role">أنتِ</label><select id="role"><option value="visitor">زائر</option><option value="guardian">ولي أمر</option><option value="student">طالبة</option><option value="teacher">معلمة</option></select></div>
+<div class="field"><label for="name" id="nameLabel">الاسم</label><input id="name" type="text" maxlength="40" placeholder="اكتبي اسمك"></div>
 <div class="field"><label for="ready">عبارة جاهزة</label><select id="ready"><option value="">اختاري عبارة جاهزة، أو اكتبي عبارتك</option><option>لغتي العربية جميلة، وأنا أفتخر بها.</option><option>الضاد لغة الأجداد، ونحن نحافظ عليها.</option><option>أحب العربية لأنها لغة القرآن الكريم.</option><option>العربية تجمعنا، ونتعلمها بفرح.</option><option>نتكلم العربية بفخر، ونكتبها بجمال.</option><option>اللغة العربية هويتنا، فلنحافظ عليها.</option></select></div>
 <div class="field"><label for="phrase">عبارتك عن لغتنا</label><textarea id="phrase" maxlength="120"></textarea><div class="meta" id="remaining"></div></div>
 <div class="illum" aria-live="polite" id="preview"></div>
@@ -407,15 +408,27 @@ prev.innerHTML = t.trim() ? "<p></p>" : '<p class="ghost">هنا تظهر عبا
 if (t.trim()) prev.querySelector("p").textContent = t;
 $("#remaining").textContent = AD(120 - t.length) + " حرفاً متبقياً";
 }
+var ROLES = { visitor: "زائر", guardian: "ولي أمر", student: "طالبة", teacher: "معلمة" };
+function wallLabel(p) {
+var role = ROLES[p.role] || "";
+if (p.name && role) return p.name + "، " + role;
+return p.name || role || "بدون اسم";
+}
+function updateRole() {
+var needsName = $("#role").value !== "visitor";
+$("#nameLabel").textContent = needsName ? "الاسم (مطلوب)" : "الاسم (اختياري)";
+}
+$("#role").addEventListener("change", updateRole);
+updateRole();
 $("#phrase").addEventListener("input", function () { $("#ready").value = ""; updatePreview(); });
 $("#ready").addEventListener("change", function () { if (this.value) { $("#phrase").value = this.value; updatePreview(); } });
 $("#wallForm").addEventListener("submit", function (e) {
 e.preventDefault();
-var text = $("#phrase").value.trim(), name = $("#name").value.trim();
-if (!name) { $("#wallMsg").textContent = "اكتبي اسمك قبل الإضافة"; return; }
+var text = $("#phrase").value.trim(), name = $("#name").value.trim(), role = $("#role").value;
+if (role !== "visitor" && !name) { $("#wallMsg").textContent = "اكتبي اسمك قبل الإضافة"; return; }
 if (!text) { $("#wallMsg").textContent = "اختاري عبارة جاهزة أو اكتبي عبارتك"; return; }
 var list = loadWall();
-list.unshift({ id: Date.now(), text: text, name: name, likes: 0 });
+list.unshift({ id: Date.now(), text: text, name: name, role: role, likes: 0 });
 saveWall(list.slice(0, 60));
 $("#phrase").value = ""; $("#ready").value = ""; updatePreview();
 $("#wallMsg").textContent = "أُضيفت عبارتك إلى الجدار";
