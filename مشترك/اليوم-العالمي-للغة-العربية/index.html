@@ -130,7 +130,7 @@ footer{padding-top:24px;color:#8f9887;font-size:15px;text-align:center;border-to
 <p class="slogan">اللغة العربية والتنوع الثقافي: الاحتفاء بالحوار والتفاهم المتبادل<small>عنوان فعالية اليونسكو لليوم العالمي لعام ٢٠٢٦</small></p>
 <p class="count" id="countText"></p>
 <div class="listen-row">
-<button class="listen" data-open="video">شاهدي كلمة الملك سلمان عن اللغة</button>
+<button class="listen" data-open="anthem">استمعي للنشيد</button>
 </div>
 <a class="cta" href="#menu">اختاري نشاطاً</a>
 </div>
@@ -158,6 +158,12 @@ footer{padding-top:24px;color:#8f9887;font-size:15px;text-align:center;border-to
 <h2>كلمة الملك سلمان عن اللغة العربية</h2>
 <p class="intro">اضغطي زر التشغيل لمشاهدة الكلمة.</p>
 <video class="video" controls playsinline preload="metadata" src="video/kalima.mp4">المتصفح لا يدعم تشغيل الفيديو.</video>
+</section>
+
+<section class="view narrow" id="v-anthem" hidden>
+<h2>نشيد اليوم العالمي للغة العربية</h2>
+<p class="intro">اضغطي زر التشغيل لمشاهدة النشيد.</p>
+<video class="video" controls playsinline preload="metadata" src="video/anthem.mp4">المتصفح لا يدعم تشغيل الفيديو.</video>
 </section>
 
 <section class="view narrow" id="v-hang" hidden>
@@ -257,7 +263,7 @@ document.querySelectorAll("[data-view]").forEach(function (el) { if (el.tagName 
 if (view === "home") document.querySelectorAll("section.view").forEach(function (el) { el.hidden = true; });
 $("#backBtn").hidden = view === "home";
 var v = $("#v-" + view);
-if (view === "video" && v) {
+if ((view === "video" || view === "anthem") && v) {
 var vid = v.querySelector("video");
 if (vid) { try { vid.currentTime = 0; var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (err) {} }
 }
