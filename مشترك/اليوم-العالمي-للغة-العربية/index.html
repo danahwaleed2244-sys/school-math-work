@@ -112,7 +112,9 @@ form.write{display:flex;flex-direction:column;gap:14px}
 .kblock{max-width:380px;margin:0 auto 40px}
 .kblock .video{max-height:70vh}
 .block-title{font-family:"Reem Kufi",sans-serif;font-weight:700;font-size:24px;color:#e0a84a;margin:0 0 14px;text-align:center;line-height:1.4}
-.anthem-block{margin:0 0 36px}
+.anthem-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#2a3129;border:1px solid #3d473d;border-radius:18px;padding:20px 24px;margin:0 0 36px}
+.anthem-text{margin:0;color:#b9b7a8;font-size:16px;max-width:34em}
+.anthem-ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 footer{padding-top:24px;color:#8f9887;font-size:15px;text-align:center;border-top:1px solid #3d473d}
 @media (max-width:880px){.hero,.wall-grid{grid-template-columns:1fr}.menu-grid{grid-template-columns:1fr 1fr}.quill-wrap{order:-1}.quill-img{max-width:300px}.keys{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media (max-width:560px){.menu-grid,.pairs,.opts{grid-template-columns:1fr}}
@@ -149,9 +151,9 @@ footer{padding-top:24px;color:#8f9887;font-size:15px;text-align:center;border-to
 <section id="menu" class="menu" data-view="home">
 <h2>من أين تبدئين؟</h2>
 <p class="menu-intro">استمعي إلى النشيد أولاً، ثم اختاري النشاط الذي تريدينه.</p>
-<div class="kblock anthem-block">
-<h3 class="block-title">نشيد اليوم العالمي للغة العربية</h3>
-<video class="video" controls playsinline preload="metadata" src="video/anthem.mp4">المتصفح لا يدعم تشغيل الفيديو.</video>
+<div class="anthem-bar">
+<p class="anthem-text">نشيد اليوم العالمي للغة العربية. يبدأ تلقائياً عند فتح أول لعبة، ويمكن إيقافه أو تشغيله من هنا.</p>
+<div class="anthem-ctl"><button class="listen" id="anthemBtn">تشغيل النشيد</button><span class="listen-msg" id="anthemMsg" role="status"></span></div>
 </div>
 <div class="menu-grid">
 <button class="menu-btn" data-open="hang"><span class="menu-title">خمّن الكلمة</span><span class="menu-desc">اكتشفي الكلمة حرفاً حرفاً من التلميح</span></button>
@@ -260,12 +262,39 @@ document.querySelectorAll("[data-view]").forEach(function (el) { if (el.tagName 
 if (view === "home") document.querySelectorAll("section.view").forEach(function (el) { el.hidden = true; });
 $("#backBtn").hidden = view === "home";
 var v = $("#v-" + view);
+if ((view === "hang" || view === "match" || view === "quiz") && !anthemStarted) playAnthem();
 window.scrollTo(0, 0);
 }
 document.querySelectorAll("[data-open]").forEach(function (b) {
 b.addEventListener("click", function () { show(b.getAttribute("data-open")); });
 });
 $("#backBtn").addEventListener("click", function () { show("home"); });
+
+/* anthem: plays in the background once a game opens */
+var anthem = null, anthemStarted = false;
+function setAnthemBtn() { $("#anthemBtn").textContent = anthem && !anthem.paused ? "إيقاف النشيد" : "تشغيل النشيد"; }
+function getAnthem() {
+if (!anthem) {
+anthem = new Audio("audio/anthem.mp3");
+anthem.onplay = setAnthemBtn;
+anthem.onpause = setAnthemBtn;
+anthem.onended = setAnthemBtn;
+anthem.onerror = function () { $("#anthemMsg").textContent = "الملف الصوتي غير متوفر بعد"; };
+}
+return anthem;
+}
+function playAnthem() {
+var a = getAnthem();
+anthemStarted = true;
+$("#anthemMsg").textContent = "";
+var p = a.play();
+setAnthemBtn();
+if (p && p.catch) p.catch(function () { $("#anthemMsg").textContent = "اضغطي زر التشغيل لبدء النشيد"; setAnthemBtn(); });
+}
+$("#anthemBtn").addEventListener("click", function () {
+var a = getAnthem();
+if (a.paused) playAnthem(); else { a.pause(); }
+});
 
 /* hangman */
 var WORDS = [
