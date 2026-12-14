@@ -130,8 +130,7 @@ footer{padding-top:24px;color:#8f9887;font-size:15px;text-align:center;border-to
 <p class="slogan">اللغة العربية والتنوع الثقافي: الاحتفاء بالحوار والتفاهم المتبادل<small>عنوان فعالية اليونسكو لليوم العالمي لعام ٢٠٢٦</small></p>
 <p class="count" id="countText"></p>
 <div class="listen-row">
-<button class="listen" id="audioBtn">استمعي إلى النشيد</button>
-<span class="listen-msg" id="audioMsg" role="status"></span>
+<button class="listen" data-open="video">شاهدي كلمة الملك سلمان عن اللغة</button>
 </div>
 <a class="cta" href="#menu">اختاري نشاطاً</a>
 </div>
@@ -258,32 +257,16 @@ document.querySelectorAll("[data-view]").forEach(function (el) { if (el.tagName 
 if (view === "home") document.querySelectorAll("section.view").forEach(function (el) { el.hidden = true; });
 $("#backBtn").hidden = view === "home";
 var v = $("#v-" + view);
-if (view === "video" && v) { var vid = v.querySelector("video"); if (vid) vid.load(); }
+if (view === "video" && v) {
+var vid = v.querySelector("video");
+if (vid) { try { vid.currentTime = 0; var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (err) {} }
+}
 window.scrollTo(0, 0);
 }
 document.querySelectorAll("[data-open]").forEach(function (b) {
 b.addEventListener("click", function () { show(b.getAttribute("data-open")); });
 });
 $("#backBtn").addEventListener("click", function () { show("home"); });
-
-/* audio */
-var audio = null, audioPlaying = false;
-$("#audioBtn").addEventListener("click", function () {
-try {
-if (!audio) {
-audio = new Audio("audio/anthem.mp3");
-audio.onended = function () { audioPlaying = false; $("#audioBtn").textContent = "استمعي إلى النشيد"; };
-audio.onerror = function () { audioPlaying = false; $("#audioMsg").textContent = "الملف الصوتي غير متوفر بعد"; $("#audioBtn").textContent = "استمعي إلى النشيد"; };
-}
-if (audio.paused) {
-var p = audio.play();
-audioPlaying = true; $("#audioBtn").textContent = "إيقاف النشيد"; $("#audioMsg").textContent = "";
-if (p && p.catch) p.catch(function () { audioPlaying = false; $("#audioBtn").textContent = "استمعي إلى النشيد"; $("#audioMsg").textContent = "تعذّر تشغيل الصوت، جرّبي مرة أخرى"; });
-} else {
-audio.pause(); audioPlaying = false; $("#audioBtn").textContent = "استمعي إلى النشيد";
-}
-} catch (e) { $("#audioMsg").textContent = "تعذّر تشغيل الصوت في هذا المتصفح"; }
-});
 
 /* hangman */
 var WORDS = [
