@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>موقع اليوم العالمي للغة العربية</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Lateef:wght@400;700&family=Noto+Kufi+Arabic:wght@400;700&family=Reem+Kufi:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#1f2420;color:#f4efe6;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.85;font-size:17px}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #e0a84a;outline-offset:3px}
+[hidden]{display:none!important}
+.zone{background:linear-gradient(rgba(31,36,32,.9),rgba(31,36,32,.9)),url(img/pattern.jpg) center/620px auto repeat}
+.page{max-width:1140px;margin:0 auto;padding:24px 24px 80px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:8px 0 20px}
+.brand-wrap{display:flex;flex-direction:column;line-height:1.3}
+.brand{font-family:"Reem Kufi",sans-serif;font-weight:700;font-size:26px;color:#e0a84a}
+.pride{font-family:Amiri,serif;font-size:18px;font-weight:700;color:#4fb6b0}
+.back{background:transparent;border:2px solid #4b5749;border-radius:999px;padding:10px 20px;cursor:pointer;font-size:16px;font-weight:600;color:#f4efe6}
+.back:hover{border-color:#e0a84a;color:#e0a84a}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;padding:40px 0 56px}
+h1{font-family:"Reem Kufi",sans-serif;font-weight:700;font-size:clamp(42px,6vw,80px);line-height:1.35;margin:0 0 20px;text-wrap:balance}
+.lede{font-size:19px;max-width:32em;color:#b9b7a8;margin:0 0 22px}
+.slogan{background:#f4efe6;color:#1f2420;display:inline-block;padding:14px 22px;border-radius:12px;border-inline-start:5px solid #e0a84a;margin:0 0 24px;font-family:Amiri,serif;font-size:24px;line-height:1.6}
+.slogan small{display:block;font-family:"IBM Plex Sans Arabic",sans-serif;font-size:14px;color:#5d6558;margin-top:4px}
+.count{font-size:20px;font-weight:600;color:#4fb6b0;margin:0 0 24px}
+.listen-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 24px}
+.listen{background:transparent;border:2px solid #e0a84a;color:#e0a84a;border-radius:999px;padding:12px 22px;font-weight:700;cursor:pointer;font-size:17px}
+.listen:hover{background:#e0a84a;color:#1f2420}
+.listen-msg{color:#b9b7a8;font-size:15px}
+.quill-wrap{display:flex;justify-content:center}
+.quill-img{width:100%;max-width:440px;height:auto;display:block;animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.cta{display:inline-block;background:#e0a84a;color:#1f2420;border:0;padding:14px 28px;border-radius:999px;font-size:18px;font-weight:700;cursor:pointer;text-decoration:none}
+.cta:hover{background:#4fb6b0}
+.menu{padding:8px 0 72px}
+.menu h2,.view h2{font-family:"Reem Kufi",sans-serif;font-weight:700;font-size:clamp(34px,4.4vw,50px);margin:0 0 12px;line-height:1.35}
+.menu-intro,.intro{max-width:36em;color:#b9b7a8;margin:0 0 28px;font-size:18px}
+.menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.menu-btn{text-align:start;background:#2a3129;border:1px solid #3d473d;border-radius:18px;padding:26px;cursor:pointer;display:flex;flex-direction:column;gap:8px}
+.menu-btn:hover{border-color:#e0a84a;transform:translateY(-2px)}
+.menu-title{font-family:"Reem Kufi",sans-serif;font-weight:700;font-size:24px;color:#e0a84a;line-height:1.4}
+.menu-desc{color:#b9b7a8;font-size:16px}
+.view{padding:12px 0 80px}
+.narrow{max-width:760px}
+.card{background:#2a3129;border:1px solid #3d473d;border-radius:18px;padding:32px}
+.wall-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+form.write{display:flex;flex-direction:column;gap:14px}
+.pen-row{display:flex;align-items:center;gap:14px}
+.pen{width:110px;height:auto;flex:0 0 auto}
+.pen-row p{margin:0;color:#b9b7a8;font-size:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:15px;color:#b9b7a8}
+.field input,.field textarea{background:#1f2420;border:2px solid #3d473d;padding:11px 14px;border-radius:12px;color:#f4efe6}
+.field input:focus,.field textarea:focus{border-color:#4fb6b0;outline:none}
+.field textarea{min-height:110px;resize:vertical}
+.meta{font-size:14px;color:#8f9887}
+.msg{margin:0;min-height:1.6em;color:#e0a84a;font-weight:600}
+.illum{background:#f4efe6;color:#1f2420;border:3px double #e0a84a;border-radius:6px;padding:26px 28px;min-height:140px}
+.illum p{margin:0;font-family:Amiri,serif;font-size:26px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.illum p::first-letter{float:right;font-size:3.4em;line-height:.8;color:#b9742a;margin-inline-start:10px;margin-top:6px;font-family:"Aref Ruqaa",serif}
+.illum .ghost{color:#5d6558;font-family:"IBM Plex Sans Arabic",sans-serif;font-size:16px}
+.wall{display:flex;flex-direction:column;gap:18px}
+.slip{background:#f4efe6;color:#1f2420;border:3px double #e0a84a;border-radius:6px;padding:20px 24px}
+.slip p{margin:0 0 10px;font-family:Amiri,serif;font-size:23px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.slip p::first-letter{float:right;font-size:3.2em;line-height:.8;color:#b9742a;margin-inline-start:10px;margin-top:6px;font-family:"Aref Ruqaa",serif}
+.slip-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:#5d6558}
+.like{background:#e0a84a;border:0;border-radius:999px;padding:6px 14px;color:#1f2420;font-weight:700;cursor:pointer}
+.like:hover{background:#4fb6b0}
+.empty{border:2px dashed #4b5749;padding:36px 24px;color:#b9b7a8;text-align:center;border-radius:16px}
+.game-title{font-family:"Reem Kufi",sans-serif;font-weight:700;font-size:26px;color:#4fb6b0;margin:0 0 6px}
+.qtext{font-family:Amiri,serif;font-size:clamp(26px,3vw,34px);font-weight:700;margin:0 0 22px;line-height:1.6}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{background:#1f2420;border:2px solid #3d473d;padding:14px 16px;border-radius:12px;cursor:pointer;font-size:18px;color:#f4efe6}
+.opt:hover:not(:disabled){border-color:#e0a84a}
+.opt.right{background:#4fb6b0;border-color:#4fb6b0;color:#1f2420;font-weight:700}
+.opt.wrong{background:#d9825a;border-color:#d9825a;color:#1f2420;font-weight:700}
+.opt:disabled{cursor:default}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.feedback{margin:0;min-height:1.6em;color:#e0a84a;font-weight:600}
+.qhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#b9b7a8;font-size:15px;margin-bottom:14px}
+.clue{font-family:Amiri,serif;font-size:24px;font-weight:700;color:#e0a84a;text-align:center;margin:4px 0 0}
+.slots{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0 22px;direction:rtl}
+.slot{width:60px;height:72px;border-bottom:4px solid #e0a84a;display:flex;align-items:center;justify-content:center;font-family:Amiri,serif;font-size:44px;color:#f4efe6}
+.keys{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;direction:rtl}
+.key{background:#1f2420;border:2px solid #3d473d;border-radius:10px;padding:8px 0;font-family:Amiri,serif;font-size:24px;cursor:pointer;color:#f4efe6}
+.key:hover:not(:disabled){border-color:#4fb6b0}
+.key:disabled{opacity:.4;cursor:default}
+.key.hit{background:#4fb6b0;border-color:#4fb6b0;color:#1f2420}
+.key.miss{background:#d9825a;border-color:#d9825a;color:#1f2420}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pcol{display:flex;flex-direction:column;gap:10px}
+.pbtn{background:#1f2420;border:2px solid #3d473d;border-radius:12px;padding:12px 14px;cursor:pointer;font-size:19px;font-family:Amiri,serif;color:#f4efe6;text-align:center}
+.pbtn:hover:not(:disabled){border-color:#4fb6b0}
+.pbtn.sel{background:#e0a84a;border-color:#e0a84a;color:#1f2420;font-weight:700}
+.pbtn.done{background:#4fb6b0;border-color:#4fb6b0;color:#1f2420}
+.pbtn:disabled{cursor:default}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.tab{background:transparent;border:2px solid #4b5749;color:#f4efe6;padding:10px 18px;border-radius:999px;cursor:pointer;font-size:16px}
+.tab:hover{border-color:#4fb6b0}
+.tab.on{background:#e0a84a;border-color:#e0a84a;color:#1f2420;font-weight:700}
+.specimen{text-align:center;padding:48px 24px;border-radius:18px;background:#f4efe6;color:#1f2420}
+.sample{font-size:clamp(96px,14vw,150px);line-height:1.4;color:#1f2420}
+.word{font-family:Amiri,serif;font-size:clamp(96px,14vw,150px);line-height:1.4;color:#1f2420}
+.hl{color:#b9742a}
+.note{margin:16px 0 0;color:#5d6558;font-size:17px}
+.band{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;direction:rtl;padding:28px 16px;border-radius:18px;background:#2a3129;border:1px solid #3d473d;margin-bottom:28px}
+.band span{font-family:Amiri,serif;font-size:34px;color:#b9b7a8}
+.band span.big{font-size:72px;color:#e0a84a;line-height:1}
+.video{width:100%;border-radius:14px;background:#000}
+footer{padding-top:24px;color:#8f9887;font-size:15px;text-align:center;border-top:1px solid #3d473d}
+@media (max-width:880px){.hero,.wall-grid{grid-template-columns:1fr}.menu-grid{grid-template-columns:1fr 1fr}.quill-wrap{order:-1}.quill-img{max-width:300px}.keys{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (max-width:560px){.menu-grid,.pairs,.opts{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="zone">
+<div class="page" style="padding-bottom:0">
+<header class="top">
+<span class="brand-wrap"><span class="brand">لغة الضاد</span><span class="pride">نفتخر بها</span></span>
+<button class="back" id="backBtn" hidden>رجوع للرئيسية</button>
+</header>
+
+<section class="hero" data-view="home">
+<div>
+<h1>اليوم العالمي للغة العربية</h1>
+<p class="lede">يصادف الثامن عشر من ديسمبر ذكرى دخول العربية لغات العمل الرسمية في الأمم المتحدة عام ١٩٧٣.</p>
+<p class="slogan">اللغة العربية والتنوع الثقافي: الاحتفاء بالحوار والتفاهم المتبادل<small>عنوان فعالية اليونسكو لليوم العالمي لعام ٢٠٢٦</small></p>
+<p class="count" id="countText"></p>
+<div class="listen-row">
+<button class="listen" id="audioBtn">استمعي إلى النشيد</button>
+<span class="listen-msg" id="audioMsg" role="status"></span>
+</div>
+<a class="cta" href="#menu">اختاري نشاطاً</a>
+</div>
+<div class="quill-wrap"><img class="quill-img" src="img/quill.png" alt="" aria-hidden="true"></div>
+</section>
+</div>
+</div>
+
+<main class="page">
+<section id="menu" class="menu" data-view="home">
+<h2>من أين تبدئين؟</h2>
+<p class="menu-intro">اختاري النشاط الذي تريدينه.</p>
+<div class="menu-grid">
+<button class="menu-btn" data-open="video"><span class="menu-title">كلمة الملك سلمان عن اللغة</span><span class="menu-desc">شاهدي الكلمة قبل بدء الأنشطة</span></button>
+<button class="menu-btn" data-open="hang"><span class="menu-title">خمّن الكلمة</span><span class="menu-desc">اكتشفي الكلمة حرفاً حرفاً من التلميح</span></button>
+<button class="menu-btn" data-open="match"><span class="menu-title">طابِق المرادف</span><span class="menu-desc">اربطي كل كلمة بمرادفها الدقيق</span></button>
+<button class="menu-btn" data-open="quiz"><span class="menu-title">مسابقة الكلمة</span><span class="menu-desc">ثمانية أسئلة في المرادفات والأضداد</span></button>
+<button class="menu-btn" data-open="wall"><span class="menu-title">جدار الضاد</span><span class="menu-desc">اكتبي عبارتك وأعجبي بعبارات غيرك</span></button>
+<button class="menu-btn" data-open="scripts"><span class="menu-title">أقلام الخط</span><span class="menu-desc">شاهدي الضاد بأربعة خطوط عربية</span></button>
+<button class="menu-btn" data-open="letters"><span class="menu-title">حروف الضاد</span><span class="menu-desc">أشكال الحرف في أول الكلمة ووسطها وآخرها</span></button>
+</div>
+</section>
+
+<section class="view narrow" id="v-video" hidden>
+<h2>كلمة الملك سلمان عن اللغة العربية</h2>
+<p class="intro">اضغطي زر التشغيل لمشاهدة الكلمة.</p>
+<video class="video" controls playsinline preload="metadata" src="video/kalima.mp4">المتصفح لا يدعم تشغيل الفيديو.</video>
+</section>
+
+<section class="view narrow" id="v-hang" hidden>
+<h2>خمّن الكلمة</h2>
+<p class="intro">اقرئي التلميح، ثم اختاري الحروف واحداً واحداً. لكل خطأ يُحسب عليك، ولديك ست محاولات.</p>
+<div class="card">
+<div class="qhead"><span id="hangProgress"></span><span id="hangMistakes"></span></div>
+<p class="clue" id="hangClue"></p>
+<div class="slots" id="hangSlots"></div>
+<div class="keys" id="hangKeys"></div>
+<div class="row"><p class="feedback" id="hangMsg" role="status"></p><button class="cta" id="hangNext">الكلمة التالية</button></div>
+</div>
+</section>
+
+<section class="view narrow" id="v-match" hidden>
+<h2>طابِق المرادف</h2>
+<p class="intro">اختاري الكلمة من اليمين، ثم مرادفها من اليسار.</p>
+<div class="card">
+<div class="pairs">
+<div class="pcol" id="matchLeft"></div>
+<div class="pcol" id="matchRight"></div>
+</div>
+<div class="row"><p class="feedback" id="matchMsg" role="status"></p><button class="cta" id="matchReset">أعيدي اللعبة</button></div>
+</div>
+</section>
+
+<section class="view narrow" id="v-quiz" hidden>
+<h2>مسابقة الكلمة</h2>
+<p class="intro">ثمانية أسئلة في المرادفات والأضداد من المفردات القوية، واختاري الأدق في كل سؤال.</p>
+<div class="card" id="quizCard"></div>
+</section>
+
+<section class="view" id="v-wall" hidden>
+<h2>جدار الضاد</h2>
+<p class="intro">اكتبي اسمك وعبارتك عن لغتنا، وأعجبي بعبارات الآخرات.</p>
+<div class="wall-grid">
+<form class="card write" id="wallForm">
+<div class="pen-row"><img class="pen" src="img/quill.png" alt="" aria-hidden="true"><p>اكتبي بالريشة، وسترَين عبارتك تُزخرف أمامك.</p></div>
+<div class="field"><label for="name">اسمك (اختياري)</label><input id="name" type="text" maxlength="40"></div>
+<div class="field"><label for="phrase">عبارتك عن العربية</label><textarea id="phrase" maxlength="140"></textarea><div class="meta" id="remaining"></div></div>
+<div class="illum" aria-live="polite" id="preview"></div>
+<button class="cta" type="submit">أضيفي إلى الجدار</button>
+<p class="msg" id="wallMsg" role="status"></p>
+</form>
+<div class="wall" id="wallList" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="view narrow" id="v-scripts" hidden>
+<h2>أقلام الخط العربي</h2>
+<p class="intro">اختاري خطاً لترَي كلمة «الضاد» مكتوبة به.</p>
+<div class="tabs" id="scriptTabs"></div>
+<div class="specimen"><div class="sample" id="scriptSample">الضاد</div><p class="note" id="scriptNote"></p></div>
+</section>
+
+<section class="view narrow" id="v-letters" hidden>
+<h2>حروف الأبجدية، والضاد بينها</h2>
+<p class="intro">الأبجدية العربية ثمانية وعشرون حرفاً، والضاد واحد منها. اختاري موقعاً له في الكلمة لترَي أشكاله.</p>
+<div class="band"><span>ا</span><span>ب</span><span>ت</span><span>ث</span><span>ج</span><span>ح</span><span>خ</span><span>د</span><span>ذ</span><span>ر</span><span>ز</span><span>س</span><span>ش</span><span>ص</span><span class="big">ض</span><span>ط</span><span>ظ</span><span>ع</span><span>غ</span><span>ف</span><span>ق</span><span>ك</span><span>ل</span><span>م</span><span>ن</span><span>هـ</span><span>و</span><span>ي</span></div>
+<div class="tabs" id="formTabs"></div>
+<div class="specimen"><div class="word" id="formWord"></div><p class="note" id="formNote"></p></div>
+</section>
+
+<footer>يُحتفى بهذا اليوم كل عام في الثامن عشر من ديسمبر.</footer>
+</main>
+
+<script>
+(function () {
+"use strict";
+var $ = function (s) { return document.querySelector(s); };
+var AD = function (s) { return String(s).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); };
+var esc = function (t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
+
+/* countdown */
+(function () {
+var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+var target = new Date(now.getFullYear(), 11, 18);
+if (target < today) target = new Date(now.getFullYear() + 1, 11, 18);
+var diff = Math.round((target - today) / 86400000), txt;
+if (diff === 0) txt = "اليوم هو اليوم العالمي للغة العربية";
+else {
+var w = diff === 1 ? "يوم واحد" : diff === 2 ? "يومان" : diff <= 10 ? AD(diff) + " أيام" : AD(diff) + " يوماً";
+txt = "باقي " + w + " على اليوم العالمي";
+}
+$("#countText").textContent = txt;
+})();
+
+/* navigation */
+function show(view) {
+document.querySelectorAll("[data-view]").forEach(function (el) { el.hidden = el.getAttribute("data-view") !== view; });
+document.querySelectorAll("section.view").forEach(function (el) { el.hidden = true; });
+if (view !== "home") {
+var target = $("#v-" + view);
+if (target) target.hidden = false;
+}
+document.querySelectorAll("[data-view]").forEach(function (el) { if (el.tagName === "SECTION" && view === "home") el.hidden = false; });
+if (view === "home") document.querySelectorAll("section.view").forEach(function (el) { el.hidden = true; });
+$("#backBtn").hidden = view === "home";
+var v = $("#v-" + view);
+if (view === "video" && v) { var vid = v.querySelector("video"); if (vid) vid.load(); }
+window.scrollTo(0, 0);
+}
+document.querySelectorAll("[data-open]").forEach(function (b) {
+b.addEventListener("click", function () { show(b.getAttribute("data-open")); });
+});
+$("#backBtn").addEventListener("click", function () { show("home"); });
+
+/* audio */
+var audio = null, audioPlaying = false;
+$("#audioBtn").addEventListener("click", function () {
+try {
+if (!audio) {
+audio = new Audio("audio/anthem.mp3");
+audio.onended = function () { audioPlaying = false; $("#audioBtn").textContent = "استمعي إلى النشيد"; };
+audio.onerror = function () { audioPlaying = false; $("#audioMsg").textContent = "الملف الصوتي غير متوفر بعد"; $("#audioBtn").textContent = "استمعي إلى النشيد"; };
+}
+if (audio.paused) {
+var p = audio.play();
+audioPlaying = true; $("#audioBtn").textContent = "إيقاف النشيد"; $("#audioMsg").textContent = "";
+if (p && p.catch) p.catch(function () { audioPlaying = false; $("#audioBtn").textContent = "استمعي إلى النشيد"; $("#audioMsg").textContent = "تعذّر تشغيل الصوت، جرّبي مرة أخرى"; });
+} else {
+audio.pause(); audioPlaying = false; $("#audioBtn").textContent = "استمعي إلى النشيد";
+}
+} catch (e) { $("#audioMsg").textContent = "تعذّر تشغيل الصوت في هذا المتصفح"; }
+});
+
+/* hangman */
+var WORDS = [
+{ w: "بلاغة", clue: "بلوغ الكلام الغاية في الجودة والتأثير" },
+{ w: "فصاحة", clue: "سلامة الكلام من العيوب ووضوحه" },
+{ w: "إعراب", clue: "بيان وظيفة الكلمة في الجملة بالحركات" },
+{ w: "تدبر", clue: "التأمل في المعنى وإعمال العقل فيه" },
+{ w: "تراث", clue: "ما وصلنا من الآداب والعلوم عبر الأجيال" }
+];
+var ALPH = ["ا","أ","إ","ب","ت","ث","ج","ح","خ","د","ذ","ر","ز","س","ش","ص","ض","ط","ظ","ع","غ","ف","ق","ك","ل","م","ن","ه","ة","و","ي"];
+var hang = { wi: 0, used: [], wrong: 0 };
+function renderHang() {
+var entry = WORDS[hang.wi % WORDS.length], letters = Array.from(entry.w);
+var won = letters.every(function (c) { return hang.used.indexOf(c) >= 0; });
+var lost = hang.wrong >= 6, over = won || lost;
+$("#hangProgress").textContent = "الكلمة " + AD(hang.wi + 1);
+$("#hangMistakes").textContent = "الأخطاء: " + AD(hang.wrong) + " من ٦";
+$("#hangClue").textContent = "التلميح: " + entry.clue;
+$("#hangSlots").innerHTML = letters.map(function (c) {
+var show = hang.used.indexOf(c) >= 0 || lost;
+return '<span class="slot">' + (show ? esc(c) : "") + "</span>";
+}).join("");
+$("#hangKeys").innerHTML = ALPH.map(function (ch) {
+var hit = hang.used.indexOf(ch) >= 0 && letters.indexOf(ch) >= 0;
+var miss = hang.used.indexOf(ch) >= 0 && letters.indexOf(ch) < 0;
+var cls = "key" + (hit ? " hit" : miss ? " miss" : "");
+return '<button class="' + cls + '" data-ch="' + ch + '"' + (hang.used.indexOf(ch) >= 0 || over ? " disabled" : "") + ">" + ch + "</button>";
+}).join("");
+$("#hangMsg").textContent = won ? "أحسنتِ، الكلمة: " + entry.w : lost ? "انتهت المحاولات، الكلمة: " + entry.w : "";
+}
+$("#hangKeys").addEventListener("click", function (e) {
+var ch = e.target.getAttribute && e.target.getAttribute("data-ch");
+if (!ch || hang.used.indexOf(ch) >= 0 || hang.wrong >= 6) return;
+var word = Array.from(WORDS[hang.wi % WORDS.length].w);
+hang.used.push(ch);
+if (word.indexOf(ch) < 0) hang.wrong++;
+renderHang();
+});
+$("#hangNext").addEventListener("click", function () { hang.wi++; hang.used = []; hang.wrong = 0; renderHang(); });
+
+/* matching */
+var PAIRS = [
+{ w: "يفخر", m: "يعتز" },
+{ w: "جليّ", m: "واضح" },
+{ w: "شغف", m: "ولع" },
+{ w: "يُثري", m: "يُغني" }
+];
+var ORD = [2, 0, 3, 1];
+var match = { sel: null, done: [] };
+function renderMatch() {
+$("#matchLeft").innerHTML = PAIRS.map(function (p, i) {
+var cls = "pbtn" + (match.done.indexOf(i) >= 0 ? " done" : match.sel === i ? " sel" : "");
+return '<button class="' + cls + '" data-l="' + i + '"' + (match.done.indexOf(i) >= 0 ? " disabled" : "") + ">" + esc(p.w) + "</button>";
+}).join("");
+$("#matchRight").innerHTML = ORD.map(function (pi, j) {
+var cls = "pbtn" + (match.done.indexOf(pi) >= 0 ? " done" : "");
+return '<button class="' + cls + '" data-r="' + j + '"' + (match.done.indexOf(pi) >= 0 ? " disabled" : "") + ">" + esc(PAIRS[pi].m) + "</button>";
+}).join("");
+}
+$("#matchLeft").addEventListener("click", function (e) {
+var i = e.target.getAttribute && e.target.getAttribute("data-l");
+if (i === null || i === undefined || !e.target.getAttribute("data-l")) return;
+match.sel = Number(i); $("#matchMsg").textContent = ""; renderMatch();
+});
+$("#matchRight").addEventListener("click", function (e) {
+var j = e.target.getAttribute && e.target.getAttribute("data-r");
+if (j === null || j === undefined || !e.target.getAttribute("data-r")) return;
+if (match.sel === null) { $("#matchMsg").textContent = "اختاري الكلمة أولاً"; return; }
+var pIdx = ORD[Number(j)];
+if (match.sel === pIdx) {
+match.done.push(pIdx); match.sel = null;
+$("#matchMsg").textContent = match.done.length === PAIRS.length ? "ممتاز، طابقتِ كل الكلمات" : "صحيح";
+} else {
+match.sel = null; $("#matchMsg").textContent = "ليس مرادفاً دقيقاً لها، جرّبي مرة أخرى";
+}
+renderMatch();
+});
+$("#matchReset").addEventListener("click", function () { match = { sel: null, done: [] }; $("#matchMsg").textContent = ""; renderMatch(); });
+
+/* quiz */
+var Q = [
+{ q: "ما مرادف كلمة «يُثابر»؟", opts: ["يتراجع", "يواصل", "يتردد", "يستسلم"], a: 1 },
+{ q: "ما ضد كلمة «الإيجاز»؟", opts: ["التطويل", "الوضوح", "الحذف", "الصمت"], a: 0 },
+{ q: "ما مرادف كلمة «رصين»؟", opts: ["متهور", "رزين", "طائش", "سريع"], a: 1 },
+{ q: "ما ضد كلمة «الشحيح»؟", opts: ["البخيل", "الكريم", "الفقير", "الغني"], a: 1 },
+{ q: "ما مرادف كلمة «يبتكر»؟", opts: ["يقلّد", "يخترع", "يكرر", "ينسخ"], a: 1 },
+{ q: "ما ضد كلمة «يُعطي»؟", opts: ["يمنع", "يهدي", "يبيع", "يشتري"], a: 0 },
+{ q: "ما مرادف كلمة «الشجاعة»؟", opts: ["الجبن", "الإقدام", "الخوف", "التردد"], a: 1 },
+{ q: "ما ضد كلمة «نفيس»؟", opts: ["ثمين", "رخيص", "غالٍ", "عزيز"], a: 1 }
+];
+var quiz = { qi: 0, chosen: null, score: 0 };
+function renderQuiz() {
+var card = $("#quizCard");
+if (quiz.qi >= Q.length) {
+card.innerHTML = '<p class="qtext">نتيجتك: ' + AD(quiz.score) + " من " + AD(Q.length) + '</p><button class="cta" id="quizRestart">أعيدي المسابقة</button>';
+$("#quizRestart").addEventListener("click", function () { quiz = { qi: 0, chosen: null, score: 0 }; renderQuiz(); });
+return;
+}
+var cur = Q[quiz.qi], answered = quiz.chosen !== null;
+var feedback = !answered ? "" : quiz.chosen === cur.a ? "إجابة صحيحة" : "الإجابة الصحيحة: " + cur.opts[cur.a];
+card.innerHTML =
+'<div class="qhead"><span>السؤال ' + AD(quiz.qi + 1) + " من " + AD(Q.length) + '</span><span>النقاط: ' + AD(quiz.score) + "</span></div>" +
+'<p class="qtext">' + esc(cur.q) + "</p>" +
+'<div class="opts">' + cur.opts.map(function (t, i) {
+var cls = "opt" + (answered ? (i === cur.a ? " right" : i === quiz.chosen ? " wrong" : "") : "");
+return '<button class="' + cls + '" data-o="' + i + '"' + (answered ? " disabled" : "") + ">" + esc(t) + "</button>";
+}).join("") + "</div>" +
+'<div class="row"><p class="feedback">' + esc(feedback) + "</p>" +
+(answered ? '<button class="cta" id="quizNext">السؤال التالي</button>' : "") + "</div>";
+card.querySelectorAll("[data-o]").forEach(function (b) {
+b.addEventListener("click", function () {
+if (quiz.chosen !== null) return;
+quiz.chosen = Number(b.getAttribute("data-o"));
+if (quiz.chosen === cur.a) quiz.score++;
+renderQuiz();
+});
+});
+var nx = $("#quizNext");
+if (nx) nx.addEventListener("click", function () { quiz.qi++; quiz.chosen = null; renderQuiz(); });
+}
+
+/* wall: saved in this browser only */
+var KEY = "dhad-wall";
+function loadWall() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+function saveWall(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} }
+function renderWall() {
+var list = loadWall(), box = $("#wallList");
+if (!list.length) { box.innerHTML = '<div class="empty">لم تُضَف عبارات بعد. كوني أولى من يكتب.</div>'; return; }
+box.innerHTML = list.map(function (p, i) {
+var rot = (((p.id || i) % 5) - 2) * 0.5;
+return '<article class="slip" style="transform:rotate(' + rot + 'deg)"><p>' + esc(p.text) + '</p><div class="slip-foot"><span>' + esc(p.name || "بدون اسم") + '</span><button class="like" data-like="' + p.id + '">أعجبني (' + AD(p.likes || 0) + ")</button></div></article>";
+}).join("");
+}
+$("#wallList").addEventListener("click", function (e) {
+var id = e.target.getAttribute && e.target.getAttribute("data-like");
+if (!id) return;
+var list = loadWall().map(function (p) { return String(p.id) === id ? Object.assign({}, p, { likes: (p.likes || 0) + 1 }) : p; });
+saveWall(list); renderWall();
+});
+function updatePreview() {
+var t = $("#phrase").value, prev = $("#preview");
+prev.innerHTML = t.trim() ? "<p></p>" : '<p class="ghost">هنا تظهر عبارتك كما ستظهر على الجدار.</p>';
+if (t.trim()) prev.querySelector("p").textContent = t;
+$("#remaining").textContent = AD(140 - t.length) + " حرفاً متبقياً";
+}
+$("#phrase").addEventListener("input", updatePreview);
+$("#wallForm").addEventListener("submit", function (e) {
+e.preventDefault();
+var text = $("#phrase").value.trim();
+if (!text) { $("#wallMsg").textContent = "اكتبي عبارة قبل الإضافة"; return; }
+var list = loadWall();
+list.unshift({ id: Date.now(), text: text, name: $("#name").value.trim(), likes: 0 });
+saveWall(list.slice(0, 60));
+$("#phrase").value = ""; updatePreview();
+$("#wallMsg").textContent = "أُضيفت عبارتك إلى الجدار";
+renderWall();
+});
+
+/* scripts */
+var SCRIPTS = [
+{ label: "الكوفي", style: "font-family:'Noto Kufi Arabic',sans-serif;font-weight:700", note: "خط هندسي قديم، كُتبت به أوائل المصاحف، وتتميز حروفه بالاستقامة والزوايا." },
+{ label: "الأندلسي", style: "font-family:Lateef,serif", note: "خط مغربي أندلسي، تتميز حروفه بانحناءات رشيقة. العرض هنا تقريب بصري بخط متاح على الإنترنت." },
+{ label: "النسخ", style: "font-family:Amiri,serif", note: "خط الكتب والصحف في أغلب الأحيان، وهو الأوضح والأكثر انتشاراً في القراءة." },
+{ label: "الرقعة", style: "font-family:'Aref Ruqaa',serif", note: "خط سريع مائل إلى الدائرية، كان يُكتب به في الرسائل والمعاملات اليومية." }
+];
+var scriptIdx = 0;
+function renderScripts() {
+$("#scriptTabs").innerHTML = SCRIPTS.map(function (s, i) {
+return '<button class="tab' + (i === scriptIdx ? " on" : "") + '" data-s="' + i + '">' + s.label + "</button>";
+}).join("");
+var s = SCRIPTS[scriptIdx];
+$("#scriptSample").setAttribute("style", s.style + ";font-size:clamp(96px,14vw,150px);line-height:1.4;color:#1f2420");
+$("#scriptNote").textContent = s.note;
+}
+$("#scriptTabs").addEventListener("click", function (e) {
+var i = e.target.getAttribute && e.target.getAttribute("data-s");
+if (i === null || !e.target.getAttribute("data-s")) return;
+scriptIdx = Number(i); renderScripts();
+});
+
+/* letter forms */
+var FORMS = [
+{ label: "منفرد", before: "", letter: "ض", after: "", note: "حين يقع الحرف وحده يظهر بشكله الكامل." },
+{ label: "أول الكلمة", before: "", letter: "ض", after: "وء", note: "في أول الكلمة يتصل الحرف بما بعده فقط، كما في كلمة «ضوء»." },
+{ label: "وسط الكلمة", before: "ر", letter: "ض", after: "ا", note: "في وسط الكلمة يتصل الحرف من الجهتين، كما في كلمة «رضا»." },
+{ label: "آخر الكلمة", before: "عر", letter: "ض", after: "", note: "في آخر الكلمة يتصل الحرف بما قبله فقط، كما في كلمة «عرض»." }
+];
+var formIdx = 0;
+function renderForms() {
+$("#formTabs").innerHTML = FORMS.map(function (f, i) {
+return '<button class="tab' + (i === formIdx ? " on" : "") + '" data-f="' + i + '">' + f.label + "</button>";
+}).join("");
+var f = FORMS[formIdx];
+$("#formWord").innerHTML = esc(f.before) + '<span class="hl">' + esc(f.letter) + "</span>" + esc(f.after);
+$("#formNote").textContent = f.note;
+}
+$("#formTabs").addEventListener("click", function (e) {
+var i = e.target.getAttribute && e.target.getAttribute("data-f");
+if (i === null || !e.target.getAttribute("data-f")) return;
+formIdx = Number(i); renderForms();
+});
+
+/* initial render */
+renderHang(); renderMatch(); renderQuiz(); renderWall(); updatePreview(); renderScripts(); renderForms();
+show("home");
+})();
+</script>
+</body>
+</html>
