@@ -103,8 +103,8 @@ form.write{display:flex;flex-direction:column;gap:14px}
 .tab:hover{border-color:#4fb6b0}
 .tab.on{background:#e0a84a;border-color:#e0a84a;color:#1f2420;font-weight:700}
 .specimen{text-align:center;padding:48px 24px;border-radius:18px;background:#f4efe6;color:#1f2420}
-.sample{font-size:clamp(96px,14vw,150px);line-height:1.4;color:#1f2420}
-.word{font-family:Amiri,serif;font-size:clamp(96px,14vw,150px);line-height:1.4;color:#1f2420}
+.sample{font-size:clamp(52px,9vw,96px);line-height:1.7;color:#1f2420}
+.word{font-family:Amiri,serif;font-size:clamp(52px,9vw,96px);line-height:1.7;color:#1f2420}
 .hl{color:#b9742a}
 .note{margin:16px 0 0;color:#5d6558;font-size:17px}
 .band{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;direction:rtl;padding:28px 16px;border-radius:18px;background:#2a3129;border:1px solid #3d473d;margin-bottom:28px}
@@ -217,9 +217,9 @@ footer{padding-top:24px;color:#8f9887;font-size:15px;text-align:center;border-to
 
 <section class="view narrow" id="v-scripts" hidden>
 <h2>أقلام الخط العربي</h2>
-<p class="intro">اختاري خطاً لترَي كلمة «الضاد» مكتوبة به.</p>
+<p class="intro">اختاري خطاً لترين عبارة «لغة القرآن الكريم» مكتوبة به.</p>
 <div class="tabs" id="scriptTabs"></div>
-<div class="specimen"><div class="sample" id="scriptSample">الضاد</div><p class="note" id="scriptNote"></p></div>
+<div class="specimen"><div class="sample" id="scriptSample">لغة القرآن الكريم</div><p class="note" id="scriptNote"></p></div>
 </section>
 
 <section class="view narrow" id="v-letters" hidden>
@@ -490,7 +490,7 @@ $("#scriptTabs").innerHTML = SCRIPTS.map(function (s, i) {
 return '<button class="tab' + (i === scriptIdx ? " on" : "") + '" data-s="' + i + '">' + s.label + "</button>";
 }).join("");
 var s = SCRIPTS[scriptIdx];
-$("#scriptSample").setAttribute("style", s.style + ";font-size:clamp(96px,14vw,150px);line-height:1.4;color:#1f2420");
+$("#scriptSample").setAttribute("style", s.style + ";font-size:clamp(52px,9vw,96px);line-height:1.7;color:#1f2420");
 $("#scriptNote").textContent = s.note;
 }
 $("#scriptTabs").addEventListener("click", function (e) {
