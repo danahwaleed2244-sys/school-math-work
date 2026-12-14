@@ -109,6 +109,10 @@ form.write{display:flex;flex-direction:column;gap:14px}
 .band span{font-family:Amiri,serif;font-size:34px;color:#b9b7a8}
 .band span.big{font-size:72px;color:#e0a84a;line-height:1}
 .video{width:100%;border-radius:14px;background:#000}
+.kblock{max-width:380px;margin:0 auto 40px}
+.kblock .video{max-height:70vh}
+.block-title{font-family:"Reem Kufi",sans-serif;font-weight:700;font-size:24px;color:#e0a84a;margin:0 0 14px;text-align:center;line-height:1.4}
+.anthem-block{margin:0 0 36px}
 footer{padding-top:24px;color:#8f9887;font-size:15px;text-align:center;border-top:1px solid #3d473d}
 @media (max-width:880px){.hero,.wall-grid{grid-template-columns:1fr}.menu-grid{grid-template-columns:1fr 1fr}.quill-wrap{order:-1}.quill-img{max-width:300px}.keys{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media (max-width:560px){.menu-grid,.pairs,.opts{grid-template-columns:1fr}}
@@ -123,15 +127,17 @@ footer{padding-top:24px;color:#8f9887;font-size:15px;text-align:center;border-to
 <button class="back" id="backBtn" hidden>رجوع للرئيسية</button>
 </header>
 
+<section class="kblock">
+<h2 class="block-title">كلمة الملك سلمان عن اللغة العربية</h2>
+<video class="video" controls playsinline preload="metadata" src="video/kalima.mp4">المتصفح لا يدعم تشغيل الفيديو.</video>
+</section>
+
 <section class="hero" data-view="home">
 <div>
 <h1>اليوم العالمي للغة العربية</h1>
 <p class="lede">يصادف الثامن عشر من ديسمبر ذكرى دخول العربية لغات العمل الرسمية في الأمم المتحدة عام ١٩٧٣.</p>
 <p class="slogan">اللغة العربية والتنوع الثقافي: الاحتفاء بالحوار والتفاهم المتبادل<small>عنوان فعالية اليونسكو لليوم العالمي لعام ٢٠٢٦</small></p>
 <p class="count" id="countText"></p>
-<div class="listen-row">
-<button class="listen" data-open="anthem">استمعي للنشيد</button>
-</div>
 <a class="cta" href="#menu">اختاري نشاطاً</a>
 </div>
 <div class="quill-wrap"><img class="quill-img" src="img/quill.png" alt="" aria-hidden="true"></div>
@@ -142,9 +148,12 @@ footer{padding-top:24px;color:#8f9887;font-size:15px;text-align:center;border-to
 <main class="page">
 <section id="menu" class="menu" data-view="home">
 <h2>من أين تبدئين؟</h2>
-<p class="menu-intro">اختاري النشاط الذي تريدينه.</p>
+<p class="menu-intro">استمعي إلى النشيد أولاً، ثم اختاري النشاط الذي تريدينه.</p>
+<div class="kblock anthem-block">
+<h3 class="block-title">نشيد اليوم العالمي للغة العربية</h3>
+<video class="video" controls playsinline preload="metadata" src="video/anthem.mp4">المتصفح لا يدعم تشغيل الفيديو.</video>
+</div>
 <div class="menu-grid">
-<button class="menu-btn" data-open="video"><span class="menu-title">كلمة الملك سلمان عن اللغة</span><span class="menu-desc">شاهدي الكلمة قبل بدء الأنشطة</span></button>
 <button class="menu-btn" data-open="hang"><span class="menu-title">خمّن الكلمة</span><span class="menu-desc">اكتشفي الكلمة حرفاً حرفاً من التلميح</span></button>
 <button class="menu-btn" data-open="match"><span class="menu-title">طابِق المرادف</span><span class="menu-desc">اربطي كل كلمة بمرادفها الدقيق</span></button>
 <button class="menu-btn" data-open="quiz"><span class="menu-title">مسابقة الكلمة</span><span class="menu-desc">ثمانية أسئلة في المرادفات والأضداد</span></button>
@@ -152,18 +161,6 @@ footer{padding-top:24px;color:#8f9887;font-size:15px;text-align:center;border-to
 <button class="menu-btn" data-open="scripts"><span class="menu-title">أقلام الخط</span><span class="menu-desc">شاهدي الضاد بأربعة خطوط عربية</span></button>
 <button class="menu-btn" data-open="letters"><span class="menu-title">حروف الضاد</span><span class="menu-desc">أشكال الحرف في أول الكلمة ووسطها وآخرها</span></button>
 </div>
-</section>
-
-<section class="view narrow" id="v-video" hidden>
-<h2>كلمة الملك سلمان عن اللغة العربية</h2>
-<p class="intro">اضغطي زر التشغيل لمشاهدة الكلمة.</p>
-<video class="video" controls playsinline preload="metadata" src="video/kalima.mp4">المتصفح لا يدعم تشغيل الفيديو.</video>
-</section>
-
-<section class="view narrow" id="v-anthem" hidden>
-<h2>نشيد اليوم العالمي للغة العربية</h2>
-<p class="intro">اضغطي زر التشغيل لمشاهدة النشيد.</p>
-<video class="video" controls playsinline preload="metadata" src="video/anthem.mp4">المتصفح لا يدعم تشغيل الفيديو.</video>
 </section>
 
 <section class="view narrow" id="v-hang" hidden>
@@ -263,10 +260,6 @@ document.querySelectorAll("[data-view]").forEach(function (el) { if (el.tagName 
 if (view === "home") document.querySelectorAll("section.view").forEach(function (el) { el.hidden = true; });
 $("#backBtn").hidden = view === "home";
 var v = $("#v-" + view);
-if ((view === "video" || view === "anthem") && v) {
-var vid = v.querySelector("video");
-if (vid) { try { vid.currentTime = 0; var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (err) {} }
-}
 window.scrollTo(0, 0);
 }
 document.querySelectorAll("[data-open]").forEach(function (b) {
