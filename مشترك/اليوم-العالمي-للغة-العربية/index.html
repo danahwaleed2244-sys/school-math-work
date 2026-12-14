@@ -203,8 +203,7 @@ footer{padding-top:24px;color:#8f9887;font-size:15px;text-align:center;border-to
 <div class="wall-grid">
 <form class="card write" id="wallForm">
 <div class="pen-row"><img class="pen" src="img/quill.png" alt="" aria-hidden="true"><p>اكتبي بالريشة، وسترين عبارتك تُزخرف أمامك.</p></div>
-<div class="field"><label for="role">أنتِ</label><select id="role"><option value="visitor">زائر</option><option value="guardian">ولي أمر</option><option value="student">طالبة</option><option value="teacher">معلمة</option></select></div>
-<div class="field"><label for="name" id="nameLabel">الاسم</label><input id="name" type="text" maxlength="40" placeholder="اكتبي اسمك"></div>
+<div class="field"><label for="name">اسمك (مطلوب)</label><input id="name" type="text" maxlength="40" placeholder="اكتبي اسمك"></div>
 <div class="field"><label for="ready">عبارة جاهزة</label><select id="ready"><option value="">اختاري عبارة جاهزة، أو اكتبي عبارتك</option><option>العربية لغة القرآن الكريم، ومن أتقنها فهم دينه فهماً أعمق.</option><option>الضاد لغة تتسع للمعاني، ومن أحسن العربية أحسن التعبير عن نفسه.</option><option>لغتنا العربية ذاكرة أمة، وهوية شعب، وجسر بين الأجيال.</option><option>العربية لغة العلم والأدب، وقد حملت حضارة امتدت قروناً.</option><option>من أتقن العربية أتقن البيان، وحسن الإقناع، وجمال التعبير.</option><option>لا تحفظ الأمم هويتها إلا بلغتها، والعربية أعظم ما نملك.</option><option>العربية تجمعنا، والاعتزاز بها واجب على كل عربي وعربية.</option><option>لغة بهذا الثراء تستحق أن نتعلمها، ونحميها، ونورثها لأبنائنا.</option></select></div>
 <div class="field"><label for="phrase">عبارتك عن العربية</label><textarea id="phrase" maxlength="140"></textarea><div class="meta" id="remaining"></div></div>
 <div class="illum" aria-live="polite" id="preview"></div>
@@ -447,29 +446,23 @@ prev.innerHTML = t.trim() ? "<p></p>" : '<p class="ghost">هنا تظهر عبا
 if (t.trim()) prev.querySelector("p").textContent = t;
 $("#remaining").textContent = AD(140 - t.length) + " حرفاً متبقياً";
 }
-var ROLES = { visitor: "زائر", guardian: "ولي أمر", student: "طالبة", teacher: "معلمة" };
+var ROLES = { student: "طالبة" };
 function wallLabel(p) {
 var role = ROLES[p.role] || "";
 if (p.name && role) return p.name + "، " + role;
 return p.name || role || "بدون اسم";
 }
-function updateRole() {
-var needsName = $("#role").value !== "visitor";
-$("#nameLabel").textContent = needsName ? "الاسم (مطلوب)" : "الاسم (اختياري)";
-}
-$("#role").addEventListener("change", updateRole);
 $("#ready").addEventListener("change", function () {
 if (this.value) { $("#phrase").value = this.value; updatePreview(); }
 });
 $("#phrase").addEventListener("input", function () { $("#ready").value = ""; updatePreview(); });
-updateRole();
 $("#wallForm").addEventListener("submit", function (e) {
 e.preventDefault();
 var text = $("#phrase").value.trim();
 var name = $("#name").value.trim();
-var role = $("#role").value;
+var role = "student";
 if (!text) { $("#wallMsg").textContent = "اختاري عبارة جاهزة أو اكتبي عبارتك"; return; }
-if (role !== "visitor" && !name) { $("#wallMsg").textContent = "اكتبي اسمك قبل الإضافة"; return; }
+if (!name) { $("#wallMsg").textContent = "اكتبي اسمك قبل الإضافة"; return; }
 var list = loadWall();
 list.unshift({ id: Date.now(), text: text, name: name, role: role, likes: 0 });
 saveWall(list.slice(0, 60));
