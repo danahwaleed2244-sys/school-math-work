@@ -318,7 +318,7 @@ button[aria-pressed=true]{background:#D3ECE7}
 <body>
 <header class="band" style="padding-bottom:6px"><div class="wrap">
 <h1>الانسحاب</h1>
-<p class="who">المعلمة: لطفيه الطلحي · متوسطة السيل الصغير · الصف الثالث المتوسط</p>
+<p class="who">المعلمة: لطفيه الطلحي · متوسطة السيل الصغير · الصف الثاني المتوسط</p>
 <p class="idea"><b>فكرة الدرس:</b> أرسم انسحابًا في المستوى الإحداثي.<br><b>المفردات:</b> الانسحاب، الصورة.</p>
 <nav class="tabs" aria-label="الحصص"><a href="#p1" id="tab1">الحصة الأولى<small>الانسحاب على الشبكة</small></a><a href="#p2" id="tab2">الحصة الثانية<small>الانسحاب بالإحداثيات</small></a></nav>
 <p style="margin-top:12px">مجموع نقاطكِ في الحصتين: <span class="score" id="score">٠ من ٠</span></p>
@@ -536,14 +536,14 @@ button[aria-pressed=true]{background:#D3ECE7}
 <div id="jStep2" hidden><p class="idea" id="jHello"></p><div id="jFig" class="qfig"></div><p class="chQ" id="jQ">انتظري سؤال المعلمة…</p><div class="ansBtns" id="jAns"></div><p class="note" id="jFb" hidden></p><button type="button" id="jLeave" style="margin-top:8px">تغيير الرمز أو الاسم</button></div>
 <p class="note bad" id="jErr" hidden></p>
 </div></dialog>
-<footer class="band"><div class="wrap">الدرس ٥-٧ · الفصل ٥: الهندسة والاستدلال المكاني · رياضيات الصف الثالث المتوسط<br>إعداد المعلمة: لطفيه الطلحي · متوسطة السيل الصغير</div></footer>
+<footer class="band"><div class="wrap">الدرس ٥-٧ · الفصل ٥: الهندسة والاستدلال المكاني · رياضيات الصف الثاني المتوسط<br>إعداد المعلمة: لطفيه الطلحي · متوسطة السيل الصغير</div></footer>
 <script>
 {
 const AR=n=>String(n).replace(/-/g,'−').replace(/\./g,'٫').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const EN=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٫,،]/g,'.').replace(/[−–]/g,'-').replace(/\s|°/g,'').replace(/^(\d+(?:\.\d+)?)-$/,'-$1');
 const R=Math.PI/180,$=id=>document.getElementById(id);
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rnd(0,a.length-1)];
-const CLASSES={'ثالث ١':["ألين", "اميره", "بيلسان", "تالا", "تولين", "جنى", "حلا", "دانه", "دعاء", "ديالا", "ديم", "رتيل", "رغد", "رهام", "رهف", "رونه", "ريمان", "سباء", "سجى", "سحر", "غرام", "فاطمه", "لانا", "لوليا", "ليان", "لين", "نجلاء", "هوازن", "وسن ع", "وسن ق"],'ثالث ٢':["الدانه", "الماس", "تولين", "جوري", "حلا", "دانا", "دانه", "رتيل", "رفاء", "رند", "ريتال", "ريناد", "ريوف", "سجى", "سديم", "عائشه", "غنى", "لين", "مها", "وسن", "وعد"]};
+const CLASSES={'ثاني متوسط':["تالا ع","تالا م","تالين","جمانه","جوانا","حور","ديم","ديما","ربا","ربى","رغد","ريفال","رينا","علياء","عليشا","غدير","غنى ف","غنى م","فيروز","لمى","وضحى"]};
 const CLS=Object.keys(CLASSES),full=(n,c)=>`${n} · ${c}`,CLASS=CLS.flatMap(c=>CLASSES[c].map(n=>full(n,c)));
 const OTHER='__other';
 const nameOpts=()=>'<option value="">اختاري فصلكِ ثم اسمكِ</option>'+CLS.map(c=>`<optgroup label="${c}">${CLASSES[c].map(n=>`<option value="${full(n,c)}">${n}</option>`).join('')}</optgroup>`).join('')+'<option value="__other">اسم آخر (من خارج الفصل)…</option>';
@@ -775,7 +775,7 @@ function makeHW(P,HW,intro){
   R.innerHTML=`<div class="note ${pc>=.58?'ok':'bad'}" style="text-align:center;font-size:19px;margin-top:14px">نتيجتكِ: ${AR(s)} من ${AR(T)}. الأسئلة الخاطئة ملوّنة بالأحمر وتحتها الحل.</div>
   <div class="cert"><h3>شهادة شكر وتقدير</h3><p>تتقدّم معلمة الرياضيات بالشكر والتقدير للطالبة</p><p class="nm"></p>
   <p>لإنجازها واجب درس <b>الانسحاب</b> (${P==='1'?'الحصة الأولى':'الحصة الثانية'})</p><div class="sc">${AR(s)} من ${AR(T)}</div><p class="stars" aria-label="${stars} من ٥ نجوم">${'★'.repeat(stars)}${'☆'.repeat(5-stars)}</p><p style="font-weight:700">${msg}</p>
-  ${s<T?`<p style="font-size:15px;color:var(--bad);margin-top:6px">أسئلة تحتاج مراجعة: ${HW.map((e,i)=>r.a[i]?null:e.n).filter(Boolean).join('، ')}</p>`:''}<div class="meta"><span>المعلمة: لطفيه الطلحي</span><span>متوسطة السيل الصغير · الصف الثالث المتوسط</span><span>${hwDate(r.t)}</span></div></div>
+  ${s<T?`<p style="font-size:15px;color:var(--bad);margin-top:6px">أسئلة تحتاج مراجعة: ${HW.map((e,i)=>r.a[i]?null:e.n).filter(Boolean).join('، ')}</p>`:''}<div class="meta"><span>المعلمة: لطفيه الطلحي</span><span>متوسطة السيل الصغير · الصف الثاني المتوسط</span><span>${hwDate(r.t)}</span></div></div>
   <p class="idea" style="text-align:center;margin:12px auto 0">📸 صوّري الشهادة وأرسليها لمعلمتكِ.</p><p class="note" data-sent style="text-align:center;margin-top:8px">جارٍ إرسال نتيجتكِ لمعلمتكِ…</p>`;
   R.querySelector('.nm').textContent=r.n;q('[data-reset]').hidden=false;document.dispatchEvent(new CustomEvent('hw-done',{detail:{P,r}}))}
  q('[data-reset]').addEventListener('click',()=>{try{localStorage.removeItem(key)}catch(e){}location.reload()});
