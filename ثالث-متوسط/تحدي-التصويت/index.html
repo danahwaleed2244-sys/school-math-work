@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحدي التصويت — ثالث متوسط</title>
+<style>
+  body{font-family:'Tajawal',Tahoma,sans-serif;background:#FBF8F3;color:#1E2B45;margin:0;padding:16px;line-height:1.7}
+  .wrap{max-width:720px;margin:0 auto}
+  h1{font-size:24px;margin:8px 0}
+  .card{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 6px 18px -14px rgba(20,30,60,.35)}
+  .q{font-size:20px;font-weight:700;margin:6px 0}
+  .sys{background:#EEF4FB;border-radius:12px;padding:10px;text-align:center;font-weight:700;font-size:18px;margin:8px 0}
+  button,select,input{font:700 17px 'Tajawal',Tahoma,sans-serif;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid #DCE7F3;background:#fff;color:#1E2B45;margin:4px}
+  button.main{background:#E2574C;border-color:#E2574C;color:#fff}
+  button:disabled{opacity:.5}
+  .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+  .bar{display:flex;align-items:center;gap:8px;margin:6px 0}
+  .bar .lab{min-width:80px;font-weight:700}
+  .bar .fill{height:22px;border-radius:8px;background:#3A86C4;min-width:2px}
+  .note{color:#5A6780}
+  .ok{color:#1E7A5A;font-weight:700} .bad{color:#B5392E;font-weight:700}
+  input.num{width:90px;text-align:center;direction:ltr}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>تحدي التصويت</h1>
+  <div class="card">
+    <label class="note">اختاري اسمك:</label>
+    <div class="row">
+      <select id="nameSel"><option value="">— اختاري اسمك —</option></select>
+    </div>
+    <p class="note" id="nameFb"></p>
+  </div>
+
+  <div class="card" id="stageCard">
+    <p class="note" id="stageNote">جارٍ التحميل...</p>
+  </div>
+
+  <div class="card" id="resultCard" style="display:none">
+    <p class="q">النتائج</p>
+    <div id="resultBox"></div>
+  </div>
+</div>
+
+<script>
+/* ضعي رابط تطبيق الويب هنا بعد النشر (ينتهي بـ /exec) */
+var API = 'PUT_URL_HERE';
+var METHODS = ['التعويض','الجمع','الطرح','الضرب'];
+var SOLUTION_CHOICES = ['صحيحة','غير صحيحة'];
+
+var nameSel = document.getElementById('nameSel');
+var nameFb = document.getElementById('nameFb');
+var stageCard = document.getElementById('stageCard');
+var stageNote = document.getElementById('stageNote');
+var resultCard = document.getElementById('resultCard');
+var resultBox = document.getElementById('resultBox');
+var me = localStorage.getItem('tvName') || '';
+var lastRound = null;
+
+function call(params){
+  if(API.indexOf('PUT_URL') === 0) return Promise.reject(new Error('no-api'));
+  var u = API + '?' + new URLSearchParams(params).toString();
+  return fetch(u).then(function(r){ return r.json(); });
+}
+function text(el, t){ el.textContent = t; }
+
+function loadNames(){
+  call({action:'names'}).then(function(d){
+    (d.names||[]).forEach(function(n){
+      var o = document.createElement('option'); o.value = n; o.textContent = n;
+      if(n === me) o.selected = true;
+      nameSel.appendChild(o);
+    });
+  }).catch(function(){ text(nameFb,'تعذّر تحميل القائمة. تأكدي من الرابط.'); });
+}
+nameSel.addEventListener('change', function(){
+  me = nameSel.value; localStorage.setItem('tvName', me); lastRound = null; refresh();
+});
+
+function drawResults(st){
+  if(!st.show){ resultCard.style.display='block'; resultBox.textContent=''; var p=document.createElement('p'); p.className='note'; text(p,'النتائج تظهر بعد قليل.'); resultBox.appendChild(p); return; }
+  resultCard.style.display='block'; resultBox.textContent='';
+  var c = st.counts || {}; var total = c.total || 0;
+  var keys = st.mode === 'method' ? METHODS : SOLUTION_CHOICES;
+  var t = document.createElement('p'); t.className='note'; text(t,'عدد الإجابات: '+total); resultBox.appendChild(t);
+  keys.forEach(function(k){
+    var n = c[k] || 0; var pct = total ? Math.round(n*100/total) : 0;
+    var row = document.createElement('div'); row.className='bar';
+    var lab = document.createElement('span'); lab.className='lab'; text(lab,k);
+    var fill = document.createElement('div'); fill.className='fill'; fill.style.width = pct+'%';
+    var num = document.createElement('span'); text(num, n+' ('+pct+'٪)');
+    row.appendChild(lab); row.appendChild(fill); row.appendChild(num); resultBox.appendChild(row);
+  });
+  if(st.correct){
+    var cr = document.createElement('p'); cr.className='ok'; text(cr,'الإجابة الصحيحة: '+st.correct); resultBox.appendChild(cr);
+  }
+}
+
+function renderMethod(st, voted){
+  stageCard.textContent='';
+  var q = document.createElement('p'); q.className='q'; text(q, st.question || 'أفضل طريقة لحل هذا النظام؟'); stageCard.appendChild(q);
+  var sys = document.createElement('div'); sys.className='sys'; text(sys, st.systemText || ''); stageCard.appendChild(sys);
+  var row = document.createElement('div'); row.className='row';
+  METHODS.forEach(function(m){
+    var b = document.createElement('button'); b.textContent = m; b.disabled = !!voted || !me;
+    b.addEventListener('click', function(){ vote(st, m); });
+    row.appendChild(b);
+  });
+  stageCard.appendChild(row);
+  var f = document.createElement('p'); f.className='note'; text(f, voted ? 'سجّلتِ اختيارك، ولا يمكن تغييره.' : (me ? '' : 'اختاري اسمك أولًا.'));
+  stageCard.appendChild(f);
+}
+
+function renderSolution(st, voted){
+  stageCard.textContent='';
+  var q = document.createElement('p'); q.className='q'; text(q, st.question || 'هل الحل صحيح؟'); stageCard.appendChild(q);
+  if(!st.solverAnswer){
+    var n = document.createElement('p'); n.className='note'; text(n,'بانتظار إجابة الطالبة المختارة.'); stageCard.appendChild(n);
+    if(me && me === st.solver){
+      var box = document.createElement('div'); box.className='row';
+      box.innerHTML = '';
+      var x = document.createElement('input'); x.className='num'; x.placeholder='س';
+      var y = document.createElement('input'); y.className='num'; y.placeholder='ص';
+      var b = document.createElement('button'); b.className='main'; b.textContent='أرسلي الحل';
+      b.addEventListener('click', function(){
+        call({action:'submit', name: me, answer: x.value + ' ، ' + y.value}).then(function(d){
+          if(d.error) text(nameFb, d.error); else refresh();
+        });
+      });
+      box.appendChild(x); box.appendChild(y); box.appendChild(b); stageCard.appendChild(box);
+    }
+    return;
+  }
+  var ans = document.createElement('div'); ans.className='sys'; text(ans, 'إجابة الطالبة: '+st.solverAnswer); stageCard.appendChild(ans);
+  var row = document.createElement('div'); row.className='row';
+  SOLUTION_CHOICES.forEach(function(c){
+    var b = document.createElement('button'); b.textContent = c;
+    b.disabled = !!voted || !me || me === st.solver;
+    b.addEventListener('click', function(){ vote(st, c); });
+    row.appendChild(b);
+  });
+  stageCard.appendChild(row);
+  var f = document.createElement('p'); f.className='note';
+  text(f, me === st.solver ? 'أنتِ الطالبة التي حلّت، ولا تصوّتين.' : (voted ? 'سجّلتِ تصويتك.' : (me ? '' : 'اختاري اسمك أولًا.')));
+  stageCard.appendChild(f);
+}
+
+function vote(st, choice){
+  call({action:'vote', name: me, choice: choice}).then(function(d){
+    if(d.error){ text(nameFb, d.error); } else { text(nameFb,''); }
+    refresh();
+  });
+}
+
+function refresh(){
+  call({action:'state', name: me}).then(function(st){
+    if(!st.mode){ text(stageNote,'لم يبدأ التحدي بعد.'); stageCard.style.display='block'; return; }
+    stageCard.style.display='block';
+    var voted = !!st.voted;
+    if(st.mode === 'method') renderMethod(st, voted);
+    else renderSolution(st, voted);
+    drawResults(st);
+  }).catch(function(){ text(stageNote,'تعذّر الاتصال. تأكدي من الرابط.'); });
+}
+
+loadNames();
+refresh();
+setInterval(refresh, 4000);
+</script>
+</body>
+</html>
