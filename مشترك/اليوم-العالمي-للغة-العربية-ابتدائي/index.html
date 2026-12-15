@@ -385,22 +385,33 @@ var nx = $("#quizNext");
 if (nx) nx.addEventListener("click", function () { quiz.qi++; quiz.chosen = null; renderQuiz(); });
 }
 
-/* wall: saved in this browser only */
-var KEY = "dhad-wall-primary";
-function loadWall() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
-function saveWall(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} }
-function renderWall() {
-var list = loadWall(), box = $("#wallList");
-if (!list.length) { box.innerHTML = '<div class="empty">لم تُضَف عبارات بعد. كوني أول من يكتب!</div>'; return; }
-box.innerHTML = list.map(function (p) {
-return '<article class="slip"><p>' + esc(p.text) + '</p><div class="slip-foot"><span>' + esc(wallLabel(p)) + "</span><button class=\"like\" data-like=\"" + p.id + '">أعجبني (' + AD(p.likes || 0) + ")</button></div></article>";
+/* wall: entries live in a Google Sheet and show only after the teacher approves them */
+var WALL_URL = "https://script.google.com/macros/s/AKfycbyb4r8qbr0ORQK_VNKETxobQJGSDf0JuAeA0e3LEkHZDLYjRsw58PT9in8ucP4rge-6/exec";
+var LIKES_KEY = "dhad-likes-primary";
+var ROLES = { visitor: "زائر", guardian: "ولي أمر", student: "طالبة", teacher: "معلمة" };
+var WALL_ITEMS = [];
+function loadLikes() { try { return JSON.parse(localStorage.getItem(LIKES_KEY)) || {}; } catch (e) { return {}; } }
+function saveLikes(o) { try { localStorage.setItem(LIKES_KEY, JSON.stringify(o)); } catch (e) {} }
+function renderWall(items) {
+if (items) WALL_ITEMS = items;
+var box = $("#wallList"), likes = loadLikes();
+if (!WALL_ITEMS.length) { box.innerHTML = '<div class="empty">لا توجد عبارات معتمدة بعد. كوني أول من يكتب.</div>'; return; }
+box.innerHTML = WALL_ITEMS.map(function (p, i) {
+var rot = ((i % 5) - 2) * 0.5, key = p.name + "|" + p.text;
+return '<article class="slip" style="transform:rotate(' + rot + 'deg)"><p>' + esc(p.text) + '</p><div class="slip-foot"><span>' + esc(p.name || "بدون اسم") + '</span><button class="like" data-like="' + i + '">أعجبني (' + AD(likes[key] || 0) + ")</button></div></article>";
 }).join("");
 }
+function loadWall() {
+fetch(WALL_URL).then(function (r) { return r.json(); })
+.then(function (d) { renderWall(d.items || []); })
+.catch(function () { $("#wallList").innerHTML = '<div class="empty">تعذّر تحميل الجدار الآن، حاولي لاحقاً.</div>'; });
+}
 $("#wallList").addEventListener("click", function (e) {
-var id = e.target.getAttribute && e.target.getAttribute("data-like");
-if (!id) return;
-var list = loadWall().map(function (p) { return String(p.id) === id ? Object.assign({}, p, { likes: (p.likes || 0) + 1 }) : p; });
-saveWall(list); renderWall();
+var i = e.target.getAttribute && e.target.getAttribute("data-like");
+if (i === null || i === undefined) return;
+var p = WALL_ITEMS[+i]; if (!p) return;
+var likes = loadLikes(), key = p.name + "|" + p.text;
+likes[key] = (likes[key] || 0) + 1; saveLikes(likes); renderWall();
 });
 function updatePreview() {
 var t = $("#phrase").value, prev = $("#preview");
@@ -408,32 +419,29 @@ prev.innerHTML = t.trim() ? "<p></p>" : '<p class="ghost">هنا تظهر عبا
 if (t.trim()) prev.querySelector("p").textContent = t;
 $("#remaining").textContent = AD(120 - t.length) + " حرفاً متبقياً";
 }
-var ROLES = { visitor: "زائر", guardian: "ولي أمر", student: "طالبة", teacher: "معلمة" };
-function wallLabel(p) {
-var role = ROLES[p.role] || "";
-if (p.name && role) return p.name + "، " + role;
-return p.name || role || "بدون اسم";
-}
 function updateRole() {
 var needsName = $("#role").value !== "visitor";
 $("#nameLabel").textContent = needsName ? "الاسم (مطلوب)" : "الاسم (اختياري)";
 }
 $("#role").addEventListener("change", updateRole);
 updateRole();
-$("#phrase").addEventListener("input", function () { $("#ready").value = ""; updatePreview(); });
 $("#ready").addEventListener("change", function () { if (this.value) { $("#phrase").value = this.value; updatePreview(); } });
+$("#phrase").addEventListener("input", function () { $("#ready").value = ""; updatePreview(); });
 $("#wallForm").addEventListener("submit", function (e) {
 e.preventDefault();
 var text = $("#phrase").value.trim(), name = $("#name").value.trim(), role = $("#role").value;
 if (role !== "visitor" && !name) { $("#wallMsg").textContent = "اكتبي اسمك قبل الإضافة"; return; }
 if (!text) { $("#wallMsg").textContent = "اختاري عبارة جاهزة أو اكتبي عبارتك"; return; }
-var list = loadWall();
-list.unshift({ id: Date.now(), text: text, name: name, role: role, likes: 0 });
-saveWall(list.slice(0, 60));
+var label = [name, ROLES[role]].filter(Boolean).join("، ") || "زائر";
+$("#wallMsg").textContent = "جارٍ الإرسال…";
+fetch(WALL_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ name: label, text: text }) })
+.then(function () {
 $("#phrase").value = ""; $("#ready").value = ""; updatePreview();
 $("#wallMsg").textContent = "أُضيفت عبارتك إلى الجدار";
-renderWall();
+})
+.catch(function () { $("#wallMsg").textContent = "تعذّر الإرسال، حاولي مرة أخرى"; });
 });
+loadWall();
 
 /* scripts */
 var SCRIPTS = [
