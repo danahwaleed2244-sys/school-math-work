@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>لوحة المعلمة - جدار الضاد</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Noto Kufi Arabic',sans-serif;background:#f6f1e7;color:#2b2b2b;line-height:1.7}
+main{max-width:760px;margin:0 auto;padding:28px 18px}
+h1{font-size:26px;margin:0 0 6px}
+p.note{color:#666;margin:0 0 22px}
+.card{background:#fff;border:1px solid #e3dccb;border-radius:14px;padding:16px;margin-bottom:14px}
+.meta{font-size:14px;color:#777;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+input,textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1px solid #cfc6b1;border-radius:10px;margin-top:8px}
+textarea{min-height:70px}
+.row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+button{font:inherit;border:0;border-radius:10px;padding:9px 16px;cursor:pointer}
+.save{background:#2f6f5e;color:#fff}
+.del{background:#b74a3c;color:#fff}
+.go{background:#2f6f5e;color:#fff;width:100%;padding:12px;margin-top:10px}
+.msg{min-height:24px;font-weight:700;margin:10px 0}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>لوحة المعلمة</h1>
+<p class="note">هنا تشوفين كل العبارات، وتعدلين نصها، أو تحذفينها.</p>
+
+<section id="login" class="card">
+<label for="pass">كلمة السر</label>
+<input id="pass" type="password" autocomplete="off">
+<button class="go" id="loginBtn" type="button">دخول</button>
+<p class="msg" id="loginMsg" role="status"></p>
+</section>
+
+<section id="panel" class="hidden">
+<p class="msg" id="panelMsg" role="status"></p>
+<div id="list"></div>
+</section>
+</main>
+<script>
+(function () {
+var WALL_URL = "https://script.google.com/macros/s/AKfycbyb4r8qbr0ORQK_VNKETxobQJGSDf0JuAeA0e3LEkHZDLYjRsw58PT9in8ucP4rge-6/exec";
+var pass = "";
+
+function $(s) { return document.querySelector(s); }
+function esc(s) {
+return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+});
+}
+function fmtDate(v) {
+var d = new Date(v);
+return isNaN(d) ? "" : d.toLocaleString("ar-SA");
+}
+function post(body) {
+return fetch(WALL_URL, {
+method: "POST",
+headers: { "Content-Type": "text/plain;charset=utf-8" },
+body: JSON.stringify(body)
+}).then(function (r) { return r.json(); });
+}
+function fetchAll() {
+return fetch(WALL_URL + "?admin=1&pass=" + encodeURIComponent(pass)).then(function (r) { return r.json(); });
+}
+function render(items) {
+$("#list").innerHTML = items.map(function (p) {
+return '<article class="card" data-row="' + p.row + '">'
++ '<div class="meta"><span>' + esc(p.name) + '</span><span>' + esc(fmtDate(p.date)) + '</span></div>'
++ '<textarea maxlength="120">' + esc(p.text) + '</textarea>'
++ '<div class="row"><button class="save" type="button" data-act="save">حفظ التعديل</button>'
++ '<button class="del" type="button" data-act="del">حذف</button></div>'
++ '</article>';
+}).join("");
+}
+function reload() {
+$("#panelMsg").textContent = "جارٍ التحميل…";
+return fetchAll().then(function (d) {
+if (!d.ok) { $("#panelMsg").textContent = "تعذّر التحميل، تأكدي من كلمة السر."; return; }
+render(d.items || []);
+$("#panelMsg").textContent = (d.items || []).length ? "" : "ما فيه عبارات بعد.";
+}).catch(function () { $("#panelMsg").textContent = "تعذّر الاتصال، حاولي مرة أخرى."; });
+}
+
+$("#loginBtn").addEventListener("click", function () {
+pass = $("#pass").value;
+if (!pass) { $("#loginMsg").textContent = "اكتبي كلمة السر"; return; }
+$("#loginMsg").textContent = "جارٍ الدخول…";
+fetchAll().then(function (d) {
+if (!d.ok) { $("#loginMsg").textContent = "كلمة السر غير صحيحة"; pass = ""; return; }
+$("#login").classList.add("hidden");
+$("#panel").classList.remove("hidden");
+render(d.items || []);
+$("#panelMsg").textContent = (d.items || []).length ? "" : "ما فيه عبارات بعد.";
+}).catch(function () { $("#loginMsg").textContent = "تعذّر الاتصال، حاولي مرة أخرى."; });
+});
+
+$("#list").addEventListener("click", function (e) {
+var btn = e.target.closest && e.target.closest("button");
+if (!btn) return;
+var card = btn.closest("article"), row = Number(card.getAttribute("data-row"));
+var act = btn.getAttribute("data-act");
+
+if (act === "del") {
+if (!confirm("تبين تحذفين هذي العبارة؟")) return;
+$("#panelMsg").textContent = "جارٍ الحذف…";
+post({ action: "delete", pass: pass, row: row }).then(function (d) {
+if (!d.ok) { $("#panelMsg").textContent = "تعذّر الحذف"; return; }
+return reload();
+}).catch(function () { $("#panelMsg").textContent = "تعذّر الحذف، حاولي مرة أخرى."; });
+return;
+}
+
+var text = card.querySelector("textarea").value.trim();
+if (!text) { $("#panelMsg").textContent = "العبارة ما تنحفظ فاضية"; return; }
+$("#panelMsg").textContent = "جارٍ الحفظ…";
+post({ action: "edit", pass: pass, row: row, text: text }).then(function (d) {
+$("#panelMsg").textContent = d.ok ? "تم حفظ التعديل" : "تعذّر الحفظ";
+}).catch(function () { $("#panelMsg").textContent = "تعذّر الحفظ، حاولي مرة أخرى."; });
+});
+})();
+</script>
+</body>
+</html>
