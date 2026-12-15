@@ -43,6 +43,12 @@ h2{font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;font-size:clamp(30p
 .menu-title{font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;font-size:22px;color:var(--ink)}
 .menu-desc{color:var(--soft);font-size:16px}
 .view{padding:6px 0 60px;max-width:760px;margin:0 auto}
+.palette{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer;padding:0}
+.sw.on{box-shadow:0 0 0 4px var(--ink)}
+#colorCanvas{display:block;width:100%;max-width:600px;margin:0 auto;background:#fff;border-radius:18px;border:2px solid var(--line);touch-action:none;cursor:crosshair}
+.btn-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.word-reveal{text-align:center;font-size:30px;font-weight:700;min-height:44px;margin:12px 0 0;color:var(--ink)}
 .card{background:#fff;border:2px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 6px 18px rgba(74,44,79,.06)}
 .qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--soft);font-size:15px;margin-bottom:12px}
 .clue{font-family:Amiri,serif;font-size:26px;font-weight:700;color:var(--lilac);text-align:center;margin:6px 0 4px}
@@ -147,6 +153,7 @@ footer p{margin:0 0 6px}
 <button class="menu-btn" data-open="quiz"><span class="menu-title">مسابقة الكلمة</span><span class="menu-desc">أسئلة ممتعة عن الكلمات</span></button>
 <button class="menu-btn" data-open="wall"><span class="menu-title">جدار الحروف</span><span class="menu-desc">اكتبي عبارتك عن لغتنا وأعجبي بعبارات غيرك</span></button>
 <button class="menu-btn" data-open="scripts"><span class="menu-title">أشكال الخط</span><span class="menu-desc">شاهدي الجملة بثلاثة خطوط عربية</span></button>
+<button class="menu-btn" data-open="color"><span class="menu-title">لوّني الحرف</span><span class="menu-desc">لوّني داخل الحرف بإصبعك، وشوفي الكلمة اللي يبدأ فيها</span></button>
 <button class="menu-btn" data-open="letters"><span class="menu-title">حروف الضاد</span><span class="menu-desc">شكل الضاد في أول الكلمة ووسطها وآخرها</span></button>
 </div>
 </section>
@@ -202,6 +209,28 @@ footer p{margin:0 0 6px}
 <div class="specimen"><div class="sample" id="scriptSample">لغتي جميلة</div><p class="note" id="scriptNote"></p></div>
 </section>
 
+<section class="view" id="v-color" hidden>
+<h2>لوّني الحرف</h2>
+<p class="intro">اختاري لوناً، ولوّني داخل الحرف بإصبعك. الكتابة تتلون داخل الحرف فقط.</p>
+<div class="card">
+<div class="palette" id="colorPalette">
+<button class="sw on" data-c="#f2b84b" style="background:#f2b84b" aria-label="أصفر"></button>
+<button class="sw" data-c="#ffc9a8" style="background:#ffc9a8" aria-label="برتقالي"></button>
+<button class="sw" data-c="#f48fb1" style="background:#f48fb1" aria-label="وردي"></button>
+<button class="sw" data-c="#9ed8b8" style="background:#9ed8b8" aria-label="أخضر"></button>
+<button class="sw" data-c="#3aa0d5" style="background:#3aa0d5" aria-label="أزرق"></button>
+<button class="sw" data-c="#b39ddb" style="background:#b39ddb" aria-label="بنفسجي"></button>
+</div>
+<canvas id="colorCanvas" width="600" height="420"></canvas>
+<div class="btn-row">
+<button class="btn" id="colorNew" type="button">حرف جديد</button>
+<button class="btn" id="colorClear" type="button">امسحي</button>
+<button class="btn" id="colorReveal" type="button">اكتشفي الكلمة</button>
+</div>
+<p class="word-reveal" id="colorWord"></p>
+</div>
+</section>
+
 <section class="view" id="v-letters" hidden>
 <h2>حروف الضاد</h2>
 <p class="intro">حرف الضاد يتغير شكله حسب موقعه في الكلمة. اختاري الموقع لتري الشكل.</p>
@@ -239,13 +268,78 @@ document.querySelectorAll("[data-view]").forEach(function (el) { el.hidden = vie
 document.querySelectorAll("section.view").forEach(function (el) { el.hidden = true; });
 if (view !== "home") { var t = $("#v-" + view); if (t) t.hidden = false; }
 $("#backBtn").hidden = view === "home";
-if (view !== "home" && !anthemStarted && (view === "hang" || view === "match" || view === "quiz")) playAnthem();
+if (view !== "home" && !anthemStarted && (view === "hang" || view === "match" || view === "quiz" || view === "color")) playAnthem();
 window.scrollTo(0, 0);
 }
 document.querySelectorAll("[data-open]").forEach(function (b) {
 b.addEventListener("click", function () { show(b.getAttribute("data-open")); });
 });
 $("#backBtn").addEventListener("click", function () { show("home"); });
+
+/* coloring: paint inside a big letter, then reveal its word */
+var COLOR_LETTERS = [
+{ l: "ب", w: "بيت" }, { l: "ش", w: "شمس" }, { l: "ن", w: "نجمة" }, { l: "ق", w: "قمر" }
+];
+var colorState = { i: 0, color: "#f2b84b", drawing: false, last: null };
+var cv = $("#colorCanvas"), cx = cv.getContext("2d");
+var mask = document.createElement("canvas");
+mask.width = cv.width; mask.height = cv.height;
+var mx = mask.getContext("2d");
+function drawLetterBase() {
+var L = COLOR_LETTERS[colorState.i];
+mx.clearRect(0, 0, mask.width, mask.height);
+mx.fillStyle = "#e6e0d2";
+mx.font = "700 320px 'Noto Kufi Arabic', sans-serif";
+mx.textAlign = "center"; mx.textBaseline = "middle";
+mx.fillText(L.l, mask.width / 2, mask.height / 2 + 10);
+cx.fillStyle = "#ffffff"; cx.fillRect(0, 0, cv.width, cv.height);
+cx.drawImage(mask, 0, 0);
+$("#colorWord").textContent = "";
+}
+function canvasPos(e) {
+var r = cv.getBoundingClientRect();
+return { x: (e.clientX - r.left) * cv.width / r.width, y: (e.clientY - r.top) * cv.height / r.height };
+}
+function insideLetter(x, y) {
+return mx.getImageData(Math.round(x), Math.round(y), 1, 1).data[3] > 0;
+}
+function endStroke() { colorState.drawing = false; colorState.last = null; }
+cv.addEventListener("pointerdown", function (e) {
+colorState.drawing = true;
+colorState.last = null;
+cv.setPointerCapture(e.pointerId);
+});
+cv.addEventListener("pointermove", function (e) {
+if (!colorState.drawing) return;
+var p = canvasPos(e);
+if (!insideLetter(p.x, p.y)) { colorState.last = null; return; }
+cx.strokeStyle = colorState.color;
+cx.lineWidth = 30; cx.lineCap = "round"; cx.lineJoin = "round";
+cx.beginPath();
+cx.moveTo(colorState.last ? colorState.last.x : p.x, colorState.last ? colorState.last.y : p.y);
+cx.lineTo(p.x, p.y);
+cx.stroke();
+colorState.last = p;
+});
+cv.addEventListener("pointerup", endStroke);
+cv.addEventListener("pointercancel", endStroke);
+$("#colorPalette").addEventListener("click", function (e) {
+var b = e.target.closest && e.target.closest(".sw");
+if (!b) return;
+colorState.color = b.getAttribute("data-c");
+document.querySelectorAll("#colorPalette .sw").forEach(function (x) { x.classList.toggle("on", x === b); });
+});
+$("#colorClear").addEventListener("click", drawLetterBase);
+$("#colorNew").addEventListener("click", function () {
+colorState.i = (colorState.i + 1) % COLOR_LETTERS.length;
+drawLetterBase();
+});
+$("#colorReveal").addEventListener("click", function () {
+var L = COLOR_LETTERS[colorState.i];
+$("#colorWord").textContent = L.l + " ← " + L.w;
+});
+drawLetterBase();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawLetterBase);
 
 /* anthem, plays once in the background when a game opens */
 var anthem = null, anthemStarted = false;
