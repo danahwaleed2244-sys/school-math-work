@@ -98,6 +98,8 @@ h2{font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;font-size:clamp(30p
 .band span.big{font-size:60px;color:var(--rose)}
 footer{margin-top:40px;padding-top:20px;border-top:2px solid var(--line);color:var(--soft);font-size:16px;text-align:center}
 footer p{margin:0 0 6px}
+.credits{text-align:center;color:var(--soft);font-size:16px;margin:0 0 24px;padding-bottom:16px;border-bottom:2px solid var(--line)}
+.credits p{margin:0 0 4px}
 @media (max-width:820px){.hero{grid-template-columns:1fr}.quill{max-width:260px}.menu-grid{grid-template-columns:1fr 1fr}.keys{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media (max-width:560px){.menu-grid,.pairs,.opts{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -106,9 +108,15 @@ footer p{margin:0 0 6px}
 <body>
 <div class="page">
 <header class="top">
-<span><span class="brand">لغة الضاد</span> <span class="pride">نفتخر بها</span></span>
+<span><span class="brand">لغتنا هويتنا</span> <span class="pride">نفخر بها</span></span>
 <button class="back" id="backBtn" hidden>رجوع للرئيسية</button>
 </header>
+<section class="credits">
+<p>مبادرة من إعداد الطالبة: سما وليد الغريبي</p>
+<p>المعلمة: حصه القرشي</p>
+<p>ابتدائية مثملة</p>
+<p>مديرة المدرسة: خديجه العماري</p>
+</section>
 
 <section class="kblock">
 <h2 class="block-title">كلمة الملك سلمان عن اللغة العربية</h2>
@@ -201,12 +209,6 @@ footer p{margin:0 0 6px}
 <div class="specimen"><div class="word" id="formWord"></div><p class="note" id="formNote"></p></div>
 </section>
 
-<footer>
-<p>مبادرة من إعداد الطالبة: سما وليد الغريبي</p>
-<p>المعلمة: حصه القرشي</p>
-<p>ابتدائية مثملة</p>
-<p>مديرة المدرسة: خديجه العماري</p>
-</footer>
 </div>
 
 <script>
