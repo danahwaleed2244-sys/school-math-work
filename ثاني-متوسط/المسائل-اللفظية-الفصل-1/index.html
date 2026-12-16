@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المسائل اللفظية — الفصل الأول: الأعداد النسبية</title>
+<meta name="claude:search" content="صفحة تفاعلية بالعربية لحل المسائل اللفظية والمسائل المرتبطة بواقع الحياة في الفصل الأول (الأعداد النسبية) للصف الثاني المتوسط، من الكتاب فقط، مع تحقق وتلميحات وخطوات حل.">
+<style>
+:root{
+  --bg:#f5f7fb; --card:#ffffff; --ink:#1d2433; --muted:#5d6678; --line:#dfe4ee;
+  --brand:#0e7c86; --brand-soft:#e0f3f4; --ok:#1b7f4d; --ok-soft:#e5f5ec; --bad:#b3261e; --bad-soft:#fdecea; --warn:#8a5a00; --warn-soft:#fff4dc;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,#0e7c86,#17a2a8);color:#fff;padding:22px 16px 18px}
+header .wrap{max-width:780px;margin:auto}
+header h1{margin:0 0 4px;font-size:22px;line-height:1.5}
+header p{margin:0;opacity:.92;font-size:15px}
+.progress{margin-top:12px;background:rgba(255,255,255,.22);border-radius:999px;height:12px;overflow:hidden}
+.progress>div{height:100%;width:0;background:#ffd166;transition:width .4s}
+.pcount{margin-top:6px;font-size:14px}
+main{max-width:780px;margin:auto;padding:14px 12px 60px}
+h2.sec{margin:26px 4px 10px;font-size:19px;color:var(--brand);border-right:5px solid var(--brand);padding-right:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;margin:0 0 14px;box-shadow:0 1px 3px rgba(20,30,60,.05)}
+.head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.num-badge{background:var(--brand);color:#fff;border-radius:8px;padding:0 10px;font-weight:700;font-size:15px}
+.src{background:var(--brand-soft);color:var(--brand);border-radius:8px;padding:0 8px;font-size:13px}
+.done-mark{margin-right:auto;color:var(--ok);font-weight:700;display:none}
+.card.done .done-mark{display:inline}
+.stmt{font-size:18px;margin:4px 0 8px}
+.stmt b.k{color:var(--brand)}
+.part{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}
+.part:first-of-type{border-top:0;margin-top:2px;padding-top:2px}
+.plabel{font-weight:700;color:var(--ink)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+input.ans{font:inherit;font-size:18px;padding:6px 10px;border:1.5px solid #b7c2d8;border-radius:10px;width:170px;max-width:100%;direction:rtl;background:#fff}
+input.ans:focus{outline:2px solid #8fd3d8;border-color:var(--brand)}
+.unit{color:var(--muted)}
+button{font:inherit;font-size:15px;border:0;border-radius:10px;padding:6px 14px;cursor:pointer}
+.b-check{background:var(--brand);color:#fff}
+.b-hint{background:var(--warn-soft);color:var(--warn)}
+.b-full{background:#eef0f5;color:#333}
+.b-yes{background:var(--ok-soft);color:var(--ok)}
+.b-no{background:var(--bad-soft);color:var(--bad)}
+.msg{margin:6px 0;padding:6px 10px;border-radius:10px;display:none;font-size:16px}
+.msg.ok{display:block;background:var(--ok-soft);color:var(--ok)}
+.msg.no{display:block;background:var(--bad-soft);color:var(--bad)}
+.steps{margin:8px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:#fafbff;border:1px solid var(--line);border-radius:10px;padding:6px 38px 6px 10px;margin:6px 0;position:relative}
+.steps li::before{content:counter(s,arabic-indic);position:absolute;right:8px;top:6px;background:var(--brand);color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;line-height:22px;font-size:13px}
+.final{background:var(--ok-soft);color:var(--ok);border-radius:10px;padding:6px 10px;margin-top:6px;font-weight:700}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.choice{background:#fff;border:1.5px solid #b7c2d8;text-align:right;padding:8px 12px;border-radius:10px;font-size:17px}
+.choice.sel{border-color:var(--brand);background:var(--brand-soft)}
+.choice.right{border-color:var(--ok);background:var(--ok-soft)}
+.choice.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.reveal{background:#f7f9fd;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0;display:none}
+.reveal.show{display:block}
+/* math */
+.eq{direction:rtl;unicode-bidi:isolate;display:inline-block;font-size:19px;padding:0 4px;white-space:nowrap}
+.eqline{text-align:center;margin:4px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.25}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
+.fr>span:last-child{padding:0 4px}
+table.t{border-collapse:collapse;margin:8px auto;font-size:16px}
+table.t th,table.t td{border:1px solid #b7c2d8;padding:4px 10px;text-align:center}
+table.t th{background:var(--brand-soft)}
+svg{max-width:100%;height:auto}
+.fig{text-align:center;margin:6px 0}
+.note{font-size:14px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px}
+.reset{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);font-size:13px;padding:2px 10px;margin-top:8px}
+
+.nd{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.dec{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-style:normal;padding:0 .04em}
+.b-show{background:var(--brand);color:#fff;font-weight:700;padding:8px 18px}
+.steps:not(:empty)::before{content:"خطوات الحل";display:block;font-weight:700;color:var(--brand);margin-bottom:2px}
+main{padding-bottom:110px}
+/* tools */
+#ink{position:fixed;left:0;top:0;z-index:40;pointer-events:none;touch-action:none}
+.dock{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:70;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:96vw}
+.dock button{background:#243046;color:#fff;border-radius:999px;padding:9px 16px;font-weight:700;box-shadow:0 6px 16px -6px rgba(20,30,60,.5);min-height:44px}
+.dock button[aria-pressed=true]{background:var(--brand)}
+.penbar{position:fixed;bottom:64px;left:50%;transform:translateX(-50%);z-index:70;display:none;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;box-shadow:0 6px 16px -8px rgba(20,30,60,.4);max-width:96vw;flex-wrap:wrap;justify-content:center}
+.penbar.show{display:flex}
+.sw{width:30px;height:30px;border-radius:50%;border:3px solid transparent;padding:0;min-height:0}
+.sw[aria-pressed=true]{border-color:#243046;box-shadow:0 0 0 2px #fff inset}
+.pb{background:#eef0f5;color:#243046;padding:5px 12px;min-height:34px}
+.pb[aria-pressed=true]{background:#243046;color:#fff}
+.tool{position:fixed;z-index:60;background:#fff;border:2px solid var(--line);border-radius:16px;box-shadow:0 18px 40px -16px rgba(20,30,60,.5);display:none;flex-direction:column;overflow:hidden}
+.tool.show{display:flex}
+.tool header{background:var(--brand-soft);color:var(--ink);padding:4px 6px 4px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:move;touch-action:none;user-select:none;font-size:15px}
+.tool header .x{background:transparent;font-size:22px;padding:0 10px;min-height:36px}
+.tool header small{color:var(--muted);font-size:12px}
+#board{width:min(440px,92vw);height:min(520px,66vh);min-width:240px;min-height:220px}
+#board .bbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 8px;border-bottom:1px solid var(--line)}
+#board .bw{flex:1;position:relative;background:#fff;background-image:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(31,95,191,.08) 31px 32px)}
+#bcv{position:absolute;inset:0;touch-action:none;cursor:crosshair}
+#board .rz{position:absolute;bottom:0;left:0;width:26px;height:26px;cursor:nesw-resize;touch-action:none;background:linear-gradient(45deg,transparent 50%,#9aa6bd 50% 56%,transparent 56% 70%,#9aa6bd 70% 76%,transparent 76%)}
+#calc{width:290px;max-width:92vw}
+#calc .body{padding:8px 10px 10px}
+.cscreen{background:#f3f6fb;border-radius:12px;padding:6px 12px;direction:ltr;text-align:left;min-height:74px;display:flex;flex-direction:column;justify-content:flex-end;unicode-bidi:bidi-override}
+.cscreen .cx{color:var(--muted);min-height:22px;font-size:16px;word-break:break-all;line-height:1.4}
+.cscreen .rs{font-size:30px;font-weight:700;word-break:break-all;line-height:1.3}
+.ckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px;direction:ltr}
+.ckeys button{background:#fff;border:1.5px solid var(--line);font-size:20px;font-weight:700;min-height:46px;padding:0}
+.ckeys .op{background:var(--brand-soft);border-color:var(--brand-soft)}
+.ckeys .eqk{background:var(--brand);border-color:var(--brand);color:#fff}
+.ckeys .clr{background:#fdeee2;border-color:#fdeee2;color:#8a4b12}
+@media(max-width:520px){.dock{gap:4px;flex-wrap:nowrap}.dock button{padding:8px 12px;font-size:14px;min-height:40px;white-space:nowrap}.penbar{gap:5px;padding:5px 8px;flex-wrap:nowrap;bottom:58px}.sw{width:26px;height:26px}.pb{padding:3px 8px;font-size:13px;min-height:30px;white-space:nowrap}}
+@media print{#ink,.dock,.penbar,.tool{display:none!important}}
+
+/* decor: chapter theme = --brand (change per chapter) */
+header{position:relative;overflow:hidden}
+header .wrap{position:relative;z-index:1}
+.sym{position:absolute;color:#fff;opacity:.10;font-weight:700;line-height:1;pointer-events:none;user-select:none;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+.card{position:relative;overflow:hidden}
+.card::after{content:attr(data-sym);position:absolute;left:10px;bottom:-8px;font-size:64px;font-weight:700;line-height:1;color:var(--brand);opacity:.06;pointer-events:none;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+h2.sec::before{content:attr(data-sym);display:inline-block;margin-left:8px;background:var(--brand-soft);color:var(--brand);border-radius:8px;min-width:30px;text-align:center;font-weight:700;padding:0 6px;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+.num-badge{box-shadow:0 2px 6px -2px rgba(14,124,134,.5)}
+
+.mx{direction:ltr;unicode-bidi:isolate;display:inline-flex;align-items:center;white-space:nowrap;vertical-align:middle}
+.ov{text-decoration:overline;text-decoration-thickness:1.5px}
+sup{font-size:.7em;line-height:0}
+</style>
+</head>
+<body>
+<header><span class="sym" aria-hidden="true" style="top:8%;left:12%;font-size:64px">π</span><span class="sym" aria-hidden="true" style="top:30%;left:62%;font-size:54px">÷</span><span class="sym" aria-hidden="true" style="top:52%;left:8%;font-size:70px">=</span><span class="sym" aria-hidden="true" style="top:12%;left:40%;font-size:52px">٪</span><span class="sym" aria-hidden="true" style="top:70%;left:76%;font-size:66px">√</span><span class="sym" aria-hidden="true" style="top:78%;left:24%;font-size:58px">×</span><span class="sym" aria-hidden="true" style="top:40%;left:88%;font-size:60px">∑</span><span class="sym" aria-hidden="true" style="top:86%;left:50%;font-size:56px">+</span><span class="sym" aria-hidden="true" style="top:20%;left:92%;font-size:50px">−</span><div class="wrap">
+  <div style="font-size:14px;opacity:.9;margin-bottom:2px">متوسطة السيل الصغير · الصف الثاني المتوسط</div>
+  <h1>المسائل اللفظية — الفصل الأول: الأعداد النسبية</h1>
+  <p>حلّي كل مسألة بنفسك أولًا، ثم تحققي من إجابتك. إذا احتجتِ فاستعيني بالتلميحات خطوة خطوة.</p>
+  <div class="progress"><div id="bar"></div></div>
+  <div class="pcount" id="pcount"></div>
+  <button class="reset" id="reset">مسح تقدمي</button>
+</div></header>
+<main id="app"></main>
+<footer>الحلول مبنية على طريقة الكتاب وخطواته.<br>متوسطة السيل الصغير · المعلمة لطفيه الطلحي</footer>
+
+
+<canvas id="ink" aria-hidden="true"></canvas>
+<div class="penbar" id="penbar" role="toolbar" aria-label="أدوات القلم">
+  <button class="sw" data-c="#1d2433" style="background:#1d2433" aria-label="أسود" aria-pressed="true"></button>
+  <button class="sw" data-c="#b3261e" style="background:#b3261e" aria-label="أحمر" aria-pressed="false"></button>
+  <button class="sw" data-c="#1f5fbf" style="background:#1f5fbf" aria-label="أزرق" aria-pressed="false"></button>
+  <button class="sw" data-c="#1b7f4d" style="background:#1b7f4d" aria-label="أخضر" aria-pressed="false"></button>
+  <button class="pb" id="pErase" aria-pressed="false">ممحاة</button>
+  <button class="pb" id="pUndo">تراجع</button>
+  <button class="pb" id="pClear">مسح الكتابة</button>
+</div>
+<section class="tool" id="board" aria-label="السبورة">
+  <header><span>السبورة <small>· اسحبي من هنا</small></span><button class="x" data-close aria-label="إغلاق">×</button></header>
+  <div class="bbar">
+    <button class="sw" data-c="#1d2433" style="background:#1d2433" aria-label="أسود" aria-pressed="true"></button>
+    <button class="sw" data-c="#b3261e" style="background:#b3261e" aria-label="أحمر" aria-pressed="false"></button>
+    <button class="sw" data-c="#1f5fbf" style="background:#1f5fbf" aria-label="أزرق" aria-pressed="false"></button>
+    <button class="sw" data-c="#1b7f4d" style="background:#1b7f4d" aria-label="أخضر" aria-pressed="false"></button>
+    <button class="pb" data-e aria-pressed="false">ممحاة</button><button class="pb" data-u>تراجع</button><button class="pb" data-cl>مسح</button>
+  </div>
+  <div class="bw"><canvas id="bcv"></canvas><div class="rz" aria-label="تغيير الحجم"></div></div>
+</section>
+<section class="tool" id="calc" aria-label="الحاسبة">
+  <header><span>الحاسبة <small>· اسحبي من هنا</small></span><button class="x" data-close aria-label="إغلاق">×</button></header>
+  <div class="body">
+    <div class="cscreen" aria-live="polite"><div class="cx" id="cEx"></div><div class="rs" id="cRs">٠</div></div>
+    <div class="ckeys" id="ckeys">
+      <button class="clr" data-k="C">C</button><button class="clr" data-k="B">⌫</button><button class="op" data-k="(">( )</button><button class="op" data-k="/">÷</button>
+      <button data-k="7">٧</button><button data-k="8">٨</button><button data-k="9">٩</button><button class="op" data-k="*">×</button>
+      <button data-k="4">٤</button><button data-k="5">٥</button><button data-k="6">٦</button><button class="op" data-k="-">−</button>
+      <button data-k="1">١</button><button data-k="2">٢</button><button data-k="3">٣</button><button class="op" data-k="+">+</button>
+      <button data-k="0">٠</button><button data-k="."><span class="dec">,</span></button><button data-k="00">٠٠</button><button class="eqk" data-k="=">=</button>
+    </div>
+  </div>
+</section>
+<nav class="dock" aria-label="الأدوات">
+  <button id="tPen" aria-pressed="false">القلم</button>
+  <button id="tBoard" aria-pressed="false">السبورة</button>
+  <button id="tCalc" aria-pressed="false">الحاسبة</button>
+</nav>
+
+<script>
+/* ---------- helpers ---------- */
+var AR = '٠١٢٣٤٥٦٧٨٩';
+// converts digits to Arabic-Indic, decimal point to . and % to ٪ — only in text, never inside tags
+function ar(s){
+  return s.split(/(<[^>]*>)/).map(function(p){
+    if(p.charAt(0)==='<') return p;
+    p = p.replace(/%/g,'٪');
+    p = p.replace(/([0-9٠-٩]+)\.([0-9٠-٩]+)/g,'<span class="nd">$1\u200e<span class="dec">,</span>\u200e$2</span>');
+    return p.replace(/[0-9]/g,function(d){return AR[+d]});
+  }).join('');
+}
+function fr(a,b){return '<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>'}
+function E(s){return '<span class="eq" dir="rtl">'+s+'</span>'}
+function EL(s){return '<div class="eqline">'+E(s)+'</div>'}
+function abs(s){return '|'+s+'|'}
+var M='−'; // true minus sign
+
+/* ---------- data (من كتاب الرياضيات — ثاني متوسط — الفصل ١: الأعداد النسبية) ---------- */
+var __c=0, LAB=['أ) ','ب) ','جـ) ','د) ','هـ) '];
+function MC(correct,wrongs,extra){
+  var pos=(__c++*3+1)%4, o=wrongs.slice(); o.splice(pos,0,correct);
+  var p={kind:'choice',prompt:'',options:o.map(function(t,i){return LAB[i]+t}),correct:pos};
+  for(var k in extra) p[k]=extra[k]; return p;
+}
+function BK(opts,correct,extra){ /* خيارات الكتاب نفسها */
+  var p={kind:'choice',prompt:'',options:opts.map(function(t,i){return LAB[i]+t}),correct:correct};
+  for(var k in extra) p[k]=extra[k]; return p;
+}
+function mx(w,a,b){return '<span class="mx" dir="ltr">'+w+fr(a,b)+'</span>'}
+function ov(s){return '<span class="ov">'+s+'</span>'}
+function RD(a,b){return '<span class="nd">٠\u200e<span class="dec">,</span>\u200e'+a+ov(b)+'</span>'}
+function ex(e){return '<sup>'+e+'</sup>'}
+function nx(e){return '<sup><span dir="ltr">−'+e+'</span></sup>'}
+var CM=' ، ';
+function tbl(head,rows){return '<table class="t"><tr>'+head.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr>'+rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>'}).join('')+'</tr>'}).join('')+'</table>'}
+
+var SECTIONS = [
+{ title:'الدرس ١-١ : الكسور الاعتيادية والكسور العشرية', items:[
+
+ { src:'الدرس ١-١ — تأكد ٧', stmt:'<b class="k">كرة قدم:</b> ضمن تصفيات الدوري السعودي لكرة القدم، لعب فريق ( أ ) ٢٦ مباراة فاز في ١٥ مباراة منها. أوجد متوسط عدد المباريات التي فاز بها الفريق ( أ ) إلى أقرب جزء من ألف.',
+   parts:[
+    {kind:'num', prompt:'ما متوسط عدد المباريات التي فاز بها الفريق؟', ans:[0.577],
+     steps:['المتوسط = عدد المباريات التي فاز بها ÷ عدد المباريات كلها:'+EL(fr('15','26')),'اقسمي ١٥ ÷ ٢٦ = 0.576923…','قرّبي إلى أقرب جزء من ألف: 0.577'],
+     final:'المتوسط ≈ 0.577'}
+   ]},
+
+ { src:'الدرس ١-١ — تدرب وحل المسائل ٢٢–٢٥', stmt:'<b class="k">مدارس:</b> للأسئلة ٢٢–٢٥ استعملي الجدول الآتي حول طلاب إحدى المدارس:'+tbl(['عدد الإخوة','الكسر الذي يمثل نسبة الطلاب'],[['٠',fr('1','15')],['١',fr('1','3')],['٢',fr('5','12')],['٣',fr('1','6')],['٤ فما فوق',fr('1','60')]]),
+   parts:[
+    MC(RD('٠','6'),['0.06','0.15',RD('','6')],{label:'٢٢)',prompt:'اكتبي الكسر العشري الذي يمثّل نسبة الطلاب الذين ليس لهم إخوة.',
+     steps:['الطلاب الذين ليس لهم إخوة نسبتهم '+fr('1','15'),'اقسمي ١ ÷ ١٥ = 0.0666…','الرقم ٦ يتكرر، فنضع فوقه شرطة: '+RD('٠','6')],final:'الإجابة '+RD('٠','6')}),
+    MC(RD('١','6'),['0.16',RD('','6'),'0.166'],{label:'٢٣)',prompt:'اكتبي الكسر العشري الذي يمثّل نسبة الطلاب الذين لهم ثلاثة إخوة.',
+     steps:['الطلاب الذين لهم ثلاثة إخوة نسبتهم '+fr('1','6'),'اقسمي ١ ÷ ٦ = 0.1666…','الرقم ٦ يتكرر: '+RD('١','6')],final:'الإجابة '+RD('١','6')}),
+    {kind:'num',label:'٢٤)',prompt:'اكتبي الكسر العشري الذي يمثّل نسبة الطلاب الذين لديهم أخ واحد مقرّبًا إلى أقرب جزء من ألف.',ans:[0.333],
+     steps:['النسبة '+fr('1','3'),'١ ÷ ٣ = 0.3333…','إلى أقرب جزء من ألف: 0.333'],final:'الإجابة 0.333'},
+    {kind:'num',label:'٢٥)',prompt:'اكتبي الكسر العشري الذي يمثّل نسبة الطلاب الذين لديهم أخوان مقرّبًا إلى أقرب جزء من ألف.',ans:[0.417],
+     steps:['النسبة '+fr('5','12'),'٥ ÷ ١٢ = 0.41666…','إلى أقرب جزء من ألف: 0.417'],final:'الإجابة 0.417'}
+   ]},
+
+ { src:'الدرس ١-١ — تدرب وحل المسائل ٣٤', stmt:'<b class="k">إلكترونيات:</b> ينتج مصنع لأجهزة الحاسوب رقائق دقيقة يصل سمكها إلى 0.0008 سم. اكتبي هذا العدد على صورة كسر اعتيادي في أبسط صورة.',
+   parts:[
+    MC(fr('1','1250'),[fr('1','125'),fr('1','12500'),fr('1','800')],{prompt:'ما الكسر الاعتيادي في أبسط صورة؟',
+     steps:['0.0008 = '+fr('8','10000'),'اقسمي البسط والمقام على ٨ (القاسم المشترك الأكبر):'+EL(fr('8','10000')+' = '+fr('1','1250'))],final:'الإجابة '+fr('1','1250')})
+   ]},
+
+ { src:'الدرس ١-١ — تدرب وحل المسائل ٤٠', stmt:'<b class="k">المثلجات:</b> يبين الجدول نتائج دراسة مسحية لنسبة من يفضّل خمسًا من المذاقات الشائعة للمثلجات. ما الكسر العشري الذي يعبّر عن نسبة الطلاب الذين يفضلون مذاق كل من: الفانيليا، الشوكولاتة، الفراولة؟'+tbl(['المذاق','الكسر الذي يمثل نسبة الطلاب'],[['الفانيليا',fr('3','10')],['الشوكولاتة',fr('1','11')],['الفراولة',fr('1','18')]]),
+   parts:[
+    {kind:'num',label:'الفانيليا',prompt:'اكتبي الكسر العشري:',ans:[0.3],steps:[fr('3','10')+' = 3 ÷ 10 = 0.3'],final:'الإجابة 0.3'},
+    MC(RD('','09'),['0.09',RD('٠','9'),RD('','9')],{label:'الشوكولاتة',prompt:'اختاري الكسر العشري الصحيح:',
+     steps:['١ ÷ ١١ = 0.090909…','العددان ٠ و ٩ يتكرران معًا، فالشرطة فوقهما: '+RD('','09')],final:'الإجابة '+RD('','09')}),
+    MC(RD('٠','5'),['0.05',RD('','05'),RD('','5')],{label:'الفراولة',prompt:'اختاري الكسر العشري الصحيح:',
+     steps:['١ ÷ ١٨ = 0.05555…','الرقم ٥ وحده هو الذي يتكرر: '+RD('٠','5')],final:'الإجابة '+RD('٠','5')})
+   ]},
+
+ { src:'الدرس ١-١ — تدريب على اختبار ٤٦', stmt:'<b class="k">إجابة قصيرة:</b> أكملت مها 0.8 من واجباتها المدرسية. اكتبي هذا الكسر العشري على صورة كسر اعتيادي في أبسط صورة.',
+   parts:[
+    MC(fr('4','5'),[fr('8','5'),fr('1','8'),fr('2','5')],{prompt:'',
+     steps:['0.8 = '+fr('8','10'),'اقسمي البسط والمقام على ٢:'+EL(fr('8','10')+' = '+fr('4','5'))],final:'الإجابة '+fr('4','5')})
+   ]}
+]},
+
+{ title:'الدرس ١-٢ : مقارنة الأعداد النسبية وترتيبها', items:[
+
+ { src:'الدرس ١-٢ — تدرب وحل المسائل ١٦', stmt:'<b class="k">تصوير:</b> تُقاس سرعة غلق الكاميرات الرقمية بوحدة الثانية. إذا كانت سرعات الغلق لست كاميرات رقمية بالثانية كما يلي: '+fr('1','4')+' ، 0.06 ، 0.125 ، '+fr('1','60')+' ، 0.004 ، '+fr('1','125')+' ، فرتّبي هذه السرعات من الأسرع إلى الأبطأ.',
+   parts:[
+    BK(['0.004'+CM+fr('1','125')+CM+fr('1','60')+CM+'0.06'+CM+'0.125'+CM+fr('1','4'),
+        fr('1','4')+CM+'0.125'+CM+'0.06'+CM+fr('1','60')+CM+fr('1','125')+CM+'0.004',
+        '0.004'+CM+fr('1','60')+CM+fr('1','125')+CM+'0.06'+CM+'0.125'+CM+fr('1','4'),
+        fr('1','125')+CM+'0.004'+CM+fr('1','60')+CM+'0.125'+CM+'0.06'+CM+fr('1','4')],0,
+     {steps:['الأسرع هو الذي زمن غلقه أقل. نحوّل الكسور إلى كسور عشرية:'+EL(fr('1','4')+' = 0.25 ، '+fr('1','60')+' ≈ 0.0167 ، '+fr('1','125')+' = 0.008'),'نرتّب من الأصغر إلى الأكبر: 0.004 ، 0.008 ، 0.0167 ، 0.06 ، 0.125 ، 0.25'],
+      final:'الترتيب من الأسرع إلى الأبطأ: 0.004'+CM+fr('1','125')+CM+fr('1','60')+CM+'0.06'+CM+'0.125'+CM+fr('1','4')})
+   ]},
+
+ { src:'الدرس ١-٢ — تدرب وحل المسائل ٢٦', stmt:'<b class="k">تحليل الجداول:</b> يبين الجدول الآتي سجلًا بإنجازات خمس فرق رياضية في أحد المواسم. أي هذه الفرق أفضل إنجازًا؟ (إرشاد: اقسمي عدد مرات الفوز على عدد المباريات التي لُعبت)'+tbl(['الفريق','عدد المباريات التي لُعبت','عدد مرات الفوز'],[['أ','٢٠','١٣'],['ب','٢٠','١٤'],['جـ','٢١','١٦'],['د','١٨','١٥'],['هـ','١٧','١٢']]),
+   parts:[
+    BK(['الفريق أ','الفريق ب','الفريق جـ','الفريق د','الفريق هـ'],3,
+     {steps:['نقسم عدد مرات الفوز على عدد المباريات لكل فريق:'+EL('أ: '+fr('13','20')+' = 0.65 ، ب: '+fr('14','20')+' = 0.70 ، جـ: '+fr('16','21')+' ≈ 0.762'),EL('د: '+fr('15','18')+' ≈ 0.833 ، هـ: '+fr('12','17')+' ≈ 0.706'),'أكبر نسبة هي 0.833'],
+      final:'أفضل إنجاز للفريق د.'})
+   ]},
+
+ { src:'الدرس ١-٢ — تدرب وحل المسائل ٢٧', stmt:'<b class="k">نشاط:</b> شارك في المهرجان المدرسي '+fr('5','6')+' طلاب الصف الأول المتوسط و '+fr('3','4')+' طلاب الصف الثاني المتوسط و '+fr('4','5')+' طلاب الصف الثالث المتوسط. ما الصف الذي كانت نسبة مشاركته أكبر؟',
+   parts:[
+    BK(['الصف الأول المتوسط','الصف الثاني المتوسط','الصف الثالث المتوسط'],0,
+     {steps:['نحوّل كل كسر إلى كسر عشري:'+EL(fr('5','6')+' ≈ 0.833 ، '+fr('3','4')+' = 0.75 ، '+fr('4','5')+' = 0.8'),'0.833 > 0.8 > 0.75'],final:'نسبة مشاركة الصف الأول المتوسط هي الأكبر.'})
+   ]}
+]},
+
+{ title:'الدرس ١-٣ : ضرب الأعداد النسبية', items:[
+
+ { src:'الدرس ١-٣ — تأكد ١٠', stmt:'<b class="k">فواكه:</b> اشترى محمود '+mx('٢','1','2')+' كيلوجرام من العنب بسعر ٦ ريالات لكل كيلوجرام. كم ريالًا دفع محمود ثمنًا للعنب؟ استعملي تحليل وحدات القياس في التحقق من معقولية إجابتك.',
+   parts:[
+    {kind:'num',prompt:'كم ريالًا دفع محمود؟',ans:[15],unit:'ريالًا',
+     steps:['نحوّل العدد الكسري: '+mx('٢','1','2')+' = '+fr('5','2'),'الثمن = '+fr('5','2')+' × ٦ = '+fr('30','2')+' = ١٥','تحليل الوحدات: كيلوجرام × (ريال ÷ كيلوجرام) = ريال ✓'],final:'دفع محمود ١٥ ريالًا.'}
+   ]},
+
+ { src:'الدرس ١-٣ — تدرب وحل المسائل ٢٣', stmt:'<b class="k">طعام:</b> إذا كان الكيس الواحد من الفول الأخضر يحتوي على ٣ أجزاء ونصف، وكل جزء منها يساوي '+fr('1','2')+' كوب، فما عدد الأكواب في الكيس الواحد؟',
+   parts:[
+    MC(mx('١','3','4')+' كوب',[mx('١','1','4')+' كوب',mx('٢','1','4')+' كوب',mx('٣','1','2')+' كوب'],{prompt:'',
+     steps:['٣ أجزاء ونصف = '+mx('٣','1','2')+' = '+fr('7','2'),'عدد الأكواب = '+fr('7','2')+' × '+fr('1','2')+' = '+fr('7','4')+' = '+mx('١','3','4')],final:'في الكيس '+mx('١','3','4')+' كوب.'})
+   ]},
+
+ { src:'الدرس ١-٣ — تدرب وحل المسائل ٢٥', stmt:'<b class="k">كعك:</b> تحتاج وصفة لصناعة الكعك إلى '+fr('3','4')+' كوب من السكر لصناعة الكعكة الواحدة. ما عدد أكواب السكر اللازمة لصناعة ست كعكات؟',
+   parts:[
+    MC(mx('٤','1','2')+' أكواب',[mx('٣','1','2')+' أكواب',mx('٥','1','4')+' أكواب',mx('٤','1','4')+' أكواب'],{prompt:'',
+     steps:['عدد الأكواب = ٦ × '+fr('3','4')+' = '+fr('18','4'),'اختصري: '+fr('18','4')+' = '+fr('9','2')+' = '+mx('٤','1','2'),'تحليل الوحدات: كعكات × (كوب ÷ كعكة) = كوب ✓'],final:'يلزم '+mx('٤','1','2')+' أكواب.'})
+   ]},
+
+ { src:'الدرس ١-٣ — تدرب وحل المسائل ٢٦', stmt:'<b class="k">سكان:</b> تقاس الكثافة السكانية بعدد الأفراد الذين يعيشون في مساحة معينة. فإذا بلغ عدد الأفراد الذين يعيشون في مدينة الرياض ٥٤٠٠ نسمة لكل كيلومتر مربع، فما عدد الأفراد الذين يعيشون في '+mx('٢','1','4')+' كيلومتر مربع؟',
+   parts:[
+    {kind:'num',prompt:'كم نسمة يعيشون في هذه المساحة؟',ans:[12150],unit:'نسمة',
+     steps:['العدد = ٥٤٠٠ × '+mx('٢','1','4')+' = ٥٤٠٠ × '+fr('9','4'),'٥٤٠٠ ÷ ٤ = ١٣٥٠ ثم ١٣٥٠ × ٩ = ١٢١٥٠','تحليل الوحدات: (نسمة ÷ كم²) × كم² = نسمة ✓'],final:'يعيش فيها ١٢١٥٠ نسمة.'}
+   ]}
+]},
+
+{ title:'الدرس ١-٤ : قسمة الأعداد النسبية', items:[
+
+ { src:'الدرس ١-٤ — تأكد ١٢', stmt:'<b class="k">طيور:</b> تُعدّ البومة القزم من أصغر البوم، وتبلغ كتلتها '+mx('٤٢','1','2')+' جرامًا، ومن أكبر أنواع البوم بومة النسر الأوراسي التي كتلتها ٤٤٢٠ جرامًا. كم مرة تساوي كتلة بومة النسر كتلة البومة القزم؟',
+   parts:[
+    {kind:'num',prompt:'كم مرة؟',ans:[104],unit:'مرة',
+     steps:['نقسم كتلة بومة النسر على كتلة البومة القزم: ٤٤٢٠ ÷ '+mx('٤٢','1','2'),'حوّلي: '+mx('٤٢','1','2')+' = '+fr('85','2'),'٤٤٢٠ × '+fr('2','85')+' = '+fr('8840','85')+' = ١٠٤'],final:'كتلة بومة النسر تساوي ١٠٤ مرات كتلة البومة القزم.'}
+   ]},
+
+ { src:'الدرس ١-٤ — تدرب وحل المسائل ٣٦', stmt:'<b class="k">جسم الإنسان:</b> يبين الجدول تركيب جسم إنسان بالغ يتمتع بالصحة. ويقصد بكتلة خلايا الجسم العضلات والأعضاء والدم. كم مرة تساوي كتلة خلايا الجسم بالنسبة إلى الدهون؟'+tbl(['المكوّنات','الكسر'],[['كتلة خلايا الجسم',fr('11','20')],['الأنسجة الداعمة',fr('3','10')],['الدهون',fr('3','20')]]),
+   parts:[
+    MC(mx('٣','2','3')+' مرات',[mx('٢','1','3')+' مرة',mx('١','5','6')+' مرة',mx('٣','1','3')+' مرات'],{prompt:'',
+     steps:['نقسم كتلة الخلايا على كتلة الدهون:'+EL(fr('11','20')+' ÷ '+fr('3','20')),'اقلبي المقسوم عليه واضربي:'+EL(fr('11','20')+' × '+fr('20','3')+' = '+fr('11','3')+' = '+mx('٣','2','3'))],final:'تساوي '+mx('٣','2','3')+' مرات.'})
+   ]},
+
+ { src:'الدرس ١-٤ — تدرب وحل المسائل ٣٧', stmt:'<b class="k">جسم الإنسان:</b> باستعمال جدول تركيب جسم الإنسان في المسألة السابقة، كم مرة تساوي كتلة خلايا الجسم بالنسبة إلى الأنسجة الداعمة؟',
+   parts:[
+    MC(mx('١','5','6')+' مرة',[mx('١','1','6')+' مرة',mx('٢','1','6')+' مرة',mx('١','1','2')+' مرة'],{prompt:'',
+     steps:['نقسم كتلة الخلايا على كتلة الأنسجة الداعمة:'+EL(fr('11','20')+' ÷ '+fr('3','10')),'اقلبي واضربي:'+EL(fr('11','20')+' × '+fr('10','3')+' = '+fr('110','60')+' = '+fr('11','6')+' = '+mx('١','5','6'))],final:'تساوي '+mx('١','5','6')+' مرة.'})
+   ]},
+
+ { src:'الدرس ١-٤ — تدرب وحل المسائل ٣٨', stmt:'<b class="k">دهان:</b> يحتاج ٣ أشخاص إلى '+mx('٢','1','2')+' ساعة لدهان غرفة كبيرة. كم ساعة يحتاج ٥ أشخاص لدهان غرفة مشابهة؟',
+   parts:[
+    MC(mx('١','1','2')+' ساعة',[mx('٢','1','2')+' ساعة',mx('٤','1','6')+' ساعة',mx('١','1','5')+' ساعة'],{prompt:'',
+     steps:['العمل الكلي = ٣ أشخاص × '+mx('٢','1','2')+' ساعة = '+fr('15','2')+' ساعة عمل','عدد الساعات لـ ٥ أشخاص = '+fr('15','2')+' ÷ ٥ = '+fr('15','10')+' = '+mx('١','1','2')],final:'يحتاجون '+mx('١','1','2')+' ساعة.'})
+   ]},
+
+ { src:'الدرس ١-٤ — تدرب وحل المسائل ٣٩', stmt:'<b class="k">نقليات:</b> تقوم إحدى الناقلات بتأمين الوقود لمحطة محروقات تبعد عن مصفاة تكرير النفط ٣٥٠ كلم. كم ساعة تستغرق رحلة الناقلة إذا كانت تسير بسرعة معدلها ٦٢ كلم / ساعة؟',
+   parts:[
+    MC(mx('٥','20','31')+' ساعة',[mx('٥','10','31')+' ساعة',mx('٦','1','31')+' ساعة',mx('٤','20','31')+' ساعة'],{prompt:'',
+     steps:['الزمن = المسافة ÷ السرعة = ٣٥٠ ÷ ٦٢','اختصري على ٢: '+fr('350','62')+' = '+fr('175','31'),'١٧٥ ÷ ٣١ = ٥ والباقي ٢٠، إذن '+mx('٥','20','31'),'تحليل الوحدات: كلم ÷ (كلم / ساعة) = ساعة ✓'],final:'تستغرق الرحلة '+mx('٥','20','31')+' ساعة.'})
+   ]},
+
+ { src:'الدرس ١-٤ — تدرب وحل المسائل ٤٠', stmt:'<b class="k">مكتبات:</b> يحتفظ ناصر بكتبه على رف يبلغ طوله '+mx('٢٦','1','4')+' سم، ويبلغ سُمك كل كتاب منها '+mx('١','3','4')+' سم. ما عدد الكتب التي يمكن أن يضعها على هذا الرف؟',
+   parts:[
+    {kind:'num',prompt:'ما عدد الكتب؟',ans:[15],unit:'كتابًا',
+     steps:['عدد الكتب = طول الرف ÷ سُمك الكتاب = '+mx('٢٦','1','4')+' ÷ '+mx('١','3','4'),'= '+fr('105','4')+' ÷ '+fr('7','4')+' = '+fr('105','4')+' × '+fr('4','7')+' = '+fr('105','7')+' = ١٥'],final:'يمكنه وضع ١٥ كتابًا.'}
+   ]},
+
+ { src:'الدرس ١-٤ — تدريب على اختبار ٤٧', stmt:'<b class="k">اختيار من متعدد:</b> لصنع كعكة تمر واحدة تحتاج مها إلى '+fr('2','3')+' كوب من الطحين، و '+fr('3','8')+' كجم من التمر المطحون. إذا استعملت مها '+mx('٢','2','3')+' كوب من الطحين، و '+mx('١','1','2')+' كجم من التمر المطحون، فكم كعكة تصنع؟',
+   parts:[
+    BK(['٢',mx('٢','1','2'),'٣','٤'],3,
+     {steps:['بالطحين: '+mx('٢','2','3')+' ÷ '+fr('2','3')+' = '+fr('8','3')+' × '+fr('3','2')+' = ٤','بالتمر: '+mx('١','1','2')+' ÷ '+fr('3','8')+' = '+fr('3','2')+' × '+fr('8','3')+' = ٤','الناتجان متساويان.'],final:'تصنع ٤ كعكات، الإجابة د).'})
+   ]},
+
+ { src:'الدرس ١-٤ — تدريب على اختبار ٤٨', stmt:'<b class="k">اختيار من متعدد:</b> يريد معلم إجراء تجربة في المعمل مع ٢٠ طالبًا من طلاب الصف، بحيث ينفّذها كل طالب على حدة. إذا كان كل طالب يحتاج إلى '+fr('3','4')+' كوب من الخل، وكان لدى المعلم ١٥ كوبًا من الخل، فأي العبارات التالية يمكن أن يستعملها المعلم ليحدد ما إذا كانت كمية الخل تكفي الطلاب جميعًا أم لا؟',
+   parts:[
+    BK(['س = ٢٠ ÷ ١٥','س = ١٥ ÷ '+fr('3','4'),'س = ٢٠ − (١٥)','س = ١٥ (٢٠)'],1,
+     {steps:['نريد معرفة عدد الطلاب الذين تكفيهم ١٥ كوبًا، أي كم مرة يوجد '+fr('3','4')+' كوب في ١٥ كوبًا؟','نقسم: س = ١٥ ÷ '+fr('3','4')+' = ٢٠','وبما أن عدد الطلاب ٢٠ فالخل يكفي بالضبط.'],final:'الإجابة ب) س = ١٥ ÷ '+fr('3','4')})
+   ]}
+]},
+
+
+{ title:'اختبار منتصف الفصل (الدروس ١-١ إلى ١-٤)', items:[
+
+ { src:'اختبار منتصف الفصل ٨', stmt:'<b class="k">اختيار من متعدد:</b> يبين الجدول التالي المدد الزمنية لرحلات فضائية مأهولة بالساعات:'+tbl(['المكوك','السنة','مدة الرحلة (بالساعات)'],[['تشالنجر ( ٤١ – B )','١٤٠٤ هـ',mx('١٩١','4','15')],['ديسكفري ( ٥١ – A )','١٤٠٤ هـ',mx('١٩١','3','4')],['إنديفور ( STS – ٥٧ )','١٤١٢ هـ',mx('١٩٠','1','2')],['ديسكفري ( STS – ١٠٣ )','١٤١٩ هـ',mx('١٩١','1','6')]])+'أيّ المدد الزمنية الآتية مرتبة من الأصغر إلى الأكبر؟',
+   parts:[
+    BK([mx('١٩٠','1','2')+CM+mx('١٩١','1','6')+CM+mx('١٩١','3','4')+CM+mx('١٩١','4','15'),
+        mx('١٩١','3','4')+CM+mx('١٩١','4','15')+CM+mx('١٩١','1','6')+CM+mx('١٩٠','1','2'),
+        mx('١٩٠','1','2')+CM+mx('١٩١','1','6')+CM+mx('١٩١','4','15')+CM+mx('١٩١','3','4'),
+        mx('١٩١','1','6')+CM+mx('١٩١','4','15')+CM+mx('١٩٠','1','2')+CM+mx('١٩١','3','4')],2,
+     {steps:['نبدأ بالجزء الصحيح: ١٩٠ أصغر من ١٩١، فأصغر مدة هي '+mx('١٩٠','1','2'),'نقارن الكسور في المدد الثلاث التي جزؤها الصحيح ١٩١:'+EL(fr('1','6')+' ≈ 0.167 ، '+fr('4','15')+' ≈ 0.267 ، '+fr('3','4')+' = 0.75'),'الترتيب: '+mx('١٩٠','1','2')+' ، '+mx('١٩١','1','6')+' ، '+mx('١٩١','4','15')+' ، '+mx('١٩١','3','4')],
+      final:'الإجابة جـ).'})
+   ]},
+
+ { src:'اختبار منتصف الفصل ١١', stmt:'<b class="k">صحة:</b> يبين الجدول التالي عدد مراكز الرعاية الصحية التابعة لوزارة الصحة في بعض المناطق عام ١٤٣٧ هـ:'+tbl(['المنطقة','عدد المراكز'],[['الرياض','٤٢٤'],['الطائف','١٢١'],['حائل','١٠٥'],['جازان','١٨٧']])+'إذا كان عدد مراكز الرعاية الصحية في منطقة الجوف حوالي '+fr('2','5')+' عددها في منطقة حائل، فما العدد التقريبي لعدد مراكز الرعاية الصحية في منطقة الجوف؟',
+   parts:[
+    {kind:'num',prompt:'ما عدد المراكز في منطقة الجوف؟',ans:[42],unit:'مركزًا',
+     steps:['عدد المراكز في حائل ١٠٥','الجوف = '+fr('2','5')+' × ١٠٥','١٠٥ ÷ ٥ = ٢١ ثم ٢١ × ٢ = ٤٢'],final:'في الجوف حوالي ٤٢ مركزًا.'}
+   ]},
+
+ { src:'اختبار منتصف الفصل ١٤', stmt:'<b class="k">اختيار من متعدد:</b> حبل طوله '+mx('٢٥','1','2')+' م قُطّع إلى أجزاء متساوية، طول كل منها '+mx('١','1','2')+' م. أي الخطوات التالية يمكن استعمالها لإيجاد عدد الأجزاء التي قُطّع إليها الحبل؟',
+   parts:[
+    BK(['ضرب '+mx('١','1','2')+' في '+mx('٢٥','1','2'),'قسمة '+mx('٢٥','1','2')+' على '+mx('١','1','2'),'جمع '+mx('٢٥','1','2')+' إلى '+mx('١','1','2'),'طرح '+mx('١','1','2')+' من '+mx('٢٥','1','2')],1,
+     {steps:['عدد الأجزاء = طول الحبل ÷ طول الجزء الواحد','= '+mx('٢٥','1','2')+' ÷ '+mx('١','1','2')+' = '+fr('51','2')+' × '+fr('2','3')+' = ١٧'],final:'الإجابة ب) قسمة '+mx('٢٥','1','2')+' على '+mx('١','1','2')})
+   ]}
+]},
+
+{ title:'الدرس ١-٥ : جمع الأعداد النسبية ذات المقامات المتشابهة وطرحها', items:[
+
+ { src:'الدرس ١-٥ — تأكد ١٠', stmt:'<b class="k">واجب منزلي:</b> احتاجت سعاد إلى '+mx('٢','1','4')+' ساعة لكتابة بحث في مادة التاريخ، واحتاجت أختها مريم إلى '+mx('٤','3','4')+' ساعة لكتابة بحثها. ما الزمن الذي استغرقته مريم أكثر من سعاد؟',
+   parts:[
+    MC(mx('٢','1','2')+' ساعة',[mx('٢','3','4')+' ساعة',mx('٣','1','2')+' ساعة','٧ ساعات'],{prompt:'',
+     steps:['الفرق = '+mx('٤','3','4')+' − '+mx('٢','1','4'),'اطرحي الأعداد الصحيحة: ٤ − ٢ = ٢ ، ثم الكسور: '+fr('3','4')+' − '+fr('1','4')+' = '+fr('2','4')+' = '+fr('1','2'),'الناتج: '+mx('٢','1','2')],final:'استغرقت مريم '+mx('٢','1','2')+' ساعة أكثر من سعاد.'})
+   ]},
+
+ { src:'الدرس ١-٥ — تدرب وحل المسائل ٢٧', stmt:'<b class="k">صيانة منزلية:</b> اشترى رياض '+mx('١٣','1','3')+' مترًا من الخشب لعمل إطارات للنوافذ. إذا استعمل '+mx('٧','2','3')+' أمتار من هذا الخشب للنوافذ الأمامية، فكم بقي للنوافذ الخلفية؟',
+   parts:[
+    MC(mx('٥','2','3')+' م',[mx('٦','1','3')+' م',mx('٥','1','3')+' م',mx('٦','2','3')+' م'],{prompt:'',
+     steps:['الباقي = '+mx('١٣','1','3')+' − '+mx('٧','2','3'),'نحوّل: '+mx('١٣','1','3')+' = '+fr('40','3')+' و '+mx('٧','2','3')+' = '+fr('23','3'),fr('40','3')+' − '+fr('23','3')+' = '+fr('17','3')+' = '+mx('٥','2','3')],final:'بقي '+mx('٥','2','3')+' م.'})
+   ]},
+
+ { src:'الدرس ١-٥ — تدرب وحل المسائل ٣٦', stmt:'<b class="k">سباق تتابع:</b> في سباق ٤ × ١٠٠ متر تتابع، يركض كل لاعب في الفريق ١٠٠ متر متتابعين. احسبي الزمن الكلي للفريق.'+tbl(['اللاعب','زمن الركض (ثانية)'],[['الأول',mx('١٢','3','5')],['الثاني',mx('١٥','2','5')],['الثالث',mx('١٤','4','5')],['الرابع',mx('١٣','4','5')]]),
+   parts:[
+    MC(mx('٥٦','3','5')+' ثانية',[mx('٥٥','3','5')+' ثانية',mx('٥٦','2','5')+' ثانية',mx('٥٧','3','5')+' ثانية'],{prompt:'',
+     steps:['نجمع الأعداد الصحيحة: ١٢ + ١٥ + ١٤ + ١٣ = ٥٤','نجمع الكسور: '+fr('3','5')+' + '+fr('2','5')+' + '+fr('4','5')+' + '+fr('4','5')+' = '+fr('13','5')+' = '+mx('٢','3','5'),'المجموع: ٥٤ + '+mx('٢','3','5')+' = '+mx('٥٦','3','5')],final:'الزمن الكلي '+mx('٥٦','3','5')+' ثانية.'})
+   ]},
+
+ { src:'الدرس ١-٥ — تدرب وحل المسائل ٣٧', stmt:'<b class="k">واجب منزلي:</b> يبين الجدول المجاور الزمن الذي أمضاه فهد في حل الواجبات المنزلية الأسبوع الماضي. عبّري عن الزمن الكلي في الأسبوع بدلالة الساعات والدقائق.'+tbl(['اليوم','الزمن بالساعة'],[['الأحد',mx('٢','1','6')],['الاثنين',mx('٢','1','2')],['الثلاثاء',mx('١','3','4')],['الأربعاء',mx('٢','5','12')],['الخميس',mx('١','1','4')]]),
+   parts:[
+    MC(mx('١٠','1','12')+' ساعة',[mx('٩','1','12')+' ساعة',mx('١٠','5','12')+' ساعة',mx('١١','1','12')+' ساعة'],{label:'أ)',prompt:'ما الزمن الكلي بالساعات؟',
+     steps:['نجمع الأعداد الصحيحة: ٢ + ٢ + ١ + ٢ + ١ = ٨','نجمع الكسور بمقام مشترك ١٢:'+EL(fr('2','12')+' + '+fr('6','12')+' + '+fr('9','12')+' + '+fr('5','12')+' + '+fr('3','12')+' = '+fr('25','12')+' = '+mx('٢','1','12')),'المجموع: ٨ + '+mx('٢','1','12')+' = '+mx('١٠','1','12')],final:'الزمن الكلي '+mx('١٠','1','12')+' ساعة.'}),
+    {kind:'set',label:'ب)',prompt:'اكتبي الزمن الكلي بالساعات والدقائق: عدد الساعات ثم عدد الدقائق (افصلي بينهما بفاصلة).',ans:[10,5],
+     steps:['الساعات: ١٠','الدقائق: '+fr('1','12')+' ساعة = ٦٠ ÷ ١٢ = ٥ دقائق'],final:'١٠ ساعات و ٥ دقائق.'}
+   ]},
+
+ { src:'الدرس ١-٥ — تدريب على اختبار ٤٢', stmt:'<b class="k">اختيار من متعدد:</b> إذا كان طول حمد '+mx('١٦٣','1','8')+' سم، وطول أخته '+mx('١٥٩','5','8')+' سم، فكم سنتمترًا يزيد طول حمد على طول أخته؟',
+   parts:[
+    BK([mx('٤','1','2')+' سم',mx('٤','1','4')+' سم',mx('٣','3','4')+' سم',mx('٣','1','2')+' سم'],3,
+     {steps:['الفرق = '+mx('١٦٣','1','8')+' − '+mx('١٥٩','5','8'),'نحوّل: '+mx('١٦٣','1','8')+' = '+fr('1305','8')+' و '+mx('١٥٩','5','8')+' = '+fr('1277','8'),fr('1305','8')+' − '+fr('1277','8')+' = '+fr('28','8')+' = '+mx('٣','1','2')],final:'الإجابة د) '+mx('٣','1','2')+' سم'})
+   ]}
+]},
+
+{ title:'الدرس ١-٦ : جمع الأعداد النسبية ذات المقامات المختلفة وطرحها', items:[
+
+ { src:'الدرس ١-٦ — تأكد ١٠', stmt:'<b class="k">اختيار من متعدد:</b> لعبت الجوهرة '+mx('١','1','4')+' ساعة، ودرست '+mx('٢','1','4')+' ساعة، وقامت ببعض الأعمال المنزلية لمدة '+fr('1','2')+' ساعة. كم ساعة قضتها الجوهرة في هذه المهام؟',
+   parts:[
+    BK([mx('٢','1','2')+' ساعة',mx('٣','1','4')+' ساعات','٤ ساعات',mx('٤','1','2')+' ساعات'],2,
+     {steps:['المجموع = '+mx('١','1','4')+' + '+mx('٢','1','4')+' + '+fr('1','2'),'الأعداد الصحيحة: ١ + ٢ = ٣','الكسور: '+fr('1','4')+' + '+fr('1','4')+' + '+fr('2','4')+' = '+fr('4','4')+' = ١','المجموع: ٣ + ١ = ٤'],final:'الإجابة جـ) ٤ ساعات'})
+   ]},
+
+ { src:'الدرس ١-٦ — تدرب وحل المسائل ٢٧', stmt:'<b class="k">تصوير:</b> صورتان بُعداهما ٦ سم × ٤ سم تمت طباعتهما على ورقة بُعداها ١١ سم × '+mx('٨','1','2')+' سم. ثم قام المصوّر بقص الجزء الزائد، ما مساحة الجزء الزائد من الورقة؟ (الصورتان متجاورتان بحيث يكون بُعدا الصورتين معًا ٦ سم × ٨ سم)',
+   parts:[
+    {kind:'num',prompt:'ما مساحة الجزء الزائد؟',ans:[45.5],unit:'سم²',
+     steps:['مساحة الورقة = ١١ × '+mx('٨','1','2')+' = ٩٣٫٥ سم²'.replace('٩٣٫٥','93.5'),'مساحة الصورتين = ٢ × (٦ × ٤) = ٤٨ سم²','المساحة الزائدة = 93.5 − 48 = 45.5 سم²'],final:'مساحة الجزء الزائد ٤٥٫٥ سم².'.replace('٤٥٫٥','45.5')}
+   ]},
+
+ { src:'الدرس ١-٦ — مسائل مهارات التفكير العليا ٢٩', stmt:'<b class="k">تحدٍّ:</b> يملأ صنبور دلوًا في ٥ دقائق، ويملأ صنبور آخر الدلو نفسه في ٣ دقائق. اكتبي الكسر الذي يدل على الجزء الذي يُملأ من الدلو في دقيقة واحدة إذا فُتح الصنبوران معًا.',
+   parts:[
+    MC(fr('8','15'),[fr('2','8'),fr('1','8'),fr('3','5')],{prompt:'',
+     steps:['الصنبور الأول يملأ '+fr('1','5')+' الدلو في الدقيقة، والثاني يملأ '+fr('1','3'),'نجمع بمقام مشترك ١٥:'+EL(fr('1','5')+' + '+fr('1','3')+' = '+fr('3','15')+' + '+fr('5','15')+' = '+fr('8','15'))],final:'يملآن '+fr('8','15')+' الدلو في الدقيقة.'})
+   ]},
+
+ { src:'الدرس ١-٦ — تدريب على اختبار ٣٦', stmt:'<b class="k">اختيار من متعدد:</b> ركب نايف دراجته فقطع مسافة '+mx('٢','1','3')+' كلم في الساعة الأولى، و '+mx('٣','1','2')+' كلم في الساعة الثانية، و '+fr('3','4')+' كلم في الساعة الثالثة. فما مجموع المسافات التي قطعها نايف في الساعات الثلاث؟ اكتبي المجموع في أبسط صورة.',
+   parts:[
+    BK([mx('٥','2','3')+' كلم',mx('٥','7','12')+' كلم',mx('٦','2','3')+' كلم',mx('٦','7','12')+' كلم'],3,
+     {steps:['الأعداد الصحيحة: ٢ + ٣ = ٥','الكسور بمقام مشترك ١٢:'+EL(fr('4','12')+' + '+fr('6','12')+' + '+fr('9','12')+' = '+fr('19','12')+' = '+mx('١','7','12')),'المجموع: ٥ + '+mx('١','7','12')+' = '+mx('٦','7','12')],final:'الإجابة د) '+mx('٦','7','12')+' كلم'})
+   ]}
+]},
+
+{ title:'الدرس ١-٧ : استراتيجية حل المسألة (البحث عن نمط، الحل عكسيًا)', items:[
+
+ { src:'الدرس ١-٧ — مسائل متنوعة ٣', stmt:'<b class="k">فيزياء:</b> أُسقطت كرة من ارتفاع ٢٧٠ سم، فكانت ارتفاعاتها في الارتدادات الثلاثة الأولى ١٨٠ سم، ١٢٠ سم، ٨٠ سم على الترتيب. صفي نمط الارتفاعات، ثم احسبي: بعد أي ارتداد يصبح ارتفاعها أقل من ٣٠ سم.',
+   parts:[
+    {kind:'eq',label:'أ)',prompt:'صفي نمط الارتفاعات على ورقتك، ثم قارني.',show:'كل ارتفاع يساوي '+fr('2','3')+' الارتفاع الذي قبله.',note:'مثلًا: ٢٧٠ × '+fr('2','3')+' = ١٨٠ ، ١٨٠ × '+fr('2','3')+' = ١٢٠ ، ١٢٠ × '+fr('2','3')+' = ٨٠'},
+    {kind:'num',label:'ب)',prompt:'بعد أي ارتداد يصبح الارتفاع أقل من ٣٠ سم؟ (اكتبي رقم الارتداد)',ans:[6],
+     steps:['نكمل النمط بضرب كل ارتفاع في '+fr('2','3')+':'+EL('٨٠ ← 53.3 ← 35.6 ← 23.7'),'الارتداد الرابع ≈ 53.3 ، الخامس ≈ 35.6 (ما زال أكبر من ٣٠) ، السادس ≈ 23.7 (أقل من ٣٠)'],final:'بعد الارتداد السادس.'}
+   ]},
+
+ { src:'الدرس ١-٧ — مسائل متنوعة ٦', stmt:'<b class="k">إدارة الوقت:</b> يرغب حسام في حل واجباته المدرسية؛ ليتمكن من حضور مباراة المنتخب التي تبدأ الساعة ٧:١٠ مساءً. إذا كان حلّ الواجبات يستغرق ساعة و ١٥ دقيقة، ويلزمه ٥٥ دقيقة للوصول إلى الملعب، ففي أيّ ساعة عليه أن يبدأ حل واجباته ليصل إلى الملعب قبل بداية المباراة بعشر دقائق؟',
+   parts:[
+    MC('٤:٥٠ مساءً',['٥:٠٥ مساءً','٥:٥٠ مساءً','٦:٠٥ مساءً'],{prompt:'',
+     steps:['نحل عكسيًا من وقت بداية المباراة ٧:١٠ مساءً.','الوصول قبل المباراة بعشر دقائق: ٧:١٠ − ١٠ دقائق = ٧:٠٠','الخروج للملعب: ٧:٠٠ − ٥٥ دقيقة = ٦:٠٥','بداية الواجبات: ٦:٠٥ − (ساعة و ١٥ دقيقة) = ٤:٥٠'],final:'يبدأ حل الواجبات الساعة ٤:٥٠ مساءً.'})
+   ]},
+
+ { src:'الدرس ١-٧ — مسائل متنوعة ٧', stmt:'<b class="k">نقود:</b> كم ريالًا تكلف رحلة ٣٦٠ طالبًا إذا كانت تكلفة المواصلات 37.5 ريالًا، والطعام ٢٥ ريالًا لكل طالب.',
+   parts:[
+    {kind:'num',prompt:'ما تكلفة الرحلة؟',ans:[22500],unit:'ريالًا',
+     steps:['تكلفة الطالب الواحد = 37.5 + 25 = 62.5 ريالًا','تكلفة ٣٦٠ طالبًا = 62.5 × ٣٦٠ = ٢٢٥٠٠'],final:'تكلفة الرحلة ٢٢٥٠٠ ريال.'}
+   ]},
+
+ { src:'الدرس ١-٧ — مسائل متنوعة ٨', stmt:'<b class="k">عمل:</b> يستطيع سالم دهان ١٢ م² من سور بيته في ٤ دقائق. إذا كانت مساحة السور ٣٨٤ م²، فبعد كم دقيقة سيبقى عليه دهان ٩٦ م² فقط؟',
+   parts:[
+    {kind:'num',prompt:'بعد كم دقيقة؟',ans:[96],unit:'دقيقة',
+     steps:['المساحة التي يكون قد دهنها عندما يبقى ٩٦ م²: ٣٨٤ − ٩٦ = ٢٨٨ م²','معدل الدهان: ١٢ ÷ ٤ = ٣ م² في الدقيقة','الزمن = ٢٨٨ ÷ ٣ = ٩٦ دقيقة'],final:'بعد ٩٦ دقيقة.'}
+   ]},
+
+ { src:'الدرس ١-٧ — مسائل متنوعة ٩', stmt:'<b class="k">مسرح:</b> صُمّمت مقاعد مسرح المدرسة على النحو التالي: في الصف الأول ١٢ مقعدًا، وفي الصف الثاني ١٧ مقعدًا، وفي الصف الثالث ٢٢ مقعدًا… وهكذا. ما عدد المقاعد في الصف التاسع؟',
+   parts:[
+    {kind:'num',prompt:'كم مقعدًا في الصف التاسع؟',ans:[52],unit:'مقعدًا',
+     steps:['النمط: ١٢ ، ١٧ ، ٢٢ … الفرق بين كل عددين متتاليين = ٥','الصف التاسع يزيد ٨ مرات عن الصف الأول: ١٢ + ٨ × ٥ = ١٢ + ٤٠','= ٥٢'],final:'في الصف التاسع ٥٢ مقعدًا.'}
+   ]},
+
+ { src:'الدرس ١-٧ — مسائل متنوعة ١٠', stmt:'<b class="k">حشرات:</b> أطول حشرة في العالم هي الحشرة العصوية، ويصل طولها إلى ٦٢ سم. ومن أصغر الحشرات في العالم هي الحشرة الرقيقة، ويصل طولها إلى 0.02 سم. كم مرة يساوي طول الحشرة العصوية بالنسبة إلى طول الحشرة الرقيقة؟',
+   parts:[
+    {kind:'num',prompt:'كم مرة؟',ans:[3100],unit:'مرة',
+     steps:['نقسم طول الحشرة العصوية على طول الحشرة الرقيقة:'+EL('٦٢ ÷ 0.02'),'٦٢ ÷ 0.02 = ٦٢ × ٥٠ = ٣١٠٠'],final:'تساوي ٣١٠٠ مرة.'}
+   ]},
+
+ { src:'الدرس ١-٧ — مسائل متنوعة ١١', stmt:'<b class="k">تحليل جداول:</b> يبين الجدول التالي علاقات تكافئية بين وحدات متعددة من البيانات الحاسوبية، حيث البت ( Bit ) أصغر وحدة من البيانات، والبايت ( Byte ) تساوي ٨ بت ( Bit ). كم ( بت ) في ١ ميجابايت ( MegaByte )؟'+tbl(['وحدة البيانات','القيمة'],[['١ بايت','٨ بت'],['١ كيلوبايت','١٠٢٤ بايت'],['١ ميجابايت','١٠٢٤ كيلوبايت'],['١ جيجابايت','١٠٢٤ ميجابايت']]),
+   parts:[
+    {kind:'num',prompt:'كم بتًّا في ١ ميجابايت؟ (اكتبي العدد بدون فواصل)',ans:[8388608],unit:'بت',
+     steps:['١ ميجابايت = ١٠٢٤ كيلوبايت = ١٠٢٤ × ١٠٢٤ بايت = ١٠٤٨٥٧٦ بايت','١ بايت = ٨ بت، إذن: ١٠٤٨٥٧٦ × ٨ = ٨٣٨٨٦٠٨'],final:'في ١ ميجابايت ٨٣٨٨٦٠٨ بت.'}
+   ]},
+
+ { src:'الدرس ١-٧ — مسائل متنوعة ١٢', stmt:'<b class="k">تصميم:</b> تصمم سمر '+fr('2','3')+' صفحة في برنامج الفوتوشوب خلال '+fr('1','2')+' ساعة. كم صفحة تصممها في ٦ ساعات؟',
+   parts:[
+    {kind:'num',prompt:'كم صفحة؟',ans:[8],unit:'صفحات',
+     steps:['٦ ساعات = ١٢ مرة من '+fr('1','2')+' ساعة (٦ ÷ '+fr('1','2')+' = ١٢)','عدد الصفحات = ١٢ × '+fr('2','3')+' = ٨'],final:'تصمم ٨ صفحات.'}
+   ]}
+]},
+
+{ title:'الدرس ١-٨ : القوى والأسس', items:[
+
+ { src:'الدرس ١-٨ — تأكد ٨', stmt:'<b class="k">علوم الأرض:</b> يوجد على وجه الكرة الأرضية 10'+ex('٢١')+' كجم من الماء تقريبًا، وهذا يتضمن المحيطات والأنهار والبحيرات والقمم الثلجية وبخار الماء. أوجدي قيمة 10'+ex('٢١')+'.',
+   parts:[
+    MC('العدد ١ وبعده ٢١ صفرًا',['العدد ١ وبعده ٢٠ صفرًا','العدد ١ وبعده ٢٢ صفرًا','العدد ٢١'],{prompt:'',
+     steps:['القوة ١٠'+ex('٢١')+' تعني ضرب ١٠ في نفسها ٢١ مرة','كل عامل ١٠ يضيف صفرًا واحدًا إلى العدد ١'],final:'١٠'+ex('٢١')+' = ١ وبعده ٢١ صفرًا.'})
+   ]},
+
+ { src:'الدرس ١-٨ — تدرب وحل المسائل ٢٨–٣١', stmt:'<b class="k">كواكب:</b> استعملي الجدول المجاور في حل الأسئلة ٢٨–٣١، ثم اكتبي الجواب بالصيغة القياسية (اكتبي العدد بدون فواصل).'+tbl(['الكوكب','البُعد عن الشمس بالأميال'],[['عطارد','3.6 × 10'+ex('٧')],['الزهرة','6.7 × 10'+ex('٧')],['الأرض','9.3 × 10'+ex('٧')],['المريخ','1.42 × 10'+ex('٨')],['المشتري','4.84 × 10'+ex('٨')],['زحل','8.87 × 10'+ex('٨')],['أورانوس','1.8 × 10'+ex('٩')],['نبتون','2.8 × 10'+ex('٩')]]),
+   parts:[
+    {kind:'num',label:'٢٨)',prompt:'ما بُعد الأرض عن الشمس؟',ans:[93000000],unit:'ميلًا',
+     steps:['9.3 × 10'+ex('٧')+' = 9.3 × ١٠٠٠٠٠٠٠','نحرّك الفاصلة ٧ منازل إلى اليمين: ٩٣٠٠٠٠٠٠'],final:'٩٣٠٠٠٠٠٠ ميل.'},
+    {kind:'num',label:'٢٩)',prompt:'ما بُعد زحل عن الشمس؟',ans:[887000000],unit:'ميلًا',
+     steps:['8.87 × 10'+ex('٨'),'نحرّك الفاصلة ٨ منازل إلى اليمين: ٨٨٧٠٠٠٠٠٠'],final:'٨٨٧٠٠٠٠٠٠ ميل.'},
+    {kind:'num',label:'٣٠)',prompt:'ما بُعد نبتون عن الشمس؟',ans:[2800000000],unit:'ميلًا',
+     steps:['2.8 × 10'+ex('٩'),'نحرّك الفاصلة ٩ منازل إلى اليمين: ٢٨٠٠٠٠٠٠٠٠'],final:'٢٨٠٠٠٠٠٠٠٠ ميل.'},
+    {kind:'num',label:'٣١)',prompt:'ما الفرق بين بُعدَي نبتون وزحل عن الشمس؟',ans:[1913000000],unit:'ميلًا',
+     steps:['بُعد نبتون: ٢٨٠٠٠٠٠٠٠٠ ، بُعد زحل: ٨٨٧٠٠٠٠٠٠','الفرق = ٢٨٠٠٠٠٠٠٠٠ − ٨٨٧٠٠٠٠٠٠ = ١٩١٣٠٠٠٠٠٠'],final:'الفرق ١٩١٣٠٠٠٠٠٠ ميل.'}
+   ]}
+]},
+
+{ title:'الدرس ١-٩ : الصيغة العلمية', items:[
+
+ { src:'الدرس ١-٩ — تأكد ٩', stmt:'<b class="k">إنتاج النفط:</b> يوضح الجدول الآتي معدل إنتاج النفط اليومي في بعض الدول العربية وفق إحصائية عام ٢٠١٩م. رتّبي الدول بحسب معدلات إنتاج النفط تصاعديًا.'+tbl(['الدولة','العراق','الكويت','السعودية','الإمارات','الجزائر'],[['الإنتاج (برميل يوميًا)','5.1 × 10'+ex('٦'),'3.4 × 10'+ex('٦'),'1.4 × 10'+ex('٧'),'5 × 10'+ex('٦'),'3 × 10'+ex('٦')]]),
+   parts:[
+    MC('الجزائر ، الكويت ، الإمارات ، العراق ، السعودية',['السعودية ، العراق ، الإمارات ، الكويت ، الجزائر','الجزائر ، الكويت ، العراق ، الإمارات ، السعودية','الكويت ، الجزائر ، الإمارات ، العراق ، السعودية'],{prompt:'',
+     steps:['نقارن الأسس أولًا: 1.4 × 10'+ex('٧')+' أكبر من الباقي لأن أسّه ٧ والبقية أسّها ٦','نرتب الباقي بمقارنة الأعداد قبل ١٠'+ex('٦')+': 3 < 3.4 < 5 < 5.1','الترتيب التصاعدي: الجزائر ، الكويت ، الإمارات ، العراق ، السعودية'],final:'الترتيب من الأقل إلى الأكثر إنتاجًا كما في الخيار الصحيح.'})
+   ]},
+
+ { src:'الدرس ١-٩ — تدرب وحل المسائل ١٨', stmt:'<b class="k">كيمياء:</b> يبين الجدول الآتي كتلة الذرة الواحدة لعناصر مختلفة بالجرامات. رتّبي هذه العناصر من الأصغر إلى الأكبر.'+tbl(['العنصر','كربون','ذهب','هيدروجين','أكسجين','فضة'],[['كتلة كل ذرة','1.995 × 10'+nx('٢٣'),'3.272 × 10'+nx('٢٢'),'1.674 × 10'+nx('٢٤'),'2.658 × 10'+nx('٢٣'),'1.792 × 10'+nx('٢٢')]]),
+   parts:[
+    MC('هيدروجين ، كربون ، أكسجين ، فضة ، ذهب',['ذهب ، فضة ، أكسجين ، كربون ، هيدروجين','كربون ، هيدروجين ، أكسجين ، ذهب ، فضة','هيدروجين ، كربون ، أكسجين ، ذهب ، فضة'],{prompt:'',
+     steps:['نرتب بحسب الأس: الأس الأصغر (الأكثر سالبية) يعطي العدد الأصغر: ٢٤− < ٢٣− < ٢٢−','أس ٢٤−: هيدروجين','أس ٢٣−: كربون (1.995) ثم أكسجين (2.658)','أس ٢٢−: فضة (1.792) ثم ذهب (3.272)'],final:'الترتيب: هيدروجين ، كربون ، أكسجين ، فضة ، ذهب.'})
+   ]},
+
+ { src:'الدرس ١-٩ — تدرب وحل المسائل ١٩', stmt:'<b class="k">علم الفضاء:</b> تُستعمل السنة الضوئية لحساب المسافات في النظام الشمسي، وتُقدَّر بـ ٥٨٦٥٦٩٦٠٠٠٠٠٠ ميل. اكتبي قيمة السنة الضوئية بالصيغة العلمية.',
+   parts:[
+    MC('5.865696 × 10'+ex('١٢'),['5.865696 × 10'+ex('١١'),'5.865696 × 10'+ex('١٣'),'58.65696 × 10'+ex('١١')],{prompt:'',
+     steps:['نضع الفاصلة بعد أول رقم: ٥٫٨٦٥٦٩٦','نعدّ المنازل التي تحركتها الفاصلة: ١٢ منزلة','إذن العدد = 5.865696 × 10'+ex('١٢')],final:'السنة الضوئية = 5.865696 × 10'+ex('١٢')+' ميل.'})
+   ]},
+
+ { src:'الدرس ١-٩ — تدرب وحل المسائل ٢٠', stmt:'<b class="k">علم الفضاء:</b> يبعد النجم سيريوس عن الأرض بمقدار 8.6 سنوات ضوئية. استعملي الصيغة العلمية لكتابة هذه المسافة بالميل. (السنة الضوئية = 5.865696 × 10'+ex('١٢')+' ميل)',
+   parts:[
+    MC('5.04449856 × 10'+ex('١٣')+' ميل',['5.04449856 × 10'+ex('١٢')+' ميل','5.04449856 × 10'+ex('١٤')+' ميل','50.4449856 × 10'+ex('١٣')+' ميل'],{prompt:'',
+     steps:['المسافة = 8.6 × 5.865696 × 10'+ex('١٢'),'8.6 × 5.865696 = 50.4449856','50.4449856 × 10'+ex('١٢')+' ليست بالصيغة العلمية لأن العدد الأول أكبر من ١٠','نكتب 50.4449856 = 5.04449856 × 10 فيصبح الأس ١٣'],final:'المسافة = 5.04449856 × 10'+ex('١٣')+' ميل.'})
+   ]}
+]},
+
+{ title:'اختبار الفصل', items:[
+
+ { src:'اختبار الفصل ٣', stmt:'<b class="k">ضفادع:</b> ينمو الضفدع الذهبي ليصل طوله إلى 0.95 سم. اكتبي هذا الطول على صورة كسر اعتيادي في أبسط صورة.',
+   parts:[
+    MC(fr('19','20')+' سم',[fr('19','2')+' سم',fr('95','10')+' سم',fr('9','5')+' سم'],{prompt:'',
+     steps:['0.95 = '+fr('95','100'),'اقسمي البسط والمقام على ٥:'+EL(fr('95','100')+' = '+fr('19','20'))],final:'الإجابة '+fr('19','20')+' سم.'})
+   ]},
+
+ { src:'اختبار الفصل ٤', stmt:'<b class="k">طاقة:</b> تنتج الولايات المتحدة الأمريكية '+fr('9','50')+' من الطاقة في العالم، وتستهلك '+fr('6','25')+' من الطاقة في العالم. أيهما أكثر: الإنتاج أم الاستهلاك؟',
+   parts:[
+    BK(['الإنتاج','الاستهلاك'],1,
+     {steps:['نوحّد المقامين: '+fr('6','25')+' = '+fr('12','50'),'نقارن: '+fr('9','50')+' < '+fr('12','50')],final:'الاستهلاك أكثر من الإنتاج.'})
+   ]},
+
+ { src:'اختبار الفصل ٥', stmt:'<b class="k">اختيار من متعدد:</b> تحتاج وصفة لعمل علبتين من البسكويت إلى '+mx('١','3','4')+' كوب من الطحين. كم كوب طحين نحتاج لعمل ٨ علب منها؟',
+   parts:[
+    BK([mx('١٦','1','2')+' كوبًا',mx('٩','1','4')+' كوبًا','١٤ كوبًا','٧ أكواب'],3,
+     {steps:['٨ علب = ٤ أضعاف علبتين (٨ ÷ ٢ = ٤)','عدد الأكواب = ٤ × '+mx('١','3','4')+' = ٤ × '+fr('7','4')+' = ٧'],final:'الإجابة د) ٧ أكواب'})
+   ]},
+
+ { src:'اختبار الفصل ١٠', stmt:'<b class="k">تحليل جداول:</b> يبين الجدول أدناه العلاقة بين المسافة والزمن لشاحنة تسير من الرياض إلى الدمام. ما المسافة التي ستقطعها الشاحنة عند الساعة ١١:٣٠ صباحًا؟'+tbl(['الساعة','المسافة المقطوعة (كلم)'],[['١٠:٠٠ صباحًا','٠'],['١٠:١٥ صباحًا','١٠'],['١٠:٣٠ صباحًا','٢٠'],['١٠:٤٥ صباحًا','٣٠']]),
+   parts:[
+    {kind:'num',prompt:'ما المسافة المقطوعة عند ١١:٣٠؟',ans:[60],unit:'كلم',
+     steps:['النمط: كل ١٥ دقيقة تقطع الشاحنة ١٠ كلم','من ١٠:٠٠ إلى ١١:٣٠ مرّت ٩٠ دقيقة = ٦ فترات من ١٥ دقيقة','المسافة = ٦ × ١٠ = ٦٠'],final:'ستقطع ٦٠ كلم.'}
+   ]},
+
+ { src:'اختبار الفصل ١١', stmt:'<b class="k">كعك:</b> تحتاج خديجة إلى '+mx('٢','2','3')+' كوب من الطحين لعمل كعكة، ولكنَّ لديها معيارًا يعادل '+fr('1','3')+' كوب. كم مرة تملؤه لتصل إلى مرادها؟',
+   parts:[
+    {kind:'num',prompt:'كم مرة تملأ المعيار؟',ans:[8],unit:'مرات',
+     steps:['عدد المرات = '+mx('٢','2','3')+' ÷ '+fr('1','3'),'= '+fr('8','3')+' × ٣ = ٨'],final:'تملؤه ٨ مرات.'}
+   ]},
+
+ { src:'اختبار الفصل ١٩', stmt:'<b class="k">اختيار من متعدد:</b> يبين الجدول أدناه القيمة التقريبية لقطر بعض الكواكب بالميل:'+tbl(['الكوكب','القطر'],[['عطارد','3.032 × 10'+ex('٣')],['زحل','7.4975 × 10'+ex('٤')],['نبتون','3.0603 × 10'+ex('٤')],['الأرض','7.926 × 10'+ex('٣')]])+'أيّ القوائم الآتية مرتبة من الأصغر إلى الأكبر قطرًا؟',
+   parts:[
+    BK(['عطارد ، نبتون ، زحل ، الأرض','عطارد ، الأرض ، نبتون ، زحل','عطارد ، نبتون ، الأرض ، زحل','نبتون ، عطارد ، الأرض ، زحل'],1,
+     {steps:['نرتب بالأس أولًا: الأس ٣ (عطارد والأرض) أصغر من الأس ٤ (نبتون وزحل)','بين العددين ذوي الأس ٣: 3.032 < 7.926 ← عطارد ثم الأرض','بين العددين ذوي الأس ٤: 3.0603 < 7.4975 ← نبتون ثم زحل'],final:'الإجابة ب) عطارد ، الأرض ، نبتون ، زحل'})
+   ]}
+]}
+];
+
+/* ---------- parsing / checking ---------- */
+function parseNums(txt){
+  var t = txt.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)})
+             .replace(/٫/g,'.').replace(/,/g,window.__setMode?' ':'.').replace(/[−–—]/g,'-').replace(/،/g,' ');
+  var out=[], re=/(-?)\s*(\d+(?:\.\d+)?)\s*(-?)/g, m;
+  var cleaned=t.replace(/\s+/g,' ');
+  var re2=/(-?\d+(?:\.\d+)?)(-?)/g;
+  var m2;
+  while((m2=re2.exec(cleaned))){
+    var v=parseFloat(m2[1]);
+    if(m2[2]==='-' && v>0) v=-v;       // الإشارة على اليمين مثل ٣−
+    out.push(v);
+  }
+  return out;
+}
+function close(a,b){return Math.abs(a-b)<1e-6}
+function checkPart(part,input){
+  var nums=parseNums(input);
+  if(part.kind==='num'){
+    if(nums.length!==1) return false;
+    return part.ans.some(function(a){return close(a,nums[0])});
+  }
+  if(part.kind==='set'){ window.__setMode=true; nums=parseNums(input); window.__setMode=false;
+    if(nums.length!==part.ans.length) return false;
+    var a=nums.slice().sort(function(x,y){return x-y}), b=part.ans.slice().sort(function(x,y){return x-y});
+    return a.every(function(v,i){return close(v,b[i])});
+  }
+  return false;
+}
+
+/* ---------- state ---------- */
+var KEY='math8_ch1_verbal_v1', state={};
+try{ state=JSON.parse(localStorage.getItem(KEY)||'{}') }catch(e){ state={} }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)) }catch(e){} }
+
+/* ---------- render ---------- */
+var app=document.getElementById('app'), total=0, qn=0;
+SECTIONS.forEach(function(sec){
+  var h=document.createElement('h2'); h.className='sec'; h.setAttribute('data-sym',['=','÷','×','√','+'][app.querySelectorAll('h2.sec').length%5]); h.textContent=ar(sec.title); app.appendChild(h);
+  sec.items.forEach(function(it){
+    qn++; var q=qn;
+    var card=document.createElement('div'); card.className='card'; card.id='q'+q; card.setAttribute('data-sym',['=','÷','×','π','+','√','−','٪'][q%8]);
+    var html='<div class="head"><span class="num-badge">'+ar(''+q)+'</span><span class="src">'+ar(it.src)+'</span><span class="done-mark">✓ أنجزتِها</span></div><div class="stmt">'+ar(it.stmt)+'</div>';
+    it.parts.forEach(function(p,pi){
+      total++; p.id='q'+q+'p'+pi;
+      var lab = p.label?'<span class="plabel">'+ar(p.label)+' </span>':'';
+      var body='<div class="part" data-id="'+p.id+'">'+lab+(p.prompt?'<span>'+ar(p.prompt)+'</span>':'');
+      if(p.kind==='eq'||p.kind==='text'){
+        body+='<div class="row"><button class="b-full" data-act="rev">أظهري الإجابة</button></div>';
+        body+='<div class="reveal">'+ar(p.show)+(p.note?'<div class="note">'+ar(p.note)+'</div>':'')+'<div class="row"><span>هل كانت إجابتك مطابقة؟</span><button class="b-yes" data-act="yes">نعم</button><button class="b-no" data-act="no">أحتاج مراجعة</button></div></div>';
+      }else if(p.kind==='choice'){
+        body+='<div class="choices">'+p.options.map(function(o,i){return '<button class="choice" data-act="pick" data-i="'+i+'">'+ar(o)+'</button>'}).join('')+'</div>';
+        body+='<div class="msg"></div>';
+        body+='<div class="row"><button class="b-show" data-act="full">اعرضي خطوات الحل</button><button class="b-hint" data-act="hint">تلميح (خطوة واحدة)</button></div><ol class="steps"></ol><div class="final" style="display:none"></div>';
+      }else{
+        body+='<div class="row"><input class="ans" inputmode="decimal" dir="rtl" autocomplete="off" aria-label="إجابتك"><span class="unit">'+ar(p.unit||'')+'</span><button class="b-check" data-act="check">تحقق</button></div><div class="msg"></div>';
+        body+='<div class="row"><button class="b-show" data-act="full">اعرضي خطوات الحل</button><button class="b-hint" data-act="hint">تلميح (خطوة واحدة)</button></div><ol class="steps"></ol><div class="final" style="display:none"></div>';
+      }
+      body+='</div>';
+      html+=body;
+    });
+    card.innerHTML=html; app.appendChild(card);
+  });
+});
+
+function partById(id){
+  for(var s=0;s<SECTIONS.length;s++)for(var i=0;i<SECTIONS[s].items.length;i++)for(var p=0;p<SECTIONS[s].items[i].parts.length;p++){
+    if(SECTIONS[s].items[i].parts[p].id===id) return SECTIONS[s].items[i].parts[p];
+  } return null;
+}
+function itemOfPart(el){return el.closest('.card')}
+function refresh(){
+  var n=0, cards=document.querySelectorAll('.card');
+  cards.forEach(function(c){
+    var ps=c.querySelectorAll('.part'), all=true;
+    ps.forEach(function(p){ if(!state[p.getAttribute('data-id')]) all=false });
+    c.classList.toggle('done',all); if(all) n++;
+  });
+  document.getElementById('pcount').textContent=ar('أنجزتِ '+n+' من '+cards.length+' مسألة');
+  document.getElementById('bar').style.width=(cards.length? (100*n/cards.length):0)+'%';
+}
+function markDone(id){ state[id]=true; save(); refresh(); }
+function showMsg(partEl,ok,text){
+  var m=partEl.querySelector('.msg'); if(!m) return; m.className='msg '+(ok?'ok':'no'); m.textContent=ar(text);
+}
+function revealStep(partEl,p,all){
+  var ol=partEl.querySelector('.steps'); var shown=ol.children.length;
+  var upto = all? p.steps.length : Math.min(shown+1,p.steps.length);
+  for(var i=shown;i<upto;i++){ var li=document.createElement('li'); li.innerHTML=ar(p.steps[i]); ol.appendChild(li); }
+  if(all || ol.children.length===p.steps.length){
+    var f=partEl.querySelector('.final'); if(f){ f.style.display='block'; f.innerHTML=ar(p.final||''); }
+  }
+}
+app.addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b) return;
+  var act=b.getAttribute('data-act'); var partEl=b.closest('.part'); if(!partEl) return;
+  var p=partById(partEl.getAttribute('data-id'));
+  if(act==='rev'){ partEl.querySelector('.reveal').classList.add('show'); b.style.display='none'; }
+  else if(act==='yes'){ markDone(p.id); b.parentNode.innerHTML='<span class="final">أحسنتِ ✓</span>'; }
+  else if(act==='no'){ b.parentNode.innerHTML='<span class="note">لا بأس، راجعي المعادلة وقارنيها بخطوات المسألة ثم تابعي.</span>'; }
+  else if(act==='hint'){ revealStep(partEl,p,false); }
+  else if(act==='full'){ revealStep(partEl,p,true); }
+  else if(act==='check'){
+    var inp=partEl.querySelector('input.ans'); var ok=checkPart(p,inp.value);
+    if(!inp.value.trim()){ showMsg(partEl,false,'اكتبي إجابتك أولًا.'); return; }
+    if(ok){ showMsg(partEl,true,'إجابة صحيحة، أحسنتِ! هذه خطوات الحل لتقارنيها بحلّك:'); markDone(p.id); revealStep(partEl,p,true); }
+    else showMsg(partEl,false,'ليست صحيحة بعد. راجعي خطواتك أو استعيني بتلميح.');
+  }
+  else if(act==='pick'){
+    var i=+b.getAttribute('data-i'); var ch=partEl.querySelectorAll('.choice');
+    ch.forEach(function(c){c.classList.remove('sel','right','wrong')});
+    if(i===p.correct){ b.classList.add('right'); showMsg(partEl,true,'إجابة صحيحة، أحسنتِ! هذه خطوات الحل لتقارنيها بحلّك:'); markDone(p.id); revealStep(partEl,p,true); }
+    else { b.classList.add('wrong'); showMsg(partEl,false,'ليست صحيحة. جرّبي خيارًا آخر أو استعيني بتلميح.'); }
+  }
+});
+document.getElementById('reset').addEventListener('click',function(){
+  var rb=this;
+  if(rb.getAttribute('data-sure')){ state={}; save(); location.reload(); return; }
+  rb.setAttribute('data-sure','1'); rb.textContent='اضغطي مرة ثانية للتأكيد';
+  setTimeout(function(){ rb.removeAttribute('data-sure'); rb.textContent='مسح تقدمي'; },4000);
+});
+refresh();
+</script>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+/* ---- ink engine: strokes stored in logical coords, drawn smooth, incremental while writing ---- */
+function Ink(cv,off){
+  var ctx=cv.getContext('2d'), strokes=[], cur=null, dpr=1, lm=null;
+  function size(w,h){ dpr=Math.min(window.devicePixelRatio||1,2); cv.width=Math.max(1,Math.round(w*dpr)); cv.height=Math.max(1,Math.round(h*dpr)); cv.style.width=w+'px'; cv.style.height=h+'px'; redraw(); }
+  function setup(s){ ctx.setTransform(dpr,0,0,dpr,0,0); ctx.globalCompositeOperation=s.e?'destination-out':'source-over'; ctx.strokeStyle=s.c; ctx.fillStyle=s.c; ctx.lineWidth=s.w; ctx.lineCap='round'; ctx.lineJoin='round'; }
+  function draw(s){
+    var o=off(), p=s.p; if(!p.length) return; ctx.save(); setup(s);
+    if(p.length===1){ ctx.beginPath(); ctx.arc(p[0][0]-o[0],p[0][1]-o[1],s.w/2,0,6.2832); ctx.fill(); }
+    else{
+      ctx.beginPath(); ctx.moveTo(p[0][0]-o[0],p[0][1]-o[1]);
+      for(var i=1;i<p.length-1;i++){ ctx.quadraticCurveTo(p[i][0]-o[0],p[i][1]-o[1],(p[i][0]+p[i+1][0])/2-o[0],(p[i][1]+p[i+1][1])/2-o[1]); }
+      var l=p[p.length-1]; ctx.lineTo(l[0]-o[0],l[1]-o[1]); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function redraw(){ ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); for(var i=0;i<strokes.length;i++) draw(strokes[i]); if(cur) draw(cur); }
+  var pend=false; function soon(){ if(pend) return; pend=true; requestAnimationFrame(function(){ pend=false; redraw(); }); }
+  function begin(x,y,c,w,e){ var o=off(); cur={c:c,w:w,e:e,p:[[x+o[0],y+o[1]]]}; lm=null; ctx.save(); setup(cur); ctx.beginPath(); ctx.arc(x,y,w/2,0,6.2832); ctx.fill(); ctx.restore(); }
+  function add(x,y){
+    if(!cur) return; var o=off(), p=cur.p, q=[x+o[0],y+o[1]], last=p[p.length-1];
+    if(Math.abs(q[0]-last[0])+Math.abs(q[1]-last[1])<1.2) return;
+    p.push(q); var n=p.length;
+    var a=p[n-2], mid=[(a[0]+q[0])/2,(a[1]+q[1])/2];
+    ctx.save(); setup(cur); ctx.beginPath();
+    var st=lm||p[0]; ctx.moveTo(st[0]-o[0],st[1]-o[1]); ctx.quadraticCurveTo(a[0]-o[0],a[1]-o[1],mid[0]-o[0],mid[1]-o[1]); ctx.stroke(); ctx.restore();
+    lm=mid;
+  }
+  function end(){ if(!cur) return; if(cur.p.length>1){ var o=off(),l=cur.p[cur.p.length-1],st=lm||cur.p[0]; ctx.save(); setup(cur); ctx.beginPath(); ctx.moveTo(st[0]-o[0],st[1]-o[1]); ctx.lineTo(l[0]-o[0],l[1]-o[1]); ctx.stroke(); ctx.restore(); } strokes.push(cur); cur=null; lm=null; }
+  return {size:size,redraw:redraw,soon:soon,begin:begin,add:add,end:end,undo:function(){strokes.pop();redraw()},clear:function(){strokes=[];cur=null;redraw()},count:function(){return strokes.length}};
+}
+function bindDraw(cv,ink,get){
+  var down=false;
+  cv.addEventListener('pointerdown',function(e){ if(e.pointerType==='touch') return; if(e.pointerType==='mouse'&&e.button!==0) return; down=true; try{cv.setPointerCapture(e.pointerId)}catch(_){} var r=cv.getBoundingClientRect(),g=get(); ink.begin(e.clientX-r.left,e.clientY-r.top,g.c,g.w,g.e); e.preventDefault(); });
+  cv.addEventListener('pointermove',function(e){ if(!down) return; var r=cv.getBoundingClientRect(), ev=(e.getCoalescedEvents&&e.getCoalescedEvents())||[]; if(!ev.length) ev=[e]; for(var i=0;i<ev.length;i++) ink.add(ev[i].clientX-r.left,ev[i].clientY-r.top); e.preventDefault(); });
+  function up(){ if(!down) return; down=false; ink.end(); }
+  cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up); cv.addEventListener('lostpointercapture',up);
+}
+function colorsBar(root,state,eraseBtn){
+  root.querySelectorAll('.sw').forEach(function(b){ b.addEventListener('click',function(){ state.c=b.getAttribute('data-c'); state.e=false; root.querySelectorAll('.sw').forEach(function(x){x.setAttribute('aria-pressed',x===b)}); eraseBtn.setAttribute('aria-pressed','false'); }); });
+  eraseBtn.addEventListener('click',function(){ state.e=!state.e; eraseBtn.setAttribute('aria-pressed',state.e); if(state.e) root.querySelectorAll('.sw').forEach(function(x){x.setAttribute('aria-pressed','false')}); else { var f=root.querySelector('.sw[data-c="'+state.c+'"]'); if(f) f.setAttribute('aria-pressed','true'); } });
+}
+
+/* ---- pen on the page itself ---- */
+var cv=$('ink'), pageInk=Ink(cv,function(){return [window.pageXOffset,window.pageYOffset]});
+var penState={c:'#1d2433',e:false}, penOn=false;
+function fit(){ pageInk.size(window.innerWidth,window.innerHeight); }
+fit(); addEventListener('resize',fit); addEventListener('scroll',function(){pageInk.soon()},{passive:true});
+
+(function(){
+  var down=false,id=null,tgt=null;
+  function skip(t){ return t.closest&&t.closest('button,input,select,textarea,a,.tool,.dock,.penbar'); }
+  function pt(e){ return [e.clientX,e.clientY]; }
+  window.addEventListener('pointerdown',function(e){
+    var ok=e.pointerType==='pen'||(e.pointerType==='mouse'&&e.button===0&&penOn);
+    if(!ok||skip(e.target)) return;
+    down=true; id=e.pointerId; tgt=e.target; try{tgt.setPointerCapture(id)}catch(_){}
+    pageInk.begin(e.clientX,e.clientY,penState.c,penState.e?30:3.4,penState.e); e.preventDefault();
+  },true);
+  window.addEventListener('pointermove',function(e){
+    if(!down||e.pointerId!==id) return;
+    var ev=(e.getCoalescedEvents&&e.getCoalescedEvents())||[]; if(!ev.length) ev=[e];
+    for(var i=0;i<ev.length;i++) pageInk.add(ev[i].clientX,ev[i].clientY); e.preventDefault();
+  },true);
+  function up(e){ if(!down||(e&&e.pointerId!==id)) return; down=false; pageInk.end(); }
+  window.addEventListener('pointerup',up,true); window.addEventListener('pointercancel',up,true);
+  /* Apple Pencil must not scroll the page: finger scrolls, stylus writes */
+  window.addEventListener('touchstart',function(e){ var t=e.touches[e.touches.length-1]; if(t&&t.touchType==='stylus'&&!skip(e.target)) e.preventDefault(); },{passive:false,capture:true});
+  window.addEventListener('touchmove',function(e){ var t=e.touches[0]; if(down&&t&&t.touchType==='stylus') e.preventDefault(); },{passive:false,capture:true});
+  document.addEventListener('selectstart',function(e){ if(down) e.preventDefault(); });
+})();
+colorsBar($('penbar'),penState,$('pErase'));
+$('pUndo').addEventListener('click',function(){pageInk.undo()});
+$('pClear').addEventListener('click',function(){pageInk.clear()});
+function setPen(v){ penOn=v; $('penbar').classList.toggle('show',v); $('tPen').setAttribute('aria-pressed',v); $('tPen').textContent=v?'أدوات القلم':'القلم'; }
+$('tPen').addEventListener('click',function(){setPen(!penOn)});
+setPen(true);
+
+/* ---- drag helper ---- */
+function place(el,x,y){ var w=el.offsetWidth,h=el.offsetHeight; x=Math.min(Math.max(4,x),Math.max(4,innerWidth-w-4)); y=Math.min(Math.max(4,y),Math.max(4,innerHeight-h-4)); el.style.left=x+'px'; el.style.top=y+'px'; return [x,y]; }
+function dragger(el,key){
+  var hd=el.querySelector('header'), d=false, sx,sy,ox,oy;
+  hd.addEventListener('pointerdown',function(e){ if(e.target.closest('button')) return; d=true; hd.setPointerCapture(e.pointerId); sx=e.clientX; sy=e.clientY; ox=el.offsetLeft; oy=el.offsetTop; });
+  hd.addEventListener('pointermove',function(e){ if(d) place(el,ox+e.clientX-sx,oy+e.clientY-sy); });
+  function end(){ if(!d) return; d=false; try{localStorage.setItem(key,JSON.stringify([el.offsetLeft,el.offsetTop]))}catch(_){} }
+  hd.addEventListener('pointerup',end); hd.addEventListener('pointercancel',end);
+}
+function saved(key){ try{return JSON.parse(localStorage.getItem(key)||'null')}catch(_){return null} }
+function toggleTool(el,btn,defPos){ var on=!el.classList.contains('show'); el.classList.toggle('show',on); btn.setAttribute('aria-pressed',on); if(on){ var p=saved(btn.id+'_pos')||defPos(); place(el,p[0],p[1]); } }
+
+/* ---- side whiteboard ---- */
+var B=$('board'), bcv=$('bcv'), bstate={c:'#1d2433',e:false}, boardInk=Ink(bcv,function(){return [0,0]});
+bindDraw(bcv,boardInk,function(){return {c:bstate.c,w:bstate.e?28:3.4,e:bstate.e}});
+colorsBar(B.querySelector('.bbar'),bstate,B.querySelector('[data-e]'));
+B.querySelector('[data-u]').addEventListener('click',function(){boardInk.undo()});
+B.querySelector('[data-cl]').addEventListener('click',function(){boardInk.clear()});
+var bw=B.querySelector('.bw');
+if(window.ResizeObserver) new ResizeObserver(function(){ var w=bw.clientWidth,h=bw.clientHeight; if(w&&h) boardInk.size(w,h); }).observe(bw);
+dragger(B,'tBoard_pos');
+$('tBoard').addEventListener('click',function(){ toggleTool(B,$('tBoard'),function(){return [12,70]}); });
+(function(){ var rz=B.querySelector('.rz'),d=false,sx,sy,w0,h0,x0;
+  rz.addEventListener('pointerdown',function(e){ d=true; rz.setPointerCapture(e.pointerId); sx=e.clientX; sy=e.clientY; w0=B.offsetWidth; h0=B.offsetHeight; x0=B.offsetLeft; e.preventDefault(); });
+  rz.addEventListener('pointermove',function(e){ if(!d) return; var nw=Math.max(240,w0-(e.clientX-sx)), nh=Math.max(220,h0+(e.clientY-sy)); B.style.width=nw+'px'; B.style.height=nh+'px'; B.style.left=(x0+(w0-nw))+'px'; });
+  rz.addEventListener('pointerup',function(){d=false}); rz.addEventListener('pointercancel',function(){d=false}); })();
+B.querySelector('[data-close]').addEventListener('click',function(){ B.classList.remove('show'); $('tBoard').setAttribute('aria-pressed','false'); });
+
+/* ---- calculator (Arabic decimal separator ٫) ---- */
+var C=$('calc'); dragger(C,'tCalc_pos');
+$('tCalc').addEventListener('click',function(){ toggleTool(C,$('tCalc'),function(){return [Math.max(8,innerWidth-310),Math.max(8,innerHeight-C.offsetHeight-130)]}); });
+C.querySelector('[data-close]').addEventListener('click',function(){ C.classList.remove('show'); $('tCalc').setAttribute('aria-pressed','false'); });
+var cx='', justEq=false, SY={'*':'×','/':'÷','-':'−'};
+function arD(t){ return t.replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]}).replace(/\./g,'<span class="dec">,</span>'); }
+function showX(t){ return arD(t.split('').map(function(c){return SY[c]||c}).join('')); }
+function evalExpr(str){ var i=0; function pk(){return str[i]}
+  function num(){ if(pk()==='('){i++;var v=add();if(pk()===')')i++;return v} if(pk()==='-'){i++;return -num()} var j=i; while(i<str.length&&/[0-9.]/.test(str[i]))i++; if(j===i) throw 0; return parseFloat(str.slice(j,i)); }
+  function mul(){ var v=num(); while(pk()==='*'||pk()==='/'){ var o=str[i++],w=num(); v=o==='*'?v*w:v/w } return v }
+  function add(){ var v=mul(); while(pk()==='+'||pk()==='-'){ var o=str[i++],w=mul(); v=o==='+'?v+w:v-w } return v }
+  var r=add(); if(i<str.length) throw 0; return r; }
+function fmt(v){ if(!isFinite(v)) return '؟'; return arD(String(Math.round(v*1e8)/1e8).replace('-','−')); }
+function upd(){ $('cEx').innerHTML=showX(cx); try{ $('cRs').innerHTML=cx?fmt(evalExpr(cx)):'٠'; }catch(e){} }
+function press(k){
+  if(k==='C'){ cx=''; justEq=false; $('cEx').innerHTML=''; $('cRs').textContent='٠'; return }
+  if(k==='B'){ cx=cx.slice(0,-1); justEq=false; upd(); return }
+  if(k==='='){ try{ var v=evalExpr(cx); $('cEx').innerHTML=showX(cx)+' ='; $('cRs').innerHTML=fmt(v); cx=isFinite(v)?String(Math.round(v*1e8)/1e8):''; justEq=true; }catch(e){ $('cRs').textContent='؟' } return }
+  if(k==='('){ var o=(cx.match(/\(/g)||[]).length, c=(cx.match(/\)/g)||[]).length; k=(o>c&&/[0-9)]$/.test(cx))?')':'('; }
+  if(justEq&&/[0-9.]/.test(k[0])) cx=''; justEq=false;
+  if(/[+\-*\/]/.test(k)&&/[+\-*\/]$/.test(cx)&&k!=='-') cx=cx.slice(0,-1);
+  cx+=k; upd();
+}
+$('ckeys').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) press(b.getAttribute('data-k')); });
+addEventListener('resize',function(){ [B,C].forEach(function(t){ if(t.classList.contains('show')) place(t,t.offsetLeft,t.offsetTop); }); });
+})();
+</script>
+<!-- claude-credit-bg -->
+<style>#credit-bg{position:fixed;left:10px;bottom:8px;z-index:0;pointer-events:none;user-select:none;font:600 12px/1.2 system-ui,Tahoma,Arial,sans-serif;color:#000;opacity:.12;white-space:nowrap}</style>
+<div id="credit-bg" aria-hidden="true">المعلمة لطفيه الطلحي · متوسطة السيل الصغير</div>
+<script>
+/* الإشارة السالبة تكون على يمين العدد: ٣− ، ١/٣− ، ٨−س. يُطبَّق على النص الظاهر فقط،
+   ويُغلَّف كل عدد سالب بمقطع LTR حتى لا يقلبه اتجاه السطر العربي إلى اليسار. */
+(function(){
+  var re=/(^|[\s=(،:>])−([٠-٩]+(?:\/[٠-٩]+)?)(?![٠-٩\/])/g;
+  var tok=/([٠-٩]+(?:\/[٠-٩]+)?−)/;
+  function fixNode(n){
+    var p=n.parentNode; if(!p) return;
+    if(p.nodeName==='SPAN' && p.getAttribute('dir')==='ltr') return;
+    var v=n.nodeValue; if(!v||v.indexOf('−')<0) return;
+    var w=v.replace(re,function(m,a,b){return a+b+'−'});
+    if(!/[٠-٩]−/.test(w)){ if(w!==v) n.nodeValue=w; return; }
+    var parts=w.split(tok), frag=document.createDocumentFragment();
+    parts.forEach(function(t,i){
+      if(!t) return;
+      if(i%2===1){ var sp=document.createElement('span'); sp.setAttribute('dir','ltr'); sp.textContent=t; frag.appendChild(sp); }
+      else frag.appendChild(document.createTextNode(t));
+    });
+    p.replaceChild(frag,n);
+  }
+  function walk(root){
+    var it=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+      var p=n.parentNode; if(!p) return NodeFilter.FILTER_REJECT;
+      var t=p.nodeName; if(t==='SCRIPT'||t==='STYLE'||t==='TEXTAREA') return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;}});
+    var list=[],n; while((n=it.nextNode())) list.push(n);
+    list.forEach(fixNode);
+  }
+  function run(){ walk(document.body);
+    new MutationObserver(function(ms){ms.forEach(function(m){
+      if(m.type==='characterData') fixNode(m.target);
+      m.addedNodes.forEach(function(x){ if(x.nodeType===3) fixNode(x); else if(x.nodeType===1) walk(x); });
+    })}).observe(document.body,{subtree:true,childList:true,characterData:true});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
+})();
+</script>
+</body>
+</html>
