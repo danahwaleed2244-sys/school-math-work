@@ -122,6 +122,7 @@ h2.sec::before{content:attr(data-sym);display:inline-block;margin-left:8px;backg
 .mx{direction:ltr;unicode-bidi:isolate;display:inline-flex;align-items:center;white-space:nowrap;vertical-align:middle}
 .ov{text-decoration:overline;text-decoration-thickness:1.5px}
 sup{font-size:.7em;line-height:0}
+.doneMsg{display:none;margin-top:10px;background:#fff;color:#0e5f66;border-radius:12px;padding:10px 14px;font-size:16px;line-height:1.8}.doneMsg.show{display:block}
 </style>
 </head>
 <body>
@@ -131,6 +132,7 @@ sup{font-size:.7em;line-height:0}
   <p>حلّي كل مسألة بنفسك أولًا، ثم تحققي من إجابتك. إذا احتجتِ فاستعيني بالتلميحات خطوة خطوة.</p>
   <div class="progress"><div id="bar"></div></div>
   <div class="pcount" id="pcount"></div>
+  <div class="doneMsg" id="doneMsg"></div>
   <button class="reset" id="reset">مسح تقدمي</button>
 </div></header>
 <main id="app"></main>
@@ -629,7 +631,7 @@ function checkPart(part,input){
 }
 
 /* ---------- state ---------- */
-var KEY='math8_ch1_verbal_v4', state={};
+var KEY='math8_ch1_verbal_v5', state={};
 try{ state=JSON.parse(localStorage.getItem(KEY)||'{}') }catch(e){ state={} }
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)) }catch(e){} }
 
@@ -678,6 +680,11 @@ function refresh(){
   });
   document.getElementById('pcount').textContent=ar('أنجزتِ '+n+' من '+cards.length+' مسألة');
   document.getElementById('bar').style.width=(cards.length? (100*n/cards.length):0)+'%';
+  var dm=document.getElementById('doneMsg');
+  if(n===cards.length && cards.length){
+    dm.innerHTML=ar('ما شاء الله، حلّيتِ '+n+' من '+cards.length+' مسألة! أحسنتِ.<br>تقدرين تجربين مرة ثانية من البداية (زر «مسح تقدمي») وتحلين بتركيز أكبر لتحسين نتيجتك. الرياضيات تحتاج تكرار، وكل محاولة تقربك من الإتقان.');
+    dm.classList.add('show');
+  } else { dm.classList.remove('show'); dm.innerHTML=''; }
 }
 function markDone(id){ state[id]=true; save(); refresh(); }
 function showMsg(partEl,ok,text){
