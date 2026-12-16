@@ -516,7 +516,7 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 <div class="bars" id="chBars"></div>
 <h3 style="margin-top:6px">ترتيب وصول الإجابات</h3>
 <ol class="read" id="chOrder" style="list-style:none"></ol>
-<div class="chips2" id="chWho"></div>
+<div style="margin:8px 0"><label for="chClsSel"><b>اعرضي فصل:</b></label> <select id="chClsSel" style="font-size:16px;padding:4px 8px"><option value="">الفصلين</option><option>ثالث ١</option><option>ثالث ٢</option></select></div><div class="chips2" id="chWho"></div>
 <div class="row"><button type="button" id="chShow">أظهري الإجابات</button><button type="button" id="chNames">أظهري الأسماء</button><button type="button" id="chBack">رجوع لاختيار البطاقة</button><button type="button" class="main" id="chReveal">أظهري الإجابة الصحيحة</button><button type="button" id="chNext">سؤال جديد</button><button type="button" class="main" id="chNextQ" hidden>السؤال التالي</button></div>
 </div>
 <details id="chBoardBox"><summary>لوحة النقاط</summary><p class="idea" style="margin:4px 0">الإجابة الصحيحة ١٠ نقاط، والأسرع: الأولى +٥، والثانية +٣، والثالثة +٢.</p><ol class="read" id="chBoard"></ol><button type="button" id="chResetPts" style="margin-top:6px">تصفير النقاط</button></details>
@@ -913,7 +913,7 @@ const TC=Object.assign({pin:randPin(),g:'',s:'lobby',ty:'tf',opts:['صح','خط�
 TC.show=false;TC.names=false;TC.pl={};TC.arr={};let tcOn=false;
 if(TC.s!=='lobby'){TC.s='lobby';TC.set='';TC.idx=-1;TC.f='';TC.rv=false}
 const saveTC=()=>st('el_tc',{pin:TC.pin,g:TC.g,s:TC.s,ty:TC.ty,opts:TC.opts,k:TC.k,text:TC.text,f:TC.f,set:TC.set,idx:TC.idx,rv:TC.rv,pts:TC.pts,done:TC.done,arr:TC.arr});
-const board=()=>Object.entries(TC.pts).sort((a,b)=>b[1]-a[1]);
+const board=()=>Object.entries(TC.pts).filter(([n])=>clsOk(n)).sort((a,b)=>b[1]-a[1]);
 function drawEditor(){document.querySelectorAll('[data-ty]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ty===TC.ty));
  if(TC.ty==='tf')TC.opts=['صح','خطأ'];else if(TC.opts.length!==4)TC.opts=['','','',''];
  $('chOpts').innerHTML=TC.opts.map((v,i)=>`<div class="optIn"><input type="radio" name="chK" value="${i}" ${TC.k===i?'checked':''} aria-label="الإجابة الصحيحة"><input type="text" data-o="${i}" value="${esc(v)}" maxlength="40" ${TC.ty==='tf'?'readonly':''} placeholder="الخيار ${AR(i+1)}"></div>`).join('')}
@@ -925,12 +925,13 @@ $('chOpts').addEventListener('change',e=>{if(e.target.name==='chK')TC.k=+e.targe
 function hostMsg(){const top=TC.rv?ranked().filter(p=>+p.ans===TC.k).slice(0,3).map(p=>p.n):[];
  return {s:TC.s,g:TC.g,q:clean(TC.text,240),f:TC.f||'',ty:TC.ty,o:TC.opts.map(o=>clean(o,40)),k:TC.rv?TC.k:-1,top,lb:TC.s==='end'?board().slice(0,40):[],pr:TC.set&&SETS[TC.set].length>1?[TC.idx+1,SETS[TC.set].length]:0,t:Date.now()}}
 const pushHost=()=>pub(NS+'/'+TC.pin+'/host',hostMsg());
-function ranked(){const a=TC.arr[TC.g]||{};return Object.values(TC.pl).filter(p=>p.g===TC.g&&p.ans!==''&&p.ans!=null).map(p=>Object.assign({},p,{tr:a[p.id]||Infinity})).sort((x,y)=>x.tr-y.tr)}
+let chCls='';const clsOk=n=>!chCls||String(n||'').endsWith(' · '+chCls);
+function ranked(){const a=TC.arr[TC.g]||{};return Object.values(TC.pl).filter(p=>p.g===TC.g&&p.ans!==''&&p.ans!=null&&clsOk(p.n)).map(p=>Object.assign({},p,{tr:a[p.id]||Infinity})).sort((x,y)=>x.tr-y.tr)}
 function tcSubscribe(){sub(NS+'/'+TC.pin+'/p/+');$('chPin').textContent=AR(TC.pin);$('chLink').textContent=LINK}
 NET.handlers.push((topic,d)=>{const pr=topic.split('/');if(pr[0]!==NS||pr[1]!==TC.pin||pr[2]!=='p'||!tcOn)return;const id=pr[3];
  if(!d){delete TC.pl[id];renderLive();return}d.id=id;d.n=clean(d.n,30);TC.pl[id]=d;
  if(d.g&&d.g===TC.g&&d.ans!==''&&d.ans!=null){TC.arr[TC.g]=TC.arr[TC.g]||{};if(!TC.arr[TC.g][id]){TC.arr[TC.g][id]=Date.now();saveTC()}}renderLive()});
-function renderLive(){const now=Date.now(),act=Object.values(TC.pl).filter(p=>now-(p.t||0)<3*3600e3),names=new Set(act.map(p=>p.n));$('chJoined').textContent=AR(names.size);renderBoard();
+function renderLive(){const now=Date.now(),act=Object.values(TC.pl).filter(p=>now-(p.t||0)<3*3600e3&&clsOk(p.n)),names=new Set(act.map(p=>p.n));$('chJoined').textContent=AR(names.size);renderBoard();
  if(TC.s!=='live')return;const ans=ranked(),per=TC.opts.map(()=>[]);ans.forEach(p=>{if(per[+p.ans])per[+p.ans].push(p.n)});
  $('chCount').textContent=`أجابت ${AR(ans.length)} من ${AR(names.size)} طالبة`;const mx=Math.max(1,ans.length);
  $('chBars').innerHTML=TC.opts.map((o,i)=>`<div class="bar ${TC.rv&&i===TC.k?'ok':''}"><span class="lbl">${esc(o)}${TC.rv&&i===TC.k?' ✓':''}</span><div class="trk"><div class="fill" style="width:${TC.show?per[i].length/mx*100:0}%"></div></div><span class="num">${TC.show?AR(per[i].length):'؟'}</span>${TC.show&&TC.names&&per[i].length?`<p class="wh">${per[i].map(esc).join('، ')}</p>`:''}</div>`).join('');
@@ -938,7 +939,7 @@ function renderLive(){const now=Date.now(),act=Object.values(TC.pl).filter(p=>no
   return `<li><b style="min-width:2em">${AR(i+1)}.</b> ${esc(p.n)} ${TC.rv?(ok?'<span style="color:var(--ok);font-weight:800">صحيحة'+tag+'</span>':'<span style="color:var(--bad)">خطأ</span>'):''}</li>`}).join('')||'<li class="idea">لم تصل إجابات بعد.</li>';
  const answered=new Set(ans.map(p=>p.n));$('chWho').innerHTML=[...names].sort((a,b)=>a.localeCompare(b,'ar')).map(n=>`<span class="${answered.has(n)?'ans':''}">${esc(n)}</span>`).join('');
  $('chShow').textContent=TC.show?'أخفي الإجابات':'أظهري الإجابات';$('chNames').textContent=TC.names?'أخفي الأسماء':'أظهري الأسماء'}
-function renderBoard(){const L=Object.entries(TC.pts).sort((a,b)=>b[1]-a[1]);$('chBoard').innerHTML=L.map(([n,v],i)=>`<li><b style="min-width:2em">${AR(i+1)}.</b> ${esc(n)} <span style="margin-inline-start:auto;font-weight:800">${AR(v)}</span></li>`).join('')||'<li class="idea">تظهر النقاط بعد إظهار الإجابة الصحيحة.</li>'}
+function renderBoard(){const L=Object.entries(TC.pts).filter(([n])=>clsOk(n)).sort((a,b)=>b[1]-a[1]);$('chBoard').innerHTML=L.map(([n,v],i)=>`<li><b style="min-width:2em">${AR(i+1)}.</b> ${esc(n)} <span style="margin-inline-start:auto;font-weight:800">${AR(v)}</span></li>`).join('')||'<li class="idea">تظهر النقاط بعد إظهار الإجابة الصحيحة.</li>'}
 function chView(){const live=TC.s==='live',end=TC.s==='end';{const T=$('tmChal');if(T){T.hidden=end;if(live)$('chQ').after(T);else document.querySelector('.chHead').after(T)}}$('chEdit').hidden=live||end;$('chReady').hidden=live||end;$('chLive').hidden=!live;$('chEnd').hidden=!end;
  if(live){$('chQ').textContent=TC.text;$('chFig').innerHTML=TC.f&&QF[TC.f]||'';$('chProg').textContent=TC.set&&SETS[TC.set].length>1?`السؤال ${AR(TC.idx+1)} من ${AR(SETS[TC.set].length)}`:'';
   $('chNextQ').hidden=!TC.set;$('chNextQ').textContent=TC.set&&TC.idx+1>=SETS[TC.set].length?'إنهاء وعرض الترتيب':'السؤال التالي';$('chNext').hidden=!!TC.set;renderLive()}
@@ -956,6 +957,7 @@ $('chSend').addEventListener('click',()=>{TC.text=$('chText').value.trim();const
  if(!NET.up){x.hidden=false;x.textContent='لم يتم الاتصال بعد. انتظري ثواني ثم أعيدي المحاولة.';return}x.hidden=true;
  TC.set='';TC.idx=-1;TC.f='';TC.g=newG();TC.s='live';TC.rv=false;TC.show=false;TC.names=false;TC.arr={[TC.g]:{}};saveTC();pushHost();chView()});
 $('chShow').addEventListener('click',()=>{TC.show=!TC.show;renderLive()});
+$('chClsSel').addEventListener('change',e=>{chCls=e.target.value;if(TC.s==='live')renderLive();else chView()});
 $('chNames').addEventListener('click',()=>{TC.names=!TC.names;if(TC.names)TC.show=true;renderLive()});
 $('chReveal').addEventListener('click',()=>{TC.rv=true;TC.show=true;
  if(!TC.done.includes(TC.g)){TC.done.push(TC.g);ranked().filter(p=>+p.ans===TC.k).forEach((p,i)=>{TC.pts[p.n]=(TC.pts[p.n]||0)+10+(BONUS[i]||0)})}
