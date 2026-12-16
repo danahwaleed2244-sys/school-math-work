@@ -251,9 +251,9 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 @media (prefers-reduced-motion:reduce){.cm .nd,.cm .ed{transition:none!important}}
 
 </style>
-</head>
+<style>.stu .tOnly,.stu #openChal,.stu #openWheel,.stu #chal,.stu #wheel{display:none!important}</style></head>
 <style>body{padding-bottom:96px}</style>
-<body>
+<body><!--data-stu-guard--><script>if(location.hash!=="#teacher")document.body.classList.add("stu");</script>
 <header class="band" style="padding-bottom:6px"><div class="wrap">
 <h1>تطابق المضلعات</h1>
 <p class="who">المعلمة: لطفيه الطلحي · متوسطة السيل الصغير · الصف الثاني المتوسط</p>
@@ -790,7 +790,7 @@ function jRender(){const h=jHost,A=$('jAns'),Q=$('jQ'),fb=$('jFb');$('jHello').t
  else if(k<0){fb.className='note';fb.textContent='وصلت إجابتكِ ✓ انتظري حتى تُظهر المعلمة الإجابة الصحيحة.'}
  else{const r=+SJ.ans===k;fb.className='note '+(r?'ok':'bad');fb.textContent=r?'أحسنتِ! إجابتكِ صحيحة'+(pos>=0?' وأنتِ '+ORD[pos]+'!':'.'):'الإجابة الصحيحة: '+(opts[k]||'')}}
 $('jAns').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||SJ.ans!=='')return;SJ.ans=b.dataset.a;st('pg_join',SJ);jPush();jRender()});
-function jConnect(){jOn=true;const ht=NS+'/'+SJ.pin+'/host';[...NS_subs()].forEach(t=>{if(t.endsWith('/host')&&t!==ht)unsub(t)});if(!NET.subs.has(ht)){jHost=null;sub(ht)}if(!NET.onUp.includes(jPush))NET.onUp.push(jPush);netStart();if(NET.up)jPush();jRender()}
+function jConnect(){jOn=true;const ht=NS+'/'+SJ.pin+'/host';[...NS_subs()].forEach(t=>{if(t.endsWith('/host')&&t!==ht)unsub(t)});jHost=null;unsub(ht);sub(ht);if(!NET.onUp.includes(jPush))NET.onUp.push(jPush);netStart();if(NET.up)jPush();jRender()}
 function jShow(n){$('jStep1').hidden=n!==1;$('jStep2').hidden=n!==2}
 $('openJoin').addEventListener('click',()=>{$('join').showModal();$('jErr').hidden=true;if(SJ.pin&&SJ.n){jShow(2);jConnect()}else{jShow(1);$('jPin').value=SJ.pin?AR(SJ.pin):'';setName('jName','jOther',SJ.n)}});
 $('jGo').addEventListener('click',()=>{const p=EN($('jPin').value),n=getName('jName','jOther'),x=$('jErr');
