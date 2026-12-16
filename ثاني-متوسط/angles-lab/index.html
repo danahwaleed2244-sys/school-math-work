@@ -1410,5 +1410,42 @@ makeHWg('2',[...TA2.map(e=>({...e,n:'تأكّد '+e.n})),...TD2.map(e=>({...e,n:
 <!-- claude-credit-bg -->
 <style>#credit-bg{position:fixed;left:10px;bottom:8px;z-index:0;pointer-events:none;user-select:none;font:600 12px/1.2 system-ui,Tahoma,Arial,sans-serif;color:#000;opacity:.12;white-space:nowrap}</style>
 <div id="credit-bg" aria-hidden="true">المعلمة لطفيه الطلحي · متوسطة السيل الصغير</div>
+<script>
+/* الإشارة السالبة تكون على يمين العدد: ٣− ، ١/٣− ، ٨−س. يُطبَّق على النص الظاهر فقط،
+   ويُغلَّف كل عدد سالب بمقطع LTR حتى لا يقلبه اتجاه السطر العربي إلى اليسار. */
+(function(){
+  var re=/(^|[\s=(،:>])−([٠-٩]+(?:\/[٠-٩]+)?)(?![٠-٩\/])/g;
+  var tok=/([٠-٩]+(?:\/[٠-٩]+)?−)/;
+  function fixNode(n){
+    var p=n.parentNode; if(!p) return;
+    if(p.nodeName==='SPAN' && p.getAttribute('dir')==='ltr') return;
+    var v=n.nodeValue; if(!v||v.indexOf('−')<0) return;
+    var w=v.replace(re,function(m,a,b){return a+b+'−'});
+    if(!/[٠-٩]−/.test(w)){ if(w!==v) n.nodeValue=w; return; }
+    var parts=w.split(tok), frag=document.createDocumentFragment();
+    parts.forEach(function(t,i){
+      if(!t) return;
+      if(i%2===1){ var sp=document.createElement('span'); sp.setAttribute('dir','ltr'); sp.textContent=t; frag.appendChild(sp); }
+      else frag.appendChild(document.createTextNode(t));
+    });
+    p.replaceChild(frag,n);
+  }
+  function walk(root){
+    var it=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+      var p=n.parentNode; if(!p) return NodeFilter.FILTER_REJECT;
+      var t=p.nodeName; if(t==='SCRIPT'||t==='STYLE'||t==='TEXTAREA') return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;}});
+    var list=[],n; while((n=it.nextNode())) list.push(n);
+    list.forEach(fixNode);
+  }
+  function run(){ walk(document.body);
+    new MutationObserver(function(ms){ms.forEach(function(m){
+      if(m.type==='characterData') fixNode(m.target);
+      m.addedNodes.forEach(function(x){ if(x.nodeType===3) fixNode(x); else if(x.nodeType===1) walk(x); });
+    })}).observe(document.body,{subtree:true,childList:true,characterData:true});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
+})();
+</script>
 </body>
 </html>
