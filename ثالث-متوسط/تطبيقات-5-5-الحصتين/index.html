@@ -1392,20 +1392,32 @@ if(!pick){n.className='note';n.textContent='اختاري طريقة أولًا.'
 if(pick===ok){n.className='note ok';n.textContent='إجابتك صحيحة.'}else{n.className='note bad';n.textContent='إجابتك غير صحيحة. الطريقة الصحيحة هنا: '+ok+'.'}}
 </script>
 <script>
-/* الإشارة السالبة تكون على يمين العدد: ٣− ، ١/٣− ، ٨−س. يُطبَّق على النص الظاهر فقط. */
+/* الإشارة السالبة تكون على يمين العدد: ٣− ، ١/٣− ، ٨−س. يُطبَّق على النص الظاهر فقط،
+   ويُغلَّف كل عدد سالب بمقطع LTR حتى لا يقلبه اتجاه السطر العربي إلى اليسار. */
 (function(){
   var re=/(^|[\s=(،:>])−([٠-٩]+(?:\/[٠-٩]+)?)(?![٠-٩\/])/g;
+  var tok=/([٠-٩]+(?:\/[٠-٩]+)?−)/;
   function fixNode(n){
+    var p=n.parentNode; if(!p) return;
+    if(p.nodeName==='SPAN' && p.getAttribute('dir')==='ltr') return;
     var v=n.nodeValue; if(!v||v.indexOf('−')<0) return;
     var w=v.replace(re,function(m,a,b){return a+b+'−'});
-    if(w!==v) n.nodeValue=w;
+    if(!/[٠-٩]−/.test(w)){ if(w!==v) n.nodeValue=w; return; }
+    var parts=w.split(tok), frag=document.createDocumentFragment();
+    parts.forEach(function(t,i){
+      if(!t) return;
+      if(i%2===1){ var sp=document.createElement('span'); sp.setAttribute('dir','ltr'); sp.textContent=t; frag.appendChild(sp); }
+      else frag.appendChild(document.createTextNode(t));
+    });
+    p.replaceChild(frag,n);
   }
   function walk(root){
     var it=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
       var p=n.parentNode; if(!p) return NodeFilter.FILTER_REJECT;
       var t=p.nodeName; if(t==='SCRIPT'||t==='STYLE'||t==='TEXTAREA') return NodeFilter.FILTER_REJECT;
       return NodeFilter.FILTER_ACCEPT;}});
-    var n; while((n=it.nextNode())) fixNode(n);
+    var list=[],n; while((n=it.nextNode())) list.push(n);
+    list.forEach(fixNode);
   }
   function run(){ walk(document.body);
     new MutationObserver(function(ms){ms.forEach(function(m){
