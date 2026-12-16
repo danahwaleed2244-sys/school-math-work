@@ -1407,5 +1407,30 @@ function opShow(b){const c=b.closest('.op');const n=c.querySelector('.note');con
 n.hidden=false;n.className='note '+(pick===ok?'ok':'bad');
 n.textContent=(pick?(pick===ok?'اختيارك صحيح. ':'اختيارك غير الأفضل هنا. '):'لم تختاري طريقة بعد. ')+'الطريقة الأفضل: '+ok+'. السبب: '+why}
 </script>
+<script>
+/* الإشارة السالبة تكون على يمين العدد: ٣− ، ١/٣− ، ٨−س. يُطبَّق على النص الظاهر فقط. */
+(function(){
+  var re=/(^|[\s=(،:>])−([٠-٩]+(?:\/[٠-٩]+)?)(?![٠-٩\/])/g;
+  function fixNode(n){
+    var v=n.nodeValue; if(!v||v.indexOf('−')<0) return;
+    var w=v.replace(re,function(m,a,b){return a+b+'−'});
+    if(w!==v) n.nodeValue=w;
+  }
+  function walk(root){
+    var it=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+      var p=n.parentNode; if(!p) return NodeFilter.FILTER_REJECT;
+      var t=p.nodeName; if(t==='SCRIPT'||t==='STYLE'||t==='TEXTAREA') return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;}});
+    var n; while((n=it.nextNode())) fixNode(n);
+  }
+  function run(){ walk(document.body);
+    new MutationObserver(function(ms){ms.forEach(function(m){
+      if(m.type==='characterData') fixNode(m.target);
+      m.addedNodes.forEach(function(x){ if(x.nodeType===3) fixNode(x); else if(x.nodeType===1) walk(x); });
+    })}).observe(document.body,{subtree:true,childList:true,characterData:true});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
+})();
+</script>
 </body>
 </html>
