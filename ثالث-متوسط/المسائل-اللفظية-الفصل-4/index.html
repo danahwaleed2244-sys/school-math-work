@@ -90,6 +90,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px}
 #board .bbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 8px;border-bottom:1px solid var(--line)}
 #board .bw{flex:1;position:relative;background:#fff;background-image:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(15,118,110,.08) 31px 32px)}
 #bcv{position:absolute;inset:0;touch-action:none;cursor:crosshair}
+#board,#board *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.inking,body.inking *{-webkit-user-select:none!important;user-select:none!important}
 #board .rz{position:absolute;bottom:0;left:0;width:26px;height:26px;cursor:nesw-resize;touch-action:none;background:linear-gradient(45deg,transparent 50%,#9d98c4 50% 56%,transparent 56% 70%,#9d98c4 70% 76%,transparent 76%)}
 #calc{width:290px;max-width:92vw}
 #calc .body{padding:8px 10px 10px}
@@ -378,7 +380,7 @@ refresh();
 (function(){
 var $=function(id){return document.getElementById(id)};
 function Ink(cv,off){
-  var ctx=cv.getContext('2d'), strokes=[], cur=null, dpr=1, lm=null;
+  var ctx=cv.getContext('2d'), strokes=[], cur=null, dpr=1, lm=null, drawn=1, rq=false;
   function size(w,h){ dpr=Math.min(window.devicePixelRatio||1,2); cv.width=Math.max(1,Math.round(w*dpr)); cv.height=Math.max(1,Math.round(h*dpr)); cv.style.width=w+'px'; cv.style.height=h+'px'; redraw(); }
   function setup(s){ ctx.setTransform(dpr,0,0,dpr,0,0); ctx.globalCompositeOperation=s.e?'destination-out':'source-over'; ctx.strokeStyle=s.c; ctx.fillStyle=s.c; ctx.lineWidth=s.w; ctx.lineCap='round'; ctx.lineJoin='round'; }
   function draw(s){
@@ -393,24 +395,35 @@ function Ink(cv,off){
   }
   function redraw(){ ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); for(var i=0;i<strokes.length;i++) draw(strokes[i]); if(cur) draw(cur); }
   var pend=false; function soon(){ if(pend) return; pend=true; requestAnimationFrame(function(){ pend=false; redraw(); }); }
-  function begin(x,y,c,w,e){ var o=off(); cur={c:c,w:w,e:e,p:[[x+o[0],y+o[1]]]}; lm=null; ctx.save(); setup(cur); ctx.beginPath(); ctx.arc(x,y,w/2,0,6.2832); ctx.fill(); ctx.restore(); }
+  /* draws the points that arrived since the last frame, as one path (smooth and fast) */
+  function flush(){
+    rq=false; if(!cur) return; var o=off(), p=cur.p, n=p.length; if(n<2||drawn>=n) return;
+    ctx.save(); setup(cur); ctx.beginPath();
+    var st=lm||p[0]; ctx.moveTo(st[0]-o[0],st[1]-o[1]);
+    for(var k=Math.max(1,drawn);k<n;k++){ var a=p[k-1], q=p[k], mid=[(a[0]+q[0])/2,(a[1]+q[1])/2]; ctx.quadraticCurveTo(a[0]-o[0],a[1]-o[1],mid[0]-o[0],mid[1]-o[1]); lm=mid; }
+    ctx.stroke(); ctx.restore(); drawn=n;
+  }
+  function begin(x,y,c,w,e){ var o=off(); cur={c:c,w:w,e:e,p:[[x+o[0],y+o[1]]]}; lm=null; drawn=1; rq=false; ctx.save(); setup(cur); ctx.beginPath(); ctx.arc(x,y,w/2,0,6.2832); ctx.fill(); ctx.restore(); }
   function add(x,y){
     if(!cur) return; var o=off(), p=cur.p, q=[x+o[0],y+o[1]], last=p[p.length-1];
     if(Math.abs(q[0]-last[0])+Math.abs(q[1]-last[1])<1.2) return;
-    p.push(q); var n=p.length;
-    var a=p[n-2], mid=[(a[0]+q[0])/2,(a[1]+q[1])/2];
-    ctx.save(); setup(cur); ctx.beginPath();
-    var st=lm||p[0]; ctx.moveTo(st[0]-o[0],st[1]-o[1]); ctx.quadraticCurveTo(a[0]-o[0],a[1]-o[1],mid[0]-o[0],mid[1]-o[1]); ctx.stroke(); ctx.restore();
-    lm=mid;
+    p.push(q);
+    if(!rq){ rq=true; requestAnimationFrame(flush); }
   }
-  function end(){ if(!cur) return; if(cur.p.length>1){ var o=off(),l=cur.p[cur.p.length-1],st=lm||cur.p[0]; ctx.save(); setup(cur); ctx.beginPath(); ctx.moveTo(st[0]-o[0],st[1]-o[1]); ctx.lineTo(l[0]-o[0],l[1]-o[1]); ctx.stroke(); ctx.restore(); } strokes.push(cur); cur=null; lm=null; }
+  function end(){
+    if(!cur) return;
+    if(cur.p.length>1){ flush(); var o=off(),l=cur.p[cur.p.length-1],st=lm||cur.p[0]; ctx.save(); setup(cur); ctx.beginPath(); ctx.moveTo(st[0]-o[0],st[1]-o[1]); ctx.lineTo(l[0]-o[0],l[1]-o[1]); ctx.stroke(); ctx.restore(); }
+    strokes.push(cur); cur=null; lm=null; rq=false;
+  }
   return {size:size,redraw:redraw,soon:soon,begin:begin,add:add,end:end,undo:function(){strokes.pop();redraw()},clear:function(){strokes=[];cur=null;redraw()},count:function(){return strokes.length}};
 }
 function bindDraw(cv,ink,get){
   var down=false;
-  cv.addEventListener('pointerdown',function(e){ if(e.pointerType==='touch') return; if(e.pointerType==='mouse'&&e.button!==0) return; down=true; try{cv.setPointerCapture(e.pointerId)}catch(_){} var r=cv.getBoundingClientRect(),g=get(); ink.begin(e.clientX-r.left,e.clientY-r.top,g.c,g.w,g.e); e.preventDefault(); });
+  function setInk(on){ document.body.classList.toggle('inking',on); }
+  cv.addEventListener('contextmenu',function(e){ e.preventDefault(); });
+  cv.addEventListener('pointerdown',function(e){ if(e.pointerType==='touch') return; if(e.pointerType==='mouse'&&e.button!==0) return; down=true; setInk(true); try{cv.setPointerCapture(e.pointerId)}catch(_){} var r=cv.getBoundingClientRect(),g=get(); ink.begin(e.clientX-r.left,e.clientY-r.top,g.c,g.w,g.e); e.preventDefault(); });
   cv.addEventListener('pointermove',function(e){ if(!down) return; var r=cv.getBoundingClientRect(), ev=(e.getCoalescedEvents&&e.getCoalescedEvents())||[]; if(!ev.length) ev=[e]; for(var i=0;i<ev.length;i++) ink.add(ev[i].clientX-r.left,ev[i].clientY-r.top); e.preventDefault(); });
-  function up(){ if(!down) return; down=false; ink.end(); }
+  function up(){ if(!down) return; down=false; setInk(false); ink.end(); }
   cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up); cv.addEventListener('lostpointercapture',up);
 }
 function colorsBar(root,state,eraseBtn){
@@ -429,7 +442,7 @@ fit(); addEventListener('resize',fit); addEventListener('scroll',function(){page
   window.addEventListener('pointerdown',function(e){
     var ok=e.pointerType==='pen'||(e.pointerType==='mouse'&&e.button===0&&penOn);
     if(!ok||skip(e.target)) return;
-    down=true; id=e.pointerId; tgt=e.target; try{tgt.setPointerCapture(id)}catch(_){}
+    down=true; document.body.classList.add('inking'); id=e.pointerId; tgt=e.target; try{tgt.setPointerCapture(id)}catch(_){}
     pageInk.begin(e.clientX,e.clientY,penState.c,penState.e?30:3.4,penState.e); e.preventDefault();
   },true);
   window.addEventListener('pointermove',function(e){
@@ -437,11 +450,11 @@ fit(); addEventListener('resize',fit); addEventListener('scroll',function(){page
     var ev=(e.getCoalescedEvents&&e.getCoalescedEvents())||[]; if(!ev.length) ev=[e];
     for(var i=0;i<ev.length;i++) pageInk.add(ev[i].clientX,ev[i].clientY); e.preventDefault();
   },true);
-  function up(e){ if(!down||(e&&e.pointerId!==id)) return; down=false; pageInk.end(); }
+  function up(e){ if(!down||(e&&e.pointerId!==id)) return; down=false; document.body.classList.remove('inking'); pageInk.end(); }
   window.addEventListener('pointerup',up,true); window.addEventListener('pointercancel',up,true);
   window.addEventListener('touchstart',function(e){ var t=e.touches[e.touches.length-1]; if(t&&t.touchType==='stylus'&&!skip(e.target)) e.preventDefault(); },{passive:false,capture:true});
   window.addEventListener('touchmove',function(e){ var t=e.touches[0]; if(down&&t&&t.touchType==='stylus') e.preventDefault(); },{passive:false,capture:true});
-  document.addEventListener('selectstart',function(e){ if(down) e.preventDefault(); });
+  document.addEventListener('selectstart',function(e){ if(down||document.body.classList.contains('inking')) e.preventDefault(); });
 })();
 colorsBar($('penbar'),penState,$('pErase'));
 $('pUndo').addEventListener('click',function(){pageInk.undo()});
