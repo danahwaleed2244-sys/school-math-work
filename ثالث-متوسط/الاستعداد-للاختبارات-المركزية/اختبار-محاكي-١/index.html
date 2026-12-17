@@ -111,9 +111,12 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}
 body.inking{cursor:crosshair}
 table.mt{width:100%;border-collapse:collapse;margin-top:6px;font-size:16px}table.mt th,table.mt td{border:1px solid #bbb;padding:8px;vertical-align:middle}table.mt th{background:#f1f5f9}table.mt td:nth-child(2){text-align:center;width:130px}
 .intro{background:#fff7ed;border:2px solid #fdba74;border-radius:14px;padding:12px 16px;margin:10px 0;line-height:1.9;color:#7c2d12}
+#penBar[hidden]{display:none!important}
+.dockbar button{font:inherit;font-size:16px;font-weight:700;min-height:44px;padding:6px 16px;border-radius:10px;border:1px solid #9aa8bb;background:#fff;color:inherit;cursor:pointer}
+.dockbar button[aria-pressed=true]{background:#eef3fb;outline:2px solid #2F6FB3}
 </style>
 </head>
-<body class="wbL">
+<body>
 <header>
   <h1>اختبار نهائي محاكي للاختبارات المركزية (١)</h1>
   <div class="intro"><b>تدرّبي بثقة، فكل خطأ تصحّحينه اليوم يقرّبك من النجاح غدًا!</b><br>هذا الاختبار تدريب للاستعداد للاختبار النهائي لمادة الرياضيات، وهو محاكي للاختبارات المركزية. أسئلته للتدريب فقط، وليست بالضرورة هي أسئلة الاختبار الفعلي، والهدف أن تتعرّفي على أنواع الأسئلة وطريقة حلها. <b>جميع أسئلة هذا الاختبار اختيارية وللتدريب فقط.</b></div>
@@ -516,12 +519,12 @@ var MCQ = [
     why: 'ص − ٨ = ٢س + ٦ ← ص = ٢س + ١٤ ← ٢س − ص = −١٤.' },
   { q: 'أي العلاقات التالية تمثل دالة؟', opts: [tableA, mapB, curveC, dotsD], ans: 0,
     why: 'الدالة: كل عنصر في المجال يرتبط بعنصر واحد فقط في المدى. الجدول (أ) كل عنصر من المجال له قيمة واحدة. في (ب) العنصر ٦ من المجال لا يرتبط بأي عنصر. في (ج) يقطع المنحنى الخط الرأسي أكثر من مرة. في (د) للعنصر ١ من المجال قيمتان من المدى (١ و٢).' },
-  { q: 'الحد النوني للمتتابعة الحسابية ٥، ٩، ١٣، ١٧، ... هو', opts: ['أن = ٤ن + ١', 'أن = ٥ن', 'أن = ٥ن − ١', 'أن = ١٧ن + ٥'], ans: 0,
-    why: 'الفرق المشترك ٤، والحد الأول ٥ ← أن = ٥ + (ن − ١)(٤) = ٤ن + ١.' },
+  { q: 'الحد النوني للمتتابعة الحسابية ٥، ٩، ١٣، ١٧، ... هو', opts: ['أ<sub>ن</sub> = ٤ن + ١', 'أ<sub>ن</sub> = ٥ن', 'أ<sub>ن</sub> = ٥ن − ١', 'أ<sub>ن</sub> = ١٧ن + ٥'], ans: 0,
+    why: 'الفرق المشترك ٤، والحد الأول ٥ ← أ<sub>ن</sub> = ٥ + (ن − ١)(٤) = ٤ن + ١.' },
   { q: 'أي مما يأتي هي معادلة المستقيم المار بالنقطة (٠، −٦) وميله −٣ بصيغة الميل والمقطع؟', opts: ['ص = −٦س − ٣', 'ص = −٣س − ٦', 'ص = −٦ص + ٣', 'ص = −٣ص − ٦'], ans: 1,
     why: 'صيغة الميل والمقطع: ص = م س + ب، والنقطة (٠، −٦) تعني ب = −٦. إذن ص = −٣س − ٦.' },
   { q: 'معادلة المستقيم المار بالنقطة (١، −٨) ويوازي المستقيم ص = ٥س − ٣ بصيغة الميل ونقطة هي:', opts: ['ص − ٨ = ٥(س − ١)', 'ص − ٨ = −٥(س + ١)', 'ص + ٨ = ٥(س + ١)', 'ص + ٨ = ٥(س − ١)'], ans: 3,
-    why: 'المستقيمان المتوازيان لهما الميل نفسه ٥. بصيغة الميل ونقطة: ص − ص١ = م(س − س١) ← ص + ٨ = ٥(س − ١).' },
+    why: 'المستقيمان المتوازيان لهما الميل نفسه ٥. بصيغة الميل ونقطة: ص − ص<sub>١</sub> = م(س − س<sub>١</sub>) ← ص + ٨ = ٥(س − ١).' },
   { q: 'ما معادلة المستقيم المار بالنقطة (١٩، −٧) وميله غير معرّف؟', opts: ['ص = −٧', '١٩س = ٧ص', 'س = ١٩', 'س = ١٢'], ans: 2,
     why: 'الميل غير المعرّف يعني مستقيمًا رأسيًا، وكل نقطة عليه لها الإحداثي س نفسه، وهو ١٩. إذن س = ١٩.' },
   { q: 'حسب البيانات في الشكل المجاور، أي مما يأتي يمثل معادلة المستقيم المبيّن في الشكل المجاور؟', fig: lineGraph(),
@@ -744,13 +747,15 @@ updateScore();
 /* الإشارة السالبة تكون على يمين العدد: ٣− ، ١/٣− ، ٨−س. يُطبَّق على النص الظاهر فقط،
    ويُغلَّف كل عدد سالب بمقطع LTR حتى لا يقلبه اتجاه السطر العربي إلى اليسار. */
 (function(){
-  var re=/(^|[\s=(،:>])−([٠-٩]+(?:\/[٠-٩]+)?)(?![٠-٩\/])/g;
+  var re=/(^|[\s=(،:>{\[|])−([٠-٩]+(?:\/[٠-٩]+)?)(?![٠-٩\/])/g;
   var tok=/([٠-٩]+(?:\/[٠-٩]+)?−)/;
   function fixNode(n){
     var p=n.parentNode; if(!p) return;
     if(p.nodeName==='SPAN' && p.getAttribute('dir')==='ltr') return;
     var v=n.nodeValue; if(!v||v.indexOf('−')<0) return;
     var w=v.replace(re,function(m,a,b){return a+b+'−'});
+    /* داخل الرسوم (SVG) لا تظهر عناصر HTML، فنكتب العدد بعلامته ونجعل اتجاه النص لاتينيًا */
+    if(p.namespaceURI==='http://www.w3.org/2000/svg'){ if(w!==v) n.nodeValue=w; if(/[٠-٩]−/.test(w)) p.setAttribute('direction','ltr'); return; }
     if(!/[٠-٩]−/.test(w)){ if(w!==v) n.nodeValue=w; return; }
     var parts=w.split(tok), frag=document.createDocumentFragment();
     parts.forEach(function(t,i){

@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="author" content="لطفية الطلحي — متوسطة السيل الصغير، الطائف">
+<meta name="author" content="لطفيه الطلحي — متوسطة السيل الصغير، الطائف">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>الاستعداد للاختبارات المركزية — الصف الثالث متوسط</title>
 <style>
@@ -19,6 +19,8 @@
     --teal-soft: #e3f6f2;
     --plum: #8a4f9e;
     --plum-soft: #f4e9f7;
+    --rose: #c2185b;
+    --rose-soft: #fce4ec;
     --radius: 18px;
   }
   * { box-sizing: border-box; }
@@ -92,6 +94,7 @@
   .sec-escape { --accent: var(--amber); --soft: var(--amber-soft); }
   .sec-lessons { --accent: var(--teal); --soft: var(--teal-soft); }
   .sec-lab { --accent: var(--plum); --soft: var(--plum-soft); }
+  .sec-exam { --accent: var(--rose); --soft: var(--rose-soft); }
 
   .chapter-title {
     font-weight: 700;
@@ -239,7 +242,7 @@
   </section>
 
   <section class="sec-exam">
-    <h2><span class="dot" style="background: var(--teal)"></span>اختبارات محاكية للاختبارات المركزية</h2>
+    <h2><span class="dot" style="background: var(--rose)"></span>اختبارات محاكية للاختبارات المركزية</h2>
     <p class="hint">أسئلة الاختيار والصح والخطأ والمزاوجة تُصحح فورًا، وأسئلة المقالي تحلها الطالبة ثم تقارن حلها بالحل النموذجي.</p>
     <div class="grid">
       <a class="card" href="./اختبار-محاكي-١/">
@@ -262,7 +265,7 @@
 
   <footer>
     بالتوفيق يا بطلات الرياضيات
-    <div class="credit">إعداد: المعلمة لطفية الطلحي · متوسطة السيل الصغير · الطائف</div>
+    <div class="credit">إعداد: المعلمة لطفيه الطلحي · متوسطة السيل الصغير · الطائف</div>
   </footer>
 
 </div>
@@ -273,7 +276,7 @@
 /* الإشارة السالبة تكون على يمين العدد: ٣− ، ١/٣− ، ٨−س. يُطبَّق على النص الظاهر فقط،
    ويُغلَّف كل عدد سالب بمقطع LTR حتى لا يقلبه اتجاه السطر العربي إلى اليسار. */
 (function(){
-  var re=/(^|[\s=(،:>])−([٠-٩]+(?:\/[٠-٩]+)?)(?![٠-٩\/])/g;
+  var re=/(^|[\s=(،:>{\[|])−([٠-٩]+(?:\/[٠-٩]+)?)(?![٠-٩\/])/g;
   var tok=/([٠-٩]+(?:\/[٠-٩]+)?−)/;
   function fixNode(n){
     var p=n.parentNode; if(!p) return;

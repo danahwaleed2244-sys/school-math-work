@@ -158,6 +158,9 @@ table.mt{width:100%;border-collapse:collapse;margin-top:6px;font-size:16px}table
   @media (max-width:600px){.opts{grid-template-columns:1fr}.qtext{font-size:16px}}
 .ng{display:inline-flex;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
 .asub{font-size:.7em;vertical-align:-.45em;line-height:0;margin-right:1px}
+#penBar[hidden]{display:none!important}
+.dockbar button{font:inherit;font-size:16px;font-weight:700;min-height:44px;padding:6px 16px;border-radius:10px;border:1px solid #9aa8bb;background:#fff;color:inherit;cursor:pointer}
+.dockbar button[aria-pressed=true]{background:#eef3fb;outline:2px solid #2F6FB3}
 </style>
 </head>
 <body>
@@ -533,13 +536,13 @@ const Q = [
  o:['{{1|5}}','−{{1|5}}','−5','5'], k:0,
  e:'معدل التغير = تغير ص ÷ تغير س = (3 − 2) ÷ (10 − 5) = 1 ÷ 5 = {{1|5}}.'},
 {n:12, q:'معادلة الحد النوني للمتتابعة الحسابية: −7، −4، −1، 2، ... هي', o:['أ<span class="asub">ن</span> = 3ن − 4','أ<span class="asub">ن</span> = −7ن + 1','أ<span class="asub">ن</span> = 3ن − 10','أ<span class="asub">ن</span> = −7ن − 4'], k:2,
- e:'الفرق المشترك d = 3، والحد الأول أ₁ = −7، إذن أ<span class="asub">ن</span> = −7 + 3(ن − 1) = 3ن − 10.'},
+ e:'الفرق المشترك د = 3، والحد الأول أ<span class="asub">1</span> = −7، إذن أ<span class="asub">ن</span> = −7 + 3(ن − 1) = 3ن − 10.'},
 {n:13, q:'المتغير المستقل للعلاقة: (يزداد ضغط الهواء داخل إطار السيارة مع ازدياد درجة الحرارة) هو:', o:['درجة الحرارة','ضغط الهواء','إطار السيارة','حركة السيارة'], k:0,
  e:'المتغير المستقل هو السبب الذي نغيّره، وهو درجة الحرارة، أما ضغط الهواء فيتغير تبعًا لها.'},
 {n:14, q:'المقطع السيني للمعادلة الخطية 2س + ص = 4 يساوي', o:['2','−2','4','−4'], k:0,
  e:'نضع ص = 0 فنحصل على 2س = 4، إذن س = 2.'},
 {n:15, q:'الحد العاشر لمتتابعة حسابية حدها النوني أ<span class="asub">ن</span> = 4ن − 16 هو', o:['24','34','44','54'], k:0,
- e:'أ₁₀ = 4 × 10 − 16 = 24.'},
+ e:'أ<span class="asub">10</span> = 4 × 10 − 16 = 24.'},
 {n:16, q:'أي المعادلات الآتية خطية؟', o:['ص = 2س<sup>2</sup> − 3','ص = 2س<sup>3</sup> − 3','ص = 2س<sup>2</sup>','ص = 2س + 3'], k:3,
  e:'المعادلة الخطية يكون أُس المتغير فيها 1 فقط، وهي ص = 2س + 3.'},
 {n:17, q:'ما اسم مجموعة القيم {2، 4، 5} في العلاقة {(4، 2)، (2، 4)، (5، −1)}؟', o:['المدى','المجال','الدالة','العلاقة'], k:1,
@@ -547,7 +550,7 @@ const Q = [
 {n:18, q:'ما ميل المستقيم المار بالنقطتين (−3، −1)، (2، −1)؟', o:['2','1','0','−1'], k:2,
  e:'الميل = (−1 − −1) ÷ (2 − −3) = 0 ÷ 5 = 0.'},
 {n:19, q:'معادلة المستقيم المار بالنقطة (3، −5) وميله 7 بصيغة الميل ونقطة هي', o:['ص + 5 = 7(س − 3)','ص − 5 = 7(س + 3)','ص + 5 = 3(س − 7)','ص = 7س − 26'], k:0,
- e:'ص − ص₁ = م(س − س₁) ← ص + 5 = 7(س − 3).'},
+ e:'ص − ص<span class="asub">1</span> = م(س − س<span class="asub">1</span>) ← ص + 5 = 7(س − 3).'},
 {n:20, q:'مستقيم مقطعه الصادي −3 ويوازي المستقيم: ص = {{4|5}} س + 42، فإن معادلته تكون على الصورة:', o:['ص − 3 = {{4|5}} س','ص = {{4|5}} س − 3','ص = {{5|4}} س − 3','ص = −3س + 42'], k:1,
  e:'المستقيمان المتوازيان لهما الميل نفسه {{4|5}}، والمقطع الصادي −3، إذن ص = {{4|5}} س − 3.'},
 {n:21, q:'اشترى خالد أجهزة كهربائية بالتقسيط وسدد مبلغ 950 ريالًا كدفعة أولى، ويدفع 100 ريال كل أسبوع. ما هي معادلة المبلغ الكلي (ل) للأجهزة الذي سيدفعه بعد (س) أسبوعًا؟',
@@ -686,13 +689,15 @@ for(let i=0;i<40;i++){
 /* الإشارة السالبة تكون على يمين العدد: ٣− ، ١/٣− ، ٨−س. يُطبَّق على النص الظاهر فقط،
    ويُغلَّف كل عدد سالب بمقطع LTR حتى لا يقلبه اتجاه السطر العربي إلى اليسار. */
 (function(){
-  var re=/(^|[\s=(،:>])−([٠-٩]+(?:\/[٠-٩]+)?)(?![٠-٩\/])/g;
+  var re=/(^|[\s=(،:>{\[|])−([٠-٩]+(?:\/[٠-٩]+)?)(?![٠-٩\/])/g;
   var tok=/([٠-٩]+(?:\/[٠-٩]+)?−)/;
   function fixNode(n){
     var p=n.parentNode; if(!p) return;
     if(p.nodeName==='SPAN' && p.getAttribute('dir')==='ltr') return;
     var v=n.nodeValue; if(!v||v.indexOf('−')<0) return;
     var w=v.replace(re,function(m,a,b){return a+b+'−'});
+    /* داخل الرسوم (SVG) لا تظهر عناصر HTML، فنكتب العدد بعلامته ونجعل اتجاه النص لاتينيًا */
+    if(p.namespaceURI==='http://www.w3.org/2000/svg'){ if(w!==v) n.nodeValue=w; if(/[٠-٩]−/.test(w)) p.setAttribute('direction','ltr'); return; }
     if(!/[٠-٩]−/.test(w)){ if(w!==v) n.nodeValue=w; return; }
     var parts=w.split(tok), frag=document.createDocumentFragment();
     parts.forEach(function(t,i){
