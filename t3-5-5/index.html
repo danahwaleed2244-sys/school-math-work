@@ -508,6 +508,7 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 <header><h3>تحدي الصف · شاشة المعلمة</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
 <div class="chHead"><div><small>رمز التحدي</small><div class="pinBig" id="chPin">----</div></div>
 <div><p>تفتح الطالبات رابط الدرس، ثم يضغطن «انضمي للتحدي» ويكتبن الرمز.</p><p style="direction:ltr;text-align:right;font-weight:700;word-break:break-all" id="chLink"></p><p><b id="chJoined">٠</b> طالبة في التحدي · <span id="chConn">جارٍ الاتصال…</span></p></div></div>
+<div class="row" style="margin:8px 0;gap:8px;align-items:center"><label for="chClsSel"><b>الفصل الذي تدرّسينه الآن:</b></label> <select id="chClsSel" style="font-size:18px;padding:4px 10px"><option value="">اختاري الفصل</option><option>ثالث ١</option><option>ثالث ٢</option></select><small class="idea" style="margin:0">لكل فصل رمز خاص، وعند تغيير الفصل يبدأ التحدي من جديد.</small></div>
 <div id="chReady"><h3>تحدي الصف</h3><p class="idea" style="margin:2px 0 8px">بطاقة الدخول تبدئين بها الحصة الثانية: تحدٍّ بين الطالبات لاسترجاع طرائق حل الأنظمة. وبطاقة الخروج تختمين بها الحصة الثانية. بعد أن تُجيب الطالبات اضغطي «إنهاء وعرض الترتيب».</p>
 <div class="row"><button type="button" class="main" data-set="p1">بطاقة دخول الحصة الثانية (استرجاع الطرائق)</button><button type="button" class="main" data-set="p2">بطاقة خروج الحصة الثانية</button></div></div>
 <div id="chEnd" hidden><p class="chQ">ترتيب الإجابات الصحيحة 🎉</p><ol class="read" id="chPodium" style="font-size:22px"></ol><div class="row"><button type="button" id="chAgain">رجوع</button></div></div>
@@ -528,7 +529,7 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 <div class="bars" id="chBars"></div>
 <h3 style="margin-top:6px">ترتيب وصول الإجابات</h3>
 <ol class="read" id="chOrder" style="list-style:none"></ol>
-<div style="margin:8px 0"><label for="chClsSel"><b>اعرضي فصل:</b></label> <select id="chClsSel" style="font-size:16px;padding:4px 8px"><option value="">الفصلين</option><option>ثالث ١</option><option>ثالث ٢</option></select></div><div class="chips2" id="chWho"></div>
+<div class="chips2" id="chWho"></div>
 <div class="row"><button type="button" id="chShow">أظهري الإجابات</button><button type="button" id="chNames">أظهري الأسماء</button><button type="button" id="chBack">رجوع لاختيار البطاقة</button><button type="button" class="main" id="chReveal">أظهري الإجابة الصحيحة</button><button type="button" id="chNext">سؤال جديد</button><button type="button" class="main" id="chNextQ" hidden>السؤال التالي</button></div>
 </div>
 <details id="chBoardBox"><summary>لوحة النقاط</summary><p class="idea" style="margin:4px 0">الإجابة الصحيحة ١٠ نقاط، والأسرع: الأولى +٥، والثانية +٣، والثالثة +٢.</p><ol class="read" id="chBoard"></ol><button type="button" id="chResetPts" style="margin-top:6px">تصفير النقاط</button></details>
@@ -995,7 +996,7 @@ const SETS={
 const TC=Object.assign({pin:randPin(),g:'',s:'lobby',ty:'tf',opts:['صح','خطأ'],k:-1,text:'',f:'',set:'',idx:-1,rv:false,pts:{},done:[]},st('x5_tc')||{});
 TC.show=false;TC.names=false;TC.pl={};TC.arr={};let tcOn=false;
 if(TC.s!=='lobby'){TC.s='lobby';TC.set='';TC.idx=-1;TC.f='';TC.rv=false}
-const saveTC=()=>st('x5_tc',{pin:TC.pin,g:TC.g,s:TC.s,ty:TC.ty,opts:TC.opts,k:TC.k,text:TC.text,f:TC.f,set:TC.set,idx:TC.idx,rv:TC.rv,pts:TC.pts,done:TC.done,arr:TC.arr});
+const saveTC=()=>st('x5_tc',{cls:TC.cls||'',day:TC.day||'',pin:TC.pin,g:TC.g,s:TC.s,ty:TC.ty,opts:TC.opts,k:TC.k,text:TC.text,f:TC.f,set:TC.set,idx:TC.idx,rv:TC.rv,pts:TC.pts,done:TC.done,arr:TC.arr});
 const board=()=>Object.entries(TC.pts).filter(([n])=>clsOk(n)).sort((a,b)=>b[1]-a[1]);
 function drawEditor(){document.querySelectorAll('[data-ty]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ty===TC.ty));
  if(TC.ty==='tf')TC.opts=['صح','خطأ'];else if(TC.opts.length!==4)TC.opts=['','','',''];
@@ -1008,9 +1009,11 @@ $('chOpts').addEventListener('change',e=>{if(e.target.name==='chK')TC.k=+e.targe
 function hostMsg(){const top=TC.rv?ranked().filter(p=>+p.ans===TC.k).slice(0,3).map(p=>p.n):[];
  return {s:TC.s,g:TC.g,q:clean(TC.text,240),f:TC.f||'',ty:TC.ty,o:TC.opts.map(o=>clean(o,40)),k:TC.rv?TC.k:-1,top,lb:TC.s==='end'?board().slice(0,40):[],pr:TC.set&&SETS[TC.set].length>1?[TC.idx+1,SETS[TC.set].length]:0,t:Date.now()}}
 const pushHost=()=>pub(NS+'/'+TC.pin+'/host',hostMsg());
-let chCls='';const clsOk=n=>!chCls||String(n||'').endsWith(' · '+chCls);
+const today=()=>new Date().toDateString();if(TC.day!==today())TC.cls='';let chCls=TC.cls||'';$('chClsSel').value=chCls;const clsOk=n=>!chCls||String(n||'').endsWith(' · '+chCls);
+function freshRoom(){const old=TC.pin;pub(NS+'/'+old+'/host',{s:'closed',t:Date.now()});unsub(NS+'/'+old+'/p/+');TC.pin=randPin();TC.pl={};TC.pts={};TC.done=[];TC.arr={};TC.s='lobby';TC.g='';TC.set='';TC.idx=-1;TC.f='';TC.rv=false;TC.day=today();saveTC();if(tcOn)tcSubscribe();pushHost();chView()}
+const needCls=x=>{if(chCls)return false;x.hidden=false;x.textContent='اختاري الفصل أولًا من القائمة أعلى الشاشة.';$('chClsSel').focus();return true};
 function ranked(){const a=TC.arr[TC.g]||{};return Object.values(TC.pl).filter(p=>p.g===TC.g&&p.ans!==''&&p.ans!=null&&clsOk(p.n)).map(p=>Object.assign({},p,{tr:a[p.id]||Infinity})).sort((x,y)=>x.tr-y.tr)}
-function tcSubscribe(){sub(NS+'/'+TC.pin+'/p/+');$('chPin').textContent=AR(TC.pin);$('chLink').textContent=LINK}
+function tcSubscribe(){sub(NS+'/'+TC.pin+'/p/+');$('chPin').textContent=chCls?AR(TC.pin):'----';$('chLink').textContent=LINK}
 NET.handlers.push((topic,d)=>{const pr=topic.split('/');if(pr[0]!==NS||pr[1]!==TC.pin||pr[2]!=='p'||!tcOn)return;const id=pr[3];
  if(!d){delete TC.pl[id];renderLive();return}d.id=id;d.n=clean(d.n,30);TC.pl[id]=d;
  if(d.g&&d.g===TC.g&&d.ans!==''&&d.ans!=null){TC.arr[TC.g]=TC.arr[TC.g]||{};if(!TC.arr[TC.g][id]){TC.arr[TC.g][id]=Date.now();saveTC()}}renderLive()});
@@ -1029,25 +1032,25 @@ function chView(){const live=TC.s==='live',end=TC.s==='end';{const T=$('tmChal')
  else if(end){$('chPodium').innerHTML=board().slice(0,40).map(([n,v],i)=>`<li><b style="min-width:3.5em">${i<3?ORD[i]:AR(i+1)}</b> ${esc(n)} <span style="margin-inline-start:auto;font-weight:800">${AR(v)} نقطة</span></li>`).join('')||'<li class="idea">لا توجد نقاط.</li>';renderBoard()}
  else{drawEditor();renderBoard()}}
 function sendQ(q){TC.text=q.t;TC.ty=q.ty;TC.opts=q.ty==='tf'?['صح','خطأ']:q.o.slice();TC.k=q.k;TC.f=q.f||'';TC.g=newG();TC.s='live';TC.rv=false;TC.show=false;TC.names=false;TC.arr={[TC.g]:{}};saveTC();pushHost();chView()}
-document.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>{const x=$('chErr');if(!NET.up){x.hidden=false;x.textContent='لم يتم الاتصال بعد. انتظري ثواني ثم أعيدي المحاولة.';return}x.hidden=true;
+document.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>{const x=$('chErr');if(needCls(x))return;if(!NET.up){x.hidden=false;x.textContent='لم يتم الاتصال بعد. انتظري ثواني ثم أعيدي المحاولة.';return}x.hidden=true;
  TC.set=b.dataset.set;TC.idx=0;TC.pts={};TC.done=[];sendQ(SETS[TC.set][0])}));
 $('chNextQ').addEventListener('click',()=>{if(!TC.rv)$('chReveal').click();const L=SETS[TC.set];if(TC.idx+1>=L.length){TC.s='end';saveTC();pushHost();chView();return}TC.idx++;sendQ(L[TC.idx])});
 $('chAgain').addEventListener('click',()=>{TC.set='';TC.idx=-1;TC.s='lobby';TC.f='';saveTC();pushHost();chView()});
 $('chBack').addEventListener('click',()=>{TC.set='';TC.idx=-1;TC.s='lobby';TC.f='';saveTC();pushHost();chView()});
 $('openChal').addEventListener('click',()=>{$('chal').showModal();$('chErr').hidden=true;if(!tcOn){tcOn=true;tcSubscribe();NET.onUp.push(pushHost);netStart();if(NET.up)pushHost()}chView()});
-$('chSend').addEventListener('click',()=>{TC.text=$('chText').value.trim();const x=$('chErr');
+$('chSend').addEventListener('click',()=>{TC.text=$('chText').value.trim();const x=$('chErr');if(needCls(x))return;
  if(!TC.text||TC.opts.some(o=>!o.trim())||TC.k<0){x.hidden=false;x.textContent='اكتبي السؤال والخيارات، وحدّدي الإجابة الصحيحة.';return}
  if(!NET.up){x.hidden=false;x.textContent='لم يتم الاتصال بعد. انتظري ثواني ثم أعيدي المحاولة.';return}x.hidden=true;
  TC.set='';TC.idx=-1;TC.f='';TC.g=newG();TC.s='live';TC.rv=false;TC.show=false;TC.names=false;TC.arr={[TC.g]:{}};saveTC();pushHost();chView()});
 $('chShow').addEventListener('click',()=>{TC.show=!TC.show;renderLive()});
-$('chClsSel').addEventListener('change',e=>{chCls=e.target.value;if(TC.s==='live')renderLive();else chView()});
+$('chClsSel').addEventListener('change',e=>{const v=e.target.value;if(v===chCls)return;chCls=v;TC.cls=v;$('chErr').hidden=true;freshRoom()});
 $('chNames').addEventListener('click',()=>{TC.names=!TC.names;if(TC.names)TC.show=true;renderLive()});
 $('chReveal').addEventListener('click',()=>{TC.rv=true;TC.show=true;
  if(!TC.done.includes(TC.g)){TC.done.push(TC.g);ranked().filter(p=>+p.ans===TC.k).forEach((p,i)=>{TC.pts[p.n]=(TC.pts[p.n]||0)+10+(BONUS[i]||0)})}
  saveTC();pushHost();renderLive()});
 $('chNext').addEventListener('click',()=>{TC.s='lobby';TC.f='';TC.rv=false;TC.text='';$('chText').value='';TC.k=-1;saveTC();pushHost();chView()});
 $('chResetPts').addEventListener('click',()=>{TC.pts={};TC.done=[];saveTC();renderBoard()});
-$('chNewPin').addEventListener('click',()=>{const old=TC.pin;pub(NS+'/'+old+'/host',{s:'closed',t:Date.now()});unsub(NS+'/'+old+'/p/+');TC.pin=randPin();TC.pl={};TC.s='lobby';TC.g='';saveTC();tcSubscribe();pushHost();chView()});
+$('chNewPin').addEventListener('click',freshRoom);
 /* student */
 const SJ=Object.assign({pin:'',n:'',g:'',ans:'',id:randId(10)},st('x5_join')||{});st('x5_join',SJ);let jHost=null,jOn=false;
 bindName('jName','jOther');
