@@ -1015,7 +1015,7 @@ const needCls=x=>{if(chCls)return false;x.hidden=false;x.textContent='اختار
 function ranked(){const a=TC.arr[TC.g]||{};return Object.values(TC.pl).filter(p=>p.g===TC.g&&p.ans!==''&&p.ans!=null&&clsOk(p.n)).map(p=>Object.assign({},p,{tr:a[p.id]||Infinity})).sort((x,y)=>x.tr-y.tr)}
 function tcSubscribe(){sub(NS+'/'+TC.pin+'/p/+');$('chPin').textContent=chCls?AR(TC.pin):'----';$('chLink').textContent=LINK}
 NET.handlers.push((topic,d)=>{const pr=topic.split('/');if(pr[0]!==NS||pr[1]!==TC.pin||pr[2]!=='p'||!tcOn)return;const id=pr[3];
- if(!d){delete TC.pl[id];renderLive();return}d.id=id;d.n=clean(d.n,30);TC.pl[id]=d;
+ if(!d){delete TC.pl[id];renderLive();return}d.id=id;d.n=clean(d.n,30);const isNew=!TC.pl[id]||TC.pl[id].n!==d.n;TC.pl[id]=d;if(isNew)pushHost();
  if(d.g&&d.g===TC.g&&d.ans!==''&&d.ans!=null){TC.arr[TC.g]=TC.arr[TC.g]||{};if(!TC.arr[TC.g][id]){TC.arr[TC.g][id]=Date.now();saveTC()}}renderLive()});
 function renderLive(){const now=Date.now(),act=Object.values(TC.pl).filter(p=>now-(p.t||0)<3*3600e3&&clsOk(p.n)),names=new Set(act.map(p=>p.n));$('chJoined').textContent=AR(names.size);renderBoard();
  if(TC.s!=='live')return;const ans=ranked(),per=TC.opts.map(()=>[]);ans.forEach(p=>{if(per[+p.ans])per[+p.ans].push(p.n)});
@@ -1067,7 +1067,9 @@ function jRender(){const h=jHost,A=$('jAns'),Q=$('jQ'),fb=$('jFb');$('jHello').t
  if(h&&h.s==='end'){const lb=Array.isArray(h.lb)?h.lb:[];const me=lb.findIndex(x=>x[0]===SJ.n);Q.textContent='انتهى التحدي 🎉';A.innerHTML='';fb.hidden=false;fb.className='note '+(me>=0&&me<3?'ok':'');
   fb.textContent=lb.slice(0,3).map((x,i)=>ORD[i]+': '+x[0]).join(' · ')+(me>=0&&me<3?' — مبروك يا '+SJ.n+'!':me>=0?' — ترتيبكِ '+AR(me+1)+'، أحسنتِ!':'');return}
  if(!NET.up){Q.textContent='جارٍ الاتصال…';A.innerHTML='';fb.hidden=true;return}
- if(!h||h.s==='closed'){Q.textContent=h?'انتهى هذا التحدي. اكتبي الرمز الجديد الظاهر على شاشة المعلمة.':'لا يوجد تحدٍّ بهذا الرمز. تأكّدي من الرمز.';A.innerHTML='';fb.hidden=true;return}
+ clearTimeout(window.jNoT);if(h&&h.s==='closed'){jBack('انتهى هذا التحدي. اكتبي الرمز الجديد الظاهر على شاشة المعلمة.');return}
+ if(!h){Q.textContent='جارٍ البحث عن التحدي…';A.innerHTML='';fb.hidden=true;window.jNoT=setTimeout(()=>{if(!jHost&&jOn&&!$('jStep2').hidden)jBack('لم نجد تحديًا بهذا الرمز. اكتبي الرمز الظاهر على شاشة المعلمة الآن.')},6000);return}
+ $('jErr').hidden=true;
  if(h.s!=='live'){Q.textContent='انتظري سؤال المعلمة…';A.innerHTML='';fb.hidden=true;return}
  if(h.g!==SJ.g){SJ.g=h.g;SJ.ans='';st('x5_join',SJ);jPush()}
  Q.textContent=h.q;const opts=Array.isArray(h.o)?h.o:[],k=typeof h.k==='number'?h.k:-1;
@@ -1078,6 +1080,7 @@ function jRender(){const h=jHost,A=$('jAns'),Q=$('jQ'),fb=$('jFb');$('jHello').t
  else{const r=+SJ.ans===k;fb.className='note '+(r?'ok':'bad');fb.textContent=r?'أحسنتِ! إجابتكِ صحيحة'+(pos>=0?' وأنتِ '+ORD[pos]+'!':'.'):'الإجابة الصحيحة: '+(opts[k]||'')}}
 $('jAns').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||SJ.ans!=='')return;SJ.ans=b.dataset.a;st('x5_join',SJ);jPush();jRender()});
 function jConnect(){jOn=true;const ht=NS+'/'+SJ.pin+'/host';[...NS_subs()].forEach(t=>{if(t.endsWith('/host')&&t!==ht)unsub(t)});jHost=null;unsub(ht);sub(ht);if(!NET.onUp.includes(jPush))NET.onUp.push(jPush);netStart();if(NET.up)jPush();jRender()}
+function jBack(msg){if(SJ.pin)pub(NS+'/'+SJ.pin+'/p/'+SJ.id,null);SJ.pin='';SJ.g='';SJ.ans='';st('x5_join',SJ);jHost=null;jShow(1);$('jPin').value='';setName('jName','jOther',SJ.n);const x=$('jErr');x.hidden=false;x.textContent=msg}
 function jShow(n){$('jStep1').hidden=n!==1;$('jStep2').hidden=n!==2}
 $('openJoin').addEventListener('click',()=>{$('join').showModal();$('jErr').hidden=true;if(SJ.pin&&SJ.n){jShow(2);jConnect()}else{jShow(1);$('jPin').value=SJ.pin?AR(SJ.pin):'';setName('jName','jOther',SJ.n)}});
 $('jGo').addEventListener('click',()=>{const p=EN($('jPin').value),n=getName('jName','jOther'),x=$('jErr');
