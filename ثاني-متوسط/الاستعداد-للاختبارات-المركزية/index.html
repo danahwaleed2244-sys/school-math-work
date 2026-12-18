@@ -19,6 +19,8 @@
     --teal-soft: #e3f6f2;
     --plum: #8a4f9e;
     --plum-soft: #f4e9f7;
+    --rose: #c2185b;
+    --rose-soft: #fce4ec;
     --radius: 18px;
   }
   * { box-sizing: border-box; }
@@ -75,7 +77,8 @@
     box-shadow: 0 10px 22px rgba(31, 42, 68, 0.14);
     outline: none;
   }
-  a.card .num {
+  .card.soon { display:block; background: var(--card); border-radius: var(--radius); padding: 18px 18px 16px; border-inline-start: 6px dashed var(--accent); opacity: .7; }
+  .card .num, a.card .num {
     display: inline-block;
     font-size: 0.8rem;
     font-weight: 700;
@@ -85,13 +88,14 @@
     border-radius: 999px;
     margin-bottom: 8px;
   }
-  a.card .title { font-size: 1.08rem; font-weight: 700; margin: 0 0 4px; }
-  a.card .desc { color: var(--muted); font-size: 0.92rem; margin: 0; }
+  .card .title, a.card .title { font-size: 1.08rem; font-weight: 700; margin: 0 0 4px; }
+  .card .desc, a.card .desc { color: var(--muted); font-size: 0.92rem; margin: 0; }
 
   .sec-words { --accent: var(--indigo); --soft: var(--indigo-soft); }
   .sec-escape { --accent: var(--amber); --soft: var(--amber-soft); }
   .sec-lessons { --accent: var(--teal); --soft: var(--teal-soft); }
   .sec-lab { --accent: var(--plum); --soft: var(--plum-soft); }
+  .sec-exam { --accent: var(--rose); --soft: var(--rose-soft); }
 
   .chapter-title {
     font-weight: 700;
@@ -118,6 +122,111 @@
     <p class="motto">خطوة صغيرة كل يوم تصنع فرقاً كبيراً. ابدئي بأي قسم يناسبك، وتابعي تقدمك بثبات.</p>
     <p class="motto" style="margin-top:12px;font-weight:700">تنبيه: هذه الصفحة مكمّلة للكتاب المدرسي وليست بديلاً عنه. ابدئي بمراجعة الدرس في الكتاب وحل تمارينه، ثم استخدمي الحصص والاختبارات التفاعلية للتدريب والتأكد من فهمك.</p>
   </header>
+
+  <section class="sec-lessons">
+    <h2><span class="dot" style="background: var(--teal)"></span>الحصص التفاعلية</h2>
+    <p class="hint">كل حصة فيها شرح وتمارين ومختبر تفاعلي.</p>
+
+    <p class="chapter-title">الفصل الرابع: النسبة المئوية</p>
+    <div class="grid">
+      <a class="card" href="https://danahwaleed2244-sys.github.io/math-grade8/percent-change/">
+        <span class="num">حصة تفاعلية · ٤-٥</span>
+        <p class="title">التغير المئوي</p>
+        <p class="desc">شرح الدرس وتمارينه مع ورقة عمل وواجب</p>
+      </a>
+    </div>
+
+    <p class="chapter-title">الفصل الخامس: الهندسة والاستدلال المكاني</p>
+    <div class="grid">
+      <a class="card" href="https://danahwaleed2244-sys.github.io/math-grade8/angles-lab/student.html">
+        <span class="num">حصة تفاعلية · ٥-١</span>
+        <p class="title">علاقات الزوايا والمستقيمات</p>
+        <p class="desc">أزواج الزوايا الخاصة، والزوايا والقواطع</p>
+      </a>
+      <a class="card" href="https://danahwaleed2244-sys.github.io/math-grade8/polygons-lab/student.html">
+        <span class="num">حصة تفاعلية · ٥-٣</span>
+        <p class="title">المضلعات والزوايا</p>
+        <p class="desc">مجموع قياسات الزوايا الداخلية للمضلع</p>
+      </a>
+      <a class="card" href="https://danahwaleed2244-sys.github.io/math-grade8/congruence-lab/student.html">
+        <span class="num">حصة تفاعلية · ٥-٤</span>
+        <p class="title">تطابق المضلعات</p>
+        <p class="desc">الأجزاء المتناظرة في المضلعات المتطابقة</p>
+      </a>
+      <a class="card" href="https://danahwaleed2244-sys.github.io/math-grade8/symmetry-lab/student.html">
+        <span class="num">حصة تفاعلية · ٥-٥</span>
+        <p class="title">التماثل</p>
+        <p class="desc">مختبر التماثل</p>
+      </a>
+      <a class="card" href="https://danahwaleed2244-sys.github.io/math-grade8/reflection-lab/student.html">
+        <span class="num">حصة تفاعلية · ٥-٦</span>
+        <p class="title">الانعكاس</p>
+        <p class="desc">مختبر الانعكاس</p>
+      </a>
+      <a class="card" href="https://danahwaleed2244-sys.github.io/math-grade8/translation-lab/student.html">
+        <span class="num">حصة تفاعلية · ٥-٧</span>
+        <p class="title">الانسحاب</p>
+        <p class="desc">مختبر الانسحاب</p>
+      </a>
+      <a class="card" href="https://danahwaleed2244-sys.github.io/math-grade8/rotation-lab/student.html">
+        <span class="num">حصة تفاعلية · ٥-٨</span>
+        <p class="title">الدوران</p>
+        <p class="desc">مختبر الدوران</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec-lab">
+    <h2><span class="dot" style="background: var(--plum)"></span>مختبرات مستقلة</h2>
+    <p class="hint">مختبرات ومراجعات خارج الحصص التفاعلية، للتدريب على مهارات الفصل.</p>
+
+    <p class="chapter-title">الفصل الثاني: الأعداد الحقيقية ونظرية فيثاغورس</p>
+    <div class="grid">
+      <a class="card" href="https://danahwaleed2244-sys.github.io/math-labs/pythagoras/">
+        <span class="num">مختبر</span>
+        <p class="title">مختبر فيثاغورس</p>
+        <p class="desc">نظرية فيثاغورس وعكسها</p>
+      </a>
+    </div>
+
+    <p class="chapter-title">الفصل الرابع: النسبة المئوية</p>
+    <div class="grid">
+      <a class="card" href="https://danahwaleed2244-sys.github.io/math-grade8/percent-lab/">
+        <span class="num">مختبر</span>
+        <p class="title">مختبر التغير المئوي</p>
+        <p class="desc">استكشاف بالخطوات وأسئلة تدريب جديدة في كل مرة</p>
+      </a>
+      <a class="card" href="https://danahwaleed2244-sys.github.io/math-labs/percent-word-problems/">
+        <span class="num">مختبر</span>
+        <p class="title">مسائل النسبة المئوية من واقع الحياة</p>
+        <p class="desc">مسائل من دروس الفصل الرابع ٤-١ إلى ٤-٥</p>
+      </a>
+      <a class="card" href="https://danahwaleed2244-sys.github.io/math-grade8/percent-review/student.html">
+        <span class="num">مراجعة</span>
+        <p class="title">مراجعة الفصل الرابع</p>
+        <p class="desc">مراجعة تفاعلية للنسبة المئوية</p>
+      </a>
+      <a class="card" href="https://danahwaleed2244-sys.github.io/percent-quiz/">
+        <span class="num">اختبار قصير</span>
+        <p class="title">اختبار قصير في النسبة المئوية</p>
+        <p class="desc">الدروس ٤-١ و٤-٢ و٤-٤</p>
+      </a>
+    </div>
+
+    <p class="chapter-title">الفصل الخامس: الهندسة والاستدلال المكاني</p>
+    <div class="grid">
+      <a class="card" href="https://danahwaleed2244-sys.github.io/math-grade8/angles-labs/">
+        <span class="num">مختبر</span>
+        <p class="title">مختبرات علاقات الزوايا والمستقيمات</p>
+        <p class="desc">تدريب على الزوايا الناتجة عن قطع مستقيم لمستقيمين متوازيين</p>
+      </a>
+      <a class="card" href="https://danahwaleed2244-sys.github.io/math-labs/transformations/">
+        <span class="num">مختبر</span>
+        <p class="title">مختبر التحويلات الهندسية</p>
+        <p class="desc">الانعكاس والانسحاب والدوران في المستوى الإحداثي</p>
+      </a>
+    </div>
+  </section>
 
   <section class="sec-words">
     <h2><span class="dot" style="background: var(--indigo)"></span>المسائل اللفظية</h2>
@@ -183,6 +292,18 @@
     </div>
   </section>
 
+  <section class="sec-exam">
+    <h2><span class="dot" style="background: var(--rose)"></span>اختبارات محاكية للاختبارات المركزية</h2>
+    <p class="hint">التدريبات تُضاف هنا تباعًا. أسئلة الاختيار والصح والخطأ تُصحح فورًا، وأسئلة المقالي تحلها الطالبة ثم تقارن حلها بالحل النموذجي.</p>
+    <div class="grid">
+      <div class="card soon">
+        <span class="num">قريبًا</span>
+        <p class="title">اختبار نهائي محاكي للاختبارات المركزية (١)</p>
+        <p class="desc">أسئلة اختيار وصح وخطأ ومزاوجة ومقالية مع السبورة والحاسبة</p>
+      </div>
+    </div>
+  </section>
+
   <footer>
     بالتوفيق يا بطلات الرياضيات
     <div class="credit">إعداد: المعلمة لطفيه الطلحي · متوسطة السيل الصغير · الطائف</div>
@@ -196,7 +317,7 @@
 /* الإشارة السالبة تكون على يمين العدد: ٣− ، ١/٣− ، ٨−س. يُطبَّق على النص الظاهر فقط،
    ويُغلَّف كل عدد سالب بمقطع LTR حتى لا يقلبه اتجاه السطر العربي إلى اليسار. */
 (function(){
-  var re=/(^|[\s=(،:>])−([٠-٩]+(?:\/[٠-٩]+)?)(?![٠-٩\/])/g;
+  var re=/(^|[\s=(،:>{\[|])−([٠-٩]+(?:\/[٠-٩]+)?)(?![٠-٩\/])/g;
   var tok=/([٠-٩]+(?:\/[٠-٩]+)?−)/;
   function fixNode(n){
     var p=n.parentNode; if(!p) return;
