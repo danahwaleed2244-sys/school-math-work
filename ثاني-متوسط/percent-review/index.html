@@ -63,6 +63,7 @@ main{max-width:860px;margin:0 auto;padding:16px 14px 40px}
 .wbtns label{font-size:13px;color:var(--mute)}
 .stu .tOnly{display:none!important}
 footer{text-align:center;color:var(--mute);font-size:14px;padding:20px 10px 40px;border-top:1px solid var(--line);margin-top:20px}
+.rt{display:inline-block;direction:rtl;unicode-bidi:isolate;white-space:nowrap}.rt .rs{display:inline-block;transform:scaleX(-1);line-height:1}.rt .rn{display:inline-block;border-top:1.5px solid currentColor;padding:2px 3px 0;line-height:1}
 </style>
 </head>
 <body>
@@ -289,6 +290,7 @@ function F(s){
 }
 function A(s){
   return s
+    .replace(/√(\d+(?:\.\d+)?)/g, '<span class="rt"><span class="rs">√</span><span class="rn">$1</span></span>')
     .replace(/(\d+(?:\.\d+)?)%/g, (m, n) => n.replace(/\d/g, d => AR[+d]).replace('.', '٫') + '٪')
     .replace(/\d+(?:\.\d+)?/g, m => m.replace(/\d/g, d => AR[+d]).replace('.', '٫'))
     .replace(/%/g, '٪');

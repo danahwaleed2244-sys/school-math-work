@@ -125,6 +125,7 @@ h2.sec::before{content:attr(data-sym);display:inline-block;margin-left:8px;backg
 .ov{text-decoration:overline;text-decoration-thickness:1.5px}
 sup{font-size:.7em;line-height:0}
 .doneMsg{display:none;margin-top:10px;background:#fff;color:#3d3189;border-radius:12px;padding:10px 14px;font-size:16px;line-height:1.8}.doneMsg.show{display:block}
+.rt{display:inline-block;direction:rtl;unicode-bidi:isolate;white-space:nowrap}.rt .rs{display:inline-block;transform:scaleX(-1);line-height:1}.rt .rn{display:inline-block;border-top:1.5px solid currentColor;padding:2px 3px 0;line-height:1}
 </style>
 </head>
 <body>
@@ -186,6 +187,8 @@ sup{font-size:.7em;line-height:0}
 var AR = '٠١٢٣٤٥٦٧٨٩';
 // converts digits to Arabic-Indic, decimal point to . and % to ٪ — only in text, never inside tags
 function ar(s){
+  /* الجذر التربيعي كما في الكتاب: علامة الجذر على يمين العدد والخط فوقه */
+  s = s.replace(/√([0-9٠-٩]+(?:\.[0-9٠-٩]+)?)/g,'<span class="rt"><span class="rs">√</span><span class="rn">$1</span></span>');
   return s.split(/(<[^>]*>)/).map(function(p){
     if(p.charAt(0)==='<') return p;
     p = p.replace(/%/g,'٪');

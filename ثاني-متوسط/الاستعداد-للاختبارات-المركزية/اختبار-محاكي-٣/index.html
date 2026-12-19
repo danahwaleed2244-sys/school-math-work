@@ -120,6 +120,7 @@ table.mt{width:100%;border-collapse:collapse;margin-top:6px;font-size:16px}table
 .pt{unicode-bidi:isolate;white-space:nowrap}
 .back{display:inline-block;margin:10px 0 0;color:#fff;font-weight:700}
 .finish{display:none;text-align:center;font-size:18px;font-weight:bold;padding:16px;background:#fff;border-radius:14px;border:3px solid var(--ok);margin:16px 0;line-height:2}
+.rt{display:inline-block;direction:rtl;unicode-bidi:isolate;white-space:nowrap}.rt .rs{display:inline-block;transform:scaleX(-1);line-height:1}.rt .rn{display:inline-block;border-top:1.5px solid currentColor;padding:2px 3px 0;line-height:1}
 </style>
 </head>
 <body>
@@ -424,7 +425,8 @@ function fr(a, b) { return '<span class="fr"><i>' + a + '</i><i>' + b + '</i></s
 function mx(w, a, b) { return '<span class="mx">' + w + fr(a, b) + '</span>'; }
 /* الأس مرفوع أعلى يسار الأساس */
 function pw(b, e) { return '<span class="pw"><sup>' + e + '</sup>' + b + '</span>'; }
-function rt(n) { return '<span class="pw">√' + n + '</span>'; }
+/* الجذر التربيعي كما في الكتاب: علامة الجذر على يمين العدد والخط فوقه */
+function rt(n) { return '<span class="rt"><span class="rs">√</span><span class="rn">' + n + '</span></span>'; }
 /* الكسر العشري الدوري: خط فوق الرقم المكرر */
 function rep(a, b, r) { if (r === undefined) { r = b; b = ''; } return '<span class="nd">' + a + '\u200e<span class="dec">,</span>\u200e' + b + '<span style="text-decoration:overline">' + r + '</span></span>'; }
 /* الزوج المرتب كما في الكتاب: الإحداثي السيني على اليمين، والسالب على يمين العدد */
