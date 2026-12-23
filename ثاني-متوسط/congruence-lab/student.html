@@ -251,6 +251,8 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 @media (prefers-reduced-motion:reduce){.cm .nd,.cm .ed{transition:none!important}}
 
 </style>
+<style id="calc-sqrt-css">.sqRt{display:inline-block;white-space:nowrap;padding-right:.62em;margin:0 .1em;vertical-align:bottom;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 24' preserveAspectRatio='none'%3E%3Cpath d='M1 1 L6 23 L10 14 L13.5 16' fill='none' stroke='%23333' stroke-width='1.8' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") right bottom/.62em 100% no-repeat;direction:ltr;unicode-bidi:isolate}.sqRad{display:inline-block;border-top:2px solid #333;padding:2px 2px 0;line-height:1.25;direction:ltr;unicode-bidi:bidi-override}.sqk{grid-column:1/-1;direction:rtl}.sqk .sqs{font-size:1.2em;margin-left:.4em}</style>
+<script id="calc-sqrt-js">function __sqE(t,p){if(t[p]==='r')return __sqE(t,p+1);if(t[p]==='('){var d=0;for(var j=p;j<t.length;j++){if(t[j]==='(')d++;else if(t[j]===')'&&!--d)return j+1}return t.length}var k=p;while(k<t.length&&/[0-9.]/.test(t[k]))k++;return k}function __sqH(t,cv){var o='',b='',i=0;while(i<t.length){if(t[i]==='r'){if(b){o+=cv(b);b=''}var e=__sqE(t,i+1),n=t.slice(i+1,e);if(n.length>1&&n[0]==='('&&n[n.length-1]===')'&&__sqE(n,0)===n.length)n=n.slice(1,-1);o+='<span class="sqRt"><span class="sqRad">'+(n?__sqH(n,cv):'&nbsp;&nbsp;')+'</span></span>';i=e}else b+=t[i++]}return o+(b?cv(b):'')}function __sqK(c,eq){if(eq&&c!==''&&!/^[0-9.]+$/.test(c))return{c:'r('+c+')',e:1};if(/^[0-9.]+$/.test(c))return{c:'r'+c,e:1};var m=c.match(/[0-9.]+$/);if(m)return{c:c.slice(0,c.length-m[0].length)+'r'+m[0],e:0};if(/\)$/.test(c)){var d=0;for(var j=c.length-1;j>=0;j--){if(c[j]===')')d++;else if(c[j]==='('&&!--d)return{c:c.slice(0,j)+'r'+c.slice(j),e:0}}}return{c:c+'r',e:0}}</script>
 </head>
 <style>body{padding-bottom:96px}</style>
 <body class="stu">
@@ -478,7 +480,7 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 <header><h3>الحاسبة</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
 <div class="screen" aria-live="polite"><p class="cxl" id="cEx"></p><div class="rs" id="cRs">٠</div></div>
 <div class="keys" id="keys">
-<button type="button" class="clr" data-k="C">C</button><button type="button" class="clr" data-k="B">⌫</button><button type="button" class="op" data-k="(">( )</button><button type="button" class="op" data-k="/">÷</button>
+<button type="button" class="op sqk" data-k="r" aria-label="الجذر التربيعي"><span class="sqs">√</span>الجذر التربيعي</button><button type="button" class="clr" data-k="C">C</button><button type="button" class="clr" data-k="B">⌫</button><button type="button" class="op" data-k="(">( )</button><button type="button" class="op" data-k="/">÷</button>
 <button type="button" data-k="7">٧</button><button type="button" data-k="8">٨</button><button type="button" data-k="9">٩</button><button type="button" class="op" data-k="*">×</button>
 <button type="button" data-k="4">٤</button><button type="button" data-k="5">٥</button><button type="button" data-k="6">٦</button><button type="button" class="op" data-k="-">−</button>
 <button type="button" data-k="1">١</button><button type="button" data-k="2">٢</button><button type="button" data-k="3">٣</button><button type="button" class="op" data-k="+">+</button>
@@ -816,23 +818,23 @@ const SY={'*':'×','/':'÷','-':'−'};
 const show=t=>t.split('').map(ch=>SY[ch]||ch).join('');
 function evalExpr(str){let i=0;const peek=()=>str[i];
  const num=()=>{if(peek()==='('){i++;const v=add();if(peek()===')')i++;return v}
-  if(peek()==='-'){i++;return -num()}let j=i;while(i<str.length&&/[0-9.]/.test(str[i]))i++;if(j===i)throw 0;return parseFloat(str.slice(j,i))};
- const mul=()=>{let v=num();while(peek()==='*'||peek()==='/'){const o=str[i++],w=num();v=o==='*'?v*w:v/w}return v};
+  if(peek()==='r'){i++;var __q=num();if(__q<0)throw 0;return Math.sqrt(__q)}if(peek()==='-'){i++;return -num()}let j=i;while(i<str.length&&/[0-9.]/.test(str[i]))i++;if(j===i)throw 0;return parseFloat(str.slice(j,i))};
+ const mul=()=>{let v=num();while(peek()==='*'||peek()==='/'||peek()==='r'){const o=peek()==='r'?'*':str[i++],w=num();v=o==='*'?v*w:v/w}return v};
  const add=()=>{let v=mul();while(peek()==='+'||peek()==='-'){const o=str[i++],w=mul();v=o==='+'?v+w:v-w}return v};
  const v=add();if(i<str.length)throw 0;return v}
 function fmt(v){if(!isFinite(v))return '؟';return AR(Math.round(v*1e8)/1e8)}
-function calcUpd(res){$('cEx').textContent=AR(show(cx));if(res!==undefined)$('cRs').textContent=res;else{try{$('cRs').textContent=cx?fmt(evalExpr(cx)):'٠'}catch(e){}}}
-function press(k){
+function calcUpd(res){$('cEx').innerHTML=__sqH(cx,function(s){return AR(show(s))});if(res!==undefined)$('cRs').textContent=res;else{try{$('cRs').textContent=cx?fmt(evalExpr(cx)):'٠'}catch(e){}}}
+function press(k){if(k==='r'){var __s=__sqK(cx,justEq);cx=__s.c;justEq=false;if(__s.e){press('=');return}k=''}else if(/^[+*\/]$/.test(k)&&/r$/.test(cx))cx=cx.slice(0,-1);
  if(k==='C'){cx='';justEq=false;$('cEx').textContent='';$('cRs').textContent='٠';return}
  if(k==='B'){cx=cx.slice(0,-1);justEq=false;calcUpd();return}
- if(k==='='){try{const v=evalExpr(cx);$('cEx').textContent=AR(show(cx))+' =';$('cRs').textContent=fmt(v);cx=isFinite(v)?String(Math.round(v*1e8)/1e8):'';justEq=true}catch(e){$('cRs').textContent='؟'}return}
+ if(k==='='){try{const v=evalExpr(cx);$('cEx').innerHTML=__sqH(cx,function(s){return AR(show(s))})+' =';$('cRs').textContent=fmt(v);cx=isFinite(v)?String(Math.round(v*1e8)/1e8):'';justEq=true}catch(e){$('cRs').textContent='؟'}return}
  if(k==='('){const o=(cx.match(/\(/g)||[]).length,c=(cx.match(/\)/g)||[]).length;k=(o>c&&/[0-9)]$/.test(cx))?')':'(';}
  if(justEq&&/[0-9.]/.test(k[0]))cx='';justEq=false;
  if(/[+\-*\/]/.test(k)&&/[+\-*\/]$/.test(cx)&&k!=='-')cx=cx.slice(0,-1);
  cx+=k;calcUpd()}
 $('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(b)press(b.dataset.k)});
-$('calc').addEventListener('keydown',e=>{const m={'Enter':'=','Backspace':'B','Escape':null,'x':'*','X':'*'};let k=e.key in m?m[e.key]:e.key;
- k=EN(k||'')||k;if(k&&/^[0-9.+\-*\/()=BC]$/.test(k)){e.preventDefault();press(k==='('||k===')'?'(':k)}});
+$('calc').addEventListener('keydown',e=>{const m={'Enter':'=','Backspace':'B','Escape':null,'x':'*','X':'*','R':'r','√':'r'};let k=e.key in m?m[e.key]:e.key;
+ k=EN(k||'')||k;if(k&&/^[0-9.+\-*\/()=BCr]$/.test(k)){e.preventDefault();press(k==='('||k===')'?'(':k)}});
 
 /* tools: name wheel */
 const WCOL=['#FFD6A5','#CDEAC0','#BDE0FE','#E4C1F9','#FFF1A8','#FFC8DD','#B9FBC0','#D0E1F9'];
