@@ -27,7 +27,8 @@
   .tab .n{display:inline-block;min-width:1.6em;height:1.6em;line-height:1.6em;text-align:center;border-radius:50%;margin-inline-end:6px;color:#fff;font-size:.85rem}
   .tab[aria-selected="true"]{border-color:currentColor}
 
-  .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px;position:sticky;top:0;z-index:5;padding:8px 0;background:var(--paper-bg,transparent)}
+  .focusing.bar{background:rgba(246,247,251,.94);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
   .btn{border:0;cursor:pointer;font:inherit;font-weight:700;padding:9px 16px;border-radius:12px;background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(31,42,68,.08)}
   .btn.on{background:var(--c1);color:#fff}
   .btn:disabled{opacity:.4;cursor:default}
@@ -179,7 +180,7 @@ function goLesson(i,reveal1){
   map.querySelectorAll('.node').forEach(n=>[...n.querySelectorAll('li')].forEach(x=>x.classList.remove('hid')));
   items(i).forEach((x,k)=>x.classList.toggle('hid',k>=shown));
   markCur(); updCount();
-  const n=map.querySelector('.node[data-i="'+i+'"]'); if(n) n.scrollIntoView({behavior:'smooth',block:'center'});
+  const n=map.querySelector('.node[data-i="'+i+'"]'); if(n) n.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function startFocus(i){ focus=true; setMode(); goLesson(i,true); }
 function nextStep(){
