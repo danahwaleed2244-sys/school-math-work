@@ -192,7 +192,7 @@ function prevStep(){
   if(li>0){ goLesson(li-1,false); const it=items(li); it.forEach(x=>x.classList.remove('hid')); shown=it.length; updCount(); }
 }
 function updCount(){
-  if(!focus){ cnt.textContent=''; return; }
+  if(!focus||li<0){ cnt.textContent=''; return; }
   const L=CHAPTERS[cur].lessons, it=items(li);
   cnt.textContent=(L[li].lab?L[li].no:'الدرس '+L[li].no)+' · الفكرة '+AR(shown)+' من '+AR(it.length);
   bPrev.disabled=(li===0&&shown<=1);
