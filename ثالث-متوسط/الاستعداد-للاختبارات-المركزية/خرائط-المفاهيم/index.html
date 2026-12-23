@@ -75,7 +75,7 @@
   .soon{text-align:center;padding:40px 10px;color:var(--muted);font-weight:700}
 
   /* القلم فوق الخريطة (من قالب أدوات الصف) */
-  #board{position:absolute;left:0;top:0;z-index:50;touch-action:none;pointer-events:none;display:block}
+  #board{position:absolute;left:0;top:0;z-index:50;touch-action:auto;pointer-events:none;display:block}
   body.pen-on #board{pointer-events:auto;cursor:crosshair}
   .bar{z-index:70}
   #penToggle{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:80;border:0;cursor:pointer;
@@ -126,7 +126,7 @@
   <button data-size="8">عريض</button>
   <button id="undoBtn">تراجع</button>
   <button id="clearBtn">مسح الكل</button>
-  <span id="penHint" class="hint">إصبع واحد يكتب، وإصبعان يحرّكان الصفحة</span>
+  <span id="penHint" class="hint">الكتابة بقلم آبل، والإصبع يحرّك الصفحة</span>
 </div>
 <button id="penToggle" aria-pressed="false">✏️ القلم</button>
 <script>
@@ -266,39 +266,25 @@ const Pen=(function(){
       ctx.stroke();
     });
   }
-  /* الكتابة والتحريك معًا:
-     قلم آبل (pen) أو الماوس يكتب دائمًا.
-     الإصبع: إذا استُعمل قلم آبل في الصفحة، الإصبع يحرّك الصفحة.
-     وإلا: إصبع واحد يكتب، وإصبعان يحرّكان الصفحة (وتُلغى الخطوط الناقصة). */
-  let pencilSeen=false; const touches=new Map(); let gesture=null; // 'draw' | 'scroll'
-  function hint(){ const h=document.getElementById('penHint'); if(h) h.textContent=pencilSeen?'القلم يكتب، والإصبع يحرّك الصفحة':'إصبع واحد يكتب، وإصبعان يحرّكان الصفحة'; }
-  function avg(){ let x=0,y=0; touches.forEach(p=>{x+=p.x;y+=p.y;}); const n=touches.size||1; return {x:x/n,y:y/n}; }
+  /* الكتابة بقلم آبل فقط (وبالماوس على الحاسوب)، والإصبع لا يكتب أبدًا ويحرّك الصفحة تحريكًا عاديًا. */
   function startStroke(e){ drawing=true; current={color:color,size:size,pts:[pos(e)]}; strokes.push(current); redraw(); }
+  function isStylus(e){ for(let i=0;i<e.changedTouches.length;i++){ if(e.changedTouches[i].touchType==='stylus') return true; } return false; }
+  // يمنع تحريك الصفحة عند لمس قلم آبل فقط، فيبقى تمرير الإصبع طبيعيًا
+  canvas.addEventListener('touchstart',function(e){ if(document.body.classList.contains('pen-on')&&isStylus(e)) e.preventDefault(); },{passive:false});
+  canvas.addEventListener('touchmove',function(e){ if(document.body.classList.contains('pen-on')&&isStylus(e)) e.preventDefault(); },{passive:false});
   canvas.addEventListener('pointerdown',function(e){
     if(!document.body.classList.contains('pen-on')) return;
+    if(e.pointerType!=='pen'&&e.pointerType!=='mouse') return; // الإصبع لا يكتب
     e.preventDefault(); try{canvas.setPointerCapture(e.pointerId);}catch(_){}
-    if(e.pointerType==='pen'){ if(!pencilSeen){ pencilSeen=true; hint(); } if(gesture==='scroll') return; startStroke(e); return; }
-    if(e.pointerType!=='touch'){ startStroke(e); return; }
-    touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
-    if(pencilSeen){ gesture='scroll'; return; }
-    if(touches.size===1){ gesture='draw'; startStroke(e); }
-    else { if(gesture==='draw'&&current){ const i=strokes.indexOf(current); if(i>=0) strokes.splice(i,1); stop(); redraw(); } gesture='scroll'; }
+    startStroke(e);
   });
   canvas.addEventListener('pointermove',function(e){
-    if(e.pointerType==='touch'&&touches.has(e.pointerId)){
-      e.preventDefault();
-      if(gesture==='scroll'){ const a=avg(); touches.set(e.pointerId,{x:e.clientX,y:e.clientY}); const b=avg();
-        window.scrollBy(-(b.x-a.x),-(b.y-a.y)); return; }
-      touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
-    }
-    if(!drawing||!current) return; e.preventDefault(); current.pts.push(pos(e)); redraw();
+    if(!drawing||!current||(e.pointerType!=='pen'&&e.pointerType!=='mouse')) return;
+    e.preventDefault(); current.pts.push(pos(e)); redraw();
   });
   function stop(){ drawing=false; current=null; }
-  function up(e){
-    if(e.pointerType==='touch'){ touches.delete(e.pointerId); if(touches.size===0){ gesture=null; stop(); } else if(gesture==='draw') stop(); return; }
-    stop();
-  }
-  canvas.addEventListener('pointerup',up); canvas.addEventListener('pointercancel',up);
+  canvas.addEventListener('pointerup',function(e){ if(e.pointerType!=='touch') stop(); });
+  canvas.addEventListener('pointercancel',function(e){ if(e.pointerType!=='touch') stop(); });
   const tools=document.getElementById('penTools');
   tools.querySelectorAll('[data-color]').forEach(function(b){ b.addEventListener('click',function(){ color=b.getAttribute('data-color');
     tools.querySelectorAll('[data-color]').forEach(x=>x.classList.toggle('sel',x===b)); }); });
