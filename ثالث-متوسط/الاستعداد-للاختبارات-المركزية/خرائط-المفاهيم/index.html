@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="author" content="لطفيه الطلحي — متوسطة السيل الصغير، الطائف">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خرائط المفاهيم — الصف الثالث متوسط</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+  :root{
+    --ink:#1f2a44; --muted:#5b6785; --paper:#f6f7fb;
+    --c1:#4f5bd5; --c2:#7b61ff; --soft:#eef0ff; --hub1:#4f5bd5; --hub2:#7b61ff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.75;-webkit-text-size-adjust:100%}
+  .wrap{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .back{color:var(--muted);text-decoration:none;font-weight:700;font-size:.95rem}
+  .back:hover{color:var(--ink)}
+  h1{margin:6px 0 2px;font-size:1.7rem}
+  .sub{margin:0 0 14px;color:var(--muted)}
+
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+  .tab{border:0;cursor:pointer;font:inherit;font-weight:700;font-size:.98rem;padding:9px 16px;border-radius:999px;background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(31,42,68,.08);border:2px solid transparent}
+  .tab .n{display:inline-block;min-width:1.6em;height:1.6em;line-height:1.6em;text-align:center;border-radius:50%;margin-inline-end:6px;color:#fff;font-size:.85rem}
+  .tab[aria-selected="true"]{border-color:currentColor}
+
+  .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+  .btn{border:0;cursor:pointer;font:inherit;font-weight:700;padding:9px 16px;border-radius:12px;background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(31,42,68,.08)}
+  .btn.on{background:var(--c1);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .step{display:none;gap:8px;align-items:center}
+  .focusing .step{display:flex}
+  .counter{color:var(--muted);font-weight:700;font-size:.95rem}
+
+  .map{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:46px 22px;padding:8px 4px 10px}
+  @media (max-width:980px){.map{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:620px){.map{grid-template-columns:1fr;gap:30px}}
+  svg.links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
+  svg.links path{fill:none;stroke-width:3;stroke-linecap:round;opacity:.55;transition:opacity .3s}
+
+  .hub{grid-column:1/-1;justify-self:center;position:relative;z-index:1;text-align:center;color:#fff;
+       background:linear-gradient(135deg,var(--hub1),var(--hub2));border-radius:26px;padding:20px 34px 18px;
+       box-shadow:0 12px 30px rgba(31,42,68,.22);max-width:560px}
+  .hub .k{display:inline-block;background:rgba(255,255,255,.22);border-radius:999px;padding:2px 14px;font-weight:700;font-size:.92rem}
+  .hub h2{margin:6px 0 2px;font-size:1.75rem;line-height:1.4}
+  .hub p{margin:0;opacity:.92;font-size:.98rem}
+
+  .node{position:relative;z-index:1;background:#fff;border-radius:20px;padding:0 0 12px;
+        box-shadow:0 6px 18px rgba(31,42,68,.09);border-top:7px solid var(--lc);cursor:pointer;
+        transition:transform .25s, box-shadow .25s, opacity .3s, filter .3s}
+  .node:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(31,42,68,.14)}
+  .node.lab{border-top-style:dashed;background:#fffdf8}
+  .node header{display:flex;gap:10px;align-items:flex-start;padding:14px 16px 8px}
+  .node .num{flex:0 0 auto;background:var(--lc);color:#fff;font-weight:800;border-radius:12px;padding:3px 10px;font-size:1rem;line-height:1.5}
+  .node.lab .num{background:var(--lsoft);color:var(--lc);border:2px dashed var(--lc)}
+  .node h3{margin:0;font-size:1.12rem;line-height:1.5}
+  .node ul{list-style:none;margin:0;padding:0 14px}
+  .node li{position:relative;padding:7px 30px 7px 8px;margin:5px 0;border-radius:12px;background:var(--lsoft);font-weight:500;
+           transition:opacity .35s, transform .35s}
+  .node li::before{content:"";position:absolute;right:11px;top:17px;width:9px;height:9px;border-radius:50%;background:var(--lc)}
+  .node li small{display:block;color:var(--muted);font-weight:500;font-size:.9rem;line-height:1.6}
+  .node li b{color:var(--lc)}
+  .map.dim .node{opacity:.28;filter:saturate(.4)}
+  .map.dim .node.cur{opacity:1;filter:none;transform:scale(1.02);box-shadow:0 16px 36px rgba(31,42,68,.2)}
+  .map.dim .node.cur li.hid{opacity:0;transform:translateY(6px)}
+  .map.dim svg.links path{opacity:.15}
+  .map.dim svg.links path.cur{opacity:.9}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .note{margin-top:22px;text-align:center;color:var(--muted);font-size:.95rem}
+  .soon{text-align:center;padding:40px 10px;color:var(--muted);font-weight:700}
+  @media print{.tabs,.bar,.back{display:none}.node{break-inside:avoid;box-shadow:none;border:1px solid #ddd}.map.dim .node{opacity:1;filter:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../">→ الاستعداد للاختبارات المركزية</a>
+  </div>
+  <h1>خرائط المفاهيم</h1>
+  <p class="sub">الصف الثالث متوسط · كل فصل بدروسه وأفكاره المهمة، افتحي الكتاب على الدرس وتابعي الخريطة.</p>
+
+  <div class="tabs" id="tabs" role="tablist"></div>
+
+  <div class="bar" id="bar">
+    <button class="btn on" id="bAll">عرض الخريطة كاملة</button>
+    <button class="btn" id="bFocus">عرض درس درس</button>
+    <span class="step">
+      <button class="btn" id="bPrev">السابق</button>
+      <button class="btn" id="bNext">التالي</button>
+      <span class="counter" id="cnt"></span>
+    </span>
+  </div>
+
+  <div class="map" id="map"></div>
+  <p class="note">اضغطي على أي درس لتركّزي عليه، وفي «عرض درس درس» تظهر الأفكار فكرة فكرة مع زر «التالي» أو أسهم لوحة المفاتيح.</p>
+</div>
+
+<script>
+const CHAPTERS = [{"ord": "الأول", "title": "المعادلات الخطية", "lead": "خمسة دروس ومعملان: نكتب المعادلة ونحلها خطوة بخطوة حتى معادلات القيمة المطلقة", "paper": "#f3f4ff", "hub": ["#3f4bc4", "#7b61ff"], "colors": ["#4f5bd5", "#8a5cf6", "#2f7fd8", "#b0559e", "#2f9e9a", "#d9822b", "#6a4fc2"], "softs": ["#eceefd", "#f2ecfe", "#e8f2fc", "#f8ecf5", "#e6f5f4", "#fdf1e6", "#efeafb"], "lessons": [{"no": "١-١", "title": "المعادلات", "ideas": ["<b>الجملة المفتوحة</b> و<b>المعادلة</b>", "حل المعادلة <b>بالتعويض</b>: نعوّض عناصر <b>مجموعة التعويض</b> لنجد <b>مجموعة الحل</b>", "حل المعادلات باستعمال <b>ترتيب العمليات</b>", "معادلة لها <b>حل وحيد</b>", "معادلة <b>ليس لها حل</b> ومجموعة حلها <b>∅</b>", "<b>المتطابقة</b>: معادلة صحيحة لكل قيم المتغير، وحلها <b>جميع الأعداد الحقيقية</b>", "<b>معادلات تحتوي متغيرين</b>: نجد قيمة أحدهما بمعلومية الآخر وننظّمها في جدول"]}, {"lab": true, "no": "معمل", "title": "معمل الجبر: حل المعادلات", "ideas": ["تمثيل المعادلة <b>ببطاقات الجبر</b>", "حل المعادلات ببطاقات الجبر <b>بالجمع والطرح والضرب</b>", "<b>الزوج الصفري</b>: بطاقة موجبة مع سالبة مجموعهما صفر"]}, {"no": "١-٢", "title": "حل المعادلات ذات الخطوة الواحدة", "ideas": ["<b>حل المعادلة</b>: إيجاد قيمة المتغير التي تجعلها صحيحة", "<b>المعادلات المتكافئة</b>: معادلات لها الحل نفسه", "<b>خاصية الجمع في المساواة</b>: نجمع العدد نفسه إلى الطرفين", "<b>خاصية الطرح في المساواة</b>: نطرح العدد نفسه من الطرفين", "<b>خاصيتا الضرب والقسمة في المساواة</b>: نضرب الطرفين أو نقسمهما على العدد نفسه غير الصفر", "الضرب في <b>مقلوب</b> المعامل عندما يكون كسرًا", "كتابة معادلة من <b>موقف حياتي</b> وحلها"]}, {"lab": true, "no": "معمل", "title": "معمل الجبر: حل المعادلات المتعددة الخطوات", "ideas": ["حل معادلة تحتاج <b>أكثر من خطوة</b> ببطاقات الجبر", "استعمال <b>الأزواج الصفرية</b> لعزل المتغير"]}, {"no": "١-٣", "title": "حل المعادلات المتعددة الخطوات", "ideas": ["<b>المعادلة المتعددة الخطوات</b>: نحلها بعكس العمليات خطوة بعد خطوة", "<b>كتابة معادلة متعددة الخطوات</b> من موقف حياتي وحلها", "<b>الأعداد الصحيحة المتتالية</b>: ن ، ن + ١ ، ن + ٢", "<b>الأعداد الزوجية المتتالية</b> و<b>الفردية المتتالية</b>: ن ، ن + ٢ ، ن + ٤", "<b>نظرية الأعداد</b>: مسائل عن العلاقات بين الأعداد الصحيحة"]}, {"no": "١-٤", "title": "حل المعادلات التي تحتوي متغيرًا في طرفيها", "ideas": ["نجمع المتغيرات في طرف واحد <b>بالجمع أو الطرح</b>", "المعادلات التي تحتوي <b>أقواسًا</b>: نتخلّص منها <b>بخاصية التوزيع</b>", "<b>خطوات حل المعادلة</b>: نبسّط الطرفين، ثم نفصل المتغيرات، ثم نضرب أو نقسم", "معادلة لها حل وحيد، أو <b>ليس لها حل ∅</b>، أو <b>متطابقة</b> حلها جميع الأعداد الحقيقية"]}, {"no": "١-٥", "title": "حل المعادلات التي تتضمن القيمة المطلقة", "ideas": ["<b>القيمة المطلقة</b>: بُعد العدد عن الصفر على خط الأعداد", "إيجاد <b>قيمة عبارة</b> تتضمن القيمة المطلقة", "<b>حل معادلة القيمة المطلقة</b> بحالتين: العبارة داخل القيمة المطلقة موجبة أو صفر، أو سالبة", "إذا كانت القيمة المطلقة تساوي عددًا سالبًا فالمعادلة <b>ليس لها حل ∅</b>", "تمثيل <b>مجموعة الحل على خط الأعداد</b>", "<b>كتابة معادلة القيمة المطلقة</b> من تمثيلها على خط الأعداد: نقطة المنتصف والبعد عنها"]}]}];
+
+const tabs=document.getElementById('tabs'), map=document.getElementById('map');
+const bAll=document.getElementById('bAll'), bFocus=document.getElementById('bFocus');
+const bPrev=document.getElementById('bPrev'), bNext=document.getElementById('bNext'), cnt=document.getElementById('cnt');
+const AR=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+let cur=0, focus=false, li=-1, shown=0;
+
+function setTheme(ch){
+  const r=document.documentElement.style;
+  r.setProperty('--c1',ch.colors[0]); r.setProperty('--hub1',ch.hub[0]); r.setProperty('--hub2',ch.hub[1]);
+  document.body.style.background=ch.paper;
+}
+function buildTabs(){
+  tabs.innerHTML='';
+  CHAPTERS.forEach((ch,i)=>{
+    const b=document.createElement('button');
+    b.className='tab'; b.setAttribute('role','tab'); b.style.color=ch.colors[0];
+    b.innerHTML='<span class="n" style="background:'+ch.colors[0]+'">'+AR(i+1)+'</span><span style="color:var(--ink)">'+ch.title+'</span>';
+    b.onclick=()=>{ location.hash='ch'+(i+1); };
+    tabs.appendChild(b);
+  });
+}
+function render(){
+  const ch=CHAPTERS[cur]; setTheme(ch);
+  [...tabs.children].forEach((t,i)=>t.setAttribute('aria-selected',i===cur?'true':'false'));
+  map.innerHTML='<svg class="links" aria-hidden="true"></svg>';
+  const hub=document.createElement('div'); hub.className='hub';
+  hub.innerHTML='<span class="k">الفصل '+ch.ord+'</span><h2>'+ch.title+'</h2><p>'+ch.lead+'</p>';
+  map.appendChild(hub);
+  if(!ch.lessons.length){ const s=document.createElement('div'); s.className='soon'; s.style.gridColumn='1/-1'; s.textContent='قيد التجهيز'; map.appendChild(s); }
+  ch.lessons.forEach((L,i)=>{
+    const c=ch.colors[i%ch.colors.length], sft=ch.softs[i%ch.softs.length];
+    const n=document.createElement('article'); n.className='node'+(L.lab?' lab':''); n.dataset.i=i;
+    n.style.setProperty('--lc',c); n.style.setProperty('--lsoft',sft);
+    n.innerHTML='<header><span class="num">'+(L.lab?'معمل':L.no)+'</span><h3>'+L.title+'</h3></header><ul>'+
+      L.ideas.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+    n.onclick=()=>{ if(!focus){ startFocus(i); } else if(li!==i){ goLesson(i,true); } else nextStep(); };
+    map.appendChild(n);
+  });
+  li=-1; if(focus){ focus=false; startFocus(0); } else setMode();
+  requestAnimationFrame(drawLinks);
+}
+function drawLinks(){
+  const svg=map.querySelector('svg.links'), hub=map.querySelector('.hub'); if(!svg||!hub) return;
+  const R=map.getBoundingClientRect(), H=hub.getBoundingClientRect();
+  const hx=H.left+H.width/2-R.left, hy=H.bottom-R.top;
+  svg.setAttribute('viewBox','0 0 '+R.width+' '+R.height);
+  const ch=CHAPTERS[cur]; let out='';
+  map.querySelectorAll('.node').forEach((n,i)=>{
+    const B=n.getBoundingClientRect(), x=B.left+B.width/2-R.left, y=B.top-R.top;
+    const my=(hy+y)/2;
+    out+='<path data-i="'+i+'" stroke="'+ch.colors[i%ch.colors.length]+'" d="M'+hx+' '+hy+' C '+hx+' '+my+', '+x+' '+my+', '+x+' '+y+'"'+(n.classList.contains('lab')?' stroke-dasharray="7 7"':'')+'/>';
+  });
+  svg.innerHTML=out; markCur();
+}
+function markCur(){
+  map.querySelectorAll('.node').forEach(n=>n.classList.toggle('cur',focus&&+n.dataset.i===li));
+  map.querySelectorAll('svg.links path').forEach(p=>p.classList.toggle('cur',focus&&+p.dataset.i===li));
+}
+function setMode(){
+  map.classList.toggle('dim',focus); document.getElementById('bar').classList.toggle('focusing',focus);
+  bAll.classList.toggle('on',!focus); bFocus.classList.toggle('on',focus);
+  if(!focus) map.querySelectorAll('li.hid').forEach(x=>x.classList.remove('hid'));
+  markCur(); updCount();
+}
+function items(i){ const n=map.querySelector('.node[data-i="'+i+'"]'); return n?[...n.querySelectorAll('li')]:[]; }
+function goLesson(i,reveal1){
+  li=i; shown=reveal1?1:0;
+  map.querySelectorAll('.node').forEach(n=>[...n.querySelectorAll('li')].forEach(x=>x.classList.remove('hid')));
+  items(i).forEach((x,k)=>x.classList.toggle('hid',k>=shown));
+  markCur(); updCount();
+  const n=map.querySelector('.node[data-i="'+i+'"]'); if(n) n.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function startFocus(i){ focus=true; setMode(); goLesson(i,true); }
+function nextStep(){
+  const it=items(li);
+  if(shown<it.length){ it[shown].classList.remove('hid'); shown++; updCount(); return; }
+  if(li<CHAPTERS[cur].lessons.length-1) goLesson(li+1,true);
+}
+function prevStep(){
+  if(shown>1){ shown--; items(li)[shown].classList.add('hid'); updCount(); return; }
+  if(li>0){ goLesson(li-1,false); const it=items(li); it.forEach(x=>x.classList.remove('hid')); shown=it.length; updCount(); }
+}
+function updCount(){
+  if(!focus){ cnt.textContent=''; return; }
+  const L=CHAPTERS[cur].lessons, it=items(li);
+  cnt.textContent=(L[li].lab?'المعمل':'الدرس '+L[li].no)+' · الفكرة '+AR(shown)+' من '+AR(it.length);
+  bPrev.disabled=(li===0&&shown<=1);
+  bNext.disabled=(li===L.length-1&&shown>=it.length);
+}
+bAll.onclick=()=>{ focus=false; li=-1; setMode(); };
+bFocus.onclick=()=>{ if(!focus) startFocus(0); };
+bNext.onclick=nextStep; bPrev.onclick=prevStep;
+document.addEventListener('keydown',e=>{ if(!focus) return;
+  if(e.key==='ArrowLeft'||e.key===' '){ e.preventDefault(); nextStep(); }
+  if(e.key==='ArrowRight'){ e.preventDefault(); prevStep(); }
+  if(e.key==='Escape'){ bAll.click(); } });
+function fromHash(){ const m=/ch(\d)/.exec(location.hash); const k=m?Math.min(+m[1]-1,CHAPTERS.length-1):0; cur=Math.max(0,k); render(); }
+window.addEventListener('hashchange',fromHash);
+let rt; window.addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(drawLinks,120); });
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(drawLinks);
+window.addEventListener('load',drawLinks);
+buildTabs(); fromHash();
+</script>
+<!-- lt-rights:start -->
+<style id="lt-rights-css">#lt-wm{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;user-select:none;-webkit-user-select:none;z-index:9998;background-repeat:repeat;background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNDAnIGhlaWdodD0nMjAwJz48dGV4dCB4PScxNzAnIHk9JzEwMCcgdHJhbnNmb3JtPSdyb3RhdGUoLTI1IDE3MCAxMDApJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkaXJlY3Rpb249J3J0bCcgZm9udC1mYW1pbHk9J1RhaG9tYSxTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmJyBmb250LXNpemU9JzE1JyBmb250LXdlaWdodD0nNzAwJyBmaWxsPScjNmY2Zjg2JyBmaWxsLW9wYWNpdHk9Jy4xMCc+2KMuINmE2LfZgdmK2Ycg2KfZhNi32YTYrdmKIMK3INmF2KrZiNiz2LfYqSDYp9mE2LPZitmEINin2YTYtdi62YrYsTwvdGV4dD48L3N2Zz4=")}#lt-rights{display:block;clear:both;box-sizing:border-box;width:100%;margin:0;padding:12px 10px calc(64px + env(safe-area-inset-bottom,0px));text-align:center;direction:rtl;font:500 12px/1.6 Tahoma,"Segoe UI",system-ui,sans-serif;color:#6b6b80;background:transparent;pointer-events:none;user-select:none;-webkit-user-select:none}#lt-rights.lt-fx{position:fixed;left:0;right:0;bottom:0;z-index:9998;padding:2px 8px calc(2px + env(safe-area-inset-bottom,0px));font-size:10px;opacity:.75}@media print{#lt-wm{display:none!important}#lt-rights{position:static!important;opacity:1!important}}</style>
+<div id="lt-wm" aria-hidden="true"></div>
+<div id="lt-rights">© جميع الحقوق محفوظة — إعداد أ. لطفيه الطلحي · متوسطة السيل الصغير</div>
+<script>(function(){var b=document.body;if(!b)return;var w=document.getElementById('lt-wm'),r=document.getElementById('lt-rights');function fx(){try{var cs=getComputedStyle(b),hs=getComputedStyle(document.documentElement);if(/flex|grid/.test(cs.display)||cs.overflowY==='hidden'||cs.overflow==='hidden'||hs.overflowY==='hidden'||hs.overflow==='hidden'||cs.position==='fixed')r.classList.add('lt-fx');}catch(e){}}fx();function k(){if(!document.body)return;if(!document.body.contains(w))document.body.appendChild(w);if(!document.body.contains(r))document.body.appendChild(r);}try{new MutationObserver(k).observe(b,{childList:true});}catch(e){}})();</script>
+<!-- lt-rights:end -->
+</body>
+</html>
