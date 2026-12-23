@@ -87,6 +87,7 @@
   body.pen-on #penTools{display:flex}
   #penTools button{font:inherit;font-weight:700;font-size:16px;padding:8px 12px;margin:0;border:1px solid #c9cedb;border-radius:10px;background:#fff;color:var(--ink);cursor:pointer}
   #penTools button.sel{outline:3px solid var(--c1);outline-offset:1px}
+  #penTools .hint{flex-basis:100%;color:var(--muted);font-size:.9rem;font-weight:700;padding:2px 4px 0}
   #penTools .sw{width:18px;height:18px;border-radius:50%;display:inline-block;vertical-align:middle;margin-inline-end:6px}
   @media print{#penToggle,#penTools{display:none!important}}
   @media print{.tabs,.bar,.back{display:none}.node{break-inside:avoid;box-shadow:none;border:1px solid #ddd}.map.dim .node{opacity:1;filter:none}}
@@ -125,6 +126,7 @@
   <button data-size="8">عريض</button>
   <button id="undoBtn">تراجع</button>
   <button id="clearBtn">مسح الكل</button>
+  <span id="penHint" class="hint">إصبع واحد يكتب، وإصبعان يحرّكان الصفحة</span>
 </div>
 <button id="penToggle" aria-pressed="false">✏️ القلم</button>
 <script>
@@ -264,14 +266,39 @@ const Pen=(function(){
       ctx.stroke();
     });
   }
+  /* الكتابة والتحريك معًا:
+     قلم آبل (pen) أو الماوس يكتب دائمًا.
+     الإصبع: إذا استُعمل قلم آبل في الصفحة، الإصبع يحرّك الصفحة.
+     وإلا: إصبع واحد يكتب، وإصبعان يحرّكان الصفحة (وتُلغى الخطوط الناقصة). */
+  let pencilSeen=false; const touches=new Map(); let gesture=null; // 'draw' | 'scroll'
+  function hint(){ const h=document.getElementById('penHint'); if(h) h.textContent=pencilSeen?'القلم يكتب، والإصبع يحرّك الصفحة':'إصبع واحد يكتب، وإصبعان يحرّكان الصفحة'; }
+  function avg(){ let x=0,y=0; touches.forEach(p=>{x+=p.x;y+=p.y;}); const n=touches.size||1; return {x:x/n,y:y/n}; }
+  function startStroke(e){ drawing=true; current={color:color,size:size,pts:[pos(e)]}; strokes.push(current); redraw(); }
   canvas.addEventListener('pointerdown',function(e){
     if(!document.body.classList.contains('pen-on')) return;
-    e.preventDefault(); drawing=true; try{canvas.setPointerCapture(e.pointerId);}catch(_){}
-    current={color:color,size:size,pts:[pos(e)]}; strokes.push(current); redraw();
+    e.preventDefault(); try{canvas.setPointerCapture(e.pointerId);}catch(_){}
+    if(e.pointerType==='pen'){ if(!pencilSeen){ pencilSeen=true; hint(); } if(gesture==='scroll') return; startStroke(e); return; }
+    if(e.pointerType!=='touch'){ startStroke(e); return; }
+    touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pencilSeen){ gesture='scroll'; return; }
+    if(touches.size===1){ gesture='draw'; startStroke(e); }
+    else { if(gesture==='draw'&&current){ const i=strokes.indexOf(current); if(i>=0) strokes.splice(i,1); stop(); redraw(); } gesture='scroll'; }
   });
-  canvas.addEventListener('pointermove',function(e){ if(!drawing) return; e.preventDefault(); current.pts.push(pos(e)); redraw(); });
+  canvas.addEventListener('pointermove',function(e){
+    if(e.pointerType==='touch'&&touches.has(e.pointerId)){
+      e.preventDefault();
+      if(gesture==='scroll'){ const a=avg(); touches.set(e.pointerId,{x:e.clientX,y:e.clientY}); const b=avg();
+        window.scrollBy(-(b.x-a.x),-(b.y-a.y)); return; }
+      touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    }
+    if(!drawing||!current) return; e.preventDefault(); current.pts.push(pos(e)); redraw();
+  });
   function stop(){ drawing=false; current=null; }
-  canvas.addEventListener('pointerup',stop); canvas.addEventListener('pointercancel',stop); canvas.addEventListener('lostpointercapture',stop);
+  function up(e){
+    if(e.pointerType==='touch'){ touches.delete(e.pointerId); if(touches.size===0){ gesture=null; stop(); } else if(gesture==='draw') stop(); return; }
+    stop();
+  }
+  canvas.addEventListener('pointerup',up); canvas.addEventListener('pointercancel',up);
   const tools=document.getElementById('penTools');
   tools.querySelectorAll('[data-color]').forEach(function(b){ b.addEventListener('click',function(){ color=b.getAttribute('data-color');
     tools.querySelectorAll('[data-color]').forEach(x=>x.classList.toggle('sel',x===b)); }); });
