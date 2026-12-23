@@ -110,8 +110,8 @@ header .sym{position:absolute;color:#fff;opacity:.12;font-weight:700;line-height
 .card::after{content:attr(data-sym);position:absolute;left:12px;bottom:-10px;font-size:70px;font-weight:700;line-height:1;color:var(--brand);opacity:.07;pointer-events:none;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
 h2.sec::before{content:attr(data-sym);display:inline-block;margin-left:8px;background:var(--brand);color:#fff;border-radius:6px;min-width:30px;text-align:center;font-weight:700;padding:0 6px;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
 </style>
-<style id="calc-sqrt-css">.sqRt{display:inline-block;white-space:nowrap;padding-right:.62em;margin:0 .1em;vertical-align:bottom;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 24' preserveAspectRatio='none'%3E%3Cpath d='M1 1 L6 23 L10 14 L13.5 16' fill='none' stroke='%23333' stroke-width='1.8' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") right bottom/.62em 100% no-repeat;direction:ltr;unicode-bidi:isolate}.sqRad{display:inline-block;border-top:2px solid #333;padding:2px 2px 0;line-height:1.25;direction:ltr;unicode-bidi:bidi-override}.sqk{grid-column:1/-1;direction:rtl}.sqk .sqs{font-size:1.2em;margin-left:.4em}</style>
-<script id="calc-sqrt-js">function __sqE(t,p){if(t[p]==='r')return __sqE(t,p+1);if(t[p]==='('){var d=0;for(var j=p;j<t.length;j++){if(t[j]==='(')d++;else if(t[j]===')'&&!--d)return j+1}return t.length}var k=p;while(k<t.length&&/[0-9.]/.test(t[k]))k++;return k}function __sqH(t,cv){var o='',b='',i=0;while(i<t.length){if(t[i]==='r'){if(b){o+=cv(b);b=''}var e=__sqE(t,i+1),n=t.slice(i+1,e);if(n.length>1&&n[0]==='('&&n[n.length-1]===')'&&__sqE(n,0)===n.length)n=n.slice(1,-1);o+='<span class="sqRt"><span class="sqRad">'+(n?__sqH(n,cv):'&nbsp;&nbsp;')+'</span></span>';i=e}else b+=t[i++]}return o+(b?cv(b):'')}function __sqK(c,eq){if(eq&&c!==''&&!/^[0-9.]+$/.test(c))return{c:'r('+c+')',e:1};if(/^[0-9.]+$/.test(c))return{c:'r'+c,e:1};var m=c.match(/[0-9.]+$/);if(m)return{c:c.slice(0,c.length-m[0].length)+'r'+m[0],e:0};if(/\)$/.test(c)){var d=0;for(var j=c.length-1;j>=0;j--){if(c[j]===')')d++;else if(c[j]==='('&&!--d)return{c:c.slice(0,j)+'r'+c.slice(j),e:0}}}return{c:c+'r',e:0}}</script>
+<style id="calc-sqrt-css">.sqRt{display:inline-block;white-space:nowrap;padding-right:.62em;margin:0 .1em;vertical-align:bottom;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 24' preserveAspectRatio='none'%3E%3Cpath d='M1 1 L6 23 L10 14 L13.5 16' fill='none' stroke='%23333' stroke-width='1.8' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") right bottom/.62em 100% no-repeat;direction:ltr;unicode-bidi:isolate}.sqRad{display:inline-block;border-top:2px solid #333;padding:2px 2px 0;line-height:1.25;direction:ltr;unicode-bidi:bidi-override}.sqk{grid-column:1/-1;direction:rtl}.sqk .sqs{font-size:1.2em;margin-left:.4em}.sqDec{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-style:normal;padding:0 .04em}</style>
+<script id="calc-sqrt-js">function __dc(t){return String(t).replace(/[٫.]/g,'<span class="sqDec">,</span>')}function __sqE(t,p){if(t[p]==='r')return __sqE(t,p+1);if(t[p]==='('){var d=0;for(var j=p;j<t.length;j++){if(t[j]==='(')d++;else if(t[j]===')'&&!--d)return j+1}return t.length}var k=p;while(k<t.length&&/[0-9.]/.test(t[k]))k++;return k}function __sqH(t,cv){var o='',b='',i=0;while(i<t.length){if(t[i]==='r'){if(b){o+=cv(b);b=''}var e=__sqE(t,i+1),n=t.slice(i+1,e);if(n.length>1&&n[0]==='('&&n[n.length-1]===')'&&__sqE(n,0)===n.length)n=n.slice(1,-1);o+='<span class="sqRt"><span class="sqRad">'+(n?__sqH(n,cv):'&nbsp;&nbsp;')+'</span></span>';i=e}else b+=t[i++]}return o+(b?cv(b):'')}function __sqK(c,eq){if(eq&&c!==''&&!/^[0-9.]+$/.test(c))return{c:'r('+c+')',e:1};if(/^[0-9.]+$/.test(c))return{c:'r'+c,e:1};var m=c.match(/[0-9.]+$/);if(m)return{c:c.slice(0,c.length-m[0].length)+'r'+m[0],e:0};if(/\)$/.test(c)){var d=0;for(var j=c.length-1;j>=0;j--){if(c[j]===')')d++;else if(c[j]==='('&&!--d)return{c:c.slice(0,j)+'r'+c.slice(j),e:0}}}return{c:c+'r',e:0}}</script>
 </head>
 <body>
 <header><span class="sym" aria-hidden="true" style="top:10%;left:8%;font-size:64px">∥</span><span class="sym" aria-hidden="true" style="top:28%;left:60%;font-size:54px">⊥</span><span class="sym" aria-hidden="true" style="top:55%;left:10%;font-size:66px">y</span><span class="sym" aria-hidden="true" style="top:14%;left:42%;font-size:52px">∆</span><span class="sym" aria-hidden="true" style="top:68%;left:78%;font-size:62px">∞</span><span class="sym" aria-hidden="true" style="top:76%;left:26%;font-size:56px">x</span><span class="sym" aria-hidden="true" style="top:38%;left:90%;font-size:58px">≈</span><div class="wrap">
@@ -154,7 +154,7 @@ h2.sec::before{content:attr(data-sym);display:inline-block;margin-left:8px;backg
       <button data-k="7">٧</button><button data-k="8">٨</button><button data-k="9">٩</button><button class="op" data-k="*">×</button>
       <button data-k="4">٤</button><button data-k="5">٥</button><button data-k="6">٦</button><button class="op" data-k="-">−</button>
       <button data-k="1">١</button><button data-k="2">٢</button><button data-k="3">٣</button><button class="op" data-k="+">+</button>
-      <button data-k="0">٠</button><button data-k="."><span class="dec">٫</span></button><button data-k="00">٠٠</button><button class="eqk" data-k="=">=</button>
+      <button data-k="0">٠</button><button data-k="."><span class="sqDec">,</span></button><button data-k="00">٠٠</button><button class="eqk" data-k="=">=</button>
     </div>
   </div>
 </section>
@@ -171,7 +171,7 @@ function ar(s){
   return s.split(/(<[^>]*>)/).map(function(p){
     if(p.charAt(0)==='<') return p;
     p = p.replace(/%/g,'٪');
-    p = p.replace(/([0-9٠-٩]+)\.([0-9٠-٩]+)/g,'<span class="nd">$1‎<span class="dec">٫</span>‎$2</span>');
+    p = p.replace(/([0-9٠-٩]+)\.([0-9٠-٩]+)/g,'<span class="nd">$1‎<span class="dec">,</span>‎$2</span>');
     return p.replace(/[0-9]/g,function(d){return AR[+d]});
   }).join('');
 }
@@ -495,7 +495,7 @@ var C=$('calc'); dragger(C,'tCalc_pos');
 $('tCalc').addEventListener('click',function(){ toggleTool(C,$('tCalc'),function(){return [Math.max(8,innerWidth-310),Math.max(8,innerHeight-C.offsetHeight-130)]}); });
 C.querySelector('[data-close]').addEventListener('click',function(){ C.classList.remove('show'); $('tCalc').setAttribute('aria-pressed','false'); });
 var cx='', justEq=false, SY={'*':'×','/':'÷','-':'−'};
-function arD(t){ return t.replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]}).replace(/\./g,'<span class="dec">٫</span>'); }
+function arD(t){ return t.replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]}).replace(/\./g,'<span class="sqDec">,</span>'); }
 function showX(t){ return arD(t.split('').map(function(c){return SY[c]||c}).join('')); }
 function evalExpr(str){ var i=0; function pk(){return str[i]}
   function num(){ if(pk()==='('){i++;var v=add();if(pk()===')')i++;return v} if(pk()==='r'){i++;var __q=num();if(__q<0)throw 0;return Math.sqrt(__q)}if(pk()==='-'){i++;return -num()} var j=i; while(i<str.length&&/[0-9.]/.test(str[i]))i++; if(j===i) throw 0; return parseFloat(str.slice(j,i)); }
