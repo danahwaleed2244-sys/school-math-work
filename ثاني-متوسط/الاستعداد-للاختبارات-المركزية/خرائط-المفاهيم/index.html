@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="author" content="لطفيه الطلحي — متوسطة السيل الصغير، الطائف">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خرائط المفاهيم — الصف الثاني متوسط</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+  :root{
+    --ink:#1f2a44; --muted:#5b6785; --paper:#f6f7fb;
+    --c1:#4f5bd5; --c2:#7b61ff; --soft:#eef0ff; --hub1:#4f5bd5; --hub2:#7b61ff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.75;-webkit-text-size-adjust:100%}
+  .wrap{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .back{color:var(--muted);text-decoration:none;font-weight:700;font-size:.95rem}
+  .back:hover{color:var(--ink)}
+  h1{margin:6px 0 2px;font-size:1.7rem}
+  .sub{margin:0 0 14px;color:var(--muted)}
+
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+  .tab{border:0;cursor:pointer;font:inherit;font-weight:700;font-size:.98rem;padding:9px 16px;border-radius:999px;background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(31,42,68,.08);border:2px solid transparent}
+  .tab .n{display:inline-block;min-width:1.6em;height:1.6em;line-height:1.6em;text-align:center;border-radius:50%;margin-inline-end:6px;color:#fff;font-size:.85rem}
+  .tab[aria-selected="true"]{border-color:currentColor}
+
+  .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px;position:sticky;top:0;z-index:5;padding:8px 0;background:var(--paper-bg,transparent)}
+  .focusing.bar{background:rgba(246,247,251,.94);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .btn{border:0;cursor:pointer;font:inherit;font-weight:700;padding:9px 16px;border-radius:12px;background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(31,42,68,.08)}
+  .btn.on{background:var(--c1);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .step{display:none;gap:8px;align-items:center}
+  .focusing .step{display:flex}
+  .counter{color:var(--muted);font-weight:700;font-size:.95rem}
+
+  .map{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:46px 22px;padding:8px 4px 10px}
+  @media (max-width:980px){.map{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:620px){.map{grid-template-columns:1fr;gap:30px}}
+  svg.links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
+  svg.links path{fill:none;stroke-width:3;stroke-linecap:round;opacity:.55;transition:opacity .3s}
+
+  .hub{grid-column:1/-1;justify-self:center;position:relative;z-index:1;text-align:center;color:#fff;
+       background:linear-gradient(135deg,var(--hub1),var(--hub2));border-radius:26px;padding:20px 34px 18px;
+       box-shadow:0 12px 30px rgba(31,42,68,.22);max-width:560px}
+  .hub .k{display:inline-block;background:rgba(255,255,255,.22);border-radius:999px;padding:2px 14px;font-weight:700;font-size:.92rem}
+  .hub h2{margin:6px 0 2px;font-size:1.75rem;line-height:1.4}
+  .hub p{margin:0;opacity:.92;font-size:.98rem}
+
+  .node{position:relative;z-index:1;background:#fff;border-radius:20px;padding:0 0 12px;
+        box-shadow:0 6px 18px rgba(31,42,68,.09);border-top:7px solid var(--lc);cursor:pointer;
+        transition:transform .25s, box-shadow .25s, opacity .3s, filter .3s}
+  .node:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(31,42,68,.14)}
+  .node.lab{border-top-style:dashed;background:#fffdf8}
+  .node header{display:flex;gap:10px;align-items:flex-start;padding:14px 16px 8px}
+  .node .num{flex:0 0 auto;background:var(--lc);color:#fff;font-weight:800;border-radius:12px;padding:3px 10px;font-size:1rem;line-height:1.5}
+  .node.lab .num{background:var(--lsoft);color:var(--lc);border:2px dashed var(--lc)}
+  .node h3{margin:0;font-size:1.12rem;line-height:1.5}
+  .node ul{list-style:none;margin:0;padding:0 14px}
+  .node li{position:relative;padding:7px 30px 7px 8px;margin:5px 0;border-radius:12px;background:var(--lsoft);font-weight:500;
+           transition:opacity .35s, transform .35s}
+  .node li::before{content:"";position:absolute;right:11px;top:17px;width:9px;height:9px;border-radius:50%;background:var(--lc)}
+  .node li small{display:block;color:var(--muted);font-weight:500;font-size:.9rem;line-height:1.6}
+  .node li b{color:var(--lc)}
+  .map.dim .node{opacity:.28;filter:saturate(.4)}
+  .map.dim .node.cur{opacity:1;filter:none;transform:scale(1.02);box-shadow:0 16px 36px rgba(31,42,68,.2)}
+  .map.dim .node.cur li.hid{opacity:0;transform:translateY(6px)}
+  .map.dim svg.links path{opacity:.15}
+  .map.dim svg.links path.cur{opacity:.9}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .f{white-space:nowrap;unicode-bidi:isolate;display:inline-block;font-weight:700}
+  .note{margin-top:22px;text-align:center;color:var(--muted);font-size:.95rem}
+  .soon{text-align:center;padding:40px 10px;color:var(--muted);font-weight:700}
+
+  /* القلم فوق الخريطة (من قالب أدوات الصف) */
+  #board{position:absolute;left:0;top:0;z-index:50;touch-action:auto;pointer-events:none;display:block}
+  body.pen-on #board{pointer-events:auto;cursor:crosshair}
+  .bar{z-index:70}
+  #penToggle{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:80;border:0;cursor:pointer;
+    font:inherit;font-weight:800;font-size:1.05rem;padding:12px 18px;border-radius:999px;color:#fff;background:var(--c1);
+    box-shadow:0 8px 22px rgba(31,42,68,.28)}
+  body.pen-on #penToggle{background:#1f2a44}
+  #penTools{position:fixed;left:14px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:80;display:none;flex-wrap:wrap;gap:4px;
+    max-width:calc(100vw - 28px);background:#fff;border-radius:16px;padding:8px;box-shadow:0 8px 24px rgba(31,42,68,.22)}
+  body.pen-on #penTools{display:flex}
+  #penTools button{font:inherit;font-weight:700;font-size:16px;padding:8px 12px;margin:0;border:1px solid #c9cedb;border-radius:10px;background:#fff;color:var(--ink);cursor:pointer}
+  #penTools button.sel{outline:3px solid var(--c1);outline-offset:1px}
+  #penTools .hint{flex-basis:100%;color:var(--muted);font-size:.9rem;font-weight:700;padding:2px 4px 0}
+  #penTools .sw{width:18px;height:18px;border-radius:50%;display:inline-block;vertical-align:middle;margin-inline-end:6px}
+  @media print{#penToggle,#penTools{display:none!important}}
+  @media print{.tabs,.bar,.back{display:none}.node{break-inside:avoid;box-shadow:none;border:1px solid #ddd}.map.dim .node{opacity:1;filter:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../">→ الاستعداد للاختبارات المركزية</a>
+  </div>
+  <h1>خرائط المفاهيم</h1>
+  <p class="sub">الصف الثاني متوسط · كل فصل بدروسه وأفكاره المهمة، افتحي الكتاب على الدرس وتابعي الخريطة.</p>
+
+  <div class="tabs" id="tabs" role="tablist"></div>
+
+  <div class="bar" id="bar">
+    <button class="btn on" id="bAll">عرض الخريطة كاملة</button>
+    <button class="btn" id="bFocus">عرض درس درس</button>
+    <span class="step">
+      <button class="btn" id="bPrev">السابق</button>
+      <button class="btn" id="bNext">التالي</button>
+      <span class="counter" id="cnt"></span>
+    </span>
+  </div>
+
+  <div class="map" id="map"></div>
+  <p class="note">اضغطي على أي درس لتركّزي عليه، وفي «عرض درس درس» تظهر الأفكار فكرة فكرة مع زر «التالي» أو أسهم لوحة المفاتيح.</p>
+</div>
+
+<canvas id="board"></canvas>
+<div id="penTools" role="toolbar" aria-label="أدوات القلم">
+  <button data-color="#111111" class="sel"><span class="sw" style="background:#111111"></span>أسود</button>
+  <button data-color="#d32f2f"><span class="sw" style="background:#d32f2f"></span>أحمر</button>
+  <button data-color="#1565c0"><span class="sw" style="background:#1565c0"></span>أزرق</button>
+  <button data-size="3" class="sel">رفيع</button>
+  <button data-size="8">عريض</button>
+  <button id="undoBtn">تراجع</button>
+  <button id="clearBtn">مسح الكل</button>
+  <span id="penHint" class="hint">الكتابة بقلم آبل، والإصبع يحرّك الصفحة</span>
+</div>
+<button id="penToggle" aria-pressed="false">✏️ القلم</button>
+<script>
+const CHAPTERS = [{"ord": "الأول", "title": "الجبر: الأعداد النسبية", "lead": "تسعة دروس: نكتب الأعداد النسبية ونقارنها ونجري عليها العمليات، ثم القوى والصيغة العلمية", "paper": "#ecf8f6", "hub": ["#00796b", "#26a69a"], "colors": ["#00897b", "#0a8fa8", "#2e9e6e", "#00838f", "#3a8f7f", "#0277bd", "#c77d14", "#00796b", "#2b8a99"], "softs": ["#e3f4f2", "#e2f3f7", "#e6f4ec", "#e0f2f3", "#e8f3f0", "#e3eff9", "#fbf0e0", "#e0f1ef", "#e5f2f4"], "lessons": [{"no": "١-١", "title": "الأعداد النسبية", "ideas": ["<b>العدد النسبي</b>: عدد يمكن كتابته على صورة كسر بسطه ومقامه عددان صحيحان، والمقام لا يساوي صفرًا", "الأعداد <b>الكلية</b> و<b>الصحيحة</b> والكسور الاعتيادية كلها <b>أعداد نسبية</b>", "كتابة <b>الكسر الاعتيادي على صورة كسر عشري</b> بقسمة البسط على المقام", "<b>الكسر العشري المنتهي</b> و<b>الكسر العشري الدوري</b>، ونضع شرطة فوق الأرقام التي تتكرر", "كتابة <b>الكسر العشري المنتهي على صورة كسر اعتيادي</b> في أبسط صورة", "كتابة <b>الكسر العشري الدوري على صورة كسر اعتيادي</b> باستعمال المتغير"]}, {"no": "١-٢", "title": "مقارنة الأعداد النسبية وترتيبها", "ideas": ["<b>المقارنة بالمقام المشترك الأصغر</b>: نعيد كتابة الكسرين بمقام واحد ثم نقارن البسطين", "<b>المقارنة باستعمال الكسور العشرية</b>", "<b>ترتيب الأعداد النسبية</b> من الأصغر إلى الأكبر أو العكس", "تمثيل الأعداد النسبية <b>على خط الأعداد</b>: العدد الواقع على اليسار أصغر", "<b>مقارنة الأعداد النسبية السالبة</b>"]}, {"no": "١-٣", "title": "ضرب الأعداد النسبية", "ideas": ["<b>ضرب الأعداد النسبية</b>: نضرب البسوط بعضها في بعض، والمقامات بعضها في بعض", "<b>القسمة على العوامل المشتركة</b> قبل الضرب لتبسيط الناتج", "<b>إشارة الناتج</b> بقواعد ضرب الأعداد الصحيحة: إشارتان متشابهتان موجب، ومختلفتان سالب", "<b>ضرب الأعداد الكسرية</b>: نحوّلها أولًا إلى كسور اعتيادية", "<b>تحليل وحدات القياس</b> وحذف الوحدات المتشابهة"]}, {"no": "١-٤", "title": "قسمة الأعداد النسبية", "ideas": ["<b>النظير الضربي</b> (المقلوب): عددان ناتج ضربهما يساوي ١", "<b>خاصية النظير الضربي</b>: ناتج ضرب العدد في نظيره الضربي يساوي ١", "<b>قسمة الأعداد النسبية</b>: نضرب المقسوم في النظير الضربي للمقسوم عليه", "<b>قسمة الأعداد الكسرية</b>: نحوّلها إلى كسور اعتيادية ثم نقسم", "استعمال <b>تحليل وحدات القياس</b> للتحقق من معقولية الإجابة"]}, {"no": "١-٥", "title": "جمع الأعداد النسبية ذات المقامات المتشابهة وطرحها", "ideas": ["نجمع البسطين أو نطرحهما، ونكتب الناتج فوق <b>المقام نفسه</b> ثم نبسّط", "<b>إشارة الناتج</b> بقواعد جمع الأعداد الصحيحة وطرحها", "<b>الطرح</b>: نجمع المعكوس الجمعي للعدد المطروح", "<b>جمع الأعداد الكسرية وطرحها</b>: الأعداد الصحيحة معًا والكسور معًا", "<b>إعادة التجميع</b> قبل الطرح عند الحاجة"]}, {"no": "١-٦", "title": "جمع الأعداد النسبية ذات المقامات المختلفة وطرحها", "ideas": ["نعيد كتابة الكسرين باستعمال <b>المضاعف المشترك الأصغر (م.م.أ)</b> لمقاميهما", "إيجاد م.م.أ <b>بتحليل المقامات إلى العوامل الأولية</b>", "بعد توحيد المقامات نجمع أو نطرح <b>كما في المقامات المتشابهة</b>", "<b>جمع الأعداد الكسرية وطرحها</b> ذات المقامات المختلفة", "<b>التقدير</b> للتحقق من معقولية الإجابة"]}, {"no": "١-٧", "title": "استراتيجية حل المسألة: البحث عن نمط", "ideas": ["<b>البحث عن نمط</b>: نلاحظ القاعدة التي تتكرر في المعطيات ثم نكملها", "<b>خطوات حل المسألة</b>: افهم، خطط، حل، تحقق", "نتحقق من النمط للتأكد من أن الإجابة صحيحة"]}, {"no": "١-٨", "title": "القوى والأسس", "ideas": ["<b>القوة</b>: ناتج ضرب عوامل متكررة، و<b>الأساس</b> هو العامل المتكرر، و<b>الأس</b> عدد مرات تكراره", "<b>كتابة العبارات باستعمال الأسس</b> بخاصيتي الإبدال والتجميع", "<b>إيجاد قيمة القوى</b> العددية والجبرية بالتعويض", "<b>الأس الصفري</b>: أي عدد غير الصفر مرفوع للأس صفر يساوي ١", "<b>الأس السالب</b>: العدد غير الصفر المرفوع لأس سالب يساوي نظيره الضربي مرفوعًا للأس نفسه موجبًا"]}, {"no": "١-٩", "title": "الصيغة العلمية", "ideas": ["<b>الصيغة العلمية</b>: عدد أكبر من أو يساوي ١ وأقل من ١٠ مضروب في قوة للعدد ١٠", "<b>من الصيغة العلمية إلى القياسية</b>: الأس الموجب نحرّك الفاصلة يمينًا، والسالب يسارًا", "<b>من الصيغة القياسية إلى العلمية</b>: عدد المنازل التي تحركت فيها الفاصلة هو القيمة المطلقة للأس", "الأس <b>موجب</b> إذا كان العدد ١ أو أكبر، و<b>سالب</b> إذا كان العدد بين صفر و١", "<b>المقارنة والترتيب بالصيغة العلمية</b>: نقارن الأسس أولًا ثم العوامل"]}]}, {"ord": "الثاني", "title": "الأعداد الحقيقية ونظرية فيثاغورس", "lead": "سبعة دروس: من الجذور التربيعية إلى الأعداد الحقيقية ونظرية فيثاغورس والمستوى الإحداثي", "paper": "#f4f0fc", "hub": ["#5b2fb0", "#9168e0"], "colors": ["#6a3fb5", "#8e44ad", "#c77d14", "#4b5bd0", "#a0399a", "#7356d6", "#5e35b1"], "softs": ["#efe9f8", "#f3e9f7", "#fbf0e0", "#eaecfa", "#f6e8f5", "#eeeafb", "#ece6f7"], "lessons": [{"no": "٢-١", "title": "الجذور التربيعية", "ideas": ["<b>المربع الكامل</b>: مربع عدد صحيح", "<b>الجذر التربيعي</b>: أحد عاملي العدد المتساويين، ولكل عدد موجب جذران موجب وسالب", "<b>إشارة الجذر</b> تدل على الجذر التربيعي الموجب", "<b>إيجاد الجذور التربيعية</b> للأعداد والكسور الاعتيادية والعشرية", "<b>استعمال الجذور التربيعية لحل المعادلات</b> التي فيها مربع المتغير", "في المسائل الحياتية نأخذ <b>الجذر الموجب فقط</b>"]}, {"no": "٢-٢", "title": "تقدير الجذور التربيعية", "ideas": ["<b>تقدير الجذر التربيعي</b> لأقرب عدد كلي", "نحدد <b>أقرب مربعين كاملين</b> يقع العدد بينهما ونكتب متباينة", "نختار العدد الكلي <b>الأقرب</b> للجذر", "تقدير الجذر التربيعي <b>لعدد عشري</b>", "تقدير قيمة <b>عبارة فيها جذر</b> في مواقف حياتية"]}, {"no": "٢-٣", "title": "استراتيجية حل المسألة: استعمال أشكال فن", "ideas": ["<b>أشكال فن</b>: دوائر متداخلة تنظّم البيانات وتبيّن العناصر المشتركة", "نبدأ بالجزء <b>المشترك</b> ثم نكمل بقية الأجزاء", "<b>خطوات حل المسألة</b>: افهم، خطط، حل، تحقق"]}, {"no": "٢-٤", "title": "الأعداد الحقيقية", "ideas": ["<b>العدد غير النسبي</b>: لا يمكن كتابته على صورة كسر، وكسره العشري غير منتهٍ وغير دوري", "<b>الأعداد الحقيقية</b>: مجموعة الأعداد النسبية والأعداد غير النسبية معًا", "<b>تصنيف الأعداد</b>: كلية، صحيحة، نسبية، غير نسبية", "<b>خصائص الأعداد الحقيقية</b>: الإبدال، التجميع، التوزيع، العنصر المحايد، النظير الجمعي، النظير الضربي", "<b>تمثيل الأعداد الحقيقية</b> على خط الأعداد", "<b>مقارنة الأعداد الحقيقية</b> بكتابتها على صورة كسور عشرية"]}, {"no": "٢-٥", "title": "نظرية فيثاغورس", "ideas": ["<b>المثلث القائم الزاوية</b>: <b>الساقان</b> يكوّنان الزاوية القائمة، و<b>الوتر</b> يقابلها وهو أطول الأضلاع", "<b>نظرية فيثاغورس</b>: مربع طول الوتر يساوي مجموع مربعي طولي الساقين <span class=\"f\">جـ<sup>٢</sup> = أ<sup>٢</sup> + ب<sup>٢</sup></span>", "<b>إيجاد طول الوتر</b> أو <b>طول ساق مجهول</b>", "<b>عكس نظرية فيثاغورس</b>: تحديد هل المثلث قائم الزاوية"]}, {"no": "٢-٦", "title": "تطبيقات على نظرية فيثاغورس", "ideas": ["<b>كتابة معادلة</b> باستعمال نظرية فيثاغورس لحل مسائل من واقع الحياة", "نرسم <b>مثلثًا قائمًا</b> يمثل المسألة: المسافة الأفقية والارتفاع والوتر", "<b>ثلاثيات فيثاغورس</b> مثل ٣ ، ٤ ، ٥ ومضاعفاتها"]}, {"no": "٢-٧", "title": "هندسة: الأبعاد في المستوى الإحداثي", "ideas": ["<b>المستوى الإحداثي</b>: نقطة الأصل، المحور السيني، المحور الصادي، الأرباع الأربعة", "<b>الزوج المرتب</b>: الإحداثي السيني ثم الإحداثي الصادي", "<b>تسمية الأزواج المرتبة وتمثيلها</b> لأعداد نسبية", "<b>إيجاد المسافة بين نقطتين</b> باستعمال نظرية فيثاغورس", "<b>قانون نقطة المنتصف</b>: إحداثياها متوسط الإحداثيين السينيين ومتوسط الإحداثيين الصاديين"]}]}, {"ord": "الثالث", "title": "التناسب والتشابه", "lead": "ثمانية دروس: العلاقات المتناسبة ومعدل التغير والتناسب، ثم تشابه الأشكال والقياس غير المباشر", "paper": "#fff5ec", "hub": ["#d45a1f", "#f29a3a"], "colors": ["#e0682a", "#c98a12", "#d1503b", "#d9762b", "#2b8a99", "#c25b2a", "#b97a12", "#d3632f"], "softs": ["#fdeee4", "#fbf3e0", "#fbe9e6", "#fcf0e5", "#e5f2f4", "#fbebe3", "#f9f1df", "#fcece4"], "lessons": [{"no": "٣-١", "title": "العلاقات المتناسبة وغير المتناسبة", "ideas": ["<b>كميتان متناسبتان</b>: النسبة بينهما ثابتة", "<b>كميتان غير متناسبتين</b>: النسبة بينهما غير ثابتة", "<b>تحديد العلاقة</b>: ننظّم البيانات في جدول ونكتب النسب في أبسط صورة ثم نقارنها"]}, {"no": "٣-٢", "title": "معدل التغير", "ideas": ["<b>معدل التغير</b>: يصف كيف تتغير كمية بالنسبة إلى كمية أخرى", "معدل التغير = <b>التغير في الكمية الأولى ÷ التغير في الكمية الثانية</b>", "<b>معدل التغير الموجب</b>: الكمية تتزايد، والخط مائل إلى أعلى", "<b>معدل التغير السالب</b>: الكمية تتناقص، والخط مائل إلى أسفل", "<b>معدل التغير الصفري</b>: الكمية لا تتغير، والخط أفقي", "<b>مقارنة معدلات التغير</b> من التمثيل البياني: الخط الأشد ميلًا معدله أكبر"]}, {"no": "٣-٣", "title": "المعدل الثابت للتغير", "ideas": ["<b>العلاقة الخطية</b>: تُمثَّل بيانيًّا بخط مستقيم", "<b>المعدل الثابت للتغير</b>: معدل التغير بين أي نقطتين ثابت", "إيجاد المعدل الثابت للتغير <b>من جدول</b> أو <b>من تمثيل بياني</b>", "<b>العلاقة الخطية المتناسبة</b>: معدل التغير ثابت والنسبة بين الكميتين ثابتة", "<b>ليست كل علاقة خطية متناسبة</b>"]}, {"no": "٣-٤", "title": "حل التناسب", "ideas": ["<b>النسبتان المتكافئتان</b>: لهما أبسط صورة واحدة", "<b>التناسب</b>: معادلة تبيّن أن نسبتين متكافئتان", "<b>الضرب التبادلي</b>: نواتج الضرب التبادلي للتناسب متساوية", "<b>حل التناسب</b> لإيجاد القيمة المجهولة", "<b>كتابة تناسب</b> من موقف حياتي وحله", "<b>ثابت التناسب</b>: نكتب به معادلة تعبّر عن العلاقة بين كميتين متناسبتين"]}, {"no": "٣-٥", "title": "استراتيجية حل المسألة: الرسم", "ideas": ["<b>الرسم</b>: نرسم شكلًا يوضح المعطيات ليسهل فهم المسألة وحلها", "<b>خطوات حل المسألة</b>: افهم، خطط، حل، تحقق"]}, {"no": "٣-٦", "title": "تشابه المضلعات", "ideas": ["<b>المضلع</b>: شكل مغلق من قطع مستقيمة", "<b>المضلعات المتشابهة</b>: الزوايا المتناظرة متطابقة، وأطوال الأضلاع المتناظرة متناسبة", "<b>الأجزاء المتناظرة</b> وعبارة التشابه بالرمز ∼", "<b>تحديد المضلعات المتشابهة</b>", "<b>عامل المقياس</b>: النسبة بين طولي ضلعين متناظرين", "<b>إيجاد القياسات الناقصة</b> بكتابة تناسب أو باستعمال عامل المقياس"]}, {"no": "٣-٧", "title": "التكبير والتصغير", "ideas": ["<b>التمدد</b>: صورة ناتجة عن تكبير الشكل أو تصغيره، وتشبه الشكل الأصلي", "<b>مركز التمدد</b> و<b>عامل المقياس</b>", "<b>إحداثيات رؤوس الصورة</b>: نضرب الإحداثيين في عامل المقياس", "عامل المقياس <b>أكبر من ١</b>: تكبير، و<b>بين صفر و١</b>: تصغير", "<b>إيجاد عامل مقياس التمدد</b> وتحديد هل هو تكبير أم تصغير"]}, {"no": "٣-٨", "title": "القياس غير المباشر", "ideas": ["<b>القياس غير المباشر</b>: استعمال التناسب في المضلعات المتشابهة لإيجاد أطوال يصعب قياسها", "<b>استعمال تقدير الظل</b>: طول الجسم وطول ظله", "<b>استعمال المثلثات المتشابهة</b> لإيجاد المسافات الناقصة"]}]}, {"ord": "الرابع", "title": "النسبة المئوية", "lead": "خمسة دروس: نحسب النسب المئوية ذهنيًّا ونقدّرها، ثم المعادلة المئوية والتغير المئوي", "paper": "#eef4fd", "hub": ["#1559b8", "#3f8de0"], "colors": ["#1e6fd9", "#0d8fbf", "#c77d14", "#3b5bd0", "#1677a8"], "softs": ["#e5eefb", "#e2f3fa", "#fbf0e0", "#e9edfa", "#e3f0f7"], "lessons": [{"no": "٤-١", "title": "إيجاد النسب المئوية ذهنيًّا", "ideas": ["<b>نسب مئوية وكسور اعتيادية متكافئة</b>: مثل <span class=\"ltr\">٪٥٠</span> تعادل النصف، و<span class=\"ltr\">٪٢٥</span> تعادل الربع", "<b>الحساب الذهني باستعمال الكسور الاعتيادية</b>", "<b>الحساب الذهني باستعمال الكسور العشرية</b>: <span class=\"ltr\">٪١٠</span> تعني ٠٫١ ، و<span class=\"ltr\">٪١</span> تعني ٠٫٠١", "الضرب في ٠٫١ أو ٠٫٠١ <b>بتحريك الفاصلة العشرية</b> إلى اليسار"]}, {"no": "٤-٢", "title": "النسبة المئوية والتقدير", "ideas": ["<b>الأعداد المتناغمة</b>: عددان قسمة أحدهما على الآخر سهلة ذهنيًّا", "<b>تقدير النسبة المئوية لعدد</b>: نقرّب النسبة إلى كسر سهل، والعدد إلى عدد متناغم", "<b>تقدير النسب المئوية</b> في مسائل من واقع الحياة", "<b>تقدير النسبة المئوية</b> لعدد من عدد: نكتب كسرًا قريبًا سهلًا ثم نحوّله إلى نسبة مئوية"]}, {"no": "٤-٣", "title": "استراتيجية حل المسألة: التحقق من معقولية الإجابة", "ideas": ["<b>التحقق من معقولية الإجابة</b>: نقدّر الناتج ونقارنه بالإجابة", "<b>خطوات حل المسألة</b>: افهم، خطط، حل، تحقق"]}, {"no": "٤-٤", "title": "الجبر: المعادلة المئوية", "ideas": ["<b>المعادلة المئوية</b>: الجزء = النسبة المئوية × الكل، والنسبة على صورة كسر عشري", "<b>إيجاد الجزء</b>", "<b>إيجاد النسبة المئوية</b>", "<b>إيجاد الكل</b>", "<b>التحقق من معقولية الإجابة</b> بالتقدير", "<b>الربح وثمن البيع</b> باستعمال المعادلة المئوية بطريقتين"]}, {"no": "٤-٥", "title": "التغير المئوي", "ideas": ["<b>التغير المئوي</b> = مقدار التغير ÷ الكمية الأصلية", "<b>خطوات إيجاده</b>: نطرح لإيجاد مقدار التغير، ثم نكتب النسبة كسرًا عشريًّا، ثم نسبة مئوية", "<b>الزيادة المئوية</b>: الكمية الجديدة أكبر من الأصلية", "<b>النقصان المئوي</b>: الكمية الجديدة أصغر من الأصلية", "<b>الربح</b>: زيادة مئوية، و<b>ثمن البيع</b> هو المبلغ الذي يدفعه المشتري", "<b>الخصم</b>: مقدار ما يُنقص من السعر الأصلي"]}]}, {"ord": "الخامس", "title": "الهندسة والاستدلال المكاني", "lead": "ثمانية دروس: الزوايا والمستقيمات والمضلعات والتطابق والتماثل، ثم التحويلات الهندسية", "paper": "#fdf0f5", "hub": ["#b0175a", "#e2578a"], "colors": ["#c2185b", "#c77d14", "#9c3fc2", "#d4477a", "#a8326e", "#e0607e", "#8e44ad", "#b5446e"], "softs": ["#fbe7ef", "#fbf0e0", "#f4e9f9", "#fcebf1", "#f7e8ef", "#fdedf1", "#f2e8f7", "#f8eaf0"], "lessons": [{"no": "٥-١", "title": "علاقات الزوايا والمستقيمات", "ideas": ["<b>الزاويتان المتقابلتان بالرأس</b>: متطابقتان", "<b>الزاويتان المتتامتان</b>: مجموع قياسيهما <span class=\"ltr\">°٩٠</span>", "<b>الزاويتان المتكاملتان</b>: مجموع قياسيهما <span class=\"ltr\">°١٨٠</span>", "<b>إيجاد قياس الزاوية المجهولة</b>", "<b>المستقيمان المتعامدان</b> و<b>المستقيمان المتوازيان</b>", "<b>القاطع</b>: الزوايا الداخلية والزوايا الخارجية", "عند قطع مستقيمين متوازيين بقاطع: <b>المتبادلتان داخليًّا</b> و<b>المتبادلتان خارجيًّا</b> و<b>المتناظرتان</b> متطابقة"]}, {"no": "٥-٢", "title": "استراتيجية حل المسألة: التبرير المنطقي", "ideas": ["<b>التبرير المنطقي</b>: نستعمل الحقائق المعروفة لنصل إلى نتيجة صحيحة", "<b>خطوات حل المسألة</b>: افهم، خطط، حل، تحقق"]}, {"no": "٥-٣", "title": "المضلعات والزوايا", "ideas": ["<b>الزاوية الداخلية</b>: زاوية بين ضلعين متجاورين داخل المضلع", "<b>مجموع قياسات الزوايا الداخلية لمضلع</b>: <span class=\"f\">جـ = (ن − ٢) × ١٨٠°</span> ، حيث ن عدد الأضلاع", "<b>المضلع المنتظم</b>: أضلاعه متطابقة وزواياه متطابقة", "<b>قياس الزاوية الداخلية للمضلع المنتظم</b>: مجموع القياسات ÷ عدد الزوايا"]}, {"no": "٥-٤", "title": "تطابق المضلعات", "ideas": ["<b>المضلعات المتطابقة</b>: لها نفس القياس ونفس الشكل", "الأضلاع المتناظرة <b>متطابقة</b> والزوايا المتناظرة <b>متطابقة</b>", "<b>عبارة التطابق</b>: نكتب الرؤوس المتناظرة بالترتيب نفسه", "<b>تحديد المضلعات المتطابقة</b>", "<b>إيجاد القياسات الناقصة</b> من عبارة التطابق"]}, {"no": "٥-٥", "title": "التماثل", "ideas": ["<b>التماثل حول محور</b>: نطوي الشكل على المحور فينطبق نصفاه", "<b>محور التماثل</b>: رأسي، أو أفقي، أو قطري، وقد يكون للشكل أكثر من محور أو لا يوجد", "<b>التماثل الدوراني حول نقطة</b>: يدور الشكل بزاوية أقل من <span class=\"ltr\">°٣٦٠</span> فيعود كما كان", "<b>زاوية الدوران</b>", "<b>استعمال الدوران حول نقطة</b> لإكمال شكل متماثل"]}, {"no": "٥-٦", "title": "الانعكاس", "ideas": ["<b>الانعكاس</b>: صورة مرآة للشكل حول <b>محور الانعكاس</b>، وهو <b>تحويل هندسي</b>", "<b>رسم الانعكاس</b>: كل رأس وصورته على البعد نفسه من المحور", "<b>الانعكاس حول محور السينات</b>: تتغير إشارة الإحداثي الصادي", "<b>الانعكاس حول محور الصادات</b>: تتغير إشارة الإحداثي السيني", "النقطة الواقعة <b>على محور الانعكاس</b> لا تتغير", "<b>استعمال الانعكاس</b> لإكمال شكل له محور تماثل"]}, {"no": "٥-٧", "title": "الانسحاب", "ideas": ["<b>الانسحاب</b>: انتقال الشكل من موقع إلى آخر دون تدويره", "<b>رسم الانسحاب</b>: نحرك كل رأس بالمقدار والاتجاه نفسيهما", "<b>الانسحاب في المستوى الإحداثي</b>: نضيف مقدار الانسحاب الأفقي إلى الإحداثي السيني، والرأسي إلى الإحداثي الصادي", "إلى <b>اليمين أو أعلى</b> نضيف عددًا موجبًا، وإلى <b>اليسار أو أسفل</b> نضيف عددًا سالبًا"]}, {"no": "٥-٨", "title": "الدوران", "ideas": ["<b>الدوران</b>: تحريك كل نقطة من الشكل بزاوية محددة في اتجاه محدد حول نقطة ثابتة هي <b>مركز الدوران</b>", "<b>اتجاه الدوران</b>: مع حركة عقارب الساعة أو عكسها، ويكون عكسها ما لم يُذكر غير ذلك", "<b>رسم الدوران حول نقطة الأصل</b>", "<b>دوران <span class=\"ltr\">°٩٠</span></b>: نبدّل الإحداثي السيني بالمعكوس الجمعي للإحداثي الصادي، والصادي بالسيني", "<b>دوران <span class=\"ltr\">°١٨٠</span></b>: نعكس إشارة كلا الإحداثيين", "<b>دوران <span class=\"ltr\">°٢٧٠</span></b>: نبدّل الإحداثي السيني بالإحداثي الصادي، والصادي بالمعكوس الجمعي للسيني"]}]}];
+
+const tabs=document.getElementById('tabs'), map=document.getElementById('map');
+const bAll=document.getElementById('bAll'), bFocus=document.getElementById('bFocus');
+const bPrev=document.getElementById('bPrev'), bNext=document.getElementById('bNext'), cnt=document.getElementById('cnt');
+const AR=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+let cur=0, focus=false, li=-1, shown=0;
+
+function setTheme(ch){
+  const r=document.documentElement.style;
+  r.setProperty('--c1',ch.colors[0]); r.setProperty('--hub1',ch.hub[0]); r.setProperty('--hub2',ch.hub[1]);
+  document.body.style.background=ch.paper;
+}
+function buildTabs(){
+  tabs.innerHTML='';
+  CHAPTERS.forEach((ch,i)=>{
+    const b=document.createElement('button');
+    b.className='tab'; b.setAttribute('role','tab'); b.style.color=ch.colors[0];
+    b.innerHTML='<span class="n" style="background:'+ch.colors[0]+'">'+AR(i+1)+'</span><span style="color:var(--ink)">'+ch.title+'</span>';
+    b.onclick=()=>{ location.hash='ch'+(i+1); };
+    tabs.appendChild(b);
+  });
+}
+function render(){
+  const ch=CHAPTERS[cur]; setTheme(ch);
+  [...tabs.children].forEach((t,i)=>t.setAttribute('aria-selected',i===cur?'true':'false'));
+  map.innerHTML='<svg class="links" aria-hidden="true"></svg>';
+  const hub=document.createElement('div'); hub.className='hub';
+  hub.innerHTML='<span class="k">الفصل '+ch.ord+'</span><h2>'+ch.title+'</h2><p>'+ch.lead+'</p>';
+  map.appendChild(hub);
+  if(!ch.lessons.length){ const s=document.createElement('div'); s.className='soon'; s.style.gridColumn='1/-1'; s.textContent='قيد التجهيز'; map.appendChild(s); }
+  ch.lessons.forEach((L,i)=>{
+    const c=ch.colors[i%ch.colors.length], sft=ch.softs[i%ch.softs.length];
+    const n=document.createElement('article'); n.className='node'+(L.lab?' lab':''); n.dataset.i=i;
+    n.style.setProperty('--lc',c); n.style.setProperty('--lsoft',sft);
+    n.innerHTML='<header><span class="num">'+L.no+'</span><h3>'+L.title+'</h3></header><ul>'+
+      L.ideas.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+    n.onclick=()=>{ if(!focus){ startFocus(i); } else if(li!==i){ goLesson(i,true); } else nextStep(); };
+    map.appendChild(n);
+  });
+  li=-1; if(focus){ focus=false; startFocus(0); } else setMode();
+  requestAnimationFrame(drawLinks);
+  if(typeof Pen!=='undefined') Pen.use('ch'+(cur+1));
+}
+function drawLinks(){
+  const svg=map.querySelector('svg.links'), hub=map.querySelector('.hub'); if(!svg||!hub) return;
+  const R=map.getBoundingClientRect(), H=hub.getBoundingClientRect();
+  const hx=H.left+H.width/2-R.left, hy=H.bottom-R.top;
+  svg.setAttribute('viewBox','0 0 '+R.width+' '+R.height);
+  const ch=CHAPTERS[cur]; let out='';
+  const nodes=[...map.querySelectorAll('.node')], rects=nodes.map(n=>n.getBoundingClientRect());
+  const firstTop=rects.length?Math.min(...rects.map(b=>b.top)):0;
+  nodes.forEach((n,i)=>{
+    const B=rects[i], x=B.left+B.width/2-R.left, y=B.top-R.top;
+    let sx=hx, sy=hy;
+    if(B.top-firstTop>4){ // صف تالٍ: يتصل بالدرس الذي فوقه في العمود نفسه
+      let best=-1;
+      rects.forEach((A,k)=>{ if(A.bottom<=B.top+1 && Math.abs((A.left+A.width/2)-(B.left+B.width/2))<B.width/2){ if(best<0||A.bottom>rects[best].bottom) best=k; } });
+      if(best>=0){ const A=rects[best]; sx=A.left+A.width/2-R.left; sy=A.bottom-R.top; }
+    }
+    const my=(sy+y)/2;
+    out+='<path data-i="'+i+'" stroke="'+ch.colors[i%ch.colors.length]+'" d="M'+sx+' '+sy+' C '+sx+' '+my+', '+x+' '+my+', '+x+' '+y+'"'+(n.classList.contains('lab')?' stroke-dasharray="7 7"':'')+'/>';
+  });
+  svg.innerHTML=out; markCur();
+}
+function markCur(){
+  map.querySelectorAll('.node').forEach(n=>n.classList.toggle('cur',focus&&+n.dataset.i===li));
+  map.querySelectorAll('svg.links path').forEach(p=>p.classList.toggle('cur',focus&&+p.dataset.i===li));
+}
+function setMode(){
+  map.classList.toggle('dim',focus); document.getElementById('bar').classList.toggle('focusing',focus);
+  bAll.classList.toggle('on',!focus); bFocus.classList.toggle('on',focus);
+  if(!focus) map.querySelectorAll('li.hid').forEach(x=>x.classList.remove('hid'));
+  markCur(); updCount();
+}
+function items(i){ const n=map.querySelector('.node[data-i="'+i+'"]'); return n?[...n.querySelectorAll('li')]:[]; }
+function goLesson(i,reveal1){
+  li=i; shown=reveal1?1:0;
+  map.querySelectorAll('.node').forEach(n=>[...n.querySelectorAll('li')].forEach(x=>x.classList.remove('hid')));
+  items(i).forEach((x,k)=>x.classList.toggle('hid',k>=shown));
+  markCur(); updCount();
+  const n=map.querySelector('.node[data-i="'+i+'"]'); if(n) n.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function startFocus(i){ focus=true; setMode(); goLesson(i,true); }
+function nextStep(){
+  const it=items(li);
+  if(shown<it.length){ it[shown].classList.remove('hid'); shown++; updCount(); return; }
+  if(li<CHAPTERS[cur].lessons.length-1) goLesson(li+1,true);
+}
+function prevStep(){
+  if(shown>1){ shown--; items(li)[shown].classList.add('hid'); updCount(); return; }
+  if(li>0){ goLesson(li-1,false); const it=items(li); it.forEach(x=>x.classList.remove('hid')); shown=it.length; updCount(); }
+}
+function updCount(){
+  if(!focus||li<0){ cnt.textContent=''; return; }
+  const L=CHAPTERS[cur].lessons, it=items(li);
+  cnt.textContent=(L[li].lab?L[li].no:'الدرس '+L[li].no)+' · الفكرة '+AR(shown)+' من '+AR(it.length);
+  bPrev.disabled=(li===0&&shown<=1);
+  bNext.disabled=(li===L.length-1&&shown>=it.length);
+}
+bAll.onclick=()=>{ focus=false; li=-1; setMode(); };
+bFocus.onclick=()=>{ if(!focus) startFocus(0); };
+bNext.onclick=nextStep; bPrev.onclick=prevStep;
+document.addEventListener('keydown',e=>{ if(!focus) return;
+  if(e.key==='ArrowLeft'||e.key===' '){ e.preventDefault(); nextStep(); }
+  if(e.key==='ArrowRight'){ e.preventDefault(); prevStep(); }
+  if(e.key==='Escape'){ bAll.click(); } });
+function fromHash(){ const m=/ch(\d)/.exec(location.hash); const k=m?Math.min(+m[1]-1,CHAPTERS.length-1):0; cur=Math.max(0,k); render(); }
+window.addEventListener('hashchange',fromHash);
+let rt; window.addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(drawLinks,120); });
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(drawLinks);
+window.addEventListener('load',drawLinks);
+
+/* ===== القلم: منطق السبورة من قالب أدوات الصف، فوق الصفحة كاملة ===== */
+const Pen=(function(){
+  const canvas=document.getElementById('board'), ctx=canvas.getContext('2d');
+  let color='#111111', size=3, strokes=[], current=null, drawing=false, key='ch1';
+  const store={};
+  function docSize(){ const d=document.documentElement; return {w:d.clientWidth, h:Math.max(document.body.scrollHeight,d.scrollHeight)}; }
+  function resize(){
+    const z=docSize(); canvas.style.width=z.w+'px'; canvas.style.height=z.h+'px';
+    let dpr=window.devicePixelRatio||1; const maxPx=12e6; if(z.w*z.h*dpr*dpr>maxPx) dpr=Math.sqrt(maxPx/(z.w*z.h));
+    canvas.width=Math.round(z.w*dpr); canvas.height=Math.round(z.h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0); redraw();
+  }
+  function pos(e){ const r=canvas.getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top}; }
+  function redraw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    strokes.forEach(function(s){
+      ctx.strokeStyle=s.color; ctx.lineWidth=s.size; ctx.lineCap='round'; ctx.lineJoin='round';
+      ctx.beginPath();
+      s.pts.forEach(function(p,i){ if(i===0) ctx.moveTo(p.x,p.y); else ctx.lineTo(p.x,p.y); });
+      if(s.pts.length===1) ctx.lineTo(s.pts[0].x+0.1,s.pts[0].y+0.1);
+      ctx.stroke();
+    });
+  }
+  /* الكتابة بقلم آبل فقط (وبالماوس على الحاسوب)، والإصبع لا يكتب أبدًا ويحرّك الصفحة تحريكًا عاديًا. */
+  function startStroke(e){ drawing=true; current={color:color,size:size,pts:[pos(e)]}; strokes.push(current); redraw(); }
+  function isStylus(e){ for(let i=0;i<e.changedTouches.length;i++){ if(e.changedTouches[i].touchType==='stylus') return true; } return false; }
+  // يمنع تحريك الصفحة عند لمس قلم آبل فقط، فيبقى تمرير الإصبع طبيعيًا
+  canvas.addEventListener('touchstart',function(e){ if(document.body.classList.contains('pen-on')&&isStylus(e)) e.preventDefault(); },{passive:false});
+  canvas.addEventListener('touchmove',function(e){ if(document.body.classList.contains('pen-on')&&isStylus(e)) e.preventDefault(); },{passive:false});
+  canvas.addEventListener('pointerdown',function(e){
+    if(!document.body.classList.contains('pen-on')) return;
+    if(e.pointerType!=='pen'&&e.pointerType!=='mouse') return; // الإصبع لا يكتب
+    e.preventDefault(); try{canvas.setPointerCapture(e.pointerId);}catch(_){}
+    startStroke(e);
+  });
+  canvas.addEventListener('pointermove',function(e){
+    if(!drawing||!current||(e.pointerType!=='pen'&&e.pointerType!=='mouse')) return;
+    e.preventDefault(); current.pts.push(pos(e)); redraw();
+  });
+  function stop(){ drawing=false; current=null; }
+  canvas.addEventListener('pointerup',function(e){ if(e.pointerType!=='touch') stop(); });
+  canvas.addEventListener('pointercancel',function(e){ if(e.pointerType!=='touch') stop(); });
+  const tools=document.getElementById('penTools');
+  tools.querySelectorAll('[data-color]').forEach(function(b){ b.addEventListener('click',function(){ color=b.getAttribute('data-color');
+    tools.querySelectorAll('[data-color]').forEach(x=>x.classList.toggle('sel',x===b)); }); });
+  tools.querySelectorAll('[data-size]').forEach(function(b){ b.addEventListener('click',function(){ size=Number(b.getAttribute('data-size'));
+    tools.querySelectorAll('[data-size]').forEach(x=>x.classList.toggle('sel',x===b)); }); });
+  document.getElementById('undoBtn').addEventListener('click',function(){ strokes.pop(); redraw(); });
+  document.getElementById('clearBtn').addEventListener('click',function(){ strokes.length=0; redraw(); });
+  const tg=document.getElementById('penToggle');
+  tg.addEventListener('click',function(){ const on=!document.body.classList.contains('pen-on');
+    document.body.classList.toggle('pen-on',on); tg.setAttribute('aria-pressed',on?'true':'false');
+    tg.textContent=on?'✋ إيقاف القلم':'✏️ القلم'; resize(); });
+  let rt2; window.addEventListener('resize',function(){ clearTimeout(rt2); rt2=setTimeout(resize,150); });
+  return { use:function(k){ store[key]=strokes; key=k; strokes=store[k]||(store[k]=[]); stop(); setTimeout(resize,60); }, resize:resize };
+})();
+buildTabs(); fromHash();
+</script>
+<!-- lt-rights:start -->
+<style id="lt-rights-css">#lt-wm{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;user-select:none;-webkit-user-select:none;z-index:9998;background-repeat:repeat;background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNDAnIGhlaWdodD0nMjAwJz48dGV4dCB4PScxNzAnIHk9JzEwMCcgdHJhbnNmb3JtPSdyb3RhdGUoLTI1IDE3MCAxMDApJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkaXJlY3Rpb249J3J0bCcgZm9udC1mYW1pbHk9J1RhaG9tYSxTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmJyBmb250LXNpemU9JzE1JyBmb250LXdlaWdodD0nNzAwJyBmaWxsPScjNmY2Zjg2JyBmaWxsLW9wYWNpdHk9Jy4xMCc+2KMuINmE2LfZgdmK2Ycg2KfZhNi32YTYrdmKIMK3INmF2KrZiNiz2LfYqSDYp9mE2LPZitmEINin2YTYtdi62YrYsTwvdGV4dD48L3N2Zz4=")}#lt-rights{display:block;clear:both;box-sizing:border-box;width:100%;margin:0;padding:12px 10px calc(64px + env(safe-area-inset-bottom,0px));text-align:center;direction:rtl;font:500 12px/1.6 Tahoma,"Segoe UI",system-ui,sans-serif;color:#6b6b80;background:transparent;pointer-events:none;user-select:none;-webkit-user-select:none}#lt-rights.lt-fx{position:fixed;left:0;right:0;bottom:0;z-index:9998;padding:2px 8px calc(2px + env(safe-area-inset-bottom,0px));font-size:10px;opacity:.75}@media print{#lt-wm{display:none!important}#lt-rights{position:static!important;opacity:1!important}}</style>
+<div id="lt-wm" aria-hidden="true"></div>
+<div id="lt-rights">© جميع الحقوق محفوظة — إعداد أ. لطفيه الطلحي · متوسطة السيل الصغير</div>
+<script>(function(){var b=document.body;if(!b)return;var w=document.getElementById('lt-wm'),r=document.getElementById('lt-rights');function fx(){try{var cs=getComputedStyle(b),hs=getComputedStyle(document.documentElement);if(/flex|grid/.test(cs.display)||cs.overflowY==='hidden'||cs.overflow==='hidden'||hs.overflowY==='hidden'||hs.overflow==='hidden'||cs.position==='fixed')r.classList.add('lt-fx');}catch(e){}}fx();function k(){if(!document.body)return;if(!document.body.contains(w))document.body.appendChild(w);if(!document.body.contains(r))document.body.appendChild(r);}try{new MutationObserver(k).observe(b,{childList:true});}catch(e){}})();</script>
+<!-- lt-rights:end -->
+</body>
+</html>
