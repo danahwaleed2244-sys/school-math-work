@@ -746,6 +746,180 @@ updateScore();
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
 })();
 </script>
+<!-- lt-cert:start -->
+<script id="lt-cert-adapter">
+window.LT_CERT={title:(document.querySelector('h1')||{}).textContent||'اختبار محاكي للاختبارات المركزية',btnHost:'.wrap',
+collect:function(){
+  var D='٠١٢٣٤٥٦٧٨٩';function A(n){return String(n).replace(/[0-9]/g,function(d){return D[d]})}
+  function $(id){return document.getElementById(id)}
+  function card(el){return el?(el.closest('.card')||el):null}
+  var g=[],it;
+  it=MCQ.map(function(q,i){var f=$('mf'+i),o=q.opts[q.ans];
+    return {st:mcqDone[i]?(f.classList.contains('ok')?'ok':'bad'):'none',label:'الفقرة '+A(i+1),
+      right:L[q.ans]+')'+(String(o).indexOf('<svg')<0?' '+o:''),el:card(f)}});
+  g.push({title:(typeof TF!=='undefined'?'السؤال الأول (أ): ':'')+'الاختيار من متعدد',items:it});
+  if(typeof TF!=='undefined'){it=TF.map(function(q,i){return {st:tfDone[i]===undefined?'none':(tfDone[i]===q.ans?'ok':'bad'),label:'الفقرة '+A(i+1),
+      right:q.ans?'✓ العبارة صحيحة':'✗ العبارة خاطئة',el:card($('tfb'+i))}});
+  g.push({title:'السؤال الثاني (أ): الصح والخطأ',items:it});}
+  var hint='';
+  if(typeof MR!=='undefined'){
+    it=MR.map(function(r,i){var s=$('sel'+i),c=MRC.filter(function(x){return x[0]===r.ans})[0];
+      return {st:matchChecked?(s.value===r.ans?'ok':'bad'):'none',label:'الفقرة '+A(i+1),
+        right:r.ans+')'+(c?' '+c[1]:''),el:s.closest('tr')||s}});
+    g.push({title:'السؤال الثاني (ب): المزاوجة',items:it});
+    if(!matchChecked) hint='وتأكدي إنك ضغطتِ «تحقّقي من الإجابات» في المزاوجة';
+  }
+  if(typeof FILL!=='undefined'){
+    it=FILL.map(function(q,i){var f=$('ff'+i);
+      return {st:fillDone[i]?(f.classList.contains('ok')?'ok':'bad'):'none',label:'الفقرة '+A(i+1),right:q.ans,el:card(f)}});
+    g.push({title:'السؤال الثالث (أ): إكمال الفراغ',items:it});
+    if(fillDone.filter(Boolean).length<FILL.length) hint='وفي إكمال الفراغ اضغطي «تحقّقي» بعد كل إجابة';
+  }
+  var eo=0,eb=0,essayTxt='';if(typeof ESSAY!=='undefined'){ESSAY.forEach(function(q,i){var m=$('sm'+i);if(m.classList.contains('ok'))eo++;else if(m.classList.contains('bad'))eb++});
+  var en=ESSAY.length-eo-eb;
+  essayTxt='الأسئلة المقالية ('+A(ESSAY.length)+') ما تدخل في هذه الدرجة لأنك تقارنين حلك بالحل النموذجي بنفسك: حلّي صحيح '+A(eo)+' · فيه خطأ '+A(eb)+(en?' · ما قيّمتِها '+A(en):'')+'.';}
+  var sc=mcqScore+(typeof tfScore!=='undefined'?tfScore:0)+(typeof matchScore!=='undefined'?matchScore:0)+(typeof fillScore!=='undefined'?fillScore:0);
+  var tot=MCQ.length+(typeof TF!=='undefined'?TF.length:0)+(typeof MR!=='undefined'?MR.length:0)+(typeof FILL!=='undefined'?FILL.length:0);
+  return {score:sc,total:tot,groups:g,hint:hint,essayTxt:essayTxt};
+}};
+</script>
+<style id="lt-cert-css">
+#ltFinBox{text-align:center;margin:26px 0 10px}
+#ltFinBtn{font-family:inherit;font-size:18px;font-weight:bold;padding:12px 26px;border-radius:14px;border:0;background:linear-gradient(135deg,#1e3a5f,#b8860b);color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(30,58,95,.3)}
+#ltCertWrap{position:fixed;inset:0;z-index:9999;background:rgba(15,25,45,.72);overflow:auto;-webkit-overflow-scrolling:touch;padding:18px 10px 40px;direction:rtl;font-family:'Noto Sans Arabic','Segoe UI',Tahoma,sans-serif;color:#14213d;line-height:1.9}
+#ltCertWrap[hidden]{display:none}
+.ltPanel{max-width:760px;margin:0 auto 14px;background:#fff;border-radius:16px;padding:16px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.ltCert{max-width:760px;margin:0 auto 14px;background:#fffdf7;border:10px double #b8860b;border-radius:10px;padding:22px 20px;text-align:center;position:relative;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.ltCert .ltSch{font-size:15px;color:#1e3a5f;font-weight:bold}
+.ltCert h2{margin:6px 0 2px;font-size:30px;color:#1e3a5f}
+.ltCert .ltSub{font-size:16px;color:#5b6b82}
+.ltCert .ltName{font-size:34px;font-weight:bold;color:#8a5a00;margin:8px 0;border-bottom:2px dashed #d8b86a;display:inline-block;padding:0 18px;min-width:50%}
+.ltCert .ltScore{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:14px 0 6px}
+.ltCert .ltBig{background:#1e3a5f;color:#fff;border-radius:14px;padding:8px 18px;font-size:26px;font-weight:bold}
+.ltCert .ltBig small{display:block;font-size:13px;font-weight:normal;opacity:.85}
+.ltCert .ltStats{font-size:16px;margin:6px 0}
+.ltCert .ltStats b.g{color:#15803d}.ltCert .ltStats b.r{color:#b91c1c}.ltCert .ltStats b.y{color:#a16207}
+.ltCert .ltMsg{font-size:17px;margin:8px 0}
+.ltCert .ltFoot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:14px;color:#5b6b82}
+.ltBtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.ltBtns button{font-family:inherit;font-size:16px;padding:8px 18px;border-radius:10px;border:2px solid #1e3a5f;background:#1e3a5f;color:#fff;cursor:pointer}
+.ltBtns button.alt{background:#fff;color:#1e3a5f}
+.ltRev h3{margin:4px 0 8px;color:#1e3a5f;font-size:19px}
+.ltRev h4{margin:12px 0 4px;color:#1e3a5f;font-size:16px;border-right:4px solid #b8860b;padding-right:8px}
+.ltRev ul{list-style:none;margin:0;padding:0}
+.ltRev li{margin:6px 0}
+.ltRev li button{font-family:inherit;font-size:15px;width:100%;text-align:right;direction:rtl;padding:8px 10px;border-radius:10px;cursor:pointer;color:#14213d;line-height:1.8}
+.ltRev li.bad button{border:2px solid #fca5a5;background:#fef2f2}
+.ltRev li.none button{border:2px solid #fcd34d;background:#fffbeb}
+.ltRev .ltTag{font-weight:bold;margin-left:6px}
+.ltRev li.bad .ltTag{color:#b91c1c}.ltRev li.none .ltTag{color:#a16207}
+.ltRev .ltGo{float:left;font-size:13px;color:#1e3a5f;text-decoration:underline}
+.ltNote{font-size:15px;color:#5b6b82;margin-top:8px}
+.ltWarn{background:#fffbeb;border:2px solid #fcd34d;border-radius:12px;padding:12px;font-size:16px}
+#ltNameIn{font-family:inherit;font-size:18px;padding:8px;width:100%;box-sizing:border-box;border-radius:10px;border:2px solid #1e3a5f;margin:8px 0}
+.ltFlash{outline:4px solid #b8860b !important;outline-offset:2px;transition:outline .3s}
+@media print{
+ body.lt-cert-on > *:not(#ltCertWrap){display:none !important}
+ #ltCertWrap{position:static;background:#fff;padding:0;overflow:visible}
+ .ltNoPrint{display:none !important}
+ .ltCert,.ltPanel{box-shadow:none}
+ .ltCert{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .ltCert .ltBig{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<script id="lt-cert-js">
+(function(){
+  var AD = window.LT_CERT; if(!AD) return;
+  var D='٠١٢٣٤٥٦٧٨٩';
+  function A(n){return String(n).replace(/[0-9]/g,function(d){return D[d]}).replace(/-/g,'−')}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function grade(p){return p>=90?'ممتاز':p>=80?'جيد جدًا':p>=65?'جيد':p>=50?'مقبول':'تحتاجين إلى مراجعة'}
+  function msg(p){return p>=90?'ما شاء الله، أداء متميز! استمري على هذا المستوى.':p>=80?'أحسنتِ، أداء جميل، وراجعي الفقرات القليلة اللي أخطأتِ فيها.':p>=65?'جهد طيب، وبمراجعة أخطائك تقدرين ترفعين درجتك.':p>=50?'بداية جيدة، راجعي الفقرات اللي تحت وأعيدي حلها على السبورة.':'لا تيأسي، راجعي كل فقرة أخطأتِ فيها مع الكتاب، وأعيدي الاختبار مرة ثانية.'}
+  function today(){
+    var d=new Date(),s='';
+    try{s=d.toLocaleDateString('ar-SA-u-ca-islamic-umalqura-nu-arab',{day:'numeric',month:'long',year:'numeric'});}catch(e){}
+    if(!s||/[0-9]/.test(s)){try{s=A(d.toLocaleDateString('ar-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}))}catch(e){s=A(d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear())}}
+    return s;
+  }
+  var wrap=document.createElement('div'); wrap.id='ltCertWrap'; wrap.hidden=true; document.body.appendChild(wrap);
+  var box=document.createElement('div'); box.id='ltFinBox';
+  box.innerHTML='<button type="button" id="ltFinBtn">أنهيت الاختبار — أظهري شهادتي ودرجتي</button>';
+  var host=document.querySelector(AD.btnHost||'.wrap')||document.body, ft=host.querySelector('footer');
+  if(ft&&ft.parentNode===host) host.insertBefore(box,ft); else host.appendChild(box);
+  if(AD.addName){ var nc=document.createElement('div'); nc.className='card'; nc.style.cssText='margin:12px 0';
+    nc.innerHTML='<label>اسم الطالبة: <input id="stuName" type="text" style="font-family:inherit;font-size:16px;padding:6px;width:60%;border-radius:8px;border:1px solid #888"></label>';
+    var before=document.querySelector(AD.addName); if(before) before.parentNode.insertBefore(nc,before); }
+  function nameEl(){return document.getElementById('stuName')}
+  function close(){wrap.hidden=true;document.body.classList.remove('lt-cert-on')}
+  function open(){wrap.hidden=false;document.body.classList.add('lt-cert-on');wrap.scrollTop=0}
+  function goTo(el){close(); if(!el) return; el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.add('ltFlash'); setTimeout(function(){el.classList.remove('ltFlash')},2200)}
+  var R, refs=[];
+  function step(){
+    R=AD.collect();
+    var nm=(nameEl()&&nameEl().value||'').trim();
+    var none=0; R.groups.forEach(function(g){g.items.forEach(function(it){if(it.st==='none')none++})});
+    var h='';
+    if(!nm||none){
+      h+='<div class="ltPanel ltNoPrint">';
+      if(none){ h+='<div class="ltWarn">باقي <b>'+A(none)+'</b> '+(none===1?'فقرة':none===2?'فقرتين':'فقرات')+' ما أجبتِ عنها'+(R.hint?'، '+R.hint:'')+'. الفقرة اللي ما تنحل ما تنحسب لك.</div>'; }
+      if(!nm){ h+='<p style="margin:10px 0 0">اكتبي اسمك عشان يطلع في الشهادة:</p><input id="ltNameIn" type="text" autocomplete="off">'; }
+      h+='<div class="ltBtns">'+(none?'<button type="button" class="alt" data-x="back">أكمّل الحل</button>':'')+'<button type="button" data-x="show">أظهري الشهادة</button></div></div>';
+      wrap.innerHTML=h; open(); return;
+    }
+    render(nm);
+  }
+  function render(nm){
+    refs=[];
+    var bad=0,none=0,ok=0;
+    R.groups.forEach(function(g){g.items.forEach(function(it){if(it.st==='bad')bad++;else if(it.st==='none')none++;else ok++})});
+    var p=R.total?Math.round(R.score*100/R.total):0;
+    var h='<div class="ltCert">'
+     +'<div class="ltSch">المملكة العربية السعودية · وزارة التعليم · متوسطة السيل الصغير بالطائف</div>'
+     +'<h2>شهادة إتمام</h2>'
+     +'<div class="ltSub">تشهد معلمة الرياضيات بأن الطالبة</div>'
+     +'<div class="ltName">'+esc(nm)+'</div>'
+     +'<div class="ltSub">أتمّت <b>'+esc(AD.title)+'</b> — مادة الرياضيات — الصف الثاني المتوسط</div>'
+     +'<div class="ltScore"><div class="ltBig"><small>الدرجة</small>'+A(R.score)+' من '+A(R.total)+'</div>'
+     +'<div class="ltBig"><small>النسبة</small>'+A(p)+'٪</div>'
+     +'<div class="ltBig"><small>التقدير</small>'+grade(p)+'</div></div>'
+     +'<div class="ltStats">إجابات صحيحة: <b class="g">'+A(ok)+'</b> · أخطاء: <b class="r">'+A(bad)+'</b>'+(none?' · لم تُجب: <b class="y">'+A(none)+'</b>':'')+'</div>'
+     +'<div class="ltMsg">'+msg(p)+'</div>'
+     +(R.essayTxt?'<div class="ltNote">'+R.essayTxt+'</div>':'')
+     +'<div class="ltFoot"><span>التاريخ: '+today()+'</span><span>معلمة المادة: أ. لطفيه الطلحي</span></div>'
+     +'</div>';
+    h+='<div class="ltPanel ltRev">';
+    if(bad+none===0){ h+='<h3>ما عندك ولا خطأ في الأسئلة الموضوعية، أحسنتِ!</h3>'; }
+    else{
+      h+='<h3>أين أخطأتِ؟ ('+A(bad+none)+')</h3><p class="ltNote ltNoPrint" style="margin-top:0">اضغطي على أي فقرة عشان تروحين لها في الاختبار وتقرين الحل.</p>';
+      R.groups.forEach(function(g){
+        var list=g.items.filter(function(it){return it.st!=='ok'}); if(!list.length) return;
+        h+='<h4>'+g.title+' — '+A(list.length)+' من '+A(g.items.length)+'</h4><ul>';
+        list.forEach(function(it){ var k=refs.length; refs.push(it.el);
+          h+='<li class="'+it.st+'"><button type="button" data-go="'+k+'"><span class="ltGo ltNoPrint">اذهبي للسؤال</span><span class="ltTag">'+(it.st==='bad'?'✗':'○')+' '+it.label+'</span>'
+           +(it.st==='none'?'لم تُجيبي عنها. ':'')+(it.right?'الإجابة الصحيحة: '+it.right:'')+'</button></li>';
+        });
+        h+='</ul>';
+      });
+    }
+    h+='<div class="ltBtns ltNoPrint"><button type="button" data-x="print">طباعة الشهادة</button><button type="button" class="alt" data-x="back">رجوع للاختبار</button></div></div>';
+    wrap.innerHTML=h; open();
+  }
+  wrap.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    var x=b.getAttribute('data-x'), g=b.getAttribute('data-go');
+    if(g!==null){ goTo(refs[+g]); return; }
+    if(x==='back') close();
+    else if(x==='print') window.print();
+    else if(x==='show'){ var ni=document.getElementById('ltNameIn'), nm='';
+      if(ni){ nm=ni.value.trim(); if(!nm){ ni.focus(); ni.style.borderColor='#b91c1c'; return; } if(nameEl()) nameEl().value=nm; }
+      else nm=(nameEl()&&nameEl().value||'').trim()||'—';
+      render(nm); }
+  });
+  document.getElementById('ltFinBtn').addEventListener('click',step);
+  window.ltShowCert=step;
+})();
+</script>
+<!-- lt-cert:end -->
 <!-- lt-rights:start -->
 <style id="lt-rights-css">#lt-wm{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;user-select:none;-webkit-user-select:none;z-index:9998;background-repeat:repeat;background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNDAnIGhlaWdodD0nMjAwJz48dGV4dCB4PScxNzAnIHk9JzEwMCcgdHJhbnNmb3JtPSdyb3RhdGUoLTI1IDE3MCAxMDApJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkaXJlY3Rpb249J3J0bCcgZm9udC1mYW1pbHk9J1RhaG9tYSxTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmJyBmb250LXNpemU9JzE1JyBmb250LXdlaWdodD0nNzAwJyBmaWxsPScjNmY2Zjg2JyBmaWxsLW9wYWNpdHk9Jy4xMCc+2KMuINmE2LfZgdmK2Ycg2KfZhNi32YTYrdmKIMK3INmF2KrZiNiz2LfYqSDYp9mE2LPZitmEINin2YTYtdi62YrYsTwvdGV4dD48L3N2Zz4=")}#lt-rights{display:block;clear:both;box-sizing:border-box;width:100%;margin:0;padding:12px 10px calc(64px + env(safe-area-inset-bottom,0px));text-align:center;direction:rtl;font:500 12px/1.6 Tahoma,"Segoe UI",system-ui,sans-serif;color:#6b6b80;background:transparent;pointer-events:none;user-select:none;-webkit-user-select:none}#lt-rights.lt-fx{position:fixed;left:0;right:0;bottom:0;z-index:9998;padding:2px 8px calc(2px + env(safe-area-inset-bottom,0px));font-size:10px;opacity:.75}@media print{#lt-wm{display:none!important}#lt-rights{position:static!important;opacity:1!important}}</style>
 <div id="lt-wm" aria-hidden="true"></div>
