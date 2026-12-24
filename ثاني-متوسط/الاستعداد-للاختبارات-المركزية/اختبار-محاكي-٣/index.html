@@ -736,7 +736,7 @@ collect:function(){
     var h='';
     if(!nm||none){
       h+='<div class="ltPanel ltNoPrint">';
-      if(none){ h+='<div class="ltWarn">باقي <b>'+A(none)+'</b> '+(none===1?'فقرة':none===2?'فقرتين':'فقرات')+' ما أجبتِ عنها'+(R.hint?'، '+R.hint:'')+'. الفقرة اللي ما تنحل ما تنحسب لك.</div>'; }
+      if(none){ h+='<div class="ltWarn">باقي '+(none===1?'<b>فقرة واحدة</b>':none===2?'<b>فقرتين</b>':'<b>'+A(none)+'</b> '+(none<=10?'فقرات':'فقرة'))+' ما أجبتِ عنها'+(R.hint?'، '+R.hint:'')+'. الفقرة اللي ما تنحل ما تنحسب لك.</div>'; }
       if(!nm){ h+='<p style="margin:10px 0 0">اكتبي اسمك عشان يطلع في الشهادة:</p><input id="ltNameIn" type="text" autocomplete="off">'; }
       h+='<div class="ltBtns">'+(none?'<button type="button" class="alt" data-x="back">أكمّل الحل</button>':'')+'<button type="button" data-x="show">أظهري الشهادة</button></div></div>';
       wrap.innerHTML=h; open(); return;
@@ -768,7 +768,7 @@ collect:function(){
       h+='<h3>أين أخطأتِ؟ ('+A(bad+none)+')</h3><p class="ltNote ltNoPrint" style="margin-top:0">اضغطي على أي فقرة عشان تروحين لها في الاختبار وتقرين الحل.</p>';
       R.groups.forEach(function(g){
         var list=g.items.filter(function(it){return it.st!=='ok'}); if(!list.length) return;
-        h+='<h4>'+g.title+' — '+A(list.length)+' من '+A(g.items.length)+'</h4><ul>';
+        h+='<h4>'+g.title+' — الأخطاء: '+A(list.length)+' من '+A(g.items.length)+'</h4><ul>';
         list.forEach(function(it){ var k=refs.length; refs.push(it.el);
           h+='<li class="'+it.st+'"><button type="button" data-go="'+k+'"><span class="ltGo ltNoPrint">اذهبي للسؤال</span><span class="ltTag">'+(it.st==='bad'?'✗':'○')+' '+it.label+'</span>'
            +(it.st==='none'?'لم تُجيبي عنها. ':'')+(it.right?'الإجابة الصحيحة: '+it.right:'')+'</button></li>';
