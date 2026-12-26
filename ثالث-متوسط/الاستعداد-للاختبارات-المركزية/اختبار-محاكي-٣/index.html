@@ -898,7 +898,7 @@ collect:function(){
     e:{name:'entry.1635215009',grade:'entry.2089528812',cls:'entry.1941379044',test:'entry.1829571849',score:'entry.188691665',err:'entry.125386506'}};
   var D='٠١٢٣٤٥٦٧٨٩';
   function A(n){return String(n).replace(/[0-9]/g,function(d){return D[d]})}
-  function txt(h){var d=document.createElement('div');d.innerHTML=String(h==null?'':h);[].forEach.call(d.querySelectorAll('br,div,p,li,tr'),function(x){x.insertAdjacentText(x.tagName==='BR'?'afterend':'beforeend',' ؛ ')});return (d.textContent||'').replace(/\s+/g,' ').replace(/(\s*؛\s*)+/g,' ؛ ').replace(/^\s*؛\s*|\s*؛\s*$/g,'').trim()}
+  function txt(h){var d=document.createElement('div');d.innerHTML=String(h==null?'':h);[].forEach.call(d.querySelectorAll('.fr'),function(x){var k=x.children;if(k.length===2)x.textContent=' '+k[0].textContent+'/'+k[1].textContent+' '});[].forEach.call(d.querySelectorAll('br,div,p,li,tr'),function(x){x.insertAdjacentText(x.tagName==='BR'?'afterend':'beforeend',' ؛ ')});return (d.textContent||'').replace(/\s+/g,' ').replace(/(\s*؛\s*)+/g,' ؛ ').replace(/^\s*؛\s*|\s*؛\s*$/g,'').trim()}
   var sent=false, last={};
   function build(){
     var R=window.LT_CERT.collect(), lines=[], bad=0, none=0;
