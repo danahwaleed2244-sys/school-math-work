@@ -112,16 +112,13 @@
     font-size: 0.95rem;
   }
 </style>
-<style id="lt-more-css">
-.more{margin-top:36px;background:#fff;border-radius:20px;box-shadow:0 4px 14px rgba(31,42,68,.08);border:2px dashed #b9c0d8}
-.more>summary{cursor:pointer;list-style:none;padding:16px 18px;font-size:1.2rem;font-weight:700;display:flex;align-items:center;gap:10px}
-.more>summary::-webkit-details-marker{display:none}
-.more>summary::after{content:"▾";margin-inline-start:auto;transition:transform .2s}
-.more[open]>summary::after{transform:rotate(180deg)}
-.more .hint{padding:0 18px;margin:0 0 10px}
-.more-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;padding:0 18px 18px}
-.more-links a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);background:var(--paper);border-radius:14px;padding:12px 14px;font-weight:700;border-inline-start:5px solid var(--a)}
-.more-links a:hover{background:#eef0f8}
+<style id="lt-cat-css">
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+a.cat{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;background:var(--a);border-radius:18px;padding:18px 18px;box-shadow:0 6px 16px rgba(31,42,68,.16);transition:transform .15s}
+a.cat:hover,a.cat:focus{transform:translateY(-3px);outline:none}
+a.cat .ic{font-size:1.9rem;line-height:1}
+a.cat b{display:block;font-size:1.15rem}
+a.cat small{display:block;opacity:.92;font-size:.88rem}
 .back{display:inline-block;margin-top:14px;background:#fff;color:#1f2a44;font-weight:700;text-decoration:none;border-radius:999px;padding:8px 18px}
 </style>
 </head>
@@ -172,37 +169,13 @@
     </div>
   </section>
 
-  <section class="sec-words">
-    <h2><span class="dot" style="background: var(--indigo)"></span>المسائل اللفظية</h2>
-    <p class="hint">المسائل اللفظية هي محور الاختبار المركزي. ذاكري كل فصل بالترتيب.</p>
-    <div class="grid">
-      <a class="card" href="https://danahwaleed2244-sys.github.io/school-math-work/%D8%AB%D8%A7%D9%84%D8%AB-%D9%85%D8%AA%D9%88%D8%B3%D8%B7/%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%A6%D9%84-%D8%A7%D9%84%D9%84%D9%81%D8%B8%D9%8A%D8%A9-%D8%A7%D9%84%D9%81%D8%B5%D9%84-1/">
-        <span class="num">الفصل الأول</span>
-        <p class="title">المعادلات الخطية</p>
-        <p class="desc">مسائل لفظية على المعادلات الخطية</p>
-      </a>
-      <a class="card" href="https://danahwaleed2244-sys.github.io/school-math-work/%D8%AB%D8%A7%D9%84%D8%AB-%D9%85%D8%AA%D9%88%D8%B3%D8%B7/%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%A6%D9%84-%D8%A7%D9%84%D9%84%D9%81%D8%B8%D9%8A%D8%A9-%D8%A7%D9%84%D9%81%D8%B5%D9%84-2/index.html">
-        <span class="num">الفصل الثاني</span>
-        <p class="title">العلاقات والدوال</p>
-        <p class="desc">مسائل لفظية على العلاقات والدوال الخطية</p>
-      </a>
-      <a class="card" href="https://danahwaleed2244-sys.github.io/school-math-work/%D8%AB%D8%A7%D9%84%D8%AB-%D9%85%D8%AA%D9%88%D8%B3%D8%B7/%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%A6%D9%84-%D8%A7%D9%84%D9%84%D9%81%D8%B8%D9%8A%D8%A9-%D8%A7%D9%84%D9%81%D8%B5%D9%84-3/">
-        <span class="num">الفصل الثالث</span>
-        <p class="title">الدوال الخطية</p>
-        <p class="desc">مسائل لفظية على الدوال الخطية</p>
-      </a>
-      <a class="card" href="https://danahwaleed2244-sys.github.io/school-math-work/%D8%AB%D8%A7%D9%84%D8%AB-%D9%85%D8%AA%D9%88%D8%B3%D8%B7/%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%A6%D9%84-%D8%A7%D9%84%D9%84%D9%81%D8%B8%D9%8A%D8%A9-%D8%A7%D9%84%D9%81%D8%B5%D9%84-4/index.html">
-        <span class="num">الفصل الرابع</span>
-        <p class="title">المتباينات الخطية</p>
-        <p class="desc">مسائل لفظية على المتباينات الخطية</p>
-      </a>
-      <a class="card" href="https://danahwaleed2244-sys.github.io/school-math-work/%D8%AB%D8%A7%D9%84%D8%AB-%D9%85%D8%AA%D9%88%D8%B3%D8%B7/%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%A6%D9%84-%D8%A7%D9%84%D9%84%D9%81%D8%B8%D9%8A%D8%A9-%D8%A7%D9%84%D9%81%D8%B5%D9%84-5/index.html">
-        <span class="num">الفصل الخامس</span>
-        <p class="title">أنظمة المعادلات الخطية</p>
-        <p class="desc">مسائل لفظية على أنظمة المعادلات الخطية</p>
-      </a>
-    </div>
+  <!-- lt-cat:start -->
+  <section class="sec-cats">
+    <h2><span class="dot" style="background: var(--indigo)"></span>أقسام المراجعة</h2>
+    <p class="hint">اضغطي على القسم يفتح لك صفحته.</p>
+    <div class="cats"><a class="cat" href="./المسائل-اللفظية/" style="--a:var(--indigo)"><span class="ic">✍️</span><span><b>المسائل اللفظية</b><small>حلّي مسائل كل فصل</small></span></a><a class="cat" href="./غرف-الهروب/" style="--a:var(--amber)"><span class="ic">🔐</span><span><b>غرف الهروب</b><small>تحدّي نفسك بغرفة لكل فصل</small></span></a><a class="cat" href="./الحصص-التفاعلية/" style="--a:var(--teal)"><span class="ic">📘</span><span><b>الحصص التفاعلية</b><small>شرح وتمارين ومختبر لكل درس</small></span></a><a class="cat" href="./المختبرات/" style="--a:var(--plum)"><span class="ic">🧪</span><span><b>المختبرات</b><small>مختبرات مستقلة للتدريب</small></span></a></div>
   </section>
+  <!-- lt-cat:end -->
 
   <section class="sec-exam">
     <h2><span class="dot" style="background: var(--rose)"></span>اختبارات محاكية للاختبارات المركزية</h2>
@@ -246,12 +219,6 @@
     </div>
     <!-- lt-paper:end -->
   </section>
-
-  <details class="more" id="more">
-    <summary>📂 مراجعة إضافية</summary>
-    <p class="hint">حصص ومختبرات وغرف هروب مرّيتي عليها قبل، ترجعين لها وقت ما تحتاجين.</p>
-    <div class="more-links"><a href="./مراجعة-إضافية/#lessons" style="--a:var(--teal)">📘 الحصص التفاعلية</a><a href="./مراجعة-إضافية/#labs" style="--a:var(--plum)">🧪 مختبر مستقل</a><a href="./مراجعة-إضافية/#escape" style="--a:var(--amber)">🔐 غرف الهروب</a></div>
-  </details>
 
   <footer>
     بالتوفيق يا بطلات الرياضيات

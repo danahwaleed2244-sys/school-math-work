@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="author" content="لطفيه الطلحي — متوسطة السيل الصغير، الطائف">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المختبرات · الاستعداد للاختبارات المركزية — الصف الثاني متوسط</title>
+<style>
+  :root {
+    --ink: #1f2a44;
+    --muted: #5b6785;
+    --paper: #f7f8fc;
+    --card: #ffffff;
+    --indigo: #4f5bd5;
+    --indigo-soft: #e9ebfb;
+    --amber: #d98a1f;
+    --amber-soft: #fdf3e2;
+    --teal: #1f9d8b;
+    --teal-soft: #e3f6f2;
+    --plum: #8a4f9e;
+    --plum-soft: #f4e9f7;
+    --rose: #c2185b;
+    --rose-soft: #fce4ec;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 24px 18px 60px; }
+
+  header.hero {
+    background: linear-gradient(135deg, #4f5bd5 0%, #1f9d8b 100%);
+    color: #fff;
+    border-radius: 24px;
+    padding: 36px 28px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(31, 42, 68, 0.18);
+  }
+  header.hero h1 { margin: 0 0 6px; font-size: 2rem; }
+  header.hero .grade { font-size: 1.15rem; opacity: 0.95; margin: 0 0 10px; }
+  header.hero .motto { margin: 0; font-size: 1rem; opacity: 0.92; }
+
+  section { margin-top: 36px; }
+  section h2 {
+    font-size: 1.4rem;
+    margin: 0 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  section .hint { color: var(--muted); margin: 0 0 16px; font-size: 0.97rem; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; flex: 0 0 14px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 14px;
+  }
+  a.card {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 18px 18px 16px;
+    border-inline-start: 6px solid var(--accent);
+    box-shadow: 0 4px 14px rgba(31, 42, 68, 0.07);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  a.card:hover, a.card:focus {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(31, 42, 68, 0.14);
+    outline: none;
+  }
+  .card.soon { display:block; background: var(--card); border-radius: var(--radius); padding: 18px 18px 16px; border-inline-start: 6px dashed var(--accent); opacity: .7; }
+  .card .num, a.card .num {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--soft);
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .card .title, a.card .title { font-size: 1.08rem; font-weight: 700; margin: 0 0 4px; }
+  .card .desc, a.card .desc { color: var(--muted); font-size: 0.92rem; margin: 0; }
+
+  .sec-words { --accent: var(--indigo); --soft: var(--indigo-soft); }
+  .sec-escape { --accent: var(--amber); --soft: var(--amber-soft); }
+  .sec-lessons { --accent: var(--teal); --soft: var(--teal-soft); }
+  .sec-lab { --accent: var(--plum); --soft: var(--plum-soft); }
+  .sec-exam { --accent: var(--rose); --soft: var(--rose-soft); }
+  .sec-maps { --accent: #2f7fd8; --soft: #e6f0fb; }
+
+  .chapter-title {
+    font-weight: 700;
+    color: var(--ink);
+    margin: 22px 0 10px;
+    font-size: 1.05rem;
+  }
+
+  .credit { margin-top: 10px; font-size: 0.85rem; opacity: .8; }
+  footer {
+    margin-top: 48px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+</style>
+<style id="lt-cat-css">
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+a.cat{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;background:var(--a);border-radius:18px;padding:18px 18px;box-shadow:0 6px 16px rgba(31,42,68,.16);transition:transform .15s}
+a.cat:hover,a.cat:focus{transform:translateY(-3px);outline:none}
+a.cat .ic{font-size:1.9rem;line-height:1}
+a.cat b{display:block;font-size:1.15rem}
+a.cat small{display:block;opacity:.92;font-size:.88rem}
+.back{display:inline-block;margin-top:14px;background:#fff;color:#1f2a44;font-weight:700;text-decoration:none;border-radius:999px;padding:8px 18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>🧪 المختبرات</h1>
+    <p class="grade">الصف الثاني متوسط · الاستعداد للاختبارات المركزية</p>
+    <a class="back" href="../">→ الرجوع لصفحة الاستعداد</a>
+  </header>
+
+  <section class="sec-lab">
+    <h2><span class="dot" style="background: var(--plum)"></span>مختبرات مستقلة</h2>
+    <p class="hint">مختبرات ومراجعات خارج الحصص التفاعلية، للتدريب على مهارات الفصل.</p>
+
+    <p class="chapter-title">الفصل الثاني: الأعداد الحقيقية ونظرية فيثاغورس</p>
+    <div class="grid">
+      <a class="card" href="https://danahwaleed2244-sys.github.io/math-labs/pythagoras/">
+        <span class="num">مختبر</span>
+        <p class="title">مختبر فيثاغورس</p>
+        <p class="desc">نظرية فيثاغورس وعكسها</p>
+      </a>
+    </div>
+
+    <p class="chapter-title">الفصل الرابع: النسبة المئوية</p>
+    <div class="grid">
+      <a class="card" href="https://danahwaleed2244-sys.github.io/math-grade8/percent-lab/">
+        <span class="num">مختبر</span>
+        <p class="title">مختبر التغير المئوي</p>
+        <p class="desc">استكشاف بالخطوات وأسئلة تدريب جديدة في كل مرة</p>
+      </a>
+      <a class="card" href="https://danahwaleed2244-sys.github.io/math-labs/percent-word-problems/">
+        <span class="num">مختبر</span>
+        <p class="title">مسائل النسبة المئوية من واقع الحياة</p>
+        <p class="desc">مسائل من دروس الفصل الرابع ٤-١ إلى ٤-٥</p>
+      </a>
+      <a class="card" href="https://danahwaleed2244-sys.github.io/math-grade8/percent-review/student.html">
+        <span class="num">مراجعة</span>
+        <p class="title">مراجعة الفصل الرابع</p>
+        <p class="desc">مراجعة تفاعلية للنسبة المئوية</p>
+      </a>
+      <a class="card" href="https://danahwaleed2244-sys.github.io/percent-quiz/">
+        <span class="num">اختبار قصير</span>
+        <p class="title">اختبار قصير في النسبة المئوية</p>
+        <p class="desc">الدروس ٤-١ و٤-٢ و٤-٤</p>
+      </a>
+    </div>
+
+    <p class="chapter-title">الفصل الخامس: الهندسة والاستدلال المكاني</p>
+    <div class="grid">
+      <a class="card" href="https://danahwaleed2244-sys.github.io/math-grade8/angles-labs/">
+        <span class="num">مختبر</span>
+        <p class="title">مختبرات علاقات الزوايا والمستقيمات</p>
+        <p class="desc">تدريب على الزوايا الناتجة عن قطع مستقيم لمستقيمين متوازيين</p>
+      </a>
+      <a class="card" href="https://danahwaleed2244-sys.github.io/math-labs/transformations/">
+        <span class="num">مختبر</span>
+        <p class="title">مختبر التحويلات الهندسية</p>
+        <p class="desc">الانعكاس والانسحاب والدوران في المستوى الإحداثي</p>
+      </a>
+    </div>
+  </section>
+
+  <p style="text-align:center;margin-top:30px"><a class="back" style="background:var(--indigo);color:#fff" href="../">→ الرجوع لصفحة الاستعداد</a></p>
+
+  <footer>
+    بالتوفيق يا بطلات الرياضيات
+    <div class="credit">إعداد: المعلمة لطفيه الطلحي · متوسطة السيل الصغير · الطائف</div>
+  </footer>
+
+</div>
+<script>
+/* الإشارة السالبة تكون على يمين العدد: ٣− ، ١/٣− ، ٨−س. يُطبَّق على النص الظاهر فقط،
+   ويُغلَّف كل عدد سالب بمقطع LTR حتى لا يقلبه اتجاه السطر العربي إلى اليسار. */
+(function(){
+  var re=/(^|[\s=(،:>{\[|])−([٠-٩]+(?:\/[٠-٩]+)?)(?![٠-٩\/])/g;
+  var tok=/([٠-٩]+(?:\/[٠-٩]+)?−)/;
+  function fixNode(n){
+    var p=n.parentNode; if(!p) return;
+    if(p.nodeName==='SPAN' && p.getAttribute('dir')==='ltr') return;
+    var v=n.nodeValue; if(!v||v.indexOf('−')<0) return;
+    var w=v.replace(re,function(m,a,b){return a+b+'−'});
+    if(!/[٠-٩]−/.test(w)){ if(w!==v) n.nodeValue=w; return; }
+    var parts=w.split(tok), frag=document.createDocumentFragment();
+    parts.forEach(function(t,i){
+      if(!t) return;
+      if(i%2===1){ var sp=document.createElement('span'); sp.setAttribute('dir','ltr'); sp.textContent=t; frag.appendChild(sp); }
+      else frag.appendChild(document.createTextNode(t));
+    });
+    p.replaceChild(frag,n);
+  }
+  function walk(root){
+    var it=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+      var p=n.parentNode; if(!p) return NodeFilter.FILTER_REJECT;
+      var t=p.nodeName; if(t==='SCRIPT'||t==='STYLE'||t==='TEXTAREA') return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;}});
+    var list=[],n; while((n=it.nextNode())) list.push(n);
+    list.forEach(fixNode);
+  }
+  function run(){ walk(document.body);
+    new MutationObserver(function(ms){ms.forEach(function(m){
+      if(m.type==='characterData') fixNode(m.target);
+      m.addedNodes.forEach(function(x){ if(x.nodeType===3) fixNode(x); else if(x.nodeType===1) walk(x); });
+    })}).observe(document.body,{subtree:true,childList:true,characterData:true});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
+})();
+</script>
+<!-- lt-rights:start -->
+<style id="lt-rights-css">#lt-wm{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;user-select:none;-webkit-user-select:none;z-index:9998;background-repeat:repeat;background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNDAnIGhlaWdodD0nMjAwJz48dGV4dCB4PScxNzAnIHk9JzEwMCcgdHJhbnNmb3JtPSdyb3RhdGUoLTI1IDE3MCAxMDApJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkaXJlY3Rpb249J3J0bCcgZm9udC1mYW1pbHk9J1RhaG9tYSxTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmJyBmb250LXNpemU9JzE1JyBmb250LXdlaWdodD0nNzAwJyBmaWxsPScjNmY2Zjg2JyBmaWxsLW9wYWNpdHk9Jy4xMCc+2KMuINmE2LfZgdmK2Ycg2KfZhNi32YTYrdmKIMK3INmF2KrZiNiz2LfYqSDYp9mE2LPZitmEINin2YTYtdi62YrYsTwvdGV4dD48L3N2Zz4=")}#lt-rights{display:block;clear:both;box-sizing:border-box;width:100%;margin:0;padding:12px 10px calc(64px + env(safe-area-inset-bottom,0px));text-align:center;direction:rtl;font:500 12px/1.6 Tahoma,"Segoe UI",system-ui,sans-serif;color:#6b6b80;background:transparent;pointer-events:none;user-select:none;-webkit-user-select:none}#lt-rights.lt-fx{position:fixed;left:0;right:0;bottom:0;z-index:9998;padding:2px 8px calc(2px + env(safe-area-inset-bottom,0px));font-size:10px;opacity:.75}@media print{#lt-wm{display:none!important}#lt-rights{position:static!important;opacity:1!important}}</style>
+<div id="lt-wm" aria-hidden="true"></div>
+<div id="lt-rights">© جميع الحقوق محفوظة — إعداد أ. لطفيه الطلحي · متوسطة السيل الصغير</div>
+<script>(function(){var b=document.body;if(!b)return;var w=document.getElementById('lt-wm'),r=document.getElementById('lt-rights');function fx(){try{var cs=getComputedStyle(b),hs=getComputedStyle(document.documentElement);if(/flex|grid/.test(cs.display)||cs.overflowY==='hidden'||cs.overflow==='hidden'||hs.overflowY==='hidden'||hs.overflow==='hidden'||cs.position==='fixed')r.classList.add('lt-fx');}catch(e){}}fx();function k(){if(!document.body)return;if(!document.body.contains(w))document.body.appendChild(w);if(!document.body.contains(r))document.body.appendChild(r);}try{new MutationObserver(k).observe(b,{childList:true});}catch(e){}})();</script>
+<!-- lt-rights:end -->
+</body>
+</html>
