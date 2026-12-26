@@ -359,6 +359,7 @@ button.tm:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
     grid.addEventListener('click',function(e){
       var b=e.target.closest('button.tm');if(!b||b.disabled||grid.dataset.done)return;
       e.stopPropagation();
+      grid.querySelectorAll('button.tm.no').forEach(function(x){if(x!==b)x.classList.remove('no')});
       if(b.dataset.ok){b.classList.add('pick');b.classList.remove('no');
         var left=grid.querySelectorAll('button.tm[data-ok]:not(.pick)').length;
         if(left===0){grid.dataset.done='1';onDone();}
