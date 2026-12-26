@@ -136,6 +136,8 @@ button.tm:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .next.wait{opacity:.45}
 .part{font-size:clamp(17px,4.4vw,21px);font-weight:800;color:var(--tan);align-self:flex-start}
 .ins.lock{opacity:.4;pointer-events:none}
+.n{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.pair{width:auto!important;aspect-ratio:auto!important;padding:.3em .85em;border-radius:999px!important;white-space:nowrap;min-height:0;line-height:1.5}
 </style>
 </head>
 <body>
@@ -176,7 +178,7 @@ button.tm:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
       <div class="cap">
         <span data-cap="0"><span class="w">نبحث عن متغير معاملاه معكوسان، أي مجموعهما صفر</span></span>
         <span data-cap="1">معاملا <span class="x">س</span>: ٤ و ٣، ليسا معكوسين</span>
-        <span data-cap="2">معاملا <span class="y">ص</span>: ٦ و −٦، معكوسان ومجموعهما صفر</span>
+        <span data-cap="2">معاملا <span class="y">ص</span>: ٦ و <span class="n">٦−</span>، معكوسان ومجموعهما صفر</span>
         <span data-cap="3"><span class="w">عندما يكون أحد المعاملين معكوسًا للآخر، يؤدي جمع المعادلتين إلى حذفه</span></span>
       </div>
     </div>
@@ -196,7 +198,7 @@ button.tm:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
       </div>
       <div class="cap">
         <span data-cap="0"></span>
-        <span data-cap="1"><span class="y">٦ص + (−٦ص) = ٠ ، إذن تُحذف ص</span></span>
+        <span data-cap="1"><span class="y">٦ص + (<span class="n">٦−</span>ص) = ٠ ، إذن تُحذف ص</span></span>
         <span data-cap="2">نجمع: ٤س + ٣س = ٧س ، ٣٢ + ٣ = ٣٥</span>
         <span data-cap="3">نقسم الطرفين على ٧</span>
       </div>
@@ -262,7 +264,7 @@ button.tm:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
         <div class="part">أ) أشّري على الحدّين اللذين سيُحذفان عند الجمع</div>
         <div class="sys gate" id="g2">
           <span class="t1"><button class="tm k" type="button" data-v="x" data-ok="1"><span class="x">٤س</span></button></span><span>+</span><span><button class="tm k" type="button" data-v="y"><span class="y">٣ص</span></button></span><span>=</span><span class="cc"><button class="tm k" type="button" data-v="c">١٠</button></span><span class="side"></span>
-          <span class="t1"><button class="tm k" type="button" data-v="x" data-ok="1"><span class="x">−٤س</span></button></span><span>+</span><span><button class="tm k" type="button" data-v="y"><span class="y">٥ص</span></button></span><span>=</span><span class="cc"><button class="tm k" type="button" data-v="c">٦</button></span><span class="side" style="font-size:1em">+</span>
+          <span class="t1"><button class="tm k" type="button" data-v="x" data-ok="1"><span class="x"><span class="n">٤−</span>س</span></button></span><span>+</span><span><button class="tm k" type="button" data-v="y"><span class="y">٥ص</span></button></span><span>=</span><span class="cc"><button class="tm k" type="button" data-v="c">٦</button></span><span class="side" style="font-size:1em">+</span>
           <span class="rule"></span><span></span>
         </div>
         <div class="tapbox" id="tb2">اضغطي على الحدّين</div>
@@ -342,7 +344,7 @@ button.tm:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
     document.getElementById('tapnote').style.visibility=s.dataset.notap||gated()||si===scenes.length-1?'hidden':'visible';
     try{history.replaceState(null,'','#'+(si+1)+'-'+(st+1));}catch(e){}
   }
-  function tb(el,cls,txt){el.className='tapbox'+(cls?' '+cls:'');el.textContent=txt;if(el.dataset.at!=null)el.classList.add('on');}
+  function tb(el,cls,txt){el.className='tapbox'+(cls?' '+cls:'');el.innerHTML=String(txt).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]}).replace(/−([٠-٩]+)/g,'<span class="n">$1−</span>');if(el.dataset.at!=null)el.classList.add('on');}
   function next(){if(gated()){var t=document.getElementById('tb1');tb(t,'no','أشّري أولًا على الحدّين اللذين سيُحذفان');return;}
     var s=scenes[si];if(st<+s.dataset.steps-1){st++;}else if(si<scenes.length-1){si++;st=0;}else return;render(true);}
   function prev(){if(st>0){st--;}else if(si>0){si--;st=+scenes[si].dataset.steps-1;}else return;render(true);}

@@ -139,6 +139,8 @@ button.tm:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .ins.lock{opacity:.4;pointer-events:none}
 .eq.sm{font-size:clamp(26px,7.4vw,42px)}
 .lbl{font-size:clamp(15px,3.8vw,18px);color:var(--tan);font-weight:700;margin-inline-start:8px}
+.n{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.pair{width:auto!important;aspect-ratio:auto!important;padding:.3em .85em;border-radius:999px!important;white-space:nowrap;min-height:0;line-height:1.5}
 </style>
 </head>
 <body>
@@ -161,7 +163,7 @@ button.tm:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
         <div class="sub">ثالث متوسط · مثال ١ صفحة ١٦٦</div>
         <div style="height:18px"></div>
         <div class="eq" data-at="1"><span class="y">ص</span> = <span class="x">٢س</span> + ١</div>
-        <div class="eq" data-at="1"><span class="x">٣س</span> + <span class="y">ص</span> = −٩</div>
+        <div class="eq" data-at="1"><span class="x">٣س</span> + <span class="y">ص</span> = <span class="n">٩−</span></div>
         <div class="q" data-at="2"><span class="x">س</span> = <b>؟</b> &nbsp;&nbsp; <span class="y">ص</span> = <b>؟</b></div>
       </div>
       <div class="cap"><span data-cap="0">اضغطي «التالي» لتبدأ الخطوات</span><span data-cap="1">استعملي التعويض لحل النظام الآتي</span><span data-cap="2"><span class="w">نريد قيمة س وقيمة ص اللتين تحققان المعادلتين معًا</span></span></div>
@@ -172,7 +174,7 @@ button.tm:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
       <h2 class="tt">ما فكرة التعويض؟</h2>
       <div class="body">
         <div class="eq"><span class="y">ص</span> = <span class="x">٢س</span> + ١</div>
-        <div class="eq"><span class="x">٣س</span> + <span class="y">ص</span> = −٩</div>
+        <div class="eq"><span class="x">٣س</span> + <span class="y">ص</span> = <span class="n">٩−</span></div>
         <div style="height:8px"></div>
         <div class="pill" data-at="2">فتصبح معادلة بمتغير واحد نستطيع حلها</div>
       </div>
@@ -188,11 +190,11 @@ button.tm:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
       <h2 class="tt">نعوّض لإيجاد س</h2>
       <div class="body">
         <div class="eq sm" data-dim="2"><button class="tm k" type="button" data-ok0="1" data-hl="2,3" data-m1="هذه المعادلة التي أخذنا منها قيمة ص، ونعوّض في المعادلة الأخرى."><span class="y">ص</span></button> = <button class="tm k" type="button" data-m0="س ليس وحده هنا، معه المعامل ٢ والعدد ١." data-m1="نعوّض مكان ص، وليس مكان س."><span class="x">٢س</span></button> + <button class="tm k" type="button" data-m0="هذا عدد ثابت، ونبحث عن متغير." data-m1="هذا عدد ثابت، ونعوّض مكان المتغير ص.">١</button><span class="lbl">المعادلة الأولى</span></div>
-        <div class="eq sm" data-dim="3"><button class="tm k" type="button" data-m0="في المعادلة الثانية لا يوجد متغير مكتوب وحده في طرف." data-m1="نعوّض مكان ص، وليس مكان س."><span class="x">٣س</span></button> + <button class="tm k" type="button" data-ok1="1" data-hl="2,3" data-m0="ص هنا معه ٣س في الطرف نفسه، فليس وحده."><span class="y">ص</span></button> = <button class="tm k" type="button" data-m0="هذا عدد ثابت، ونبحث عن متغير." data-m1="هذا عدد ثابت، ونعوّض مكان المتغير ص.">−٩</button><span class="lbl">المعادلة الثانية</span></div>
-        <div class="eq sm" data-at="2" data-dim="3"><span class="x">٣س</span> + <span class="k hl">(<span class="x">٢س</span> + ١)</span> = −٩</div>
-        <div class="eq sm" data-at="3" data-dim="4"><span class="x">٥س</span> + ١ = −٩</div>
-        <div class="eq sm" data-at="4" data-dim="5"><span class="x">٥س</span> = −١٠</div>
-        <div class="eq sm" data-at="5"><span class="k hl"><span class="x">س</span> = −٢</span></div>
+        <div class="eq sm" data-dim="3"><button class="tm k" type="button" data-m0="في المعادلة الثانية لا يوجد متغير مكتوب وحده في طرف." data-m1="نعوّض مكان ص، وليس مكان س."><span class="x">٣س</span></button> + <button class="tm k" type="button" data-ok1="1" data-hl="2,3" data-m0="ص هنا معه ٣س في الطرف نفسه، فليس وحده."><span class="y">ص</span></button> = <button class="tm k" type="button" data-m0="هذا عدد ثابت، ونبحث عن متغير." data-m1="هذا عدد ثابت، ونعوّض مكان المتغير ص."><span class="n">٩−</span></button><span class="lbl">المعادلة الثانية</span></div>
+        <div class="eq sm" data-at="2" data-dim="3"><span class="x">٣س</span> + <span class="k hl">(<span class="x">٢س</span> + ١)</span> = <span class="n">٩−</span></div>
+        <div class="eq sm" data-at="3" data-dim="4"><span class="x">٥س</span> + ١ = <span class="n">٩−</span></div>
+        <div class="eq sm" data-at="4" data-dim="5"><span class="x">٥س</span> = <span class="n">١٠−</span></div>
+        <div class="eq sm" data-at="5"><span class="k hl"><span class="x">س</span> = <span class="n">٢−</span></span></div>
       </div>
       <div class="cap">
         <div class="tapbox" data-gb data-i0="اضغطي بإصبعك على المتغير المكتوب وحده في أحد طرفي المعادلة" data-s0="صح! ص مكتوب وحده، وقيمته ٢س + ١" data-i1="اضغطي على المكان الذي نضع فيه ٢س + ١" data-s1="صح! نضع ٢س + ١ مكان ص في المعادلة الثانية"></div>
@@ -202,7 +204,7 @@ button.tm:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
         <span data-cap="4">نطرح ١ من الطرفين</span>
         <span data-cap="5">نقسم الطرفين على ٥</span>
       </div>
-      <div class="slots"><div class="slot"><span class="x">س</span> =<div class="c"><span>−٢</span></div></div><div class="slot"><span class="y">ص</span> =<div class="c"><span>−٣</span></div></div></div>
+      <div class="slots"><div class="slot"><span class="x">س</span> =<div class="c"><span><span class="n">٢−</span></span></div></div><div class="slot"><span class="y">ص</span> =<div class="c"><span><span class="n">٣−</span></span></div></div></div>
     </div>
 
     <!-- ٤ نعوّض لإيجاد ص (تأشير مرة) -->
@@ -210,35 +212,35 @@ button.tm:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
       <h2 class="tt">نعوّض لإيجاد ص</h2>
       <div class="body">
         <div class="eq" data-dim="1"><button class="tm k" type="button" data-m0="نريد إيجاد ص، فنضع −٢ مكان س."><span class="y">ص</span></button> = <button class="tm k" type="button" data-ok0="1"><span class="x">٢س</span></button> + <button class="tm k" type="button" data-m0="هذا عدد ثابت، ونضع −٢ مكان المتغير س.">١</button></div>
-        <div class="eq" data-at="1" data-dim="2"><span class="y">ص</span> = ٢(<span class="x">−٢</span>) + ١</div>
-        <div class="eq" data-at="2" data-dim="3"><span class="y">ص</span> = −٤ + ١</div>
-        <div class="eq" data-at="3"><span class="k hl"><span class="y">ص</span> = −٣</span></div>
+        <div class="eq" data-at="1" data-dim="2"><span class="y">ص</span> = ٢(<span class="x"><span class="n">٢−</span></span>) + ١</div>
+        <div class="eq" data-at="2" data-dim="3"><span class="y">ص</span> = <span class="n">٤−</span> + ١</div>
+        <div class="eq" data-at="3"><span class="k hl"><span class="y">ص</span> = <span class="n">٣−</span></span></div>
       </div>
       <div class="cap">
         <div class="tapbox" data-gb data-i0="نعوّض س = −٢ في المعادلة الأولى: اضغطي على المكان الذي نضع فيه −٢" data-s0="صح! نضع −٢ مكان س"></div>
         <span data-cap="0"></span>
-        <span data-cap="1"><span class="w">نضع −٢ مكان س</span></span>
-        <span data-cap="2">٢ × (−٢) = −٤</span>
-        <span data-cap="3">−٤ + ١ = −٣</span>
+        <span data-cap="1"><span class="w">نضع <span class="n">٢−</span> مكان س</span></span>
+        <span data-cap="2">٢ × (<span class="n">٢−</span>) = <span class="n">٤−</span></span>
+        <span data-cap="3"><span class="n">٤−</span> + ١ = <span class="n">٣−</span></span>
       </div>
-      <div class="slots"><div class="slot"><span class="x">س</span> =<div class="c"><span>−٢</span></div></div><div class="slot"><span class="y">ص</span> =<div class="c"><span>−٣</span></div></div></div>
+      <div class="slots"><div class="slot"><span class="x">س</span> =<div class="c"><span><span class="n">٢−</span></span></div></div><div class="slot"><span class="y">ص</span> =<div class="c"><span><span class="n">٣−</span></span></div></div></div>
     </div>
 
     <!-- ٥ التحقق -->
     <div class="scene" data-steps="4" data-slots="0,0">
       <h2 class="tt">تأكدي من إجابتك</h2>
-      <div class="slots"><div class="slot"><span class="x">س</span> =<div class="c"><span>−٢</span></div></div><div class="slot"><span class="y">ص</span> =<div class="c"><span>−٣</span></div></div></div>
+      <div class="slots"><div class="slot"><span class="x">س</span> =<div class="c"><span><span class="n">٢−</span></span></div></div><div class="slot"><span class="y">ص</span> =<div class="c"><span><span class="n">٣−</span></span></div></div></div>
       <div class="body" style="margin-top:8px">
-        <div class="eq" data-dim="3"><span class="x">٣س</span> + <span class="y">ص</span> = −٩</div>
-        <div class="eq" data-at="1" data-dim="3">٣(<span class="x">−٢</span>) + (<span class="y">−٣</span>) = −٩</div>
-        <div class="eq" data-at="2" data-dim="3"><span class="okbox">−٦ − ٣ = −٩</span><span class="tick">✓</span></div>
-        <div class="pair" data-at="3"><span>(<span class="x">−٢</span> ، <span class="y">−٣</span>)</span></div>
+        <div class="eq" data-dim="3"><span class="x">٣س</span> + <span class="y">ص</span> = <span class="n">٩−</span></div>
+        <div class="eq" data-at="1" data-dim="3">٣(<span class="x"><span class="n">٢−</span></span>) + (<span class="y"><span class="n">٣−</span></span>) = <span class="n">٩−</span></div>
+        <div class="eq" data-at="2" data-dim="3"><span class="okbox"><span class="n">٦−</span> − ٣ = <span class="n">٩−</span></span><span class="tick">✓</span></div>
+        <div class="pair" data-at="3"><span>(<span class="x"><span class="n">٢−</span></span> ، <span class="y"><span class="n">٣−</span></span>)</span></div>
       </div>
       <div class="cap">
         <span data-cap="0">نعوّض القيمتين في المعادلة الثانية</span>
-        <span data-cap="1"><span class="w">نضع −٢ مكان س، و −٣ مكان ص</span></span>
-        <span data-cap="2" style="color:var(--ok)">−٩ = −٩ عبارة صحيحة</span>
-        <span data-cap="3"><span class="w">الحل: الزوج المرتب (−٢ ، −٣)</span></span>
+        <span data-cap="1"><span class="w">نضع <span class="n">٢−</span> مكان س، و <span class="n">٣−</span> مكان ص</span></span>
+        <span data-cap="2" style="color:var(--ok)"><span class="n">٩−</span> = <span class="n">٩−</span> عبارة صحيحة</span>
+        <span data-cap="3"><span class="w">الحل: الزوج المرتب (<span class="n">٢−</span> ، <span class="n">٣−</span>)</span></span>
       </div>
     </div>
 
@@ -313,7 +315,7 @@ button.tm:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
   function gates(s){return s.dataset.gates!=null?s.dataset.gates.split(',').map(Number):[];}
   function isGate(){return gates(scenes[si]).indexOf(st)>=0;}
   function gated(){return isGate()&&!solved[si+'-'+st];}
-  function tb(el,cls,txt){el.className='tapbox'+(cls?' '+cls:'');el.textContent=txt;}
+  function tb(el,cls,txt){el.className='tapbox'+(cls?' '+cls:'');el.innerHTML=String(txt).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]}).replace(/−([٠-٩]+)/g,'<span class="n">$1−</span>');}
   function render(anim){
     scenes.forEach(function(s,i){s.classList.toggle('on',i===si)});
     var s=scenes[si];app.classList.toggle('dark',!!s.dataset.dark);

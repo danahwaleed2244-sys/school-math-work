@@ -122,6 +122,8 @@ h2.tt{font-size:clamp(24px,6.4vw,34px);font-weight:800;margin:8px 0 14px}
 .dark .tapnote{color:#BEBAAA}
 @media (min-width:700px){.app{margin:20px auto;min-height:calc(100dvh - 40px);border-radius:28px;overflow:hidden}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.n{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.pair{width:auto!important;aspect-ratio:auto!important;padding:.3em .85em;border-radius:999px!important;white-space:nowrap;min-height:0;line-height:1.5}
 </style>
 </head>
 <body>
@@ -162,9 +164,9 @@ h2.tt{font-size:clamp(24px,6.4vw,34px);font-weight:800;margin:8px 0 14px}
       <div class="cap">
         <span data-cap="0"><span class="w">في الحذف نحتاج معاملين متساويين أو متعاكسين، فهل هما كذلك هنا؟</span></span>
         <span data-cap="1">معاملا <span class="x">س</span>: ٣ و ٥، غير متساويين وغير متعاكسين</span>
-        <span data-cap="2">معاملا <span class="y">ص</span>: ٢ و −٤، أيضًا غير متساويين وغير متعاكسين</span>
+        <span data-cap="2">معاملا <span class="y">ص</span>: ٢ و <span class="n">٤−</span>، أيضًا غير متساويين وغير متعاكسين</span>
         <span data-cap="3"><span class="w">لاحظي: ٤ = ٢ × ٢، فإذا ضربنا الأولى في ٢ صار معامل ص فيها ٤</span></span>
-        <span data-cap="4">فيصبح معاملا ص: ٤ و −٤ متعاكسين، ونقدر نحذف ص</span>
+        <span data-cap="4">فيصبح معاملا ص: ٤ و <span class="n">٤−</span> متعاكسين، ونقدر نحذف ص</span>
       </div>
     </div>
 
@@ -188,7 +190,7 @@ h2.tt{font-size:clamp(24px,6.4vw,34px);font-weight:800;margin:8px 0 14px}
         <span data-cap="0"><span class="w">نبدأ بالنظام كما هو</span></span>
         <span data-cap="1">نضرب طرفي المعادلة الأولى في ٢</span>
         <span data-cap="2">٣س × ٢ = ٦س ، ٢ص × ٢ = ٤ص ، ١٦ × ٢ = ٣٢</span>
-        <span data-cap="3">نكتب المعادلة الثانية تحتها كما هي، ومعاملا ص صارا ٤ و −٤</span>
+        <span data-cap="3">نكتب المعادلة الثانية تحتها كما هي، ومعاملا ص صارا ٤ و <span class="n">٤−</span></span>
         <span data-cap="4"><span class="w">متعاكسان في الإشارة، إذن نجمع المعادلتين</span></span>
         <span data-cap="5"><span class="y">٤ص − ٤ص = ٠ ، إذن تُحذف ص</span></span>
         <span data-cap="6">نجمع: ٦س + ٥س = ١١س ، ٣٢ + ١٢ = ٤٤</span>
@@ -265,7 +267,7 @@ h2.tt{font-size:clamp(24px,6.4vw,34px);font-weight:800;margin:8px 0 14px}
           <button class="btn" id="hnt" type="button">تلميح</button>
         </div>
         <div class="fb" id="fb" aria-live="polite"></div>
-        <div class="hint" id="h1"><b>تلميح ١:</b> معامل ص في الأولى ٣، وفي الثانية −١. أي عدد نضرب فيه الثانية ليصبح معامل ص فيها −٣؟</div>
+        <div class="hint" id="h1"><b>تلميح ١:</b> معامل ص في الأولى ٣، وفي الثانية <span class="n">١−</span>. أي عدد نضرب فيه الثانية ليصبح معامل ص فيها <span class="n">٣−</span>؟</div>
         <div class="hint" id="h2"><b>تلميح ٢:</b> اضربي المعادلة الثانية في ٣، ثم اجمعي المعادلتين لتُحذف ص، ثم عوّضي.</div>
       </div>
     </div>
