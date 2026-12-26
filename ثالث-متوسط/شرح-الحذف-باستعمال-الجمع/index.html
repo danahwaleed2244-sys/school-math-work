@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" style="color-scheme:light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الحذف باستعمال الجمع · شرح خطوة بخطوة · ثالث متوسط</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500..900&display=swap">
+<style>
+:root{color-scheme:light;--cream:#F3EEE4;--band:#E9E3D5;--green:#2E3A2D;--green2:#3A4838;--tan:#B08D55;--tanl:#E2D2B2;
+--ink:#22261F;--muted:#8E8A80;--blue:#2C5BA6;--red:#B8402E;--lblue:#96BEF0;--lred:#F0A08A;--white:#F6F3EC;--ok:#26785C;--okbg:#D6E8DE;--bad:#B5392E}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#D9D2C3}
+body{font-family:'Cairo',Tahoma,sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.app{max-width:620px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--cream);transition:background .45s;position:relative;box-shadow:0 0 40px -20px #0006}
+.app.dark{background:var(--green)}
+/* header */
+.top{display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 6px}
+.mark{width:46px;height:46px;border-radius:12px;background:var(--tan);display:grid;place-items:center;flex:none}
+.mark i{width:28px;height:28px;border-radius:7px;background:var(--green);display:grid;place-items:center;color:var(--tanl);font:900 22px/1 Cairo,sans-serif;font-style:normal}
+.who b{display:block;font-size:19px;font-weight:800;line-height:1.2}
+.who small{color:var(--tan);font-weight:600;font-size:13px}
+.dark .who b{color:var(--white)}
+.orn{margin-inline-start:auto;display:grid;grid-template-columns:repeat(2,18px);gap:4px}
+.orn span{width:18px;height:18px;border-radius:5px;background:var(--tanl)}
+.orn span:nth-child(1),.orn span:nth-child(4){background:var(--tan)}
+.dark .orn span:nth-child(2),.dark .orn span:nth-child(3){background:#786E55}
+/* progress */
+.prog{display:flex;gap:5px;padding:8px 18px 0}
+.prog span{flex:1;height:6px;border-radius:4px;background:#0001;overflow:hidden;position:relative}
+.dark .prog span{background:#fff2}
+.prog span i{position:absolute;inset:0 0 0 auto;width:0;background:var(--tan);border-radius:4px;transition:width .35s}
+.stepno{padding:4px 18px 0;font-size:13px;color:var(--muted);font-weight:600}
+.dark .stepno{color:#BEBAAA}
+/* stage */
+.stage{flex:1;position:relative;padding:8px 18px 6px;display:flex;flex-direction:column;cursor:pointer;user-select:none;-webkit-user-select:none}
+.scene{display:none;flex-direction:column;flex:1}
+.scene.on{display:flex;animation:sc .45s ease}
+@keyframes sc{from{opacity:0}to{opacity:1}}
+h2.tt{font-size:clamp(24px,6.4vw,34px);font-weight:800;margin:8px 0 14px}
+.dark h2.tt{color:var(--white)}
+.body{flex:1;display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.6vh,14px)}
+/* math */
+.eq{font-size:clamp(30px,8.6vw,48px);font-weight:800;line-height:1.35;white-space:nowrap;direction:rtl}
+.dark .eq{color:var(--white)}
+.x{color:var(--blue)}.y{color:var(--red)}
+.dark .x{color:var(--lblue)}.dark .y{color:var(--lred)}
+.k{display:inline-block;border-radius:12px;padding:0 6px;transition:background .3s,box-shadow .3s}
+.k.hl{background:var(--tanl)}
+.k.ring{box-shadow:0 0 0 4px var(--tan)}
+.dark .k.hl{background:#5A6B57}
+.k.st{position:relative}
+.k.st::after{content:"";position:absolute;right:-4px;left:-4px;top:50%;height:7px;border-radius:4px;background:var(--tan);transform:rotate(-14deg) scaleX(0);transform-origin:right;animation:strike .45s ease forwards}
+@keyframes strike{to{transform:rotate(-14deg) scaleX(1)}}
+.sys{display:grid;grid-template-columns:auto auto auto auto auto auto;column-gap:clamp(6px,2vw,14px);align-items:center;font-size:clamp(30px,8.6vw,48px);font-weight:800;line-height:1.3}
+.sys>*{text-align:center}
+.sys .t1{text-align:right}.sys .cc{text-align:left}
+.sys .side{color:var(--tan);font-size:.8em;padding-inline-start:4px;text-align:left}
+.sys .rule{grid-column:1 / 6;height:5px;border-radius:3px;background:var(--ink);margin:2px 0 4px;transform-origin:right}
+.cap{min-height:3.4em;text-align:center;font-size:clamp(18px,4.8vw,24px);font-weight:700;color:var(--tan);line-height:1.6;padding:6px 4px;display:flex;align-items:center;justify-content:center}
+.cap .w{color:var(--ink)}.dark .cap .w{color:var(--white)}
+.cap.okc{color:var(--ok)}
+/* reveal states */
+[data-at]{opacity:0;visibility:hidden;transition:opacity .35s,transform .35s}
+[data-at].on{opacity:1;visibility:visible}
+[data-at].on.dim{opacity:.3}
+.fresh{animation:rise .5s ease}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rule.fresh{animation:grow .45s ease}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* slots */
+.slots{display:flex;justify-content:center;gap:clamp(24px,10vw,70px);padding:6px 0 4px;direction:rtl}
+.slot{display:flex;align-items:center;gap:10px;font-size:clamp(28px,7.5vw,40px);font-weight:800}
+.dark .slot{color:var(--white)}
+.slot .c{width:clamp(60px,16vw,82px);aspect-ratio:1;border-radius:50%;border:4px dashed var(--tan);background:#E2D2B26E;display:grid;place-items:center;color:var(--ink);font-weight:900}
+.slot .c span{opacity:0}
+.slot.full .c{border-style:solid;background:var(--tan)}
+.slot.full .c span{opacity:1}
+.slot.pop .c{animation:pop .5s ease}
+@keyframes pop{40%{transform:scale(1.25)}}
+/* misc blocks */
+.kicker{color:var(--tan);font-size:clamp(17px,4.4vw,22px);font-weight:700;text-align:center}
+.big{color:var(--white);font-size:clamp(36px,10vw,58px);font-weight:900;text-align:center;line-height:1.25}
+.sub{color:#BEBAAA;font-size:clamp(16px,4vw,20px);font-weight:600;text-align:center}
+.q{font-size:clamp(28px,7.5vw,40px);font-weight:800;color:var(--white)}
+.q b{color:var(--tan)}
+.pill{background:var(--tan);color:var(--green);border-radius:16px;padding:8px 16px;font-size:clamp(20px,5.6vw,28px);font-weight:900;text-align:center}
+.okbox{background:var(--okbg);border-radius:14px;padding:0 10px}
+.tick{display:inline-grid;place-items:center;width:1.1em;height:1.1em;border-radius:50%;background:var(--ok);color:#fff;font-size:.62em;vertical-align:middle;margin-inline-start:10px}
+.pair{width:clamp(140px,38vw,200px);aspect-ratio:1;border-radius:50%;background:var(--tanl);border:6px solid var(--tan);display:grid;place-items:center;font-size:clamp(40px,11vw,60px);font-weight:900;margin:6px auto}
+.pair.fresh{animation:pop2 .6s ease}
+@keyframes pop2{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08)}100%{transform:none;opacity:1}}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;width:100%}
+.steps li{display:flex;gap:14px;align-items:flex-start;color:var(--white);font-size:clamp(18px,4.8vw,23px);font-weight:700;line-height:1.55}
+.steps li b{flex:none;width:clamp(42px,11vw,52px);aspect-ratio:1;border-radius:12px;background:var(--tan);color:var(--green);display:grid;place-items:center;font-size:1.2em;font-weight:900}
+.note{font-size:clamp(17px,4.4vw,21px);font-weight:700;line-height:1.7;text-align:center;color:var(--ink)}
+.dark .note{color:var(--white)}
+/* try it */
+.try{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;cursor:auto}
+.ins{display:flex;justify-content:center;gap:clamp(18px,7vw,40px);flex-wrap:wrap;direction:rtl}
+.ins label{display:flex;align-items:center;gap:10px;font-size:clamp(28px,7.5vw,38px);font-weight:800}
+.ins input{width:clamp(80px,22vw,110px);height:clamp(62px,16vw,76px);border-radius:50%;border:4px dashed var(--tan);background:#fff8;text-align:center;font:900 clamp(26px,7vw,34px) Cairo,sans-serif;color:var(--ink);outline:none}
+.ins input:focus{border-style:solid;background:#fff}
+.ins input.good{border:4px solid var(--ok);background:var(--okbg)}
+.ins input.wrong{border:4px solid var(--bad);background:#FDECEA}
+.row2{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{font:800 clamp(17px,4.4vw,20px) Cairo,sans-serif;min-height:52px;padding:8px 20px;border-radius:16px;border:3px solid var(--tan);background:transparent;color:var(--ink);cursor:pointer}
+.btn.main{background:var(--green);border-color:var(--green);color:var(--white)}
+.fb{min-height:2em;font-size:clamp(17px,4.4vw,21px);font-weight:700;text-align:center;line-height:1.7}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.hint{background:var(--band);border-radius:14px;padding:10px 14px;font-size:clamp(16px,4.2vw,19px);font-weight:600;line-height:1.7;width:100%;display:none}
+.hint.on{display:block;animation:rise .4s ease}
+.hint b{color:var(--tan)}
+/* nav */
+.nav{display:flex;gap:10px;padding:10px 18px calc(16px + env(safe-area-inset-bottom,0px));align-items:stretch}
+.nav button{font:800 clamp(18px,4.8vw,21px) Cairo,sans-serif;min-height:58px;border-radius:18px;cursor:pointer;border:3px solid var(--tan);background:transparent;color:var(--ink);padding:6px 14px;touch-action:manipulation}
+.dark .nav button{color:var(--white)}
+.nav .next{flex:1;background:var(--tan);color:var(--green)!important;border-color:var(--tan)}
+.nav .again{flex:none;font-size:15px}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav button:focus-visible,.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tapnote{text-align:center;font-size:13px;color:var(--muted);padding-bottom:2px}
+.dark .tapnote{color:#BEBAAA}
+@media (min-width:700px){.app{margin:20px auto;min-height:calc(100dvh - 40px);border-radius:28px;overflow:hidden}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* التأشير على الحدود */
+button.tm{font:inherit;color:inherit;background:transparent;border:0;margin:0;padding:0 6px;border-radius:12px;cursor:pointer;line-height:inherit;touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:background .25s,box-shadow .25s}
+.gate button.tm{box-shadow:inset 0 -4px 0 #B08D5555}
+button.tm.pick{background:var(--tanl);box-shadow:0 0 0 4px var(--tan)}
+button.tm.no{animation:shake .45s ease;background:#F6D5CF}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+button.tm:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tapbox{background:var(--band);border-radius:16px;padding:10px 14px;font-size:clamp(16px,4.2vw,20px);font-weight:700;line-height:1.7;text-align:center;width:100%}
+.tapbox.ok{background:var(--okbg);color:var(--ok)}
+.tapbox.no{background:#FDECEA;color:var(--bad)}
+.next.wait{opacity:.45}
+.part{font-size:clamp(17px,4.4vw,21px);font-weight:800;color:var(--tan);align-self:flex-start}
+.ins.lock{opacity:.4;pointer-events:none}
+</style>
+</head>
+<body>
+<main class="app dark" id="app">
+  <header class="top">
+    <div class="mark" aria-hidden="true"><i>+</i></div>
+    <div class="who"><b>أ. لطفيه الطلحي</b><small>رياضيات · ثالث متوسط</small></div>
+    <div class="orn" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  </header>
+  <div class="prog" id="prog" aria-hidden="true"></div>
+  <div class="stepno" id="stepno" aria-live="polite"></div>
+
+  <section class="stage" id="stage">
+
+    <!-- ١ العنوان -->
+    <div class="scene" data-dark="1" data-steps="3">
+      <div class="body" style="justify-content:center">
+        <div class="kicker">الفصل الخامس · أنظمة المعادلات</div>
+        <div class="big">الحذف باستعمال الجمع</div>
+        <div class="sub">ثالث متوسط · مثال ١ صفحة ١٧١</div>
+        <div style="height:18px"></div>
+        <div class="eq" data-at="1"><span class="x">٤س</span> + <span class="y">٦ص</span> = ٣٢</div>
+        <div class="eq" data-at="1"><span class="x">٣س</span> − <span class="y">٦ص</span> = ٣</div>
+        <div class="q" data-at="2"><span class="x">س</span> = <b>؟</b> &nbsp;&nbsp; <span class="y">ص</span> = <b>؟</b></div>
+      </div>
+      <div class="cap"><span data-cap="0">اضغطي «التالي» لتبدأ الخطوات</span><span data-cap="1">استعملي الحذف لحل النظام الآتي</span><span data-cap="2"><span class="w">نريد قيمة س وقيمة ص اللتين تحققان المعادلتين معًا</span></span></div>
+    </div>
+
+    <!-- ٢ متى نجمع -->
+    <div class="scene" data-dark="1" data-steps="4">
+      <h2 class="tt">متى نجمع المعادلتين؟</h2>
+      <div class="body">
+        <div class="eq"><span class="k" data-hl="1,2"><span class="x">٤س</span></span> + <span class="k" data-hl="2"><span class="y">٦ص</span></span> = ٣٢</div>
+        <div class="eq"><span class="k" data-hl="1,2"><span class="x">٣س</span></span> <span class="k" data-hl="2">− <span class="y">٦ص</span></span> = ٣</div>
+        <div style="height:8px"></div>
+        <div class="pill" data-at="3">نجمع المعادلتين فتُحذف ص</div>
+      </div>
+      <div class="cap">
+        <span data-cap="0"><span class="w">نبحث عن متغير معاملاه معكوسان، أي مجموعهما صفر</span></span>
+        <span data-cap="1">معاملا <span class="x">س</span>: ٤ و ٣، ليسا معكوسين</span>
+        <span data-cap="2">معاملا <span class="y">ص</span>: ٦ و −٦، معكوسان ومجموعهما صفر</span>
+        <span data-cap="3"><span class="w">عندما يكون أحد المعاملين معكوسًا للآخر، يؤدي جمع المعادلتين إلى حذفه</span></span>
+      </div>
+    </div>
+
+    <!-- ٣ أشّري على ما سيُحذف ثم نجمع -->
+    <div class="scene" data-steps="4" data-gate="0" data-slots="3,-">
+      <h2 class="tt">أشّري على ما سيُحذف</h2>
+      <div class="body">
+        <div class="sys" id="g1">
+          <span class="t1"><button class="tm k" type="button" data-v="x"><span class="x">٤س</span></button></span><span>+</span><span><button class="tm k" type="button" data-v="y" data-ok="1" data-st="1"><span class="y">٦ص</span></button></span><span>=</span><span class="cc"><button class="tm k" type="button" data-v="c">٣٢</button></span><span class="side"></span>
+          <span class="t1"><button class="tm k" type="button" data-v="x"><span class="x">٣س</span></button></span><span></span><span><button class="tm k" type="button" data-v="y" data-ok="1" data-st="1">− <span class="y">٦ص</span></button></span><span>=</span><span class="cc"><button class="tm k" type="button" data-v="c">٣</button></span><span class="side" style="font-size:1em">+</span>
+          <span class="rule"></span><span></span>
+          <span class="t1" data-at="2" data-dim="3"><span class="x">٧س</span></span><span></span><span></span><span data-at="2" data-dim="3">=</span><span class="cc" data-at="2" data-dim="3">٣٥</span><span></span>
+          <span class="t1 k" data-at="3" data-hl="3"><span class="x">س</span></span><span></span><span></span><span data-at="3">=</span><span class="cc k" data-at="3" data-hl="3">٥</span><span></span>
+        </div>
+        <div class="tapbox" id="tb1" data-at="0" data-hide="1">اضغطي بإصبعك على الحدّين اللذين سيُحذفان عند جمع المعادلتين</div>
+      </div>
+      <div class="cap">
+        <span data-cap="0"></span>
+        <span data-cap="1"><span class="y">٦ص + (−٦ص) = ٠ ، إذن تُحذف ص</span></span>
+        <span data-cap="2">نجمع: ٤س + ٣س = ٧س ، ٣٢ + ٣ = ٣٥</span>
+        <span data-cap="3">نقسم الطرفين على ٧</span>
+      </div>
+      <div class="slots"><div class="slot"><span class="x">س</span> =<div class="c"><span>٥</span></div></div><div class="slot"><span class="y">ص</span> =<div class="c"><span>٢</span></div></div></div>
+    </div>
+
+    <!-- ٤ التعويض -->
+    <div class="scene" data-steps="5" data-slots="0,4">
+      <h2 class="tt">نعوّض لإيجاد ص</h2>
+      <div class="body">
+        <div class="eq" data-dim="1"><span class="k" data-hl="0,1"><span class="x">٤س</span></span> + <span class="y">٦ص</span> = ٣٢</div>
+        <div class="eq" data-at="1" data-dim="2">٤(<span class="x">٥</span>) + <span class="y">٦ص</span> = ٣٢</div>
+        <div class="eq" data-at="2" data-dim="3">٢٠ + <span class="y">٦ص</span> = ٣٢</div>
+        <div class="eq" data-at="3" data-dim="4"><span class="y">٦ص</span> = ١٢</div>
+        <div class="eq" data-at="4"><span class="k hl"><span class="y">ص</span> = ٢</span></div>
+      </div>
+      <div class="cap">
+        <span data-cap="0">نعوّض س = ٥ في المعادلة الأولى</span>
+        <span data-cap="1"><span class="w">نضع ٥ مكان س</span></span>
+        <span data-cap="2">٤ × ٥ = ٢٠</span>
+        <span data-cap="3">نطرح ٢٠ من الطرفين</span>
+        <span data-cap="4">نقسم الطرفين على ٦</span>
+      </div>
+      <div class="slots"><div class="slot"><span class="x">س</span> =<div class="c"><span>٥</span></div></div><div class="slot"><span class="y">ص</span> =<div class="c"><span>٢</span></div></div></div>
+    </div>
+
+    <!-- ٥ التحقق -->
+    <div class="scene" data-steps="4" data-slots="0,0">
+      <h2 class="tt">تأكدي من إجابتك</h2>
+      <div class="slots"><div class="slot"><span class="x">س</span> =<div class="c"><span>٥</span></div></div><div class="slot"><span class="y">ص</span> =<div class="c"><span>٢</span></div></div></div>
+      <div class="body" style="margin-top:8px">
+        <div class="eq" data-dim="3"><span class="x">٣س</span> − <span class="y">٦ص</span> = ٣</div>
+        <div class="eq" data-at="1" data-dim="3">٣(<span class="x">٥</span>) − ٦(<span class="y">٢</span>) = ٣</div>
+        <div class="eq" data-at="2" data-dim="3"><span class="okbox">١٥ − ١٢ = ٣</span><span class="tick">✓</span></div>
+        <div class="pair" data-at="3"><span>(<span class="x">٥</span> ، <span class="y">٢</span>)</span></div>
+      </div>
+      <div class="cap">
+        <span data-cap="0">نعوّض القيمتين في المعادلة الثانية</span>
+        <span data-cap="1"><span class="w">نضع ٥ مكان س، و ٢ مكان ص</span></span>
+        <span data-cap="2" style="color:var(--ok)">٣ = ٣ عبارة صحيحة</span>
+        <span data-cap="3"><span class="w">الحل: الزوج المرتب (٥ ، ٢)</span></span>
+      </div>
+    </div>
+
+    <!-- ٦ الخطوات -->
+    <div class="scene" data-dark="1" data-steps="4">
+      <h2 class="tt">خطوات الحذف بالجمع</h2>
+      <div class="body">
+        <ul class="steps">
+          <li data-at="0"><b>١</b><span>نكتب المعادلتين بحيث تكون الحدود المتشابهة بعضها تحت بعض</span></li>
+          <li data-at="1"><b>٢</b><span>إذا كان معاملا أحد المتغيرين معكوسين، نجمع المعادلتين فيُحذف</span></li>
+          <li data-at="2"><b>٣</b><span>نحل المعادلة الناتجة، ثم نعوّض في إحدى المعادلتين لإيجاد المتغير الآخر</span></li>
+          <li data-at="3"><b>٤</b><span>نكتب الحل زوجًا مرتبًا، ونتحقق منه</span></li>
+        </ul>
+      </div>
+      <div class="cap"><span data-cap="0"></span><span data-cap="1"></span><span data-cap="2"></span><span data-cap="3">الآن دورك في التمرين التالي</span></div>
+    </div>
+
+    <!-- ٧ جرّبي بنفسك -->
+    <div class="scene" data-steps="1" data-notap="1">
+      <h2 class="tt">جرّبي بنفسك</h2>
+      <div class="body try">
+        <div class="part">أ) أشّري على الحدّين اللذين سيُحذفان عند الجمع</div>
+        <div class="sys gate" id="g2">
+          <span class="t1"><button class="tm k" type="button" data-v="x" data-ok="1"><span class="x">٤س</span></button></span><span>+</span><span><button class="tm k" type="button" data-v="y"><span class="y">٣ص</span></button></span><span>=</span><span class="cc"><button class="tm k" type="button" data-v="c">١٠</button></span><span class="side"></span>
+          <span class="t1"><button class="tm k" type="button" data-v="x" data-ok="1"><span class="x">−٤س</span></button></span><span>+</span><span><button class="tm k" type="button" data-v="y"><span class="y">٥ص</span></button></span><span>=</span><span class="cc"><button class="tm k" type="button" data-v="c">٦</button></span><span class="side" style="font-size:1em">+</span>
+          <span class="rule"></span><span></span>
+        </div>
+        <div class="tapbox" id="tb2">اضغطي على الحدّين</div>
+        <div class="part">ب) حلّي النظام في دفترك، ثم اكتبي الإجابة</div>
+        <div class="ins lock" id="ins">
+          <label><span class="x">س</span> = <input id="ax" inputmode="numeric" autocomplete="off" aria-label="قيمة س"></label>
+          <label><span class="y">ص</span> = <input id="ay" inputmode="numeric" autocomplete="off" aria-label="قيمة ص"></label>
+        </div>
+        <div class="row2">
+          <button class="btn main" id="chk" type="button">تحقّقي</button>
+          <button class="btn" id="hnt" type="button">تلميح</button>
+        </div>
+        <div class="fb" id="fb" aria-live="polite"></div>
+        <div class="hint" id="h1"><b>تلميح ١:</b> بعد الجمع تُحذف س، ويبقى ص فقط. اجمعي ٣ص + ٥ص، واجمعي ١٠ + ٦.</div>
+        <div class="hint" id="h2"><b>تلميح ٢:</b> بعد ما تجدين ص، عوّضيها في المعادلة الأولى لتجدي س.</div>
+      </div>
+    </div>
+
+    <!-- ٨ الختام -->
+    <div class="scene" data-dark="1" data-steps="1">
+      <div class="body" style="justify-content:center">
+        <div class="sub">إعداد</div>
+        <div class="big">أ. لطفيه الطلحي</div>
+        <div class="kicker">متوسطة السيل الصغير · الطائف</div>
+        <div style="height:20px"></div>
+        <button class="btn" id="restart" type="button" style="color:var(--white)">ابدئي الشرح من جديد</button>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="tapnote" id="tapnote">اضغطي على الشرح أو على «التالي» للخطوة الجديدة</div>
+  <nav class="nav">
+    <button class="prev" id="prev" type="button">السابق</button>
+    <button class="again" id="again" type="button" aria-label="أعيدي الخطوة">↻ أعيدي</button>
+    <button class="next" id="next" type="button">التالي</button>
+  </nav>
+</main>
+
+<script>
+(function(){
+  var app=document.getElementById('app'),stage=document.getElementById('stage');
+  var scenes=[].slice.call(stage.querySelectorAll('.scene'));
+  var prog=document.getElementById('prog'),stepno=document.getElementById('stepno'),nextB=document.getElementById('next');
+  var total=0;scenes.forEach(function(s){total+=+s.dataset.steps;var b=document.createElement('span');b.appendChild(document.createElement('i'));prog.appendChild(b);});
+  var si=0,st=0,solved1=false;
+  var AR='٠١٢٣٤٥٦٧٨٩';function ar(n){return String(n).replace(/\d/g,function(d){return AR[d]});}
+  function rng(v){var p=v.split(',');return [+p[0],p.length>1?+p[1]:1e9];}
+  function gated(){var s=scenes[si];return s.dataset.gate!=null&&+s.dataset.gate===st&&!solved1;}
+  function render(anim){
+    scenes.forEach(function(s,i){s.classList.toggle('on',i===si)});
+    var s=scenes[si];app.classList.toggle('dark',!!s.dataset.dark);
+    s.querySelectorAll('[data-at],[data-dim]').forEach(function(e){
+      var at=e.dataset.at!=null?+e.dataset.at:-1,dim=e.dataset.dim!=null?+e.dataset.dim:1e9,hide=e.dataset.hide!=null?+e.dataset.hide:1e9;
+      if(e.dataset.at!=null){e.classList.toggle('on',st>=at&&st<hide);}
+      e.classList.toggle('dim',st>=dim);
+      if(e.dataset.at==null){e.style.opacity=st>=dim?'.3':'';e.style.transition='opacity .35s';}
+      e.classList.remove('fresh');
+      if(anim&&at===st){void e.offsetWidth;e.classList.add('fresh');}
+    });
+    s.querySelectorAll('[data-hl]').forEach(function(e){var r=rng(e.dataset.hl);e.classList.toggle('hl',st>=r[0]&&st<r[1]);});
+    s.querySelectorAll('[data-st]').forEach(function(e){var on=st>=+e.dataset.st;if(!on||anim&&+e.dataset.st===st)e.classList.remove('st');if(on){void e.offsetWidth;e.classList.add('st');}});
+    s.querySelectorAll('[data-cap]').forEach(function(e){var on=+e.dataset.cap===st;e.style.display=on?'':'none';if(on&&anim){e.classList.remove('fresh');void e.offsetWidth;e.classList.add('fresh');}});
+    if(s.dataset.slots){var f=s.dataset.slots.split(','),sl=s.querySelectorAll('.slot');
+      sl.forEach(function(e,j){var v=f[j];var full=v!=='-'&&st>=+v;e.classList.toggle('full',full);e.classList.remove('pop');if(full&&anim&&+v===st&&+v>0){void e.offsetWidth;e.classList.add('pop');}});}
+    // مشهد التأشير
+    var g1=document.getElementById('g1');
+    if(s.contains(g1)){var atGate=st===+s.dataset.gate;g1.classList.toggle('gate',atGate);
+      g1.querySelectorAll('button.tm').forEach(function(b){b.disabled=!atGate;b.classList.remove('no');b.classList.toggle('pick',atGate&&solved1&&!!b.dataset.ok);});
+      if(atGate&&!solved1){g1.querySelectorAll('button.tm').forEach(function(b){b.classList.remove('pick')});tb(document.getElementById('tb1'),'','اضغطي بإصبعك على الحدّين اللذين سيُحذفان عند جمع المعادلتين');}
+      if(atGate&&solved1)tb(document.getElementById('tb1'),'ok','أحسنتِ! اضغطي «التالي» لنجمع المعادلتين');}
+    var done=0;for(var i=0;i<si;i++)done+=+scenes[i].dataset.steps;
+    [].forEach.call(prog.children,function(b,i){var n=+scenes[i].dataset.steps;b.firstChild.style.width=(i<si?100:i>si?0:((st+1)/n*100))+'%';});
+    stepno.textContent='الخطوة '+ar(done+st+1)+' من '+ar(total);
+    document.getElementById('prev').disabled=(si===0&&st===0);
+    nextB.disabled=(si===scenes.length-1);nextB.classList.toggle('wait',gated());
+    document.getElementById('tapnote').style.visibility=s.dataset.notap||gated()||si===scenes.length-1?'hidden':'visible';
+    try{history.replaceState(null,'','#'+(si+1)+'-'+(st+1));}catch(e){}
+  }
+  function tb(el,cls,txt){el.className='tapbox'+(cls?' '+cls:'');el.textContent=txt;if(el.dataset.at!=null)el.classList.add('on');}
+  function next(){if(gated()){var t=document.getElementById('tb1');tb(t,'no','أشّري أولًا على الحدّين اللذين سيُحذفان');return;}
+    var s=scenes[si];if(st<+s.dataset.steps-1){st++;}else if(si<scenes.length-1){si++;st=0;}else return;render(true);}
+  function prev(){if(st>0){st--;}else if(si>0){si--;st=+scenes[si].dataset.steps-1;}else return;render(true);}
+  nextB.addEventListener('click',next);
+  document.getElementById('prev').addEventListener('click',prev);
+  document.getElementById('again').addEventListener('click',function(){render(true);});
+  stage.addEventListener('click',function(e){if(scenes[si].dataset.notap||si===scenes.length-1||gated())return;if(e.target.closest('button,input,label'))return;next();});
+  document.addEventListener('keydown',function(e){if(e.target.tagName==='INPUT')return;if(e.key==='ArrowLeft'||e.key===' '){e.preventDefault();next();}else if(e.key==='ArrowRight'){e.preventDefault();prev();}});
+  document.getElementById('restart').addEventListener('click',function(){si=0;st=0;render(true);});
+
+  // منطق التأشير المشترك
+  function picker(grid,box,okVar,msgs,onDone){
+    var wrong=0;
+    grid.addEventListener('click',function(e){
+      var b=e.target.closest('button.tm');if(!b||b.disabled||grid.dataset.done)return;
+      e.stopPropagation();
+      if(b.dataset.ok){b.classList.add('pick');b.classList.remove('no');
+        var left=grid.querySelectorAll('button.tm[data-ok]:not(.pick)').length;
+        if(left===0){grid.dataset.done='1';onDone();}
+        else tb(box,'ok','صح! باقي حدّ واحد يُحذف معه');
+        return;}
+      wrong++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');
+      var m=b.dataset.v==='c'?msgs.c:msgs.other;
+      if(wrong>=2)m+=' '+msgs.more;
+      tb(box,'no',m);
+    });
+  }
+  var g1=document.getElementById('g1'),tb1=document.getElementById('tb1');
+  picker(g1,tb1,'y',{c:'هذا عدد ثابت، والحذف يكون لحدّين فيهما المتغير نفسه.',other:'معاملا س هما ٤ و ٣، ليسا معكوسين، فلا تُحذف س بالجمع.',more:'ابحثي عن حدّين مجموعهما صفر.'},function(){
+    solved1=true;tb(tb1,'ok','أحسنتِ! الحدّان معكوسان ومجموعهما صفر');
+    setTimeout(function(){if(si===2&&st===0){st=1;render(true);}},900);
+  });
+
+  var g2=document.getElementById('g2'),tb2=document.getElementById('tb2'),ins=document.getElementById('ins');
+  picker(g2,tb2,'x',{c:'هذا عدد ثابت، والحذف يكون لحدّين فيهما المتغير نفسه.',other:'معاملا ص هما ٣ و ٥، مجموعهما ليس صفرًا، فلا تُحذف ص بالجمع.',more:'انظري إلى معاملي س.'},function(){
+    g2.querySelectorAll('button.tm[data-ok]').forEach(function(b){b.classList.add('st')});g2.querySelectorAll('button.tm').forEach(function(b){b.disabled=true});g2.classList.remove('gate');
+    tb(tb2,'ok','أحسنتِ! معاملا س معكوسان، فتُحذف س عند الجمع. أكملي الحل');
+    ins.classList.remove('lock');
+  });
+
+  // التحقق من الإجابة
+  function num(v){v=String(v||'').trim().replace(/[٠-٩]/g,function(d){return AR.indexOf(d)}).replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)}).replace(/\s/g,'');
+    var neg=/[−\-–]/.test(v);v=v.replace(/[−\-–+]/g,'');if(!/^\d+$/.test(v))return NaN;return neg?-(+v):+v;}
+  var ax=document.getElementById('ax'),ay=document.getElementById('ay'),fb=document.getElementById('fb'),tries=0,hints=0;
+  document.getElementById('chk').addEventListener('click',function(){
+    if(ins.classList.contains('lock')){fb.className='fb no';fb.textContent='ابدئي بالجزء (أ): أشّري على الحدّين اللذين سيُحذفان';return;}
+    var x=num(ax.value),y=num(ay.value);ax.className=ay.className='';
+    if(isNaN(x)||isNaN(y)){fb.className='fb no';fb.textContent='اكتبي قيمة س وقيمة ص بالأرقام';return;}
+    var e1=4*x+3*y===10,e2=-4*x+5*y===6;
+    if(e1&&e2){ax.className=ay.className='good';fb.className='fb ok';fb.textContent='أحسنتِ! الإجابة صحيحة وتحقق المعادلتين معًا';return;}
+    tries++;fb.className='fb no';
+    fb.textContent=(e1||e2)?'القيمتان تحققان معادلة واحدة فقط، والحل لازم يحقق المعادلتين. راجعي خطواتك':'الإجابة غير صحيحة، راجعي خطواتك وحاولي مرة ثانية';
+    ax.className=ay.className='wrong';
+    if(tries>=2&&hints<1){hints=1;document.getElementById('h1').classList.add('on');}
+  });
+  document.getElementById('hnt').addEventListener('click',function(){hints=Math.min(2,hints+1);if(hints>=1)document.getElementById('h1').classList.add('on');if(hints>=2)document.getElementById('h2').classList.add('on');});
+  [ax,ay].forEach(function(i){i.addEventListener('input',function(){var v=i.value.replace(/[0-9]/g,function(d){return AR[d]}).replace(/-/g,'−');if(v!==i.value)i.value=v;});
+    i.addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('chk').click();});});
+
+  var m=/^#(\d+)-(\d+)$/.exec(location.hash);if(m){si=Math.min(scenes.length-1,Math.max(0,+m[1]-1));st=Math.min(+scenes[si].dataset.steps-1,Math.max(0,+m[2]-1));}
+  render(true);
+})();
+</script>
+<!-- lt-rights:start -->
+<style id="lt-rights-css">#lt-wm{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;user-select:none;-webkit-user-select:none;z-index:9998;background-repeat:repeat;background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNDAnIGhlaWdodD0nMjAwJz48dGV4dCB4PScxNzAnIHk9JzEwMCcgdHJhbnNmb3JtPSdyb3RhdGUoLTI1IDE3MCAxMDApJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkaXJlY3Rpb249J3J0bCcgZm9udC1mYW1pbHk9J1RhaG9tYSxTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmJyBmb250LXNpemU9JzE1JyBmb250LXdlaWdodD0nNzAwJyBmaWxsPScjNmY2Zjg2JyBmaWxsLW9wYWNpdHk9Jy4xMCc+2KMuINmE2LfZgdmK2Ycg2KfZhNi32YTYrdmKIMK3INmF2KrZiNiz2LfYqSDYp9mE2LPZitmEINin2YTYtdi62YrYsTwvdGV4dD48L3N2Zz4=")}#lt-rights{display:block;clear:both;box-sizing:border-box;width:100%;margin:0;padding:12px 10px calc(64px + env(safe-area-inset-bottom,0px));text-align:center;direction:rtl;font:500 12px/1.6 Tahoma,"Segoe UI",system-ui,sans-serif;color:#6b6b80;background:transparent;pointer-events:none;user-select:none;-webkit-user-select:none}#lt-rights.lt-fx{position:fixed;left:0;right:0;bottom:0;z-index:9998;padding:2px 8px calc(2px + env(safe-area-inset-bottom,0px));font-size:10px;opacity:.75}@media print{#lt-wm{display:none!important}#lt-rights{position:static!important;opacity:1!important}}</style>
+<div id="lt-wm" aria-hidden="true"></div>
+<div id="lt-rights">© جميع الحقوق محفوظة — إعداد أ. لطفيه الطلحي · متوسطة السيل الصغير</div>
+<script>(function(){var b=document.body;if(!b)return;var w=document.getElementById('lt-wm'),r=document.getElementById('lt-rights');function fx(){try{var cs=getComputedStyle(b),hs=getComputedStyle(document.documentElement);if(/flex|grid/.test(cs.display)||cs.overflowY==='hidden'||cs.overflow==='hidden'||hs.overflowY==='hidden'||hs.overflow==='hidden'||cs.position==='fixed')r.classList.add('lt-fx');}catch(e){}}fx();function k(){if(!document.body)return;if(!document.body.contains(w))document.body.appendChild(w);if(!document.body.contains(r))document.body.appendChild(r);}try{new MutationObserver(k).observe(b,{childList:true});}catch(e){}})();</script>
+<!-- lt-rights:end -->
+</body>
+</html>
