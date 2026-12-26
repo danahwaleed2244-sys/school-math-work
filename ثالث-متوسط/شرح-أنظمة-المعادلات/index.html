@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>فيديوهات الشرح · أنظمة المعادلات الخطية · ثالث متوسط</title>
+<title>شرح أنظمة المعادلات الخطية · ثالث متوسط</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500..900&display=swap">
 <style>
 :root{color-scheme:light;--cream:#F3EEE4;--band:#E9E3D5;--green:#2E3A2D;--green2:#3A4838;--tan:#B08D55;--tanl:#E2D2B2;--ink:#22261F;--muted:#7E7A70;--white:#F6F3EC;--blue:#2C5BA6;--red:#B8402E}
@@ -34,6 +34,16 @@ main{max-width:980px;margin:0 auto;padding:22px 16px 10px;display:grid;grid-temp
 .ch h2{margin:0;font-size:22px;font-weight:800;line-height:1.3}
 video{width:100%;aspect-ratio:9/16;border-radius:18px;background:var(--green);display:block;object-fit:cover}
 .meta{margin:0;text-align:center;color:var(--muted);font-weight:600;font-size:15px}
+.ch .type{margin-inline-start:auto;background:var(--band);color:var(--green);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800;flex:none}
+.ch .type.tap{background:var(--tan);color:#fff}
+.panel{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;aspect-ratio:9/16;border-radius:18px;background:var(--green);color:var(--white);text-decoration:none;padding:20px;text-align:center}
+.peq{font-size:clamp(30px,8vw,40px);font-weight:800;direction:rtl;white-space:nowrap}
+.peq .x{color:#96BEF0}.peq .y{color:#F0A08A}
+.hint{margin-top:18px;color:var(--tanl);font-size:17px;font-weight:700;line-height:1.7}
+.hand{display:block;font-size:44px;animation:tapm 1.6s ease-in-out infinite}
+@keyframes tapm{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px) scale(.94)}}
+.go{color:var(--tan);font-weight:800;text-decoration:none}
+.go.off{color:var(--muted)}
 .tip{max-width:980px;margin:6px auto 0;padding:0 16px;color:var(--muted);font-size:15px;text-align:center}
 </style>
 </head>
@@ -42,29 +52,35 @@ video{width:100%;aspect-ratio:9/16;border-radius:18px;background:var(--green);di
   <div class="top"><div class="mark"><i>+</i></div><div class="who"><b>أ. لطفيه الطلحي</b><small>رياضيات · ثالث متوسط</small></div><div class="orn"><span></span><span></span><span></span><span></span></div></div>
   <div class="hero">
     <div class="k">الفصل الخامس · أنظمة المعادلات الخطية</div>
-    <h1>فيديوهات الشرح</h1>
-    <p>فيديوهات قصيرة تشرح طرق حل نظام من معادلتين خطوة بخطوة، والشرح مكتوب على الشاشة. أوقفي الفيديو عند أي خطوة وارجعي لها متى ما احتجتِ، وفي آخر كل فيديو تمرين «جرّبي بنفسك».</p>
-    <div class="chips"><span>٤ فيديوهات</span><span><b class="x">س</b> بالأزرق · <b class="y">ص</b> بالأحمر</span></div>
+    <h1>شرح طرق حل نظام من معادلتين</h1>
+    <p>أربعة دروس بالترتيب: درسان تفاعليان تضغطين فيهما خطوة بخطوة، ودرسان بالفيديو والشرح مكتوب على الشاشة. ارجعي لأي خطوة متى ما احتجتِ، وفي آخر كل درس تمرين «جرّبي بنفسك».</p>
+    <div class="chips"><span>٢ تفاعلي · ٢ فيديو</span><span><b class="x">س</b> بالأزرق · <b class="y">ص</b> بالأحمر</span></div>
   </div>
 </header>
 <main>
   <article class="card">
-    <div class="ch"><span class="num">١</span><div><small>الدرس <bdi>٥-٢</bdi></small><h2>الحل بالتعويض</h2></div></div>
-    <video controls playsinline preload="none" poster="../videos/substitution.jpg" src="../videos/substitution.mp4"></video>
-    <p class="meta">مثال ١ صفحة ١٦٦ · ١:٢٣ دقيقة</p>
+    <div class="ch"><span class="num">١</span><div><small>الدرس <bdi>٥-٢</bdi></small><h2>الحل بالتعويض</h2></div><span class="type tap">تفاعلي</span></div>
+    <div class="panel" aria-label="الحل بالتعويض: شرح تفاعلي">
+      <div class="peq"><span class="y">ص</span> = <span class="x">٢س</span> + ١</div><div class="peq"><span class="x">٣س</span> + <span class="y">ص</span> = ٩−</div>
+      <div class="hint"><span class="hand">👆</span> اضغطي على الشاشة لتظهر الخطوة التالية، وتعلّمي بالتأشير</div>
+    </div>
+    <p class="meta">مثال ١ صفحة ١٦٦ · <span class="go off">قريبًا</span></p>
   </article>
   <article class="card">
-    <div class="ch"><span class="num">٢</span><div><small>الدرس <bdi>٥-٣</bdi></small><h2>الحذف باستعمال الجمع</h2></div></div>
-    <video controls playsinline preload="none" poster="../videos/elimination-addition.jpg" src="../videos/elimination-addition.mp4"></video>
-    <p class="meta">مثال ١ صفحة ١٧١ · ١:٢٧ دقيقة</p>
+    <div class="ch"><span class="num">٢</span><div><small>الدرس <bdi>٥-٣</bdi></small><h2>الحذف باستعمال الجمع</h2></div><span class="type tap">تفاعلي</span></div>
+    <a class="panel" href="../شرح-الحذف-باستعمال-الجمع/" aria-label="الحذف باستعمال الجمع: شرح تفاعلي">
+      <div class="peq"><span class="x">٤س</span> + <span class="y">٦ص</span> = ٣٢</div><div class="peq"><span class="x">٣س</span> − <span class="y">٦ص</span> = ٣</div>
+      <div class="hint"><span class="hand">👆</span> اضغطي على الشاشة لتظهر الخطوة التالية، وتعلّمي بالتأشير</div>
+    </a>
+    <p class="meta">مثال ١ صفحة ١٧١ · <a class="go" href="../شرح-الحذف-باستعمال-الجمع/">افتحي الشرح ←</a></p>
   </article>
   <article class="card">
-    <div class="ch"><span class="num">٣</span><div><small>الدرس <bdi>٥-٣</bdi></small><h2>الحذف باستعمال الطرح</h2></div></div>
+    <div class="ch"><span class="num">٣</span><div><small>الدرس <bdi>٥-٣</bdi></small><h2>الحذف باستعمال الطرح</h2></div><span class="type">فيديو</span></div>
     <video controls playsinline preload="none" poster="../videos/elimination-subtraction.jpg" src="../videos/elimination-subtraction.mp4"></video>
     <p class="meta">مثال ٣ صفحة ١٧٣ · ١:٢٩ دقيقة</p>
   </article>
   <article class="card">
-    <div class="ch"><span class="num">٤</span><div><small>الدرس <bdi>٥-٤</bdi></small><h2>الحذف باستعمال الضرب</h2></div></div>
+    <div class="ch"><span class="num">٤</span><div><small>الدرس <bdi>٥-٤</bdi></small><h2>الحذف باستعمال الضرب</h2></div><span class="type">فيديو</span></div>
     <video controls playsinline preload="none" poster="../videos/elimination-multiplication.jpg" src="../videos/elimination-multiplication.mp4"></video>
     <p class="meta">مثال تدريبي · ١:٢٨ دقيقة</p>
   </article>
