@@ -86,7 +86,7 @@ h2.tt{font-size:clamp(24px,6.4vw,34px);font-weight:800;margin:8px 0 14px}
 .pill{background:var(--tan);color:var(--green);border-radius:16px;padding:8px 16px;font-size:clamp(20px,5.6vw,28px);font-weight:900;text-align:center}
 .okbox{background:var(--okbg);border-radius:14px;padding:0 10px}
 .tick{display:inline-grid;place-items:center;width:1.1em;height:1.1em;border-radius:50%;background:var(--ok);color:#fff;font-size:.62em;vertical-align:middle;margin-inline-start:10px}
-.pair{width:clamp(170px,46vw,230px);aspect-ratio:1;border-radius:50%;background:var(--tanl);border:6px solid var(--tan);display:grid;place-items:center;font-size:clamp(40px,11vw,60px);font-weight:900;margin:6px auto}
+.pair{width:clamp(140px,38vw,200px);aspect-ratio:1;border-radius:50%;background:var(--tanl);border:6px solid var(--tan);display:grid;place-items:center;font-size:clamp(40px,11vw,60px);font-weight:900;margin:6px auto}
 .pair.fresh{animation:pop2 .6s ease}
 @keyframes pop2{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08)}100%{transform:none;opacity:1}}
 .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;width:100%}
@@ -161,8 +161,8 @@ h2.tt{font-size:clamp(24px,6.4vw,34px);font-weight:800;margin:8px 0 14px}
       </div>
       <div class="cap">
         <span data-cap="0"><span class="w">في الحذف نحتاج معاملين متساويين أو متعاكسين، فهل هما كذلك هنا؟</span></span>
-        <span data-cap="1">معاملا <span class="x">&nbsp;س&nbsp;</span>: ٣ و ٥، غير متساويين وغير متعاكسين</span>
-        <span data-cap="2">معاملا <span class="y">&nbsp;ص&nbsp;</span>: ٢ و −٤، أيضًا غير متساويين وغير متعاكسين</span>
+        <span data-cap="1">معاملا <span class="x">س</span>: ٣ و ٥، غير متساويين وغير متعاكسين</span>
+        <span data-cap="2">معاملا <span class="y">ص</span>: ٢ و −٤، أيضًا غير متساويين وغير متعاكسين</span>
         <span data-cap="3"><span class="w">لاحظي: ٤ = ٢ × ٢، فإذا ضربنا الأولى في ٢ صار معامل ص فيها ٤</span></span>
         <span data-cap="4">فيصبح معاملا ص: ٤ و −٤ متعاكسين، ونقدر نحذف ص</span>
       </div>
@@ -225,7 +225,7 @@ h2.tt{font-size:clamp(24px,6.4vw,34px);font-weight:800;margin:8px 0 14px}
         <div class="eq" data-dim="3"><span class="x">٥س</span> − <span class="y">٤ص</span> = ١٢</div>
         <div class="eq" data-at="1" data-dim="3">٥(<span class="x">٤</span>) − ٤(<span class="y">٢</span>) = ١٢</div>
         <div class="eq" data-at="2" data-dim="3"><span class="okbox">٢٠ − ٨ = ١٢</span><span class="tick">✓</span></div>
-        <div class="pair" data-at="3">(<span class="x">٤</span> ، <span class="y">٢</span>)</div>
+        <div class="pair" data-at="3"><span>(<span class="x">٤</span> ، <span class="y">٢</span>)</span></div>
       </div>
       <div class="cap">
         <span data-cap="0">نعوّض القيمتين في المعادلة الثانية</span>
@@ -348,7 +348,7 @@ h2.tt{font-size:clamp(24px,6.4vw,34px);font-weight:800;margin:8px 0 14px}
     if(tries>=2&&hints<1){hints=1;document.getElementById('h1').classList.add('on');}
   });
   document.getElementById('hnt').addEventListener('click',function(){hints=Math.min(2,hints+1);if(hints>=1)document.getElementById('h1').classList.add('on');if(hints>=2)document.getElementById('h2').classList.add('on');});
-  [ax,ay].forEach(function(i){i.addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('chk').click();});});
+  [ax,ay].forEach(function(i){i.addEventListener('input',function(){var v=i.value.replace(/[0-9]/g,function(d){return AR[d]}).replace(/-/g,'−');if(v!==i.value)i.value=v;});i.addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('chk').click();});});
   // البداية من الرابط
   var m=/^#(\d+)-(\d+)$/.exec(location.hash);if(m){si=Math.min(scenes.length-1,Math.max(0,+m[1]-1));st=Math.min(+scenes[si].dataset.steps-1,Math.max(0,+m[2]-1));}
   render(true);
