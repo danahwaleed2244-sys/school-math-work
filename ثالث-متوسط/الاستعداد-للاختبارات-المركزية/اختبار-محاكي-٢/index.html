@@ -1060,6 +1060,32 @@ collect:function(){
 })();
 </script>
 <!-- lt-send:end -->
+<!-- lt-calcdrag:start -->
+<style>#calc .chead{cursor:move;touch-action:none;user-select:none;-webkit-user-select:none}#calc .chead .cgrip{color:#8A9BB3;font-weight:800;margin-inline-end:4px}#calc .chead button{touch-action:manipulation}</style>
+<script>
+/* تحريك الحاسبة: اسحبيها من شريطها العلوي بالإصبع أو القلم أو الماوس إلى أي مكان في الشاشة */
+(function(){
+  var c=document.getElementById('calc'); if(!c) return; var h=c.querySelector('.chead'); if(!h) return;
+  if(!h.querySelector('.cgrip')){var s=document.createElement('span');s.className='cgrip';s.textContent='⠿';h.insertBefore(s,h.firstChild);}
+  h.title='اسحبي من هنا لتحريك الحاسبة';
+  var K='lt-calc-pos', dr=false, sx, sy, ox, oy, pid=null;
+  function place(x,y){var w=c.offsetWidth,hh=c.offsetHeight;x=Math.min(Math.max(4,x),Math.max(4,innerWidth-w-4));y=Math.min(Math.max(4,y),Math.max(4,innerHeight-hh-4));c.style.left=x+'px';c.style.top=y+'px';c.style.right='auto';c.style.bottom='auto';}
+  h.addEventListener('pointerdown',function(e){
+    if(e.target.closest('button')) return;
+    if(e.pointerType==='mouse'&&e.button!==0) return;
+    var r=c.getBoundingClientRect(); dr=true; pid=e.pointerId; sx=e.clientX; sy=e.clientY; ox=r.left; oy=r.top;
+    try{h.setPointerCapture(e.pointerId)}catch(_){}
+    e.preventDefault(); e.stopPropagation();
+  });
+  h.addEventListener('pointermove',function(e){ if(!dr||e.pointerId!==pid) return; e.preventDefault(); place(ox+e.clientX-sx, oy+e.clientY-sy); });
+  function end(e){ if(!dr) return; dr=false; pid=null; try{localStorage.setItem(K,JSON.stringify([c.offsetLeft,c.offsetTop]))}catch(_){} }
+  h.addEventListener('pointerup',end); h.addEventListener('pointercancel',end);
+  function restore(){ if(c.hidden) return; var p=null; try{p=JSON.parse(localStorage.getItem(K)||'null')}catch(_){} if(p) place(p[0],p[1]); }
+  var o=document.getElementById('openCalc'); if(o) o.addEventListener('click',function(){ setTimeout(restore,0); });
+  addEventListener('resize',function(){ if(!c.hidden && c.style.left) place(c.offsetLeft,c.offsetTop); });
+})();
+</script>
+<!-- lt-calcdrag:end -->
 <!-- lt-rights:start -->
 <style id="lt-rights-css">#lt-wm{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;user-select:none;-webkit-user-select:none;z-index:9998;background-repeat:repeat;background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNDAnIGhlaWdodD0nMjAwJz48dGV4dCB4PScxNzAnIHk9JzEwMCcgdHJhbnNmb3JtPSdyb3RhdGUoLTI1IDE3MCAxMDApJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkaXJlY3Rpb249J3J0bCcgZm9udC1mYW1pbHk9J1RhaG9tYSxTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmJyBmb250LXNpemU9JzE1JyBmb250LXdlaWdodD0nNzAwJyBmaWxsPScjNmY2Zjg2JyBmaWxsLW9wYWNpdHk9Jy4xMCc+2KMuINmE2LfZgdmK2Ycg2KfZhNi32YTYrdmKIMK3INmF2KrZiNiz2LfYqSDYp9mE2LPZitmEINin2YTYtdi62YrYsTwvdGV4dD48L3N2Zz4=")}#lt-rights{display:block;clear:both;box-sizing:border-box;width:100%;margin:0;padding:12px 10px calc(64px + env(safe-area-inset-bottom,0px));text-align:center;direction:rtl;font:500 12px/1.6 Tahoma,"Segoe UI",system-ui,sans-serif;color:#6b6b80;background:transparent;pointer-events:none;user-select:none;-webkit-user-select:none}#lt-rights.lt-fx{position:fixed;left:0;right:0;bottom:0;z-index:9998;padding:2px 8px calc(2px + env(safe-area-inset-bottom,0px));font-size:10px;opacity:.75}@media print{#lt-wm{display:none!important}#lt-rights{position:static!important;opacity:1!important}}</style>
 <div id="lt-wm" aria-hidden="true"></div>
