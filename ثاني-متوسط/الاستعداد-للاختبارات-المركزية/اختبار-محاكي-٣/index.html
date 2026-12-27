@@ -116,7 +116,7 @@ table.mt{width:100%;border-collapse:collapse;margin-top:6px;font-size:16px}table
 .dockbar button[aria-pressed=true]{background:#eef3fb;outline:2px solid #2F6FB3}
 .nd{direction:ltr;unicode-bidi:isolate;white-space:nowrap}.dec{font-family:Arial,Helvetica,sans-serif;font-weight:700;padding:0 .04em}
 .mx{direction:ltr;unicode-bidi:isolate;display:inline-flex;align-items:center;white-space:nowrap;vertical-align:middle}
-.pw{direction:ltr;unicode-bidi:isolate;white-space:nowrap}.pw sup{font-size:.7em;line-height:0}
+.pw{direction:ltr;unicode-bidi:isolate;white-space:nowrap}.pw sup{font-size:.7em;line-height:0}.pw sup,.pw .pb{unicode-bidi:isolate}
 .pt{unicode-bidi:isolate;white-space:nowrap}
 .back{display:inline-block;margin:10px 0 0;color:#fff;font-weight:700}
 .finish{display:none;text-align:center;font-size:18px;font-weight:bold;padding:16px;background:#fff;border-radius:14px;border:3px solid var(--ok);margin:16px 0;line-height:2}
@@ -427,7 +427,7 @@ function fr(a, b) { return '<span class="fr"><i>' + a + '</i><i>' + b + '</i></s
 /* العدد الكسري: الكسر على يمين العدد الصحيح */
 function mx(w, a, b) { return '<span class="mx">' + w + fr(a, b) + '</span>'; }
 /* الأس مرفوع أعلى يسار الأساس */
-function pw(b, e) { return '<span class="pw"><sup>' + e + '</sup>' + b + '</span>'; }
+function pw(b, e) { return '<span class="pw"><sup>' + e + '</sup><span class="pb">' + b + '</span></span>'; }
 /* الجذر التربيعي كما في الكتاب: علامة الجذر على يمين العدد والخط فوقه */
 function rt(n) { return '<span class="rt"><span class="rs">√</span><span class="rn">' + n + '</span></span>'; }
 /* الكسر العشري الدوري: خط فوق الرقم المكرر */
