@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="author" content="لطفيه الطلحي — متوسطة السيل الصغير، الطائف">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مهارات أساسية: قواعد الإشارات — الصف الثاني متوسط</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+  :root{
+    --ink:#1f2a44; --muted:#5b6785; --paper:#f6f7fb;
+    --c1:#4f5bd5; --c2:#7b61ff; --soft:#eef0ff; --hub1:#4f5bd5; --hub2:#7b61ff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.75;-webkit-text-size-adjust:100%}
+  .wrap{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .back{color:var(--muted);text-decoration:none;font-weight:700;font-size:.95rem}
+  .back:hover{color:var(--ink)}
+  h1{margin:6px 0 2px;font-size:1.7rem}
+  .sub{margin:0 0 14px;color:var(--muted)}
+
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+  .tab{border:0;cursor:pointer;font:inherit;font-weight:700;font-size:.98rem;padding:9px 16px;border-radius:999px;background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(31,42,68,.08);border:2px solid transparent}
+  .tab .n{display:inline-block;min-width:1.6em;height:1.6em;line-height:1.6em;text-align:center;border-radius:50%;margin-inline-end:6px;color:#fff;font-size:.85rem}
+  .tab[aria-selected="true"]{border-color:currentColor}
+
+  .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px;position:sticky;top:0;z-index:5;padding:8px 0;background:var(--paper-bg,transparent)}
+  .focusing.bar{background:rgba(246,247,251,.94);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .btn{border:0;cursor:pointer;font:inherit;font-weight:700;padding:9px 16px;border-radius:12px;background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(31,42,68,.08)}
+  .btn.on{background:var(--c1);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .step{display:none;gap:8px;align-items:center}
+  .focusing .step{display:flex}
+  .counter{color:var(--muted);font-weight:700;font-size:.95rem}
+
+  .map{position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:46px 22px;padding:8px 4px 10px}
+  @media (max-width:980px){.map{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:620px){.map{grid-template-columns:1fr;gap:30px}}
+  svg.links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
+  svg.links path{fill:none;stroke-width:3;stroke-linecap:round;opacity:.55;transition:opacity .3s}
+
+  .hub{grid-column:1/-1;justify-self:center;position:relative;z-index:1;text-align:center;color:#fff;
+       background:linear-gradient(135deg,var(--hub1),var(--hub2));border-radius:26px;padding:20px 34px 18px;
+       box-shadow:0 12px 30px rgba(31,42,68,.22);max-width:560px}
+  .hub .k{display:inline-block;background:rgba(255,255,255,.22);border-radius:999px;padding:2px 14px;font-weight:700;font-size:.92rem}
+  .hub h2{margin:6px 0 2px;font-size:1.75rem;line-height:1.4}
+  .hub p{margin:0;opacity:.92;font-size:.98rem}
+
+  .node{position:relative;z-index:1;background:#fff;border-radius:20px;padding:0 0 12px;
+        box-shadow:0 6px 18px rgba(31,42,68,.09);border-top:7px solid var(--lc);cursor:pointer;
+        transition:transform .25s, box-shadow .25s, opacity .3s, filter .3s}
+  .node:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(31,42,68,.14)}
+  .node.lab{border-top-style:dashed;background:#fffdf8}
+  .node header{display:flex;gap:10px;align-items:flex-start;padding:14px 16px 8px}
+  .node .num{flex:0 0 auto;background:var(--lc);color:#fff;font-weight:800;border-radius:12px;padding:3px 10px;font-size:1rem;line-height:1.5}
+  .node.lab .num{background:var(--lsoft);color:var(--lc);border:2px dashed var(--lc)}
+  .node h3{margin:0;font-size:1.12rem;line-height:1.5}
+  .node ul{list-style:none;margin:0;padding:0 14px}
+  .node li{position:relative;padding:7px 30px 7px 8px;margin:5px 0;border-radius:12px;background:var(--lsoft);font-weight:500;
+           transition:opacity .35s, transform .35s}
+  .node li::before{content:"";position:absolute;right:11px;top:17px;width:9px;height:9px;border-radius:50%;background:var(--lc)}
+  .node li small{display:block;color:var(--muted);font-weight:500;font-size:.9rem;line-height:1.6}
+  .node li b{color:var(--lc)}
+  .map.dim .node{opacity:.28;filter:saturate(.4)}
+  .map.dim .node.cur{opacity:1;filter:none;transform:scale(1.02);box-shadow:0 16px 36px rgba(31,42,68,.2)}
+  .map.dim .node.cur li.hid{opacity:0;transform:translateY(6px)}
+  .map.dim svg.links path{opacity:.15}
+  .map.dim svg.links path.cur{opacity:.9}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .f{white-space:nowrap;unicode-bidi:isolate;display:inline-block;font-weight:700}
+  .note{margin-top:22px;text-align:center;color:var(--muted);font-size:.95rem}
+  .soon{text-align:center;padding:40px 10px;color:var(--muted);font-weight:700}
+
+  /* القلم فوق الخريطة (من قالب أدوات الصف) */
+  #board{position:absolute;left:0;top:0;z-index:50;touch-action:auto;pointer-events:none;display:block}
+  body.pen-on #board{pointer-events:auto;cursor:crosshair}
+  .bar{z-index:70}
+  #penToggle{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:80;border:0;cursor:pointer;
+    font:inherit;font-weight:800;font-size:1.05rem;padding:12px 18px;border-radius:999px;color:#fff;background:var(--c1);
+    box-shadow:0 8px 22px rgba(31,42,68,.28)}
+  body.pen-on #penToggle{background:#1f2a44}
+  #penTools{position:fixed;left:14px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:80;display:none;flex-wrap:wrap;gap:4px;
+    max-width:calc(100vw - 28px);background:#fff;border-radius:16px;padding:8px;box-shadow:0 8px 24px rgba(31,42,68,.22)}
+  body.pen-on #penTools{display:flex}
+  #penTools button{font:inherit;font-weight:700;font-size:16px;padding:8px 12px;margin:0;border:1px solid #c9cedb;border-radius:10px;background:#fff;color:var(--ink);cursor:pointer}
+  #penTools button.sel{outline:3px solid var(--c1);outline-offset:1px}
+  #penTools .hint{flex-basis:100%;color:var(--muted);font-size:.9rem;font-weight:700;padding:2px 4px 0}
+  #penTools .sw{width:18px;height:18px;border-radius:50%;display:inline-block;vertical-align:middle;margin-inline-end:6px}
+  @media print{#penToggle,#penTools{display:none!important}}
+  @media print{.tabs,.bar,.back{display:none}.node{break-inside:avoid;box-shadow:none;border:1px solid #ddd}.map.dim .node{opacity:1;filter:none}}
+
+  .m{direction:ltr;unicode-bidi:bidi-override;display:inline-block;white-space:nowrap;font-weight:800;color:var(--ink);font-size:1.08rem;letter-spacing:.5px}
+  .node .num.sym{font-size:1.5rem;line-height:1.1;padding:4px 12px;direction:ltr;unicode-bidi:bidi-override}
+  .node li small{margin-top:4px}
+  .sec{background:#fff;border-radius:20px;box-shadow:0 6px 18px rgba(31,42,68,.09);padding:16px 18px;margin:26px 0 0}
+  .sec h2{margin:0 0 4px;font-size:1.3rem;color:#9a3412}
+  .sec p.l{margin:0 0 12px;color:var(--muted)}
+  table.signs{border-collapse:separate;border-spacing:6px;margin:0 auto;font-weight:800;text-align:center}
+  table.signs th{color:var(--muted);font-weight:700;padding:4px 10px}
+  table.signs td{background:#fff0e6;border-radius:12px;padding:10px 18px;font-size:1.25rem}
+  table.signs td.p{background:#e6f6f0;color:#0f8a6c} table.signs td.n{background:#fde8ef;color:#c2255c}
+  .quiz{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media (max-width:620px){.quiz{grid-template-columns:1fr}}
+  .q{border:2px solid #f1e4d8;border-radius:16px;padding:12px}
+  .q .e{font-size:1.25rem;margin-bottom:8px}
+  .q .e .qn{color:var(--muted);font-weight:700;font-size:.95rem;margin-inline-end:8px}
+  .q .ch{display:flex;gap:8px;flex-wrap:wrap}
+  .q .ch button{font:inherit;font-weight:800;font-size:1.1rem;min-width:64px;padding:8px 12px;border-radius:12px;border:2px solid #e2d6cb;background:#fff;color:var(--ink);cursor:pointer}
+  .q .ch button.ok{background:#e6f6f0;border-color:#0f8a6c;color:#0f8a6c}
+  .q .ch button.no{background:#fde8ef;border-color:#c2255c;color:#c2255c}
+  .q .fb{min-height:1.6em;margin-top:6px;font-weight:700;font-size:.95rem}
+  .q .fb.ok{color:#0f8a6c} .q .fb.no{color:#c2255c}
+  .score{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:12px;font-weight:800}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../">→ الاستعداد للاختبارات المركزية</a>
+  </div>
+  <h1>مهارات أساسية: قواعد الإشارات</h1>
+  <p class="sub">الصف الثاني متوسط · قواعد الإشارات في جمع الأعداد الصحيحة وطرحها وضربها وقسمتها، كل قاعدة معها مثال.</p>
+
+  <div class="tabs" id="tabs" role="tablist" hidden></div>
+
+  <div class="bar" id="bar">
+    <button class="btn on" id="bAll">عرض الخريطة كاملة</button>
+    <button class="btn" id="bFocus">عرض قاعدة قاعدة</button>
+    <span class="step">
+      <button class="btn" id="bPrev">السابق</button>
+      <button class="btn" id="bNext">التالي</button>
+      <span class="counter" id="cnt"></span>
+    </span>
+  </div>
+
+  <div class="map" id="map"></div>
+  <p class="note">اضغطي على أي بطاقة لتركّزي عليها، وفي «عرض قاعدة قاعدة» تظهر القواعد واحدة واحدة مع زر «التالي».</p>
+
+  <section class="sec" id="table">
+    <h2>إشارة الناتج في الضرب والقسمة</h2>
+    <p class="l">القاعدة نفسها للضرب وللقسمة.</p>
+    <table class="signs">
+      <tr><th>العدد الأول</th><th>العدد الثاني</th><th>الناتج</th></tr>
+      <tr><td class="p">موجب</td><td class="p">موجب</td><td class="p">موجب</td></tr>
+      <tr><td class="n">سالب</td><td class="n">سالب</td><td class="p">موجب</td></tr>
+      <tr><td class="p">موجب</td><td class="n">سالب</td><td class="n">سالب</td></tr>
+      <tr><td class="n">سالب</td><td class="p">موجب</td><td class="n">سالب</td></tr>
+    </table>
+  </section>
+  <section class="sec" id="check">
+    <h2>تحققي بسرعة</h2>
+    <p class="l">اختاري الناتج، ويظهر لك فورًا إن كان صحيحًا مع القاعدة.</p>
+    <div class="quiz" id="quiz"></div>
+    <div class="score"><span id="score"></span><button class="btn" id="qReset">إعادة</button></div>
+  </section>
+
+</div>
+
+<canvas id="board"></canvas>
+<div id="penTools" role="toolbar" aria-label="أدوات القلم">
+  <button data-color="#111111" class="sel"><span class="sw" style="background:#111111"></span>أسود</button>
+  <button data-color="#d32f2f"><span class="sw" style="background:#d32f2f"></span>أحمر</button>
+  <button data-color="#1565c0"><span class="sw" style="background:#1565c0"></span>أزرق</button>
+  <button data-size="3" class="sel">رفيع</button>
+  <button data-size="8">عريض</button>
+  <button id="undoBtn">تراجع</button>
+  <button id="clearBtn">مسح الكل</button>
+  <span id="penHint" class="hint">الكتابة بقلم آبل، والإصبع يحرّك الصفحة</span>
+</div>
+<button id="penToggle" aria-pressed="false">✏️ القلم</button>
+<script>
+const CHAPTERS = [{"ord": "مهارات أساسية", "title": "قواعد الإشارات", "lead": "جمع الأعداد الصحيحة وطرحها وضربها وقسمتها", "paper": "#fff8f1", "hub": ["#9a3412", "#db2777"], "colors": ["#0f8a6c", "#d9480f", "#6741d9", "#c2255c"], "softs": ["#e6f6f0", "#fff0e6", "#f0ebff", "#fde8ef"], "lessons": [{"no": "+", "title": "جمع الأعداد الصحيحة", "ideas": ["<b>إشارتان متشابهتان:</b> لجمع عددين صحيحين لهما الإشارة نفسها، اجمع قيمتيهما المطلقتين، وتكون إشارة الناتج هي إشارة العددين.<small>{{٣|+|٥|=|٨}} &nbsp;·&nbsp; {{٣−|+|(٥−)|=|٨−}}</small>", "<b>إشارتان مختلفتان:</b> لجمع عددين صحيحين مختلفين في الإشارة، اطرح القيمة المطلقة الصغرى من القيمة المطلقة الكبرى، وتكون إشارة الناتج هي إشارة العدد الذي قيمته المطلقة أكبر.<small>{{٩−|+|٤|=|٥−}} &nbsp;·&nbsp; {{٩|+|(٤−)|=|٥}}</small>", "<b>المعكوس الجمعي:</b> مجموع أي عدد ومعكوسه الجمعي يساوي صفرًا.<small>{{٧|+|(٧−)|=|٠}}</small>"]}, {"no": "−", "title": "طرح الأعداد الصحيحة", "ideas": ["<b>القاعدة:</b> لطرح عدد صحيح، اجمع معكوسه الجمعي.<small>نغيّر الطرح إلى جمع، ونعكس إشارة العدد الثاني، ثم نطبّق قاعدة الجمع.</small>", "<b>طرح عدد موجب:</b> يصبح جمع عدد سالب.<small>{{٤|−|٧|=|٤|+|(٧−)|=|٣−}}</small>", "<b>طرح عدد سالب:</b> يصبح جمع عدد موجب.<small>{{٢−|−|(٥−)|=|٢−|+|٥|=|٣}}</small>"]}, {"no": "×", "title": "ضرب الأعداد الصحيحة", "ideas": ["<b>إشارتان متشابهتان:</b> حاصل ضرب عددين صحيحين لهما الإشارة نفسها عدد صحيح موجب.<small>{{٤|×|٣|=|١٢}} &nbsp;·&nbsp; {{٤−|×|(٣−)|=|١٢}}</small>", "<b>إشارتان مختلفتان:</b> حاصل ضرب عددين صحيحين مختلفين في الإشارة عدد صحيح سالب.<small>{{٤|×|(٣−)|=|١٢−}} &nbsp;·&nbsp; {{٤−|×|٣|=|١٢−}}</small>", "<b>الضرب في الصفر:</b> حاصل ضرب أي عدد في الصفر يساوي صفرًا.<small>{{٨−|×|٠|=|٠}}</small>"]}, {"no": "÷", "title": "قسمة الأعداد الصحيحة", "ideas": ["<b>إشارتان متشابهتان:</b> ناتج قسمة عددين صحيحين لهما الإشارة نفسها عدد صحيح موجب.<small>{{٣٠|÷|٥|=|٦}} &nbsp;·&nbsp; {{٣٠−|÷|(٥−)|=|٦}}</small>", "<b>إشارتان مختلفتان:</b> ناتج قسمة عددين صحيحين مختلفين في الإشارة عدد صحيح سالب.<small>{{٣٠−|÷|٥|=|٦−}} &nbsp;·&nbsp; {{٣٠|÷|(٥−)|=|٦−}}</small>", "<b>قسمة الصفر:</b> ناتج قسمة الصفر على أي عدد غير الصفر يساوي صفرًا.<small>{{٠|÷|(٧−)|=|٠}}</small>"]}]}];
+const QUIZ = [["٦−|+|(٩−)", ["١٥−", "١٥", "٣−", "٣"], 0, "الجمع: إشارتان متشابهتان، نجمع ونأخذ الإشارة نفسها."], ["٨−|+|١٣", ["٥−", "٥", "٢١", "٢١−"], 1, "الجمع: إشارتان مختلفتان، نطرح وتكون الإشارة للأكبر قيمة مطلقة."], ["١٤|+|(٢٠−)", ["٦", "٣٤−", "٦−", "٣٤"], 2, "الجمع: إشارتان مختلفتان، إشارة الناتج إشارة العدد الأكبر قيمة مطلقة."], ["٥|−|١١", ["٦", "١٦", "١٦−", "٦−"], 3, "الطرح: نجمع المعكوس الجمعي، ٥ + (١١−)."], ["٣−|−|(٨−)", ["٥", "٥−", "١١−", "١١"], 0, "الطرح: طرح عدد سالب يصبح جمع عدد موجب."], ["٧−|×|(٦−)", ["٤٢−", "٤٢", "١٣−", "١"], 1, "الضرب: إشارتان متشابهتان، الناتج موجب."], ["٩|×|(٥−)", ["٤٥", "٤−", "٤٥−", "١٤"], 2, "الضرب: إشارتان مختلفتان، الناتج سالب."], ["٤٨−|÷|٦", ["٨", "٤٢−", "٥٤−", "٨−"], 3, "القسمة: إشارتان مختلفتان، الناتج سالب."], ["٣٦−|÷|(٤−)", ["٩", "٩−", "٣٢−", "٤٠"], 0, "القسمة: إشارتان متشابهتان، الناتج موجب."], ["٢−|×|(٣−)|×|(٤−)", ["٢٤", "٢٤−", "٩−", "٩"], 1, "نضرب على مراحل: الأولان ناتجهما ٦، ثم ٦ × (٤−) إشارتان مختلفتان."]];
+
+const tabs=document.getElementById('tabs'), map=document.getElementById('map');
+const bAll=document.getElementById('bAll'), bFocus=document.getElementById('bFocus');
+const bPrev=document.getElementById('bPrev'), bNext=document.getElementById('bNext'), cnt=document.getElementById('cnt');
+const AR=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const fmt=s=>String(s).replace(/\{\{(.+?)\}\}/g,(_,e)=>'<span class="m">'+e.split('|').reverse().join(' ')+'</span>');
+let cur=0, focus=false, li=-1, shown=0;
+
+function setTheme(ch){
+  const r=document.documentElement.style;
+  r.setProperty('--c1',ch.colors[0]); r.setProperty('--hub1',ch.hub[0]); r.setProperty('--hub2',ch.hub[1]);
+  document.body.style.background=ch.paper;
+}
+function buildTabs(){
+  tabs.innerHTML='';
+  CHAPTERS.forEach((ch,i)=>{
+    const b=document.createElement('button');
+    b.className='tab'; b.setAttribute('role','tab'); b.style.color=ch.colors[0];
+    b.innerHTML='<span class="n" style="background:'+ch.colors[0]+'">'+AR(i+1)+'</span><span style="color:var(--ink)">'+ch.title+'</span>';
+    b.onclick=()=>{ location.hash='ch'+(i+1); };
+    tabs.appendChild(b);
+  });
+}
+function render(){
+  const ch=CHAPTERS[cur]; setTheme(ch);
+  [...tabs.children].forEach((t,i)=>t.setAttribute('aria-selected',i===cur?'true':'false'));
+  map.innerHTML='<svg class="links" aria-hidden="true"></svg>';
+  const hub=document.createElement('div'); hub.className='hub';
+  hub.innerHTML='<span class="k">الفصل '+ch.ord+'</span><h2>'+ch.title+'</h2><p>'+ch.lead+'</p>';
+  map.appendChild(hub);
+  if(!ch.lessons.length){ const s=document.createElement('div'); s.className='soon'; s.style.gridColumn='1/-1'; s.textContent='قيد التجهيز'; map.appendChild(s); }
+  ch.lessons.forEach((L,i)=>{
+    const c=ch.colors[i%ch.colors.length], sft=ch.softs[i%ch.softs.length];
+    const n=document.createElement('article'); n.className='node'+(L.lab?' lab':''); n.dataset.i=i;
+    n.style.setProperty('--lc',c); n.style.setProperty('--lsoft',sft);
+    n.innerHTML='<header><span class="num sym">'+L.no+'</span><h3>'+L.title+'</h3></header><ul>'+
+      L.ideas.map(x=>'<li>'+fmt(x)+'</li>').join('')+'</ul>';
+    n.onclick=()=>{ if(!focus){ startFocus(i); } else if(li!==i){ goLesson(i,true); } else nextStep(); };
+    map.appendChild(n);
+  });
+  li=-1; if(focus){ focus=false; startFocus(0); } else setMode();
+  requestAnimationFrame(drawLinks);
+  if(typeof Pen!=='undefined') Pen.use('ch'+(cur+1));
+}
+function drawLinks(){
+  const svg=map.querySelector('svg.links'), hub=map.querySelector('.hub'); if(!svg||!hub) return;
+  const R=map.getBoundingClientRect(), H=hub.getBoundingClientRect();
+  const hx=H.left+H.width/2-R.left, hy=H.bottom-R.top;
+  svg.setAttribute('viewBox','0 0 '+R.width+' '+R.height);
+  const ch=CHAPTERS[cur]; let out='';
+  const nodes=[...map.querySelectorAll('.node')], rects=nodes.map(n=>n.getBoundingClientRect());
+  const firstTop=rects.length?Math.min(...rects.map(b=>b.top)):0;
+  nodes.forEach((n,i)=>{
+    const B=rects[i], x=B.left+B.width/2-R.left, y=B.top-R.top;
+    let sx=hx, sy=hy;
+    if(B.top-firstTop>4){ // صف تالٍ: يتصل بالدرس الذي فوقه في العمود نفسه
+      let best=-1;
+      rects.forEach((A,k)=>{ if(A.bottom<=B.top+1 && Math.abs((A.left+A.width/2)-(B.left+B.width/2))<B.width/2){ if(best<0||A.bottom>rects[best].bottom) best=k; } });
+      if(best>=0){ const A=rects[best]; sx=A.left+A.width/2-R.left; sy=A.bottom-R.top; }
+    }
+    const my=(sy+y)/2;
+    out+='<path data-i="'+i+'" stroke="'+ch.colors[i%ch.colors.length]+'" d="M'+sx+' '+sy+' C '+sx+' '+my+', '+x+' '+my+', '+x+' '+y+'"'+(n.classList.contains('lab')?' stroke-dasharray="7 7"':'')+'/>';
+  });
+  svg.innerHTML=out; markCur();
+}
+function markCur(){
+  map.querySelectorAll('.node').forEach(n=>n.classList.toggle('cur',focus&&+n.dataset.i===li));
+  map.querySelectorAll('svg.links path').forEach(p=>p.classList.toggle('cur',focus&&+p.dataset.i===li));
+}
+function setMode(){
+  map.classList.toggle('dim',focus); document.getElementById('bar').classList.toggle('focusing',focus);
+  bAll.classList.toggle('on',!focus); bFocus.classList.toggle('on',focus);
+  if(!focus) map.querySelectorAll('li.hid').forEach(x=>x.classList.remove('hid'));
+  markCur(); updCount();
+}
+function items(i){ const n=map.querySelector('.node[data-i="'+i+'"]'); return n?[...n.querySelectorAll('li')]:[]; }
+function goLesson(i,reveal1){
+  li=i; shown=reveal1?1:0;
+  map.querySelectorAll('.node').forEach(n=>[...n.querySelectorAll('li')].forEach(x=>x.classList.remove('hid')));
+  items(i).forEach((x,k)=>x.classList.toggle('hid',k>=shown));
+  markCur(); updCount();
+  const n=map.querySelector('.node[data-i="'+i+'"]'); if(n) n.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function startFocus(i){ focus=true; setMode(); goLesson(i,true); }
+function nextStep(){
+  const it=items(li);
+  if(shown<it.length){ it[shown].classList.remove('hid'); shown++; updCount(); return; }
+  if(li<CHAPTERS[cur].lessons.length-1) goLesson(li+1,true);
+}
+function prevStep(){
+  if(shown>1){ shown--; items(li)[shown].classList.add('hid'); updCount(); return; }
+  if(li>0){ goLesson(li-1,false); const it=items(li); it.forEach(x=>x.classList.remove('hid')); shown=it.length; updCount(); }
+}
+function updCount(){
+  if(!focus||li<0){ cnt.textContent=''; return; }
+  const L=CHAPTERS[cur].lessons, it=items(li);
+  cnt.textContent=L[li].title+' · القاعدة '+AR(shown)+' من '+AR(it.length);
+  bPrev.disabled=(li===0&&shown<=1);
+  bNext.disabled=(li===L.length-1&&shown>=it.length);
+}
+bAll.onclick=()=>{ focus=false; li=-1; setMode(); };
+bFocus.onclick=()=>{ if(!focus) startFocus(0); };
+bNext.onclick=nextStep; bPrev.onclick=prevStep;
+document.addEventListener('keydown',e=>{ if(!focus) return;
+  if(e.key==='ArrowLeft'||e.key===' '){ e.preventDefault(); nextStep(); }
+  if(e.key==='ArrowRight'){ e.preventDefault(); prevStep(); }
+  if(e.key==='Escape'){ bAll.click(); } });
+function fromHash(){ const m=/ch(\d)/.exec(location.hash); const k=m?Math.min(+m[1]-1,CHAPTERS.length-1):0; cur=Math.max(0,k); render(); }
+let rt; window.addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(drawLinks,120); });
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(drawLinks);
+window.addEventListener('load',drawLinks);
+
+
+function buildQuiz(){
+  const box=document.getElementById('quiz'); box.innerHTML=''; let right=0, done=0;
+  const sc=document.getElementById('score');
+  const upd=()=>{ sc.textContent='صحيح '+AR(right)+' من '+AR(QUIZ.length); };
+  QUIZ.forEach((q,i)=>{
+    const d=document.createElement('div'); d.className='q';
+    d.innerHTML='<div class="e"><span class="qn">'+AR(i+1)+')</span>'+fmt('{{'+q[0]+'|=|؟}}')+'</div><div class="ch"></div><div class="fb"></div>';
+    const ch=d.querySelector('.ch'), fb=d.querySelector('.fb'); let first=true, solved=false;
+    q[1].forEach((c,k)=>{ const b=document.createElement('button'); b.innerHTML='<span class="m">'+c+'</span>';
+      b.onclick=()=>{ if(solved) return;
+        if(k===q[2]){ b.classList.add('ok'); fb.className='fb ok'; fb.textContent='✓ أحسنتِ. '+q[3]; solved=true; if(first) right++; upd(); }
+        else { b.classList.add('no'); fb.className='fb no'; fb.textContent='✗ حاولي مرة ثانية. '+q[3]; first=false; } };
+      ch.appendChild(b); });
+    box.appendChild(d);
+  });
+  upd(); if(typeof Pen!=='undefined') setTimeout(Pen.resize,60);
+}
+document.getElementById('qReset').onclick=buildQuiz;
+
+/* ===== القلم: منطق السبورة من قالب أدوات الصف، فوق الصفحة كاملة ===== */
+const Pen=(function(){
+  const canvas=document.getElementById('board'), ctx=canvas.getContext('2d');
+  let color='#111111', size=3, strokes=[], current=null, drawing=false, key='ch1';
+  const store={};
+  function docSize(){ const d=document.documentElement; return {w:d.clientWidth, h:Math.max(document.body.scrollHeight,d.scrollHeight)}; }
+  function resize(){
+    const z=docSize(); canvas.style.width=z.w+'px'; canvas.style.height=z.h+'px';
+    let dpr=window.devicePixelRatio||1; const maxPx=12e6; if(z.w*z.h*dpr*dpr>maxPx) dpr=Math.sqrt(maxPx/(z.w*z.h));
+    canvas.width=Math.round(z.w*dpr); canvas.height=Math.round(z.h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0); redraw();
+  }
+  function pos(e){ const r=canvas.getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top}; }
+  function redraw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    strokes.forEach(function(s){
+      ctx.strokeStyle=s.color; ctx.lineWidth=s.size; ctx.lineCap='round'; ctx.lineJoin='round';
+      ctx.beginPath();
+      s.pts.forEach(function(p,i){ if(i===0) ctx.moveTo(p.x,p.y); else ctx.lineTo(p.x,p.y); });
+      if(s.pts.length===1) ctx.lineTo(s.pts[0].x+0.1,s.pts[0].y+0.1);
+      ctx.stroke();
+    });
+  }
+  /* الكتابة بقلم آبل فقط (وبالماوس على الحاسوب)، والإصبع لا يكتب أبدًا ويحرّك الصفحة تحريكًا عاديًا. */
+  function startStroke(e){ drawing=true; current={color:color,size:size,pts:[pos(e)]}; strokes.push(current); redraw(); }
+  function isStylus(e){ for(let i=0;i<e.changedTouches.length;i++){ if(e.changedTouches[i].touchType==='stylus') return true; } return false; }
+  // يمنع تحريك الصفحة عند لمس قلم آبل فقط، فيبقى تمرير الإصبع طبيعيًا
+  canvas.addEventListener('touchstart',function(e){ if(document.body.classList.contains('pen-on')&&isStylus(e)) e.preventDefault(); },{passive:false});
+  canvas.addEventListener('touchmove',function(e){ if(document.body.classList.contains('pen-on')&&isStylus(e)) e.preventDefault(); },{passive:false});
+  canvas.addEventListener('pointerdown',function(e){
+    if(!document.body.classList.contains('pen-on')) return;
+    if(e.pointerType!=='pen'&&e.pointerType!=='mouse') return; // الإصبع لا يكتب
+    e.preventDefault(); try{canvas.setPointerCapture(e.pointerId);}catch(_){}
+    startStroke(e);
+  });
+  canvas.addEventListener('pointermove',function(e){
+    if(!drawing||!current||(e.pointerType!=='pen'&&e.pointerType!=='mouse')) return;
+    e.preventDefault(); current.pts.push(pos(e)); redraw();
+  });
+  function stop(){ drawing=false; current=null; }
+  canvas.addEventListener('pointerup',function(e){ if(e.pointerType!=='touch') stop(); });
+  canvas.addEventListener('pointercancel',function(e){ if(e.pointerType!=='touch') stop(); });
+  const tools=document.getElementById('penTools');
+  tools.querySelectorAll('[data-color]').forEach(function(b){ b.addEventListener('click',function(){ color=b.getAttribute('data-color');
+    tools.querySelectorAll('[data-color]').forEach(x=>x.classList.toggle('sel',x===b)); }); });
+  tools.querySelectorAll('[data-size]').forEach(function(b){ b.addEventListener('click',function(){ size=Number(b.getAttribute('data-size'));
+    tools.querySelectorAll('[data-size]').forEach(x=>x.classList.toggle('sel',x===b)); }); });
+  document.getElementById('undoBtn').addEventListener('click',function(){ strokes.pop(); redraw(); });
+  document.getElementById('clearBtn').addEventListener('click',function(){ strokes.length=0; redraw(); });
+  const tg=document.getElementById('penToggle');
+  tg.addEventListener('click',function(){ const on=!document.body.classList.contains('pen-on');
+    document.body.classList.toggle('pen-on',on); tg.setAttribute('aria-pressed',on?'true':'false');
+    tg.textContent=on?'✋ إيقاف القلم':'✏️ القلم'; resize(); });
+  let rt2; window.addEventListener('resize',function(){ clearTimeout(rt2); rt2=setTimeout(resize,150); });
+  return { use:function(k){ store[key]=strokes; key=k; strokes=store[k]||(store[k]=[]); stop(); setTimeout(resize,60); }, resize:resize };
+})();
+render(); buildQuiz();
+</script>
+<!-- lt-rights:start -->
+<style id="lt-rights-css">#lt-wm{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;user-select:none;-webkit-user-select:none;z-index:9998;background-repeat:repeat;background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczNDAnIGhlaWdodD0nMjAwJz48dGV4dCB4PScxNzAnIHk9JzEwMCcgdHJhbnNmb3JtPSdyb3RhdGUoLTI1IDE3MCAxMDApJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkaXJlY3Rpb249J3J0bCcgZm9udC1mYW1pbHk9J1RhaG9tYSxTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmJyBmb250LXNpemU9JzE1JyBmb250LXdlaWdodD0nNzAwJyBmaWxsPScjNmY2Zjg2JyBmaWxsLW9wYWNpdHk9Jy4xMCc+2KMuINmE2LfZgdmK2Ycg2KfZhNi32YTYrdmKIMK3INmF2KrZiNiz2LfYqSDYp9mE2LPZitmEINin2YTYtdi62YrYsTwvdGV4dD48L3N2Zz4=")}#lt-rights{display:block;clear:both;box-sizing:border-box;width:100%;margin:0;padding:12px 10px calc(64px + env(safe-area-inset-bottom,0px));text-align:center;direction:rtl;font:500 12px/1.6 Tahoma,"Segoe UI",system-ui,sans-serif;color:#6b6b80;background:transparent;pointer-events:none;user-select:none;-webkit-user-select:none}#lt-rights.lt-fx{position:fixed;left:0;right:0;bottom:0;z-index:9998;padding:2px 8px calc(2px + env(safe-area-inset-bottom,0px));font-size:10px;opacity:.75}@media print{#lt-wm{display:none!important}#lt-rights{position:static!important;opacity:1!important}}</style>
+<div id="lt-wm" aria-hidden="true"></div>
+<div id="lt-rights">© جميع الحقوق محفوظة — إعداد أ. لطفيه الطلحي · متوسطة السيل الصغير</div>
+<script>(function(){var b=document.body;if(!b)return;var w=document.getElementById('lt-wm'),r=document.getElementById('lt-rights');function fx(){try{var cs=getComputedStyle(b),hs=getComputedStyle(document.documentElement);if(/flex|grid/.test(cs.display)||cs.overflowY==='hidden'||cs.overflow==='hidden'||hs.overflowY==='hidden'||hs.overflow==='hidden'||cs.position==='fixed')r.classList.add('lt-fx');}catch(e){}}fx();function k(){if(!document.body)return;if(!document.body.contains(w))document.body.appendChild(w);if(!document.body.contains(r))document.body.appendChild(r);}try{new MutationObserver(k).observe(b,{childList:true});}catch(e){}})();</script>
+<!-- lt-rights:end -->
+</body>
+</html>
