@@ -202,7 +202,7 @@ function render(){
   [...tabs.children].forEach((t,i)=>t.setAttribute('aria-selected',i===cur?'true':'false'));
   map.innerHTML='<svg class="links" aria-hidden="true"></svg>';
   const hub=document.createElement('div'); hub.className='hub';
-  hub.innerHTML='<span class="k">الفصل '+ch.ord+'</span><h2>'+ch.title+'</h2><p>'+ch.lead+'</p>';
+  hub.innerHTML='<span class="k">'+ch.ord+'</span><h2>'+ch.title+'</h2><p>'+ch.lead+'</p>';
   map.appendChild(hub);
   if(!ch.lessons.length){ const s=document.createElement('div'); s.className='soon'; s.style.gridColumn='1/-1'; s.textContent='قيد التجهيز'; map.appendChild(s); }
   ch.lessons.forEach((L,i)=>{
