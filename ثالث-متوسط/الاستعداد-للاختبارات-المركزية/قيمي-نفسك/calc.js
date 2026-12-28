@@ -10,9 +10,9 @@ const css="#calc{--paper:#FFFFFF;--soft:#EEF4FB;--ink:#1E2B45;--muted:#5A6780;--
 "#calc header h3::after{content:'  · اسحبيها لأي مكان';font:500 13px \"Segoe UI\",Tahoma,Arial,sans-serif;color:var(--muted)}\n"+
 "#calc .x{min-width:44px;font-size:20px}\n"+
 "#calc .screen{background:#F3F7FC;border-radius:14px;padding:10px 14px;text-align:left;direction:ltr;min-height:70px;display:flex;flex-direction:column;justify-content:flex-end}\n"+
-"#calc .screen .cxl,#calc .screen .rs{unicode-bidi:bidi-override;direction:ltr}\n"+
+"#calc .screen .cxl,#calc .screen .crs{unicode-bidi:bidi-override;direction:ltr}\n"+
 "#calc .screen .cxl{font:600 17px \"Segoe UI\",Tahoma,Arial,sans-serif;color:var(--muted);min-height:24px;word-break:break-all;margin:0;display:block}\n"+
-"#calc .screen .rs{font:700 28px \"Segoe UI\",Tahoma,Arial,sans-serif;word-break:break-all}\n"+
+"#calc .screen .crs{font:700 28px \"Segoe UI\",Tahoma,Arial,sans-serif;word-break:break-all}\n"+
 "#calc .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;direction:ltr}\n"+
 "#calc .keys button{font:700 20px \"Segoe UI\",Tahoma,Arial,sans-serif;min-height:46px;padding:4px}\n"+
 "#calc .keys .op{background:#DCEBF8;border-color:#DCEBF8}#calc .keys .eqk{background:var(--trans);border-color:var(--trans);color:#fff}\n"+
@@ -21,7 +21,7 @@ const css="#calc{--paper:#FFFFFF;--soft:#EEF4FB;--ink:#1E2B45;--muted:#5A6780;--
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 const d=document.createElement('dialog');d.id='calc';
 d.innerHTML='<div class="dlg"><header><h3>الحاسبة</h3><button type="button" class="x" data-cclose aria-label="إغلاق">×</button></header>'+
-'<div class="screen" aria-live="polite"><p class="cxl" id="cEx"></p><div class="rs" id="cRs">٠</div></div>'+
+'<div class="screen" aria-live="polite"><p class="cxl" id="cEx"></p><div class="crs" id="cRs">٠</div></div>'+
 '<div class="keys" id="ckeys">'+
 '<button type="button" class="op sqk" data-k="r" aria-label="الجذر التربيعي"><span class="sqs">√</span>الجذر التربيعي</button><button type="button" class="clr" data-k="C">C</button><button type="button" class="clr" data-k="B">⌫</button><button type="button" class="op" data-k="(">( )</button><button type="button" class="op" data-k="/">÷</button>'+
 '<button type="button" data-k="7">٧</button><button type="button" data-k="8">٨</button><button type="button" data-k="9">٩</button><button type="button" class="op" data-k="*">×</button>'+
