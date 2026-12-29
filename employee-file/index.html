@@ -182,6 +182,20 @@ body{background:#e9e3d4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
   .fld input:not([type=checkbox]),.cell input:not([type=checkbox]),.fld textarea,.cell textarea,.school input{display:none!important}
 }
 
+
+/* monogram instead of photo */
+.mono{width:118px;flex:0 0 118px;text-align:center}
+.mono .ring{width:104px;height:104px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 30%,#18997a,var(--g) 55%,var(--gd));border:3px solid var(--au);
+  box-shadow:0 0 0 5px #fff,0 0 0 7px rgba(201,162,74,.5),0 8px 18px rgba(11,93,75,.25);position:relative;overflow:hidden}
+.mono .ring:after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.09' stroke-width='1.2'%3E%3Cpath d='M32 6l7 19 19 7-19 7-7 19-7-19-19-7 19-7z'/%3E%3Crect x='17' y='17' width='30' height='30' transform='rotate(45 32 32)'/%3E%3Crect x='17' y='17' width='30' height='30'/%3E%3C/g%3E%3C/svg%3E");background-size:40px 40px}
+.mono .ring span{position:relative;z-index:1;font-size:40px;font-weight:800;line-height:1;
+  background:linear-gradient(180deg,#fff3c9,#e2bd62 60%,#c79b3b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mono .ring.has span{font-size:52px}
+.mono .cap{font-size:13px;font-weight:800;color:var(--g);margin-top:8px;letter-spacing:.3px}
+@media (max-width:560px){.mono{margin:0 auto}}
+@media print{.mono .ring{width:84px;height:84px}.mono .ring span{font-size:32px}.mono .ring.has span{font-size:40px}}
+
 /* ---------- print ---------- */
 @page{size:A4;margin:9mm}
 @media print{
@@ -260,10 +274,9 @@ body{background:#e9e3d4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
   </header>
 
   <div class="quick">
-    <div class="photo" id="photoBox" title="صورة الموظفة">
-      <div class="ph" id="photo">👤</div>
-      <div class="cap">صورة الموظفة</div>
-      <input type="file" id="photoFile" accept="image/*" hidden>
+    <div class="mono" aria-hidden="true">
+      <div class="ring"><span id="mono">✦</span></div>
+      <div class="cap">الملف المهني</div>
     </div>
     <div class="qf">
       <div class="fld"><label>اسم الموظفة</label><input data-f="name"></div>
@@ -508,17 +521,14 @@ function shrink(src,max,q){return new Promise(function(res,rej){var im=new Image
 function dataToBlob(d){var p=d.split(',');var mime=(p[0].match(/:(.*?);/)||[])[1]||'application/octet-stream';var bin=atob(p[1]);var u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:mime});}
 function viewAtt(a){var url=URL.createObjectURL(dataToBlob(a.data));var w=window.open(url,'_blank');if(!w){location.href=url;}}
 
-/* photo */
-$('#photoBox').addEventListener('click',function(){$('#photoFile').click();});
-$('#photoFile').addEventListener('change',function(){var f=this.files[0];this.value='';if(!f)return;var fr=new FileReader();fr.onload=function(){cropSquare(fr.result).then(function(d){state.photo=d;showPhoto();touch();});};fr.readAsDataURL(f);});
-function cropSquare(src){return new Promise(function(res){var im=new Image();im.onload=function(){var W=480,H=570,r=W/H;var w=im.naturalWidth,h=im.naturalHeight,sw=w,sh=h;if(w/h>r){sw=h*r;}else{sh=w/r;}var c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(im,(w-sw)/2,(h-sh)/2,sw,sh,0,0,W,H);res(c.toDataURL('image/jpeg',0.85));};im.onerror=function(){res(src);};im.src=src;});}
-function showPhoto(){var p=$('#photo');if(state.photo){p.style.backgroundImage='url('+state.photo+')';p.textContent='';}else{p.style.backgroundImage='';p.textContent='👤';}}
+/* monogram (no photo) */
+function showPhoto(){var n=(state.f.name||'').trim();var m=$('#mono');if(!m)return;m.textContent=n?n.charAt(0):'✦';m.parentNode.classList.toggle('has',!!n);}
 
 /* ---------- inputs ---------- */
 document.addEventListener('input',function(e){
   var t=e.target;
   if(t.tagName==='TEXTAREA')grow(t);
-  if(t.dataset.f){var v=t.type==='checkbox'?t.checked:t.value;state.f[t.dataset.f]=v;$$('[data-f="'+t.dataset.f+'"]').forEach(function(o){if(o!==t){if(o.type==='checkbox')o.checked=v;else o.value=v;}});if(t.dataset.f==='school')renderFoot();touch();}
+  if(t.dataset.f){var v=t.type==='checkbox'?t.checked:t.value;state.f[t.dataset.f]=v;$$('[data-f="'+t.dataset.f+'"]').forEach(function(o){if(o!==t){if(o.type==='checkbox')o.checked=v;else o.value=v;}});if(t.dataset.f==='school')renderFoot();if(t.dataset.f==='name')showPhoto();touch();}
   else if(t.dataset.l){var r=list(t.dataset.l).filter(function(x){return x.id===t.dataset.r;})[0];if(r){r[t.dataset.c]=t.type==='checkbox'?t.checked:t.value;touch();if(t.dataset.l==='plans')refreshDev();}}
 });
 document.addEventListener('change',function(e){var t=e.target;if(t.type==='checkbox'&&(t.dataset.f||t.dataset.l)){t.dispatchEvent(new Event('input',{bubbles:true}));}});
@@ -531,7 +541,7 @@ function has(k){return !!(state.f[k]&&String(state.f[k]).trim());}
 function hasAtt(s){return !!(state.att[s]&&state.att[s].length);}
 function rowsFilled(k,col){return list(k).some(function(r){return r[col]&&String(r[col]).trim();});}
 function refreshPct(){
-  var checks=[!!state.photo,has('name'),has('spec'),has('title'),has('start'),has('qual'),
+  var checks=[has('name'),has('spec'),has('title'),has('start'),has('qual'),
     has('appoint_no')||has('appoint_date'),hasAtt('f:appoint'),has('direct_no')||has('direct_date'),hasAtt('f:direct'),
     rowsFilled('quals','degree'),has('jobdesc')||hasAtt('f:jobdesc'),rowsFilled('tasks','task'),rowsFilled('sched','term')||rowsFilled('sched','classes'),
     rowsFilled('evals','year')||rowsFilled('evals','grade'),rowsFilled('trainings','title'),rowsFilled('initiatives','title')||rowsFilled('research','title'),
