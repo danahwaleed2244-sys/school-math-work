@@ -6,7 +6,7 @@ const L=440,HH=60,ZONE=30;
 const AD='٠١٢٣٤٥٦٧٨٩',ar=n=>String(n).split('').map(c=>AD[+c]).join('');
 const st=document.createElement('style');
 st.textContent="#ruler{position:absolute;left:0;top:0;width:"+L+"px;height:"+HH+"px;z-index:16;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab;border-radius:6px;background:rgba(255,236,150,.82);border:1.5px solid #b48a10;box-shadow:0 6px 16px -8px rgba(60,40,0,.55);direction:ltr}"+
-"#rulerBox{position:absolute;left:0;top:0;width:100%;overflow:hidden;pointer-events:none;z-index:16}#ruler{pointer-events:auto}#ruler[hidden]{display:none!important}#ruler svg{position:absolute;inset:0;pointer-events:none}"+
+"#rulerBox{position:absolute;left:0;top:0;width:100%;overflow:hidden;overflow:clip;pointer-events:none;z-index:16}#ruler{pointer-events:auto}#ruler[hidden]{display:none!important}#ruler svg{position:absolute;inset:0;pointer-events:none}"+
 "#ruler .rot{position:absolute;top:50%;width:40px;height:40px;margin-top:-20px;border-radius:50%;background:#fff;border:2px solid #b48a10;display:grid;place-items:center;font:700 20px Tahoma,sans-serif;color:#7a5a00;cursor:alias;touch-action:none}"+
 "#ruler .rot.r{right:-46px}#ruler .rot.l{left:-46px}"+
 "#openRuler[hidden]{display:none!important}";
@@ -19,7 +19,7 @@ const BOX=document.createElement('div');BOX.id='rulerBox';BOX.appendChild(R);doc
 const btn=document.createElement('button');btn.type='button';btn.id='openRuler';btn.textContent='المسطرة';btn.setAttribute('aria-pressed','false');
 const dock=document.querySelector('.erDock');if(dock)dock.insertBefore(btn,document.getElementById('openWB'));
 let cx=0,cy=0,th=0;
-function draw(){BOX.style.height=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight)+'px';R.style.transform='translate('+(cx-L/2)+'px,'+(cy-HH/2)+'px) rotate('+th+'rad)'}
+function draw(){const W=document.documentElement.clientWidth,hw=Math.abs(L/2*Math.cos(th))+Math.abs(HH/2*Math.sin(th))+48;if(W>2*hw)cx=Math.min(Math.max(cx,hw),W-hw);else cx=W/2;BOX.style.height=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight)+'px';R.style.transform='translate('+(cx-L/2)+'px,'+(cy-HH/2)+'px) rotate('+th+'rad)'}
 function place(){cx=scrollX+document.documentElement.clientWidth/2;cy=scrollY+innerHeight/2;th=0;draw()}
 function chNow(){const m=/#ch(\d+)/.exec(location.hash);return m?+m[1]:1}
 function sync(){const ok=CH.indexOf(chNow())>=0;btn.hidden=!ok;if(!ok)show(false)}
