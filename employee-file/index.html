@@ -229,7 +229,7 @@ body{background:#e9e3d4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 
   <div class="bar np">
     <div class="prog">
-      <div class="lbl"><span>نسبة اكتمال الملف</span><b id="pct">٪٠</b></div>
+      <div class="lbl"><span>نسبة اكتمال الملف</span><b id="pct" dir="ltr">٪٠</b></div>
       <div class="track"><div class="fill" id="pctFill"></div></div>
     </div>
     <span class="saved" id="saved"></span>
@@ -428,7 +428,7 @@ function blockEl(b){
     lst._b=b;renderList(lst);
     return box;
   }
-  if(b.k==='dev')return el('div',{'class':'dev'},[el('span',{text:'نسبة إنجاز التطوير'}),el('div',{'class':'track'},[el('div',{'class':'fill',id:'devFill'})]),el('b',{id:'devPct',text:'٪٠'})]);
+  if(b.k==='dev')return el('div',{'class':'dev'},[el('span',{text:'نسبة إنجاز التطوير'}),el('div',{'class':'track'},[el('div',{'class':'fill',id:'devFill'})]),el('b',{id:'devPct',dir:'ltr',text:'٪٠'})]);
   if(b.k==='done')return el('label',{'class':'done'},[el('input',{type:'checkbox','data-f':'complete'}),'تم استكمال الملف']);
   if(b.k==='sigs'){
     return el('div',{'class':'sigs'},[sigEl('sig1','توقيع الموظفة','',true),sigEl('sig2','توقيع مديرة المدرسة','أ. أسماء العتيبي',false)]);
