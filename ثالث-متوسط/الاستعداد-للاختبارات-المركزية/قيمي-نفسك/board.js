@@ -151,3 +151,7 @@ const holder=document.createElement('div');holder.innerHTML="<div id=\"wb\" hidd
  try{const p=JSON.parse(localStorage.getItem(KP)||'null');if(p&&p[0]){[W.style.left,W.style.top,W.style.width,W.style.height]=p;W.classList.add('free')}}catch(e){}
  W.querySelector('[data-a="side"]').addEventListener('click',e=>{if(W.classList.contains('free')){e.currentTarget.dataset.wasFree=1;W.classList.remove('free');W.style.left=W.style.top=W.style.width=W.style.height='';try{localStorage.removeItem(KP)}catch(e){}}},true)}
 })();
+/* الرسومات: منع آيباد من رفع الصورة أو سحبها عند الكتابة فوقها بالقلم */
+(function(){const s=document.createElement('style');s.textContent="img,svg{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}body.inking img,body.inking .nl{pointer-events:none}";document.head.appendChild(s);
+document.querySelectorAll('img').forEach(i=>i.setAttribute('draggable','false'));
+['dragstart','contextmenu','selectstart'].forEach(t=>document.addEventListener(t,e=>{if(e.target&&e.target.tagName==='IMG'||document.body.classList.contains('inking')&&t!=='contextmenu')e.preventDefault()},true));})();
