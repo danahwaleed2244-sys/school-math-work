@@ -6,7 +6,7 @@ const L=440,HH=60,ZONE=30;
 const AD='٠١٢٣٤٥٦٧٨٩',ar=n=>String(n).split('').map(c=>AD[+c]).join('');
 const st=document.createElement('style');
 st.textContent="#ruler{position:absolute;left:0;top:0;width:"+L+"px;height:"+HH+"px;z-index:16;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab;border-radius:6px;background:rgba(255,236,150,.82);border:1.5px solid #b48a10;box-shadow:0 6px 16px -8px rgba(60,40,0,.55);direction:ltr}"+
-"#ruler[hidden]{display:none!important}#ruler svg{position:absolute;inset:0;pointer-events:none}"+
+"#rulerBox{position:absolute;left:0;top:0;width:100%;overflow:hidden;pointer-events:none;z-index:16}#ruler{pointer-events:auto}#ruler[hidden]{display:none!important}#ruler svg{position:absolute;inset:0;pointer-events:none}"+
 "#ruler .rot{position:absolute;top:50%;width:40px;height:40px;margin-top:-20px;border-radius:50%;background:#fff;border:2px solid #b48a10;display:grid;place-items:center;font:700 20px Tahoma,sans-serif;color:#7a5a00;cursor:alias;touch-action:none}"+
 "#ruler .rot.r{right:-46px}#ruler .rot.l{left:-46px}"+
 "#openRuler[hidden]{display:none!important}";
@@ -15,11 +15,11 @@ const R=document.createElement('div');R.id='ruler';R.hidden=true;R.setAttribute(
 let tk='';for(let x=10;x<=L-10;x+=10){const k=(x-10)/10,big=k%5===0;tk+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="'+(big?18:10)+'" stroke="#6b4f00" stroke-width="1.2"/>';
  if(k%5===0)tk+='<text x="'+x+'" y="32" font-size="12" text-anchor="middle" fill="#6b4f00" font-family="Tahoma,sans-serif">'+ar(k/5)+'</text>'}
 R.innerHTML='<svg width="'+L+'" height="'+HH+'">'+tk+'</svg><div class="rot l" title="اسحبي لتدوير المسطرة">⟳</div><div class="rot r" title="اسحبي لتدوير المسطرة">⟳</div>';
-document.body.appendChild(R);
+const BOX=document.createElement('div');BOX.id='rulerBox';BOX.appendChild(R);document.body.appendChild(BOX);
 const btn=document.createElement('button');btn.type='button';btn.id='openRuler';btn.textContent='المسطرة';btn.setAttribute('aria-pressed','false');
 const dock=document.querySelector('.erDock');if(dock)dock.insertBefore(btn,document.getElementById('openWB'));
 let cx=0,cy=0,th=0;
-function draw(){R.style.transform='translate('+(cx-L/2)+'px,'+(cy-HH/2)+'px) rotate('+th+'rad)'}
+function draw(){BOX.style.height=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight)+'px';R.style.transform='translate('+(cx-L/2)+'px,'+(cy-HH/2)+'px) rotate('+th+'rad)'}
 function place(){cx=scrollX+document.documentElement.clientWidth/2;cy=scrollY+innerHeight/2;th=0;draw()}
 function chNow(){const m=/#ch(\d+)/.exec(location.hash);return m?+m[1]:1}
 function sync(){const ok=CH.indexOf(chNow())>=0;btn.hidden=!ok;if(!ok)show(false)}
