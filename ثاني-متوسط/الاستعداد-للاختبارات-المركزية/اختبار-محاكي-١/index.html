@@ -236,7 +236,7 @@ const $=id=>document.getElementById(id);
  function end(){if(cur&&!cur.er&&cur.p.length){cur.b=bb(cur.p,cur.w);strokes().push(cur);lastDraw=Date.now()}cur=null;aid=null}
  function cancel(){if(cur&&!cur.er&&cur.p){const r=bb(cur.p,cur.w);cur=null;part(r)}cur=null;aid=null}
  /* ما لا يُكتب فوقه: الأزرار والخانات والمؤشرات والنوافذ */
- const free=t=>!!(t&&t.closest&&t.closest('button,a,input,select,textarea,label,summary,.flip,dialog,.dock,#penBar,#calc,#kp,#wb'));
+ const free=t=>!!(t&&t.closest&&t.closest('button,a,input,select,textarea,label,summary,.flip,dialog,.dock,#penBar,#calc,#kp,#wb,.ltPlane'));
  /* الخانة المفتوحة (مربع الحل) يكتب فيها القلم، والإصبع والكيبورد يبقون للكتابة العادية */
  const field=t=>!!(t&&t.closest&&t.closest('textarea'));
  const freeP=e=>free(e.target)&&!(field(e.target)&&e.pointerType==='pen');
@@ -543,7 +543,9 @@ var ESSAY = [
     model: '<p><b>(١)</b> معدل التغيّر = ' + fr('123 − 110', '1') + ' = 13، أي يزيد عدد الطلاب 13 طالبًا في اليوم.</p>'
       + '<p><b>(٢)</b> معدل التغيّر = ' + fr('75 − 155', '2') + ' = ' + fr('−80', '2') + ' = −40، أي ينقص عدد رواد المكتبة بمعدل 40 طالبًا في اليوم.</p>'
       + '<p><b>(٣)</b> الربح = 0.40 × 5300 = 2120 ريالًا، وثمن البيع = 5300 + 2120 = 7420 ريالًا.</p>' },
-  { q: '(د) ارسمي △ ل ك ع الذي إحداثيات رؤوسه ل' + P(2, 3) + '، ك' + P(-1, 4) + '، ع' + P(-3, -5) + '. ثم ارسمي صورته، واكتبي إحداثيات رؤوسه بعد إجراء التحويلات الآتية:<br>(١) الانعكاس حول محور السينات.<br>(٢) الانسحاب الذي مقداره وحدتان إلى اليسار وَ 5 وحدات إلى أعلى.<br>(٣) أوجدي مجموع قياسات الزوايا الداخلية للمضلع المنتظم ذي 15 ضلعًا، ثم أوجدي قياس إحدى زواياه.',
+  { planes: [{ t: '(١) الانعكاس حول محور السينات', r: 10, sol: [{ p: [[2, 3], [-1, 4], [-3, -5]], n: ['ل', 'ك', 'ع'], c: 'b' }, { p: [[2, -3], [-1, -4], [-3, 5]], n: ['لَ', 'كَ', 'عَ'], c: 'r' }] },
+      { t: '(٢) الانسحاب', r: 10, sol: [{ p: [[2, 3], [-1, 4], [-3, -5]], n: ['ل', 'ك', 'ع'], c: 'b' }, { p: [[0, 8], [-3, 9], [-5, 0]], n: ['لَ', 'كَ', 'عَ'], c: 'r' }] }],
+    q: '(د) ارسمي △ ل ك ع الذي إحداثيات رؤوسه ل' + P(2, 3) + '، ك' + P(-1, 4) + '، ع' + P(-3, -5) + '. ثم ارسمي صورته، واكتبي إحداثيات رؤوسه بعد إجراء التحويلات الآتية:<br>(١) الانعكاس حول محور السينات.<br>(٢) الانسحاب الذي مقداره وحدتان إلى اليسار وَ 5 وحدات إلى أعلى.<br>(٣) أوجدي مجموع قياسات الزوايا الداخلية للمضلع المنتظم ذي 15 ضلعًا، ثم أوجدي قياس إحدى زواياه.',
     model: '<p><b>(١)</b> يبقى الإحداثي السيني ويُعكس الصادي: لَ' + P(2, -3) + '، كَ' + P(-1, -4) + '، عَ' + P(-3, 5) + '</p>'
       + '<p><b>(٢)</b> نطرح 2 من الإحداثي السيني ونضيف 5 إلى الصادي: لَ' + P(0, 8) + '، كَ' + P(-3, 9) + '، عَ' + P(-5, 0) + '</p>'
       + '<p><b>(٣)</b> المجموع = (15 − 2) × 180° = 13 × 180° = 2340°، وقياس الزاوية = 2340° ÷ 15 = 156°.</p>' }
@@ -677,9 +679,10 @@ function renderEssay() {
     div.className = 'card';
     var h = '<div class="q"><span class="num">' + toAr(i + 1) + '</span>' + it.q + '</div>';
     if (it.table) { h += '<div style="margin:6px 0">' + it.table + '</div>'; }
+    if (it.planes) { h += '<div class="ltPlanes" data-i="' + i + '"></div>'; }
     h += '<textarea placeholder="اكتبي حلك هنا بالكيبورد، أو فعّلي زر «القلم» أعلى الصفحة واكتبي بخطك"></textarea>';
     h += '<div><button class="btn alt" onclick="showModel(' + i + ')">أظهري الحل النموذجي</button></div>';
-    h += '<div class="model" id="md' + i + '">' + it.model
+    h += '<div class="model" id="md' + i + '">' + it.model + (it.planes ? '<div class="ltSol" data-i="' + i + '"></div>' : '')
       + '<div style="margin-top:8px"><button class="btn" onclick="selfMark(' + i + ',true)">حلّي صحيح ✓</button> '
       + '<button class="btn alt" onclick="selfMark(' + i + ',false)">فيه خطأ ✗</button></div>'
       + '<div class="fb" id="sm' + i + '"></div></div>';
@@ -708,6 +711,96 @@ renderMatch();
 renderEssay();
 updateScore();
 </script>
+<!-- lt-plane:start -->
+<style id="lt-plane-css">
+.ltPlanes{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}
+.ltPlane{flex:1 1 300px;max-width:460px;border:1px solid #c9d6e6;border-radius:14px;background:#fff;padding:8px}
+.ltpHead{font-weight:700;margin:0 4px 6px;color:#1e3a5f}
+.ltpBar{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 6px}
+.ltpBar button{font-family:inherit;font-size:14px;min-height:36px;padding:3px 9px;border-radius:10px;border:1px solid #c9d6e6;background:#F0F6FC;color:#1e3a5f;cursor:pointer}
+.ltpBar button[aria-pressed=true]{background:#2F6FB3;color:#fff;border-color:#2F6FB3}
+.ltpBar .ltpC{width:36px;padding:0;border:3px solid #fff;box-shadow:0 0 0 1px #c9d6e6;border-radius:50%}
+.ltpBar .ltpC[aria-pressed=true]{box-shadow:0 0 0 3px #1e3a5f}
+.ltpBox{position:relative;width:100%;aspect-ratio:1/1;touch-action:none;user-select:none;-webkit-user-select:none}
+.ltpBox svg,.ltpBox canvas{position:absolute;inset:0;width:100%;height:100%}
+.ltpBox canvas{touch-action:none;cursor:crosshair}
+.ltpHint{font-size:12.5px;color:#5b6b82;margin:5px 4px 0}
+.ltSol{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 4px}
+.ltSol figure{margin:0;flex:1 1 260px;max-width:380px;background:#fff;border-radius:10px;padding:6px}
+.ltSol svg{width:100%;height:auto;display:block}
+.ltSol figcaption{font-weight:700;font-size:14px;margin-bottom:2px}
+</style>
+<script id="lt-plane-js">
+/* مستوى إحداثي للرسم في الأسئلة المقالية: الأرقام عربية، والسالب على يمين العدد، ومحور السينات س ومحور الصادات ص ونقطة الأصل و */
+(function(){
+ var AD='٠١٢٣٤٥٦٧٨٩',U=20,M=34;
+ function an(v){var s=String(Math.abs(v)).replace(/[0-9]/g,function(d){return AD[d]});return v<0?s+'−':s}
+ function svg(r,shapes,cls){
+  var W=2*r*U+2*M,px=function(x){return M+(x+r)*U},py=function(y){return M+(r-y)*U},st=r>6?2:1,o=[];
+  o.push('<svg class="'+(cls||'')+'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+W+'" width="'+W+'" height="'+W+'" font-family="Noto Sans Arabic,Tajawal,Tahoma,sans-serif">');
+  o.push('<rect x="0" y="0" width="'+W+'" height="'+W+'" fill="#fff"/>');
+  for(var k=-r;k<=r;k++){o.push('<line x1="'+px(k)+'" y1="'+py(r)+'" x2="'+px(k)+'" y2="'+py(-r)+'" stroke="#b9c6d6" stroke-width="'+(k%st===0?0.9:0.6)+'"/>');
+   o.push('<line x1="'+px(-r)+'" y1="'+py(k)+'" x2="'+px(r)+'" y2="'+py(k)+'" stroke="#b9c6d6" stroke-width="'+(k%st===0?0.9:0.6)+'"/>')}
+  var a=M-14,b=W-M+14,c=py(0),d=px(0);
+  o.push('<line x1="'+a+'" y1="'+c+'" x2="'+b+'" y2="'+c+'" stroke="#1f2937" stroke-width="1.8"/>');
+  o.push('<line x1="'+d+'" y1="'+a+'" x2="'+d+'" y2="'+b+'" stroke="#1f2937" stroke-width="1.8"/>');
+  o.push('<path d="M'+b+' '+c+'l-8 -4v8z M'+a+' '+c+'l8 -4v8z M'+d+' '+a+'l-4 8h8z M'+d+' '+b+'l-4 -8h8z" fill="#1f2937"/>');
+  o.push('<text x="'+b+'" y="'+(c-9)+'" font-size="15" font-weight="700" text-anchor="end" fill="#1f2937">س</text>');
+  o.push('<text x="'+d+'" y="'+(a-5)+'" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2937">ص</text>');
+  o.push('<text x="'+(d-4)+'" y="'+(c+15)+'" font-size="12" text-anchor="end" fill="#1f2937">و</text>');
+  for(k=-r;k<=r;k++){if(!k||k%st)continue;
+   o.push('<text x="'+px(k)+'" y="'+(c+14)+'" font-size="12" text-anchor="middle" direction="ltr" unicode-bidi="bidi-override" fill="#374151">'+an(k)+'</text>');
+   o.push('<text x="'+(d-4)+'" y="'+(py(k)+4)+'" font-size="12" text-anchor="end" direction="ltr" unicode-bidi="bidi-override" fill="#374151">'+an(k)+'</text>')}
+  (shapes||[]).forEach(function(s){var col=s.c==='r'?'#dc2626':'#1d4ed8',p=s.p,cx=0,cy=0;p.forEach(function(q){cx+=q[0];cy+=q[1]});cx/=p.length;cy/=p.length;
+   o.push('<polygon points="'+p.map(function(q){return px(q[0])+','+py(q[1])}).join(' ')+'" fill="'+col+'" fill-opacity=".10" stroke="'+col+'" stroke-width="2.4" stroke-linejoin="round"/>');
+   p.forEach(function(q,j){var dx=q[0]-cx,dy=q[1]-cy,L=Math.hypot(dx,dy)||1,tx=px(q[0])+dx/L*14,ty=py(q[1])-dy/L*14+5;
+    o.push('<circle cx="'+px(q[0])+'" cy="'+py(q[1])+'" r="3.6" fill="'+col+'"/>');
+    o.push('<text x="'+tx+'" y="'+ty+'" font-size="14" font-weight="700" text-anchor="middle" fill="'+col+'" stroke="#fff" stroke-width="3" paint-order="stroke">'+s.n[j]+'</text>')})});
+  o.push('</svg>');return o.join('')}
+ window.LT_PLANE={svg:svg};
+ function widget(pl){
+  var r=pl.r,W=2*r*U+2*M,el=document.createElement('div');el.className='ltPlane';
+  el.innerHTML='<div class="ltpHead">'+pl.t+'</div><div class="ltpBar">'
+   +'<button type="button" data-t="free" aria-pressed="true">✏️ قلم</button><button type="button" data-t="pt" aria-pressed="false">● نقطة</button><button type="button" data-t="seg" aria-pressed="false">📏 ضلع</button><button type="button" data-t="er" aria-pressed="false">ممحاة</button>'
+   +'<button type="button" class="ltpC" data-c="#1d4ed8" style="background:#1d4ed8" aria-pressed="true" aria-label="أزرق: الشكل الأصلي"></button><button type="button" class="ltpC" data-c="#dc2626" style="background:#dc2626" aria-pressed="false" aria-label="أحمر: الصورة"></button>'
+   +'<button type="button" data-a="undo">تراجع</button><button type="button" data-a="clr">مسح</button></div>'
+   +'<div class="ltpBox">'+svg(r,[],'ltpSvg')+'<canvas></canvas></div>'
+   +'<div class="ltpHint">«نقطة» و«ضلع» يثبّتان على تقاطع خطوط الشبكة. الأزرق للشكل الأصلي والأحمر للصورة. لتحريك الصفحة اسحبي من خارج المستوى.</div>';
+  var box=el.querySelector('.ltpBox'),cv=el.querySelector('canvas'),ctx=cv.getContext('2d'),S=[],hist=[],tool='free',col='#1d4ed8',cur=null,aid=null,sc=1;
+  function snap(q){var x=Math.round((q[0]-M)/U)*U+M,y=Math.round((q[1]-M)/U)*U+M;x=Math.max(M,Math.min(W-M,x));y=Math.max(M,Math.min(W-M,y));return[x,y]}
+  function size(){var w=box.clientWidth;if(!w)return;var dp=Math.min(window.devicePixelRatio||1,3);cv.width=Math.round(w*dp);cv.height=Math.round(w*dp);sc=w/W;ctx.setTransform(dp*sc,0,0,dp*sc,0,0);draw()}
+  function one(s){ctx.save();ctx.strokeStyle=ctx.fillStyle=s.c;ctx.lineCap='round';ctx.lineJoin='round';
+   if(s.k==='pt'){ctx.beginPath();ctx.arc(s.p[0][0],s.p[0][1],4.2,0,7);ctx.fill()}
+   else if(s.k==='seg'){ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(s.p[0][0],s.p[0][1]);ctx.lineTo(s.p[1][0],s.p[1][1]);ctx.stroke();[0,1].forEach(function(j){ctx.beginPath();ctx.arc(s.p[j][0],s.p[j][1],3.4,0,7);ctx.fill()})}
+   else{ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(s.p[0][0],s.p[0][1]);if(s.p.length===1)ctx.lineTo(s.p[0][0]+.1,s.p[0][1]);for(var j=1;j<s.p.length;j++)ctx.lineTo(s.p[j][0],s.p[j][1]);ctx.stroke()}
+   ctx.restore()}
+  function draw(){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.restore();S.forEach(one);if(cur&&cur.k!=='er')one(cur)}
+  function pos(e){var b=cv.getBoundingClientRect();return[(e.clientX-b.left)/sc,(e.clientY-b.top)/sc]}
+  function dseg(q,a,b){var vx=b[0]-a[0],vy=b[1]-a[1],L=vx*vx+vy*vy,t=L?Math.max(0,Math.min(1,((q[0]-a[0])*vx+(q[1]-a[1])*vy)/L)):0;return Math.hypot(q[0]-a[0]-t*vx,q[1]-a[1]-t*vy)}
+  function near(s,q){if(s.k==='pt')return Math.hypot(q[0]-s.p[0][0],q[1]-s.p[0][1])<12;for(var j=0;j<s.p.length;j++){var a=s.p[j],b=s.p[j+1]||a;if(dseg(q,a,b)<10)return true}return false}
+  function erase(q){for(var j=S.length-1;j>=0;j--)if(near(S[j],q)){hist.push({del:S[j],i:j});S.splice(j,1);draw();return}}
+  cv.addEventListener('pointerdown',function(e){if(aid!==null||(e.pointerType==='mouse'&&e.button!==0))return;e.preventDefault();e.stopPropagation();aid=e.pointerId;try{cv.setPointerCapture(aid)}catch(x){}
+   var q=pos(e);if(tool==='er'){cur={k:'er'};erase(q);return}
+   if(tool==='pt'){cur={k:'pt',c:col,p:[snap(q)]}}else if(tool==='seg'){var a=snap(q);cur={k:'seg',c:col,p:[a,a]}}else cur={k:'free',c:col,p:[q]};draw()});
+  cv.addEventListener('pointermove',function(e){if(e.pointerId!==aid||!cur)return;e.preventDefault();var q=pos(e);
+   if(cur.k==='er'){erase(q);return}if(cur.k==='pt'){cur.p[0]=snap(q)}else if(cur.k==='seg'){cur.p[1]=snap(q)}else{var ev=e.getCoalescedEvents?e.getCoalescedEvents():[];if(!ev.length)ev=[e];ev.forEach(function(x){cur.p.push(pos(x))})}draw()});
+  function end(e){if(e.pointerId!==aid)return;aid=null;if(cur&&cur.k!=='er'){if(cur.k!=='seg'||cur.p[0][0]!==cur.p[1][0]||cur.p[0][1]!==cur.p[1][1]){S.push(cur);hist.push({add:cur})}}cur=null;draw()}
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  el.querySelectorAll('[data-t]').forEach(function(b){b.addEventListener('click',function(){tool=b.dataset.t;el.querySelectorAll('[data-t]').forEach(function(x){x.setAttribute('aria-pressed',x===b)})})});
+  el.querySelectorAll('[data-c]').forEach(function(b){b.addEventListener('click',function(){col=b.dataset.c;el.querySelectorAll('[data-c]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});if(tool==='er')el.querySelector('[data-t="free"]').click()})});
+  el.querySelector('[data-a="undo"]').addEventListener('click',function(){var h=hist.pop();if(!h)return;if(h.add){var j=S.lastIndexOf(h.add);if(j>=0)S.splice(j,1)}else if(h.del){S.splice(h.i,0,h.del)}else if(h.clr){S=h.clr}draw()});
+  el.querySelector('[data-a="clr"]').addEventListener('click',function(){if(!S.length)return;hist.push({clr:S.slice()});S=[];draw()});
+  if(window.ResizeObserver)new ResizeObserver(size).observe(box);window.addEventListener('resize',size);setTimeout(size,0);
+  return el}
+ function mount(){if(typeof ESSAY==='undefined')return;
+  document.querySelectorAll('.ltPlanes[data-i]').forEach(function(h){var it=ESSAY[+h.dataset.i];if(!it||!it.planes||h.dataset.done)return;h.dataset.done=1;it.planes.forEach(function(pl){h.appendChild(widget(pl))})});
+  document.querySelectorAll('.ltSol[data-i]').forEach(function(h){var it=ESSAY[+h.dataset.i];if(!it||!it.planes||h.dataset.done)return;h.dataset.done=1;
+   h.innerHTML=it.planes.map(function(pl){return '<figure><figcaption>'+pl.t+'</figcaption>'+svg(pl.r,pl.sol,'ltpSolSvg')+'</figure>'}).join('')})}
+ mount();
+})();
+</script>
+<!-- lt-plane:end -->
+
 <script>
 /* الإشارة السالبة تكون على يمين العدد: ٣− ، ١/٣− ، ٨−س. يُطبَّق على النص الظاهر فقط،
    ويُغلَّف كل عدد سالب بمقطع LTR حتى لا يقلبه اتجاه السطر العربي إلى اليسار. */
